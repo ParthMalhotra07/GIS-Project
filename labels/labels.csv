@@ -1,81 +1,141 @@
 point_id,lon,lat,year,class_id,source,ref_date,block_id,sector,observer,confidence,notes,split
-FX10501,77.754791,12.787776,2005,1,FIXTURE,2005-01-15,BLK_7775_1280,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX10502,77.77172,12.839474,2005,1,FIXTURE,2005-01-15,BLK_7775_1285,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX10503,77.618835,12.895124,2005,1,FIXTURE,2005-01-15,BLK_7760_1290,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX10504,77.752228,12.857213,2005,1,FIXTURE,2005-01-15,BLK_7775_1285,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX11001,77.625623,12.790077,2010,1,FIXTURE,2010-01-15,BLK_7765_1280,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX11002,77.67416,12.885353,2010,1,FIXTURE,2010-01-15,BLK_7765_1290,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX11003,77.728773,12.864552,2010,1,FIXTURE,2010-01-15,BLK_7775_1285,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX11004,77.688683,12.745448,2010,1,FIXTURE,2010-01-15,BLK_7770_1275,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX11501,77.710917,12.712763,2015,1,FIXTURE,2015-01-15,BLK_7770_1270,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX11502,77.765526,12.826333,2015,1,FIXTURE,2015-01-15,BLK_7775_1285,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX11503,77.751618,12.770905,2015,1,FIXTURE,2015-01-15,BLK_7775_1275,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX11504,77.79414,12.878624,2015,1,FIXTURE,2015-01-15,BLK_7780_1290,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX12001,77.755677,12.738928,2020,1,FIXTURE,2020-01-15,BLK_7775_1275,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX12002,77.693344,12.708761,2020,1,FIXTURE,2020-01-15,BLK_7770_1270,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX12003,77.630858,12.83661,2020,1,FIXTURE,2020-01-15,BLK_7765_1285,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX12004,77.748952,12.893502,2020,1,FIXTURE,2020-01-15,BLK_7775_1290,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX12501,77.665165,12.774092,2025,1,FIXTURE,2025-01-15,BLK_7765_1275,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX12502,77.693911,12.737894,2025,1,FIXTURE,2025-01-15,BLK_7770_1275,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX12503,77.625984,12.795141,2025,1,FIXTURE,2025-01-15,BLK_7765_1280,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX12504,77.645382,12.833963,2025,1,FIXTURE,2025-01-15,BLK_7765_1285,1,parth,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX20501,77.68743,12.866536,2005,2,FIXTURE,2005-01-15,BLK_7770_1285,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX20502,77.740053,12.762473,2005,2,FIXTURE,2005-01-15,BLK_7775_1275,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX20503,77.766452,12.860953,2005,2,FIXTURE,2005-01-15,BLK_7775_1285,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX20504,77.677496,12.757666,2005,2,FIXTURE,2005-01-15,BLK_7770_1275,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX21001,77.736499,12.72795,2010,2,FIXTURE,2010-01-15,BLK_7775_1275,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX21002,77.639982,12.701472,2010,2,FIXTURE,2010-01-15,BLK_7765_1270,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX21003,77.757385,12.83297,2010,2,FIXTURE,2010-01-15,BLK_7775_1285,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX21004,77.741033,12.856146,2010,2,FIXTURE,2010-01-15,BLK_7775_1285,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX21501,77.691783,12.813748,2015,2,FIXTURE,2015-01-15,BLK_7770_1280,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX21502,77.627959,12.722906,2015,2,FIXTURE,2015-01-15,BLK_7765_1270,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX21503,77.733681,12.794219,2015,2,FIXTURE,2015-01-15,BLK_7775_1280,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX21504,77.713047,12.853,2015,2,FIXTURE,2015-01-15,BLK_7770_1285,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX22001,77.726944,12.810716,2020,2,FIXTURE,2020-01-15,BLK_7775_1280,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX22002,77.711841,12.76079,2020,2,FIXTURE,2020-01-15,BLK_7770_1275,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX22003,77.606164,12.787343,2020,2,FIXTURE,2020-01-15,BLK_7760_1280,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX22004,77.642917,12.781706,2020,2,FIXTURE,2020-01-15,BLK_7765_1280,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX22501,77.770681,12.746788,2025,2,FIXTURE,2025-01-15,BLK_7775_1275,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX22502,77.611661,12.756277,2025,2,FIXTURE,2025-01-15,BLK_7760_1275,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX22503,77.658719,12.832383,2025,2,FIXTURE,2025-01-15,BLK_7765_1285,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX22504,77.711406,12.85678,2025,2,FIXTURE,2025-01-15,BLK_7770_1285,2,dayal,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX30501,77.732863,12.781277,2005,3,FIXTURE,2005-01-15,BLK_7775_1280,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX30502,77.762804,12.733395,2005,3,FIXTURE,2005-01-15,BLK_7775_1275,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX30503,77.604542,12.71801,2005,3,FIXTURE,2005-01-15,BLK_7760_1270,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX30504,77.744472,12.792375,2005,3,FIXTURE,2005-01-15,BLK_7775_1280,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX31001,77.632254,12.800209,2010,3,FIXTURE,2010-01-15,BLK_7765_1280,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX31002,77.630462,12.839264,2010,3,FIXTURE,2010-01-15,BLK_7765_1285,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX31003,77.689231,12.776204,2010,3,FIXTURE,2010-01-15,BLK_7770_1280,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX31004,77.660302,12.826057,2010,3,FIXTURE,2010-01-15,BLK_7765_1285,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX31501,77.672363,12.71753,2015,3,FIXTURE,2015-01-15,BLK_7765_1270,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX31502,77.623601,12.89238,2015,3,FIXTURE,2015-01-15,BLK_7760_1290,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX31503,77.781716,12.839941,2015,3,FIXTURE,2015-01-15,BLK_7780_1285,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX31504,77.653174,12.893835,2015,3,FIXTURE,2015-01-15,BLK_7765_1290,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX32001,77.75575,12.843378,2020,3,FIXTURE,2020-01-15,BLK_7775_1285,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX32002,77.689872,12.754448,2020,3,FIXTURE,2020-01-15,BLK_7770_1275,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX32003,77.619278,12.88052,2020,3,FIXTURE,2020-01-15,BLK_7760_1290,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX32004,77.691155,12.740473,2020,3,FIXTURE,2020-01-15,BLK_7770_1275,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX32501,77.661191,12.815844,2025,3,FIXTURE,2025-01-15,BLK_7765_1280,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX32502,77.635355,12.871323,2025,3,FIXTURE,2025-01-15,BLK_7765_1285,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX32503,77.751704,12.843893,2025,3,FIXTURE,2025-01-15,BLK_7775_1285,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX32504,77.686419,12.825462,2025,3,FIXTURE,2025-01-15,BLK_7770_1285,3,navya,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX40501,77.71682,12.829969,2005,4,FIXTURE,2005-01-15,BLK_7770_1285,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX40502,77.616889,12.783161,2005,4,FIXTURE,2005-01-15,BLK_7760_1280,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX40503,77.608323,12.798798,2005,4,FIXTURE,2005-01-15,BLK_7760_1280,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX40504,77.665972,12.728905,2005,4,FIXTURE,2005-01-15,BLK_7765_1275,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX41001,77.620681,12.817529,2010,4,FIXTURE,2010-01-15,BLK_7760_1280,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX41002,77.634119,12.885024,2010,4,FIXTURE,2010-01-15,BLK_7765_1290,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX41003,77.716212,12.769374,2010,4,FIXTURE,2010-01-15,BLK_7770_1275,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX41004,77.718183,12.704561,2010,4,FIXTURE,2010-01-15,BLK_7770_1270,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX41501,77.791712,12.796461,2015,4,FIXTURE,2015-01-15,BLK_7780_1280,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX41502,77.756547,12.716546,2015,4,FIXTURE,2015-01-15,BLK_7775_1270,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX41503,77.697332,12.798141,2015,4,FIXTURE,2015-01-15,BLK_7770_1280,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX41504,77.787565,12.814346,2015,4,FIXTURE,2015-01-15,BLK_7780_1280,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX42001,77.694698,12.753395,2020,4,FIXTURE,2020-01-15,BLK_7770_1275,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX42002,77.666314,12.804134,2020,4,FIXTURE,2020-01-15,BLK_7765_1280,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX42003,77.687782,12.704322,2020,4,FIXTURE,2020-01-15,BLK_7770_1270,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX42004,77.765258,12.879232,2020,4,FIXTURE,2020-01-15,BLK_7775_1290,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX42501,77.62805,12.810807,2025,4,FIXTURE,2025-01-15,BLK_7765_1280,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX42502,77.621715,12.834448,2025,4,FIXTURE,2025-01-15,BLK_7760_1285,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
-FX42503,77.656247,12.831885,2025,4,FIXTURE,2025-01-15,BLK_7765_1285,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,test
-FX42504,77.745399,12.853729,2025,4,FIXTURE,2025-01-15,BLK_7775_1285,4,pulkit,3,SYNTHETIC_FIXTURE — not real field observations,train
+AC001,77.66,12.8449,2005,1,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex,train
+AC001,77.66,12.8449,2010,1,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex,train
+AC001,77.66,12.8449,2015,1,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex,train
+AC001,77.66,12.8449,2020,1,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex,train
+AC001,77.66,12.8449,2025,1,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex,train
+AC002,77.668,12.838,2005,1,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds,train
+AC002,77.668,12.838,2010,1,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds,train
+AC002,77.668,12.838,2015,1,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds,train
+AC002,77.668,12.838,2020,1,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds,train
+AC002,77.668,12.838,2025,1,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds,train
+AC003,77.654,12.86,2005,1,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops",train
+AC003,77.654,12.86,2010,1,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops",train
+AC003,77.654,12.86,2015,1,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops",train
+AC003,77.654,12.86,2020,1,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops",train
+AC003,77.654,12.86,2025,1,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops",train
+AC004,77.675,12.852,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone,train
+AC004,77.675,12.852,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone,train
+AC004,77.675,12.852,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone,train
+AC004,77.675,12.852,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone,train
+AC004,77.675,12.852,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone,train
+AC005,77.696,12.711,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up,train
+AC005,77.696,12.711,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up,train
+AC005,77.696,12.711,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up,train
+AC005,77.696,12.711,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up,train
+AC005,77.696,12.711,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up,train
+AC006,77.684,12.784,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up,train
+AC006,77.684,12.784,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up,train
+AC006,77.684,12.784,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up,train
+AC006,77.684,12.784,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up,train
+AC006,77.684,12.784,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up,train
+AC007,77.695,12.813,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops,train
+AC007,77.695,12.813,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops,train
+AC007,77.695,12.813,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops,train
+AC007,77.695,12.813,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops,train
+AC007,77.695,12.813,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops,train
+AC008,77.722,12.865,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments,test
+AC008,77.722,12.865,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments,test
+AC008,77.722,12.865,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments,test
+AC008,77.722,12.865,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments,test
+AC008,77.722,12.865,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments,test
+AC009,77.596,12.801,2005,2,worldcover_2020_auto,2005-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe,train
+AC009,77.596,12.801,2010,2,worldcover_2020_auto,2010-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe,train
+AC009,77.596,12.801,2015,2,worldcover_2020_auto,2015-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe,train
+AC009,77.596,12.801,2020,2,worldcover_2020_auto,2020-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe,train
+AC009,77.596,12.801,2025,2,worldcover_2020_auto,2025-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe,train
+AC010,77.663,12.81,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC,train
+AC010,77.663,12.81,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC,train
+AC010,77.663,12.81,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC,train
+AC010,77.663,12.81,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC,train
+AC010,77.663,12.81,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC,train
+AC011,77.638,12.752,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area,test
+AC011,77.638,12.752,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area,test
+AC011,77.638,12.752,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area,test
+AC011,77.638,12.752,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area,test
+AC011,77.638,12.752,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area,test
+AC012,77.71,12.73,2005,2,worldcover_2020_auto,2005-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk,train
+AC012,77.71,12.73,2010,2,worldcover_2020_auto,2010-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk,train
+AC012,77.71,12.73,2015,2,worldcover_2020_auto,2015-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk,train
+AC012,77.71,12.73,2020,2,worldcover_2020_auto,2020-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk,train
+AC012,77.71,12.73,2025,2,worldcover_2020_auto,2025-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk,train
+AC013,77.65,12.79,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover,train
+AC013,77.65,12.79,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover,train
+AC013,77.65,12.79,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover,train
+AC013,77.65,12.79,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover,train
+AC013,77.65,12.79,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover,train
+AC014,77.743,12.91,2005,2,worldcover_2020_auto,2005-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland,train
+AC014,77.743,12.91,2010,2,worldcover_2020_auto,2010-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland,train
+AC014,77.743,12.91,2015,2,worldcover_2020_auto,2015-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland,train
+AC014,77.743,12.91,2020,2,worldcover_2020_auto,2020-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland,train
+AC014,77.743,12.91,2025,2,worldcover_2020_auto,2025-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland,train
+AC015,77.67,12.76,2005,3,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields,test
+AC015,77.67,12.76,2010,3,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields,test
+AC015,77.67,12.76,2015,3,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields,test
+AC015,77.67,12.76,2020,3,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields,test
+AC015,77.67,12.76,2025,3,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields,test
+AC016,77.75,12.928,2005,3,worldcover_2020_auto,2005-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field,test
+AC016,77.75,12.928,2010,3,worldcover_2020_auto,2010-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field,test
+AC016,77.75,12.928,2015,3,worldcover_2020_auto,2015-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field,test
+AC016,77.75,12.928,2020,3,worldcover_2020_auto,2020-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field,test
+AC016,77.75,12.928,2025,3,worldcover_2020_auto,2025-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field,test
+AC017,77.722,12.75,2005,3,worldcover_2020_auto,2005-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur,train
+AC017,77.722,12.75,2010,3,worldcover_2020_auto,2010-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur,train
+AC017,77.722,12.75,2015,3,worldcover_2020_auto,2015-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur,train
+AC017,77.722,12.75,2020,3,worldcover_2020_auto,2020-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur,train
+AC017,77.722,12.75,2025,3,worldcover_2020_auto,2025-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur,train
+AC018,77.69,12.69,2005,3,worldcover_2020_auto,2005-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal,train
+AC018,77.69,12.69,2010,3,worldcover_2020_auto,2010-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal,train
+AC018,77.69,12.69,2015,3,worldcover_2020_auto,2015-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal,train
+AC018,77.69,12.69,2020,3,worldcover_2020_auto,2020-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal,train
+AC018,77.69,12.69,2025,3,worldcover_2020_auto,2025-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal,train
+AC019,77.645,12.735,2005,3,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani,test
+AC019,77.645,12.735,2010,3,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani,test
+AC019,77.645,12.735,2015,3,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani,test
+AC019,77.645,12.735,2020,3,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani,test
+AC019,77.645,12.735,2025,3,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani,test
+AC020,77.705,12.775,2005,3,worldcover_2020_auto,2005-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil,train
+AC020,77.705,12.775,2010,3,worldcover_2020_auto,2010-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil,train
+AC020,77.705,12.775,2015,3,worldcover_2020_auto,2015-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil,train
+AC020,77.705,12.775,2020,3,worldcover_2020_auto,2020-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil,train
+AC020,77.705,12.775,2025,3,worldcover_2020_auto,2025-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil,train
+AC021,77.764,12.776,2005,3,worldcover_2020_auto,2005-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele,train
+AC021,77.764,12.776,2010,3,worldcover_2020_auto,2010-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele,train
+AC021,77.764,12.776,2015,3,worldcover_2020_auto,2015-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele,train
+AC021,77.764,12.776,2020,3,worldcover_2020_auto,2020-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele,train
+AC021,77.764,12.776,2025,3,worldcover_2020_auto,2025-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele,train
+AC022,77.78,12.88,2005,3,worldcover_2020_auto,2005-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe,train
+AC022,77.78,12.88,2010,3,worldcover_2020_auto,2010-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe,train
+AC022,77.78,12.88,2015,3,worldcover_2020_auto,2015-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe,train
+AC022,77.78,12.88,2020,3,worldcover_2020_auto,2020-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe,train
+AC022,77.78,12.88,2025,3,worldcover_2020_auto,2025-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe,train
+AC023,77.6418,12.928,2005,4,worldcover_2020_auto,2005-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body,test
+AC023,77.6418,12.928,2010,4,worldcover_2020_auto,2010-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body,test
+AC023,77.6418,12.928,2015,4,worldcover_2020_auto,2015-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body,test
+AC023,77.6418,12.928,2020,4,worldcover_2020_auto,2020-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body,test
+AC023,77.6418,12.928,2025,4,worldcover_2020_auto,2025-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body,test
+AC024,77.736,12.941,2005,4,worldcover_2020_auto,2005-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body,test
+AC024,77.736,12.941,2010,4,worldcover_2020_auto,2010-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body,test
+AC024,77.736,12.941,2015,4,worldcover_2020_auto,2015-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body,test
+AC024,77.736,12.941,2020,4,worldcover_2020_auto,2020-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body,test
+AC024,77.736,12.941,2025,4,worldcover_2020_auto,2025-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body,test
+AC025,77.67,12.87,2005,4,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond,train
+AC025,77.67,12.87,2010,4,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond,train
+AC025,77.67,12.87,2015,4,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond,train
+AC025,77.67,12.87,2020,4,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond,train
+AC025,77.67,12.87,2025,4,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond,train
+AC026,77.696,12.719,2005,4,worldcover_2020_auto,2005-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank,train
+AC026,77.696,12.719,2010,4,worldcover_2020_auto,2010-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank,train
+AC026,77.696,12.719,2015,4,worldcover_2020_auto,2015-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank,train
+AC026,77.696,12.719,2020,4,worldcover_2020_auto,2020-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank,train
+AC026,77.696,12.719,2025,4,worldcover_2020_auto,2025-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank,train
+AC027,77.75,12.87,2005,4,worldcover_2020_auto,2005-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank,train
+AC027,77.75,12.87,2010,4,worldcover_2020_auto,2010-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank,train
+AC027,77.75,12.87,2015,4,worldcover_2020_auto,2015-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank,train
+AC027,77.75,12.87,2020,4,worldcover_2020_auto,2020-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank,train
+AC027,77.75,12.87,2025,4,worldcover_2020_auto,2025-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank,train
+AC028,77.668,12.756,2005,4,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank,test
+AC028,77.668,12.756,2010,4,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank,test
+AC028,77.668,12.756,2015,4,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank,test
+AC028,77.668,12.756,2020,4,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank,test
+AC028,77.668,12.756,2025,4,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank,test
