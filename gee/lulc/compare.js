@@ -29,9 +29,9 @@ var CONFIG = {
   pilotMode: true,                     // true = small pilot tile; false = full AOI
 
   // EE asset paths — configured for project
-  eeRoot: 'projects/youtube-mcp-server-515406/assets',
-  labelsAsset: 'projects/youtube-mcp-server-515406/assets/labels_2020',
-  splitAsset:  'projects/youtube-mcp-server-515406/assets/split',
+  eeRoot: 'projects/gis-landcover-bengaluru-515517/assets',
+  labelsAsset: 'projects/gis-landcover-bengaluru-515517/assets/labels_2020',
+  splitAsset:  'projects/gis-landcover-bengaluru-515517/assets/split',
 
   // Export
   driveFolder: 'GIS_LULC',
