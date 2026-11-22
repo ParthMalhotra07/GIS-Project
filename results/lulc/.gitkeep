@@ -1,0 +1,4 @@
+results/lulc/*.tif
+GIS_DATA_DIR/
+*.tif
+*.tiff
