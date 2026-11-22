@@ -28,10 +28,10 @@ var CONFIG = {
   season: 'dry',                       // 'dry' = Jan–Apr (less cloud)
   pilotMode: true,                     // true = small pilot tile; false = full AOI
 
-  // EE asset paths — update to your team's root
-  eeRoot: 'projects/YOUR_EE_PROJECT/assets',   // ← REPLACE with real project
-  labelsAsset: 'projects/YOUR_EE_PROJECT/assets/labels_2020',  // ← REPLACE
-  splitAsset:  'projects/YOUR_EE_PROJECT/assets/split',         // ← REPLACE
+  // EE asset paths — configured for project
+  eeRoot: 'projects/youtube-mcp-server-515406/assets',
+  labelsAsset: 'projects/youtube-mcp-server-515406/assets/labels_2020',
+  splitAsset:  'projects/youtube-mcp-server-515406/assets/split',
 
   // Export
   driveFolder: 'GIS_LULC',
@@ -330,3 +330,4 @@ if (!rawLabels) {
   print('[NEXT] Run export for years: 2005, 2010, 2015, 2020, 2025');
   print('[HANDOFF] Send lulc_YYYY.tif paths to Pulkit (overlays) and Navya (LST join).');
 }
+
