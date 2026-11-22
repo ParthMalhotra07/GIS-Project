@@ -1,0 +1,6 @@
+product,year,scope,version,grid_id,crs,band_order,units,nodata,valid_fraction,asset_uri,file_uri,relative_path,commit,status
+stack,2005,final,v1,PENDING,EPSG:32643,"blue,green,red,nir,swir1,swir2,lst_k",reflectance,-9999,PENDING,PENDING,PENDING,PENDING,PENDING,pending
+stack,2010,final,v1,PENDING,EPSG:32643,"blue,green,red,nir,swir1,swir2,lst_k",reflectance,-9999,PENDING,PENDING,PENDING,PENDING,PENDING,pending
+stack,2015,final,v1,PENDING,EPSG:32643,"blue,green,red,nir,swir1,swir2,lst_k",reflectance,-9999,PENDING,PENDING,PENDING,PENDING,PENDING,pending
+stack,2020,final,v1,PENDING,EPSG:32643,"blue,green,red,nir,swir1,swir2,lst_k",reflectance,-9999,PENDING,PENDING,PENDING,PENDING,PENDING,pending
+stack,2025,final,v1,PENDING,EPSG:32643,"blue,green,red,nir,swir1,swir2,lst_k",reflectance,-9999,PENDING,PENDING,PENDING,PENDING,PENDING,pending

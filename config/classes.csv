@@ -1,0 +1,5 @@
+class_id,class_name,color_hex,notes
+1,built-up,#e31a1c,"Urban fabric: rooftops, roads, impervious surfaces. Exclude bare soil."
+2,vegetation,#33a02c,"Closed canopy trees, shrubs, grassland. Exclude cropland and fallow."
+3,agriculture/barren,#ff7f00,"Cropland (active or fallow) and exposed bare soil. Distinguish from built-up."
+4,water,#1f78b4,"Open water: lakes, ponds, canals, reservoirs."
