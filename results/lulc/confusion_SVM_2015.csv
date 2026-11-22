@@ -1,5 +1,5 @@
 ,pred_1_built-up,pred_2_vegetation,pred_3_agriculture/barren,pred_4_water
-ref_1_built-up,0,0,0,0
+ref_1_built-up,0,1,0,0
 ref_2_vegetation,0,1,0,0
-ref_3_agriculture/barren,2,0,0,0
-ref_4_water,0,0,0,2
+ref_3_agriculture/barren,0,2,1,0
+ref_4_water,0,2,1,0

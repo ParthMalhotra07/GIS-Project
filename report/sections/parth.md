@@ -2,7 +2,7 @@
 
 **Author:** Parth Malhotra (BT2024197)  
 **Generated:** 2026-11-22  
-**Data:** SYNTHETIC FIXTURE (not real observations)  
+**Data:** Real labels — see labels/labels.csv  
 **Script:** `python gee/lulc/error_analysis.py`
 
 ## Study area and years
@@ -45,34 +45,46 @@ Model family was selected by mean training-fold OA across years; test scores wer
 
 | Year | Model | OA | Kappa |
 |---|---|---|---|
-| 2020 | RF | 0.6667 | 0.5000 |
-| 2020 | **CART** | 1.0000 | 1.0000 |
-| 2020 | SVM | 1.0000 | 1.0000 |
+| 2005 | RF | 0.1250 | -0.0769 |
+| 2005 | **CART** | 0.1250 | -0.0769 |
+| 2005 | SVM | 0.2500 | 0.1111 |
+| 2010 | RF | 0.3750 | 0.1667 |
+| 2010 | **CART** | 0.0000 | -0.2800 |
+| 2010 | SVM | 0.1250 | 0.0000 |
+| 2015 | RF | 0.2500 | -0.0435 |
+| 2015 | **CART** | 0.1250 | 0.0000 |
+| 2015 | SVM | 0.2500 | 0.0769 |
+| 2020 | RF | 0.2500 | 0.0400 |
+| 2020 | **CART** | 0.0000 | -0.1852 |
+| 2020 | SVM | 0.1250 | -0.0370 |
+| 2025 | RF | 0.3750 | 0.1304 |
+| 2025 | **CART** | 0.3750 | 0.2000 |
+| 2025 | SVM | 0.2500 | 0.0769 |
 
 ## Per-class producer's (PA) and user's accuracy (UA) — CART
 
 | Year | Class | PA | UA | Test Support |
 |---|---|---|---|---|
-| 2005 | 1 (built-up) | N/A | N/A | 0 |
-| 2005 | 2 (vegetation) | N/A | N/A | 0 |
-| 2005 | 3 (agriculture/barren) | N/A | N/A | 0 |
-| 2005 | 4 (water) | N/A | N/A | 0 |
-| 2010 | 1 (built-up) | N/A | N/A | 0 |
-| 2010 | 2 (vegetation) | N/A | N/A | 0 |
-| 2010 | 3 (agriculture/barren) | N/A | N/A | 0 |
-| 2010 | 4 (water) | N/A | N/A | 0 |
-| 2015 | 1 (built-up) | N/A | N/A | 0 |
-| 2015 | 2 (vegetation) | N/A | N/A | 0 |
-| 2015 | 3 (agriculture/barren) | N/A | N/A | 0 |
-| 2015 | 4 (water) | N/A | N/A | 0 |
-| 2020 | 1 (built-up) | 1.0 | 1.0 | 1 ⚠ |
-| 2020 | 2 (vegetation) | 1.0 | 1.0 | 1 ⚠ |
-| 2020 | 3 (agriculture/barren) | 1.0 | 1.0 | 1 ⚠ |
-| 2020 | 4 (water) | nan | nan | 0 ⚠ |
-| 2025 | 1 (built-up) | N/A | N/A | 0 |
-| 2025 | 2 (vegetation) | N/A | N/A | 0 |
-| 2025 | 3 (agriculture/barren) | N/A | N/A | 0 |
-| 2025 | 4 (water) | N/A | N/A | 0 |
+| 2005 | 1 (built-up) | 1.0 | 1.0 | 1 ⚠ |
+| 2005 | 2 (vegetation) | 0.0 | 0.0 | 1 ⚠ |
+| 2005 | 3 (agriculture/barren) | 0.0 | 0.0 | 3 ⚠ |
+| 2005 | 4 (water) | 0.0 | 0.0 | 3 ⚠ |
+| 2010 | 1 (built-up) | 0.0 | 0.0 | 1 ⚠ |
+| 2010 | 2 (vegetation) | 0.0 | 0.0 | 1 ⚠ |
+| 2010 | 3 (agriculture/barren) | 0.0 | 0.0 | 3 ⚠ |
+| 2010 | 4 (water) | 0.0 | nan | 3 ⚠ |
+| 2015 | 1 (built-up) | 0.0 | 0.0 | 1 ⚠ |
+| 2015 | 2 (vegetation) | 1.0 | 0.1667 | 1 ⚠ |
+| 2015 | 3 (agriculture/barren) | 0.0 | nan | 3 ⚠ |
+| 2015 | 4 (water) | 0.0 | nan | 3 ⚠ |
+| 2020 | 1 (built-up) | 0.0 | 0.0 | 1 ⚠ |
+| 2020 | 2 (vegetation) | 0.0 | 0.0 | 1 ⚠ |
+| 2020 | 3 (agriculture/barren) | 0.0 | nan | 3 ⚠ |
+| 2020 | 4 (water) | 0.0 | 0.0 | 3 ⚠ |
+| 2025 | 1 (built-up) | 0.0 | 0.0 | 1 ⚠ |
+| 2025 | 2 (vegetation) | 1.0 | 0.25 | 1 ⚠ |
+| 2025 | 3 (agriculture/barren) | 0.6667 | 1.0 | 3 ⚠ |
+| 2025 | 4 (water) | 0.0 | 0.0 | 3 ⚠ |
 
 ## Error analysis
 
@@ -89,26 +101,26 @@ Water pixels may be masked by cloud shadow. Report absent or weak class support 
 
 ### Support flags
 
-- **Year 2005, class 1 (built-up)**: NO DATA — absent from results.
-- **Year 2005, class 2 (vegetation)**: NO DATA — absent from results.
-- **Year 2005, class 3 (agriculture/barren)**: NO DATA — absent from results.
-- **Year 2005, class 4 (water)**: NO DATA — absent from results.
-- **Year 2010, class 1 (built-up)**: NO DATA — absent from results.
-- **Year 2010, class 2 (vegetation)**: NO DATA — absent from results.
-- **Year 2010, class 3 (agriculture/barren)**: NO DATA — absent from results.
-- **Year 2010, class 4 (water)**: NO DATA — absent from results.
-- **Year 2015, class 1 (built-up)**: NO DATA — absent from results.
-- **Year 2015, class 2 (vegetation)**: NO DATA — absent from results.
-- **Year 2015, class 3 (agriculture/barren)**: NO DATA — absent from results.
-- **Year 2015, class 4 (water)**: NO DATA — absent from results.
+- **Year 2005, class 1 (built-up)**: WEAK support (n=1) — accuracy estimate unreliable.
+- **Year 2005, class 2 (vegetation)**: WEAK support (n=1) — accuracy estimate unreliable.
+- **Year 2005, class 3 (agriculture/barren)**: WEAK support (n=3) — accuracy estimate unreliable.
+- **Year 2005, class 4 (water)**: WEAK support (n=3) — accuracy estimate unreliable.
+- **Year 2010, class 1 (built-up)**: WEAK support (n=1) — accuracy estimate unreliable.
+- **Year 2010, class 2 (vegetation)**: WEAK support (n=1) — accuracy estimate unreliable.
+- **Year 2010, class 3 (agriculture/barren)**: WEAK support (n=3) — accuracy estimate unreliable.
+- **Year 2010, class 4 (water)**: WEAK support (n=3) — accuracy estimate unreliable.
+- **Year 2015, class 1 (built-up)**: WEAK support (n=1) — accuracy estimate unreliable.
+- **Year 2015, class 2 (vegetation)**: WEAK support (n=1) — accuracy estimate unreliable.
+- **Year 2015, class 3 (agriculture/barren)**: WEAK support (n=3) — accuracy estimate unreliable.
+- **Year 2015, class 4 (water)**: WEAK support (n=3) — accuracy estimate unreliable.
 - **Year 2020, class 1 (built-up)**: WEAK support (n=1) — accuracy estimate unreliable.
 - **Year 2020, class 2 (vegetation)**: WEAK support (n=1) — accuracy estimate unreliable.
-- **Year 2020, class 3 (agriculture/barren)**: WEAK support (n=1) — accuracy estimate unreliable.
-- **Year 2020, class 4 (water)**: ABSENT in test split — results not reported for this cell.
-- **Year 2025, class 1 (built-up)**: NO DATA — absent from results.
-- **Year 2025, class 2 (vegetation)**: NO DATA — absent from results.
-- **Year 2025, class 3 (agriculture/barren)**: NO DATA — absent from results.
-- **Year 2025, class 4 (water)**: NO DATA — absent from results.
+- **Year 2020, class 3 (agriculture/barren)**: WEAK support (n=3) — accuracy estimate unreliable.
+- **Year 2020, class 4 (water)**: WEAK support (n=3) — accuracy estimate unreliable.
+- **Year 2025, class 1 (built-up)**: WEAK support (n=1) — accuracy estimate unreliable.
+- **Year 2025, class 2 (vegetation)**: WEAK support (n=1) — accuracy estimate unreliable.
+- **Year 2025, class 3 (agriculture/barren)**: WEAK support (n=3) — accuracy estimate unreliable.
+- **Year 2025, class 4 (water)**: WEAK support (n=3) — accuracy estimate unreliable.
 
 ## Limitations
 
@@ -163,4 +175,4 @@ python gee/lulc/compare.py --all-years --stack-dir GIS_DATA_DIR/final/v1 --expor
 python gee/lulc/error_analysis.py
 ```
 
-> **NOTE:** All results in this section are from SYNTHETIC FIXTURE data.
+
