@@ -39,52 +39,40 @@ Random Forest (100 trees), CART (min leaf 2), and RBF SVM (C=1).
 For SVM, a StandardScaler was fit on training data inside each fold and applied unchanged to validation/test.
 Model family was selected by mean training-fold OA across years; test scores were recorded once after selection.
 
-**Selected family: RF**
+**Selected family: CART**
 
 ## Overall accuracy by year
 
 | Year | Model | OA | Kappa |
 |---|---|---|---|
-| 2005 | **RF** | 1.0000 | 1.0000 |
-| 2005 | CART | 0.4000 | 0.2500 |
-| 2005 | SVM | 1.0000 | 1.0000 |
-| 2010 | **RF** | 0.6667 | 0.5000 |
-| 2010 | CART | 1.0000 | 1.0000 |
-| 2010 | SVM | 0.3333 | 0.2500 |
-| 2015 | **RF** | 0.8000 | 0.7222 |
-| 2015 | CART | 0.8000 | 0.7222 |
-| 2015 | SVM | 0.6000 | 0.5000 |
-| 2020 | **RF** | 0.6667 | 0.5000 |
-| 2020 | CART | 1.0000 | 1.0000 |
+| 2020 | RF | 0.6667 | 0.5000 |
+| 2020 | **CART** | 1.0000 | 1.0000 |
 | 2020 | SVM | 1.0000 | 1.0000 |
-| 2025 | **RF** | 0.7143 | 0.6316 |
-| 2025 | CART | 0.5714 | 0.4324 |
-| 2025 | SVM | 0.7143 | 0.6111 |
 
-## Per-class producer's (PA) and user's accuracy (UA) — RF
+## Per-class producer's (PA) and user's accuracy (UA) — CART
 
 | Year | Class | PA | UA | Test Support |
 |---|---|---|---|---|
-| 2005 | 1 (built-up) | 1.0 | 1.0 | 1 ⚠ |
-| 2005 | 2 (vegetation) | 1.0 | 1.0 | 1 ⚠ |
-| 2005 | 3 (agriculture/barren) | nan | nan | 0 ⚠ |
-| 2005 | 4 (water) | 1.0 | 1.0 | 3 ⚠ |
-| 2010 | 1 (built-up) | nan | 0.0 | 0 ⚠ |
-| 2010 | 2 (vegetation) | nan | nan | 0 ⚠ |
-| 2010 | 3 (agriculture/barren) | 0.5 | 1.0 | 2 ⚠ |
-| 2010 | 4 (water) | 1.0 | 1.0 | 1 ⚠ |
-| 2015 | 1 (built-up) | nan | 0.0 | 0 ⚠ |
-| 2015 | 2 (vegetation) | 1.0 | 1.0 | 1 ⚠ |
-| 2015 | 3 (agriculture/barren) | 0.5 | 1.0 | 2 ⚠ |
-| 2015 | 4 (water) | 1.0 | 1.0 | 2 ⚠ |
-| 2020 | 1 (built-up) | 0.0 | nan | 1 ⚠ |
+| 2005 | 1 (built-up) | N/A | N/A | 0 |
+| 2005 | 2 (vegetation) | N/A | N/A | 0 |
+| 2005 | 3 (agriculture/barren) | N/A | N/A | 0 |
+| 2005 | 4 (water) | N/A | N/A | 0 |
+| 2010 | 1 (built-up) | N/A | N/A | 0 |
+| 2010 | 2 (vegetation) | N/A | N/A | 0 |
+| 2010 | 3 (agriculture/barren) | N/A | N/A | 0 |
+| 2010 | 4 (water) | N/A | N/A | 0 |
+| 2015 | 1 (built-up) | N/A | N/A | 0 |
+| 2015 | 2 (vegetation) | N/A | N/A | 0 |
+| 2015 | 3 (agriculture/barren) | N/A | N/A | 0 |
+| 2015 | 4 (water) | N/A | N/A | 0 |
+| 2020 | 1 (built-up) | 1.0 | 1.0 | 1 ⚠ |
 | 2020 | 2 (vegetation) | 1.0 | 1.0 | 1 ⚠ |
-| 2020 | 3 (agriculture/barren) | 1.0 | 0.5 | 1 ⚠ |
+| 2020 | 3 (agriculture/barren) | 1.0 | 1.0 | 1 ⚠ |
 | 2020 | 4 (water) | nan | nan | 0 ⚠ |
-| 2025 | 1 (built-up) | 1.0 | 1.0 | 1 ⚠ |
-| 2025 | 2 (vegetation) | 0.3333 | 1.0 | 3 ⚠ |
-| 2025 | 3 (agriculture/barren) | 1.0 | 1.0 | 2 ⚠ |
-| 2025 | 4 (water) | 1.0 | 0.3333 | 1 ⚠ |
+| 2025 | 1 (built-up) | N/A | N/A | 0 |
+| 2025 | 2 (vegetation) | N/A | N/A | 0 |
+| 2025 | 3 (agriculture/barren) | N/A | N/A | 0 |
+| 2025 | 4 (water) | N/A | N/A | 0 |
 
 ## Error analysis
 
@@ -101,26 +89,26 @@ Water pixels may be masked by cloud shadow. Report absent or weak class support 
 
 ### Support flags
 
-- **Year 2005, class 1 (built-up)**: WEAK support (n=1) — accuracy estimate unreliable.
-- **Year 2005, class 2 (vegetation)**: WEAK support (n=1) — accuracy estimate unreliable.
-- **Year 2005, class 3 (agriculture/barren)**: ABSENT in test split — results not reported for this cell.
-- **Year 2005, class 4 (water)**: WEAK support (n=3) — accuracy estimate unreliable.
-- **Year 2010, class 1 (built-up)**: ABSENT in test split — results not reported for this cell.
-- **Year 2010, class 2 (vegetation)**: ABSENT in test split — results not reported for this cell.
-- **Year 2010, class 3 (agriculture/barren)**: WEAK support (n=2) — accuracy estimate unreliable.
-- **Year 2010, class 4 (water)**: WEAK support (n=1) — accuracy estimate unreliable.
-- **Year 2015, class 1 (built-up)**: ABSENT in test split — results not reported for this cell.
-- **Year 2015, class 2 (vegetation)**: WEAK support (n=1) — accuracy estimate unreliable.
-- **Year 2015, class 3 (agriculture/barren)**: WEAK support (n=2) — accuracy estimate unreliable.
-- **Year 2015, class 4 (water)**: WEAK support (n=2) — accuracy estimate unreliable.
+- **Year 2005, class 1 (built-up)**: NO DATA — absent from results.
+- **Year 2005, class 2 (vegetation)**: NO DATA — absent from results.
+- **Year 2005, class 3 (agriculture/barren)**: NO DATA — absent from results.
+- **Year 2005, class 4 (water)**: NO DATA — absent from results.
+- **Year 2010, class 1 (built-up)**: NO DATA — absent from results.
+- **Year 2010, class 2 (vegetation)**: NO DATA — absent from results.
+- **Year 2010, class 3 (agriculture/barren)**: NO DATA — absent from results.
+- **Year 2010, class 4 (water)**: NO DATA — absent from results.
+- **Year 2015, class 1 (built-up)**: NO DATA — absent from results.
+- **Year 2015, class 2 (vegetation)**: NO DATA — absent from results.
+- **Year 2015, class 3 (agriculture/barren)**: NO DATA — absent from results.
+- **Year 2015, class 4 (water)**: NO DATA — absent from results.
 - **Year 2020, class 1 (built-up)**: WEAK support (n=1) — accuracy estimate unreliable.
 - **Year 2020, class 2 (vegetation)**: WEAK support (n=1) — accuracy estimate unreliable.
 - **Year 2020, class 3 (agriculture/barren)**: WEAK support (n=1) — accuracy estimate unreliable.
 - **Year 2020, class 4 (water)**: ABSENT in test split — results not reported for this cell.
-- **Year 2025, class 1 (built-up)**: WEAK support (n=1) — accuracy estimate unreliable.
-- **Year 2025, class 2 (vegetation)**: WEAK support (n=3) — accuracy estimate unreliable.
-- **Year 2025, class 3 (agriculture/barren)**: WEAK support (n=2) — accuracy estimate unreliable.
-- **Year 2025, class 4 (water)**: WEAK support (n=1) — accuracy estimate unreliable.
+- **Year 2025, class 1 (built-up)**: NO DATA — absent from results.
+- **Year 2025, class 2 (vegetation)**: NO DATA — absent from results.
+- **Year 2025, class 3 (agriculture/barren)**: NO DATA — absent from results.
+- **Year 2025, class 4 (water)**: NO DATA — absent from results.
 
 ## Limitations
 

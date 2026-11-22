@@ -1,6 +1,2 @@
 product,year,scope,version,grid_id,crs,band_order,units,nodata,valid_fraction,asset_uri,file_uri,relative_path,commit,status
-lulc,2005,final,v1,PENDING_DAYAL,EPSG:32643,"class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",class code,0,PENDING,PENDING,results/lulc/lulc_2005_RF.tif,results/lulc/lulc_2005_RF.tif,PENDING,fixture_tested
-lulc,2010,final,v1,PENDING_DAYAL,EPSG:32643,"class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",class code,0,PENDING,PENDING,results/lulc/lulc_2010_RF.tif,results/lulc/lulc_2010_RF.tif,PENDING,fixture_tested
-lulc,2015,final,v1,PENDING_DAYAL,EPSG:32643,"class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",class code,0,PENDING,PENDING,results/lulc/lulc_2015_RF.tif,results/lulc/lulc_2015_RF.tif,PENDING,fixture_tested
-lulc,2020,final,v1,PENDING_DAYAL,EPSG:32643,"class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",class code,0,PENDING,PENDING,results/lulc/lulc_2020_RF.tif,results/lulc/lulc_2020_RF.tif,PENDING,fixture_tested
-lulc,2025,final,v1,PENDING_DAYAL,EPSG:32643,"class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",class code,0,PENDING,PENDING,results/lulc/lulc_2025_RF.tif,results/lulc/lulc_2025_RF.tif,PENDING,fixture_tested
+lulc,2020,pilot,v1,PENDING_DAYAL,EPSG:32643,"class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",class code,0,PENDING,PENDING,results/lulc/lulc_2020_CART.tif,results/lulc/lulc_2020_CART.tif,PENDING,fixture_tested
