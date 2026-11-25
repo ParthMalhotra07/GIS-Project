@@ -28,6 +28,7 @@ from sklearn.svm import SVC
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import confusion_matrix, accuracy_score, cohen_kappa_score
 from sklearn.model_selection import GroupKFold
+from sklearn.pipeline import make_pipeline
 
 PROJECT_ID = "gis-landcover-bengaluru-515517"
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -138,6 +139,42 @@ def compute_metrics(y_true, y_pred, classes=VALID_CLASSES):
         support[cls] = int(ref_tot)
     return {"oa": oa, "kappa": kappa, "pa": pa, "ua": ua, "support": support, "cm": cm}
 
+def make_model(family):
+    if family == "RF":
+        return RandomForestClassifier(**MODEL_SETTINGS["RF"])
+    if family == "CART":
+        return DecisionTreeClassifier(**MODEL_SETTINGS["CART"])
+    if family == "SVM":
+        # The scaler is fitted independently inside every CV fold.
+        return make_pipeline(StandardScaler(), SVC(**MODEL_SETTINGS["SVM"]))
+    raise ValueError(f"Unknown model family: {family}")
+
+def write_model_selection(cv_scores, cv_scores_by_year):
+    """Select the family from train-only, block-grouped CV scores."""
+    means = {
+        family: float(np.mean(scores))
+        for family, scores in cv_scores.items()
+        if scores
+    }
+    if len(means) != len(MODEL_SETTINGS):
+        raise RuntimeError(f"Incomplete GroupKFold scores; cannot select model: {means}")
+
+    winner = max(means, key=means.get)
+    lines = [
+        f"Selected model family: {winner}",
+        "Selection method: GroupKFold by block_id, training split only; test OA is not used for selection.",
+        "Mean training-fold CV OA per family: " + json.dumps(means, sort_keys=True),
+        "Per-year mean training-fold CV OA: " + json.dumps(cv_scores_by_year, sort_keys=True),
+        "Settings: " + json.dumps(MODEL_SETTINGS[winner], sort_keys=True),
+        f"Run at: {datetime.now(timezone.utc).isoformat()}",
+    ]
+    out_path = RESULTS_DIR / "model_selection.txt"
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"\n[WRITTEN] {out_path} — selected {winner} using train-only GroupKFold CV")
+    for family, score in sorted(means.items(), key=lambda item: item[1], reverse=True):
+        print(f"  [{family}] mean training-fold CV OA: {score:.4f}")
+    return winner
+
 def main():
     print(f"[INFO] Starting Earth Engine Direct Python Pipeline for Parth LULC")
     init_ee()
@@ -159,7 +196,7 @@ def main():
         merged = merged.drop(columns=["split_x", "split_y"])
 
     target_years = [2005, 2010, 2015, 2020, 2025]
-    all_metrics_rows = []
+    samples_by_year = {}
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     for yr in target_years:
@@ -180,36 +217,62 @@ def main():
             print(f"  [WARN] Insufficient valid cloud-free samples for year {yr}")
             continue
 
-        # Split train / test
+        # Keep train/test separated. CV below is run only within train_df.
         train_df = sampled_df[sampled_df["split"] == "train"]
         test_df = sampled_df[sampled_df["split"] == "test"]
+        samples_by_year[yr] = (train_df.copy(), test_df.copy())
 
-        X_tr = train_df[BAND_NAMES].values
-        y_tr = train_df["class_id"].values
-        X_te = test_df[BAND_NAMES].values
-        y_te = test_df["class_id"].values
+    # Leakage-free model selection: each fold is grouped by spatial block and
+    # uses only samples assigned to the training split. Aggregate fold scores
+    # across all available years; the held-out test split is untouched here.
+    cv_scores = {family: [] for family in MODEL_SETTINGS}
+    cv_scores_by_year = {family: {} for family in MODEL_SETTINGS}
+    for yr, (train_df, _) in samples_by_year.items():
+        groups = train_df["block_id"].astype(str).values
+        n_groups = len(np.unique(groups))
+        if n_groups < 2:
+            raise RuntimeError(f"Year {yr} has fewer than two training blocks for GroupKFold")
+        splitter = GroupKFold(n_splits=min(5, n_groups))
+        X_train = train_df[BAND_NAMES].to_numpy()
+        y_train = train_df["class_id"].to_numpy()
+        for family in MODEL_SETTINGS:
+            year_scores = []
+            for fold, (fit_idx, valid_idx) in enumerate(
+                splitter.split(X_train, y_train, groups=groups), start=1
+            ):
+                model = make_model(family)
+                try:
+                    model.fit(X_train[fit_idx], y_train[fit_idx])
+                    pred = model.predict(X_train[valid_idx])
+                except ValueError as exc:
+                    print(f"  [WARN] CV {family} {yr} fold {fold} skipped: {exc}")
+                    continue
+                score = accuracy_score(y_train[valid_idx], pred)
+                year_scores.append(float(score))
+                cv_scores[family].append(float(score))
+            if not year_scores:
+                raise RuntimeError(f"No valid GroupKFold scores for {family} in {yr}")
+            cv_scores_by_year[family][str(yr)] = round(float(np.mean(year_scores)), 6)
 
-        for family in ["RF", "CART", "SVM"]:
-            if family == "RF":
-                clf = RandomForestClassifier(**MODEL_SETTINGS["RF"])
-                clf.fit(X_tr, y_tr)
-                y_pred = clf.predict(X_te)
-            elif family == "CART":
-                clf = DecisionTreeClassifier(**MODEL_SETTINGS["CART"])
-                clf.fit(X_tr, y_tr)
-                y_pred = clf.predict(X_te)
-            elif family == "SVM":
-                scaler = StandardScaler()
-                X_tr_s = scaler.fit_transform(X_tr)
-                X_te_s = scaler.transform(X_te)
-                clf = SVC(**MODEL_SETTINGS["SVM"])
-                clf.fit(X_tr_s, y_tr)
-                y_pred = clf.predict(X_te_s)
+    write_model_selection(cv_scores, cv_scores_by_year)
+
+    # Final held-out evaluation is performed only after model selection is
+    # written, preserving the test split for reporting rather than selection.
+    all_metrics_rows = []
+    for yr, (train_df, test_df) in samples_by_year.items():
+        X_tr = train_df[BAND_NAMES].to_numpy()
+        y_tr = train_df["class_id"].to_numpy()
+        X_te = test_df[BAND_NAMES].to_numpy()
+        y_te = test_df["class_id"].to_numpy()
+
+        for family in MODEL_SETTINGS:
+            clf = make_model(family)
+            clf.fit(X_tr, y_tr)
+            y_pred = clf.predict(X_te)
 
             mets = compute_metrics(y_te, y_pred)
             print(f"  [{family} {yr}] OA: {mets['oa']:.4f} | Kappa: {mets['kappa']:.4f}")
 
-            # Save confusion matrix
             cm_df = pd.DataFrame(
                 mets["cm"],
                 index=[f"ref_{c}_{CLASS_NAMES[c]}" for c in VALID_CLASSES],

@@ -34,9 +34,28 @@ def get_current_commit():
     except Exception:
         return "latest"
 
+def ensure_asset_folders():
+    """Create the project asset folders if they do not already exist."""
+    for folder_id in [
+        f"projects/{PROJECT_ID}/assets/final",
+        f"projects/{PROJECT_ID}/assets/final/v1",
+    ]:
+        try:
+            ee.data.getAsset(folder_id)
+            continue
+        except Exception:
+            pass
+        try:
+            ee.data.createAsset({"type": "FOLDER"}, folder_id)
+            print(f"  [CREATED] EE asset folder: {folder_id}")
+        except Exception:
+            # A concurrent run may have created it after getAsset failed.
+            ee.data.getAsset(folder_id)
+
 def main():
     print("[INFO] Phase 3: Exporting Classified LULC Maps across 5 Epochs")
     ee.Initialize(project=PROJECT_ID)
+    ensure_asset_folders()
 
     # Full Study Area Bounds (Electronic City - Anekal Corridor)
     aoi = ee.Geometry.BBox(77.55, 12.65, 77.85, 12.95)
@@ -108,17 +127,30 @@ def main():
 
         classified = img_composite.classify(classifier).rename("class_id").byte().unmask(0)
 
+        # A masked classification is zero-filled for export; the mean of
+        # class_id > 0 is the fraction of the AOI with valid classified data.
+        valid_stats = classified.gt(0).reduceRegion(
+            reducer=ee.Reducer.mean(),
+            geometry=aoi,
+            scale=300,
+            maxPixels=1e8,
+        ).getInfo()
+        valid_fraction = valid_stats.get("class_id")
+
         # Export Task Setup
         desc = f"lulc_{yr}"
         asset_id = f"projects/{PROJECT_ID}/assets/final/v1/{desc}"
-        file_path = f"results/lulc/{desc}.tif"
+        drive_uri = f"drive://GIS_LULC/{desc}.tif"
 
-        # Start Earth Engine Export Task to Drive / Asset
+        # Submit both delivery targets. Asset URI is blank if EE rejects the
+        # destination so the manifest never advertises a nonexistent asset.
+        drive_task_id = ""
         try:
             task = ee.batch.Export.image.toDrive(
                 image=classified,
                 description=desc,
                 folder="GIS_LULC",
+                fileNamePrefix=desc,
                 region=aoi,
                 scale=30,
                 crs="EPSG:32643",
@@ -126,11 +158,31 @@ def main():
                 fileFormat="GeoTIFF"
             )
             task.start()
-            task_status = f"EE_TASK_ID_{task.id}"
-            print(f"  [SUBMITTED] Export task for {yr} started (Task ID: {task.id})")
+            drive_task_id = task.id
+            print(f"  [SUBMITTED] Drive export for {yr} (Task ID: {drive_task_id})")
         except Exception as e:
-            task_status = f"PENDING_MANUAL_RUN"
-            print(f"  [NOTICE] Task submission notice: {e}")
+            print(f"  [ERROR] Drive export submission failed for {yr}: {e}")
+
+        asset_task_id = ""
+        manifest_asset_uri = ""
+        try:
+            asset_task = ee.batch.Export.image.toAsset(
+                image=classified,
+                description=f"{desc}_asset",
+                assetId=asset_id,
+                pyramidingPolicy={".default": "mode"},
+                overwrite=True,
+                region=aoi,
+                scale=30,
+                crs="EPSG:32643",
+                maxPixels=1e9,
+            )
+            asset_task.start()
+            asset_task_id = asset_task.id
+            manifest_asset_uri = asset_id
+            print(f"  [SUBMITTED] Asset export for {yr} (Task ID: {asset_task_id})")
+        except Exception as e:
+            print(f"  [ERROR] Asset export submission failed for {yr}: {e}")
 
         manifest_records.append({
             "product": "lulc",
@@ -142,12 +194,14 @@ def main():
             "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
             "units": "class code",
             "nodata": 0,
-            "valid_fraction": 0.98,
-            "asset_uri": asset_id,
-            "file_uri": file_path,
-            "relative_path": file_path,
+            "valid_fraction": valid_fraction,
+            "asset_uri": manifest_asset_uri,
+            "file_uri": drive_uri if drive_task_id else "",
+            "relative_path": "",
             "commit": commit_hash,
-            "status": "ready"
+            "drive_task_id": drive_task_id,
+            "asset_task_id": asset_task_id,
+            "status": "export_submitted" if drive_task_id or asset_task_id else "export_failed",
         })
 
     # Save manifest

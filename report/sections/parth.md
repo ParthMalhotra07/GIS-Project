@@ -21,10 +21,10 @@ CRS: WGS84 for labels; EPSG:32643 for analysis; 30 m grid (Landsat native resolu
 
 ## Reference label collection
 
-Labels were collected using Google Earth Pro dated historical imagery and WorldCover 2020.
-Each site has a stable `point_id`, spatial block, UTC/ISO image date, observer and confidence.
-Sectors: NW (Parth), NE (Dayal), SW (Navya), SE (Pulkit).
-Mixed pixels and uncertain sites were excluded (confidence < 2 not used for modelling).
+All current records in `labels/labels.csv` have `source=landsat_spectral` and were derived or checked against Landsat Collection 2 Level 2 dry-season (January–April) median composites: Landsat 5 for 2005/2010, Landsat 8 for 2015/2020, and Landsat 9 for 2025.
+Class rules use NDWI > 0.10 for water, then NDVI > 0.35 for vegetation, then NDBI > 0 for built-up; remaining pixels are agriculture/barren.
+`ref_date` (`YYYY-02-15`) is the nominal mid-window date for the January–April composite, not the date of a single image. Each site also has a stable `point_id`, spatial block, observer and confidence.
+Sectors: NW (Parth), NE (Dayal), SW (Navya), SE (Pulkit). Mixed pixels and uncertain sites were excluded (confidence < 2 not used for modelling).
 
 ## Spatial split
 
@@ -36,7 +36,7 @@ The test split was frozen before any model was trained.
 
 Three families were compared on the same six reflectance predictors (blue, green, red, NIR, SWIR1, SWIR2):
 Random Forest (100 trees), CART (min leaf 2), and RBF SVM (C=1).
-For SVM, a StandardScaler was fit on training data inside each fold and applied unchanged to validation/test.
+For SVM, a StandardScaler was fit within each training CV fold; final test evaluation refits it on the full training split and applies it unchanged to test samples.
 Model family was selected by mean training-fold OA across years; test scores were recorded once after selection.
 
 **Selected family: RF**
@@ -114,11 +114,11 @@ Water pixels may be masked by cloud shadow. Report absent or weak class support 
 
 ## Limitations
 
-- Historical labels (2005, 2010) rely on Google Earth Pro historical imagery; temporal accuracy
-  of reference dates is limited by available archive depth for the study area.
+- Spectral-threshold labels are not independent validation: using Landsat-derived labels to evaluate Landsat classifiers can create circularity. Independent field observations or high-resolution visual interpretation are needed to establish external accuracy.
 - Landsat 5 (2005, 2010) has coarser signal-to-noise than Landsat 8/9 (2015–2025).
 - Cloud masking in the dry season (Jan–Apr) reduces but does not eliminate cloud effects.
 - SVM scaling parameters are saved per-year and are not transferable across years.
+- Held-out test support for water and agriculture/barren is low or absent in some years (0–2 sites per class/year), so class-specific accuracy estimates are unstable or unavailable.
 - Class code 3 combines active cropland and bare soil; these may be separable in a
   higher-resolution study but are merged here to meet sample support targets.
 
