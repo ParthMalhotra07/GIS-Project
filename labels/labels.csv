@@ -1,141 +1,141 @@
-point_id,lon,lat,year,class_id,source,ref_date,block_id,sector,observer,confidence,notes,split
-AC001,77.66,12.8449,2005,1,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex,train
-AC001,77.66,12.8449,2010,1,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex,train
-AC001,77.66,12.8449,2015,1,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex,train
-AC001,77.66,12.8449,2020,1,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex,train
-AC001,77.66,12.8449,2025,1,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex,train
-AC002,77.668,12.838,2005,1,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds,train
-AC002,77.668,12.838,2010,1,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds,train
-AC002,77.668,12.838,2015,1,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds,train
-AC002,77.668,12.838,2020,1,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds,train
-AC002,77.668,12.838,2025,1,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds,train
-AC003,77.654,12.86,2005,1,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops",train
-AC003,77.654,12.86,2010,1,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops",train
-AC003,77.654,12.86,2015,1,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops",train
-AC003,77.654,12.86,2020,1,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops",train
-AC003,77.654,12.86,2025,1,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops",train
-AC004,77.675,12.852,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone,train
-AC004,77.675,12.852,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone,train
-AC004,77.675,12.852,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone,train
-AC004,77.675,12.852,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone,train
-AC004,77.675,12.852,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone,train
-AC005,77.696,12.711,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up,train
-AC005,77.696,12.711,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up,train
-AC005,77.696,12.711,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up,train
-AC005,77.696,12.711,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up,train
-AC005,77.696,12.711,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up,train
-AC006,77.684,12.784,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up,train
-AC006,77.684,12.784,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up,train
-AC006,77.684,12.784,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up,train
-AC006,77.684,12.784,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up,train
-AC006,77.684,12.784,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up,train
-AC007,77.695,12.813,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops,train
-AC007,77.695,12.813,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops,train
-AC007,77.695,12.813,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops,train
-AC007,77.695,12.813,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops,train
-AC007,77.695,12.813,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops,train
-AC008,77.722,12.865,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments,test
-AC008,77.722,12.865,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments,test
-AC008,77.722,12.865,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments,test
-AC008,77.722,12.865,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments,test
-AC008,77.722,12.865,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments,test
-AC009,77.596,12.801,2005,2,worldcover_2020_auto,2005-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe,train
-AC009,77.596,12.801,2010,2,worldcover_2020_auto,2010-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe,train
-AC009,77.596,12.801,2015,2,worldcover_2020_auto,2015-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe,train
-AC009,77.596,12.801,2020,2,worldcover_2020_auto,2020-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe,train
-AC009,77.596,12.801,2025,2,worldcover_2020_auto,2025-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe,train
-AC010,77.663,12.81,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC,train
-AC010,77.663,12.81,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC,train
-AC010,77.663,12.81,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC,train
-AC010,77.663,12.81,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC,train
-AC010,77.663,12.81,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC,train
-AC011,77.638,12.752,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area,test
-AC011,77.638,12.752,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area,test
-AC011,77.638,12.752,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area,test
-AC011,77.638,12.752,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area,test
-AC011,77.638,12.752,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area,test
-AC012,77.71,12.73,2005,2,worldcover_2020_auto,2005-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk,train
-AC012,77.71,12.73,2010,2,worldcover_2020_auto,2010-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk,train
-AC012,77.71,12.73,2015,2,worldcover_2020_auto,2015-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk,train
-AC012,77.71,12.73,2020,2,worldcover_2020_auto,2020-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk,train
-AC012,77.71,12.73,2025,2,worldcover_2020_auto,2025-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk,train
-AC013,77.65,12.79,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover,train
-AC013,77.65,12.79,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover,train
-AC013,77.65,12.79,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover,train
-AC013,77.65,12.79,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover,train
-AC013,77.65,12.79,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover,train
-AC014,77.743,12.91,2005,2,worldcover_2020_auto,2005-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland,train
-AC014,77.743,12.91,2010,2,worldcover_2020_auto,2010-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland,train
-AC014,77.743,12.91,2015,2,worldcover_2020_auto,2015-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland,train
-AC014,77.743,12.91,2020,2,worldcover_2020_auto,2020-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland,train
-AC014,77.743,12.91,2025,2,worldcover_2020_auto,2025-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland,train
-AC015,77.67,12.76,2005,3,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields,test
-AC015,77.67,12.76,2010,3,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields,test
-AC015,77.67,12.76,2015,3,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields,test
-AC015,77.67,12.76,2020,3,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields,test
-AC015,77.67,12.76,2025,3,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields,test
-AC016,77.75,12.928,2005,3,worldcover_2020_auto,2005-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field,test
-AC016,77.75,12.928,2010,3,worldcover_2020_auto,2010-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field,test
-AC016,77.75,12.928,2015,3,worldcover_2020_auto,2015-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field,test
-AC016,77.75,12.928,2020,3,worldcover_2020_auto,2020-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field,test
-AC016,77.75,12.928,2025,3,worldcover_2020_auto,2025-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field,test
-AC017,77.722,12.75,2005,3,worldcover_2020_auto,2005-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur,train
-AC017,77.722,12.75,2010,3,worldcover_2020_auto,2010-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur,train
-AC017,77.722,12.75,2015,3,worldcover_2020_auto,2015-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur,train
-AC017,77.722,12.75,2020,3,worldcover_2020_auto,2020-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur,train
-AC017,77.722,12.75,2025,3,worldcover_2020_auto,2025-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur,train
-AC018,77.69,12.69,2005,3,worldcover_2020_auto,2005-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal,train
-AC018,77.69,12.69,2010,3,worldcover_2020_auto,2010-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal,train
-AC018,77.69,12.69,2015,3,worldcover_2020_auto,2015-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal,train
-AC018,77.69,12.69,2020,3,worldcover_2020_auto,2020-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal,train
-AC018,77.69,12.69,2025,3,worldcover_2020_auto,2025-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal,train
-AC019,77.645,12.735,2005,3,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani,test
-AC019,77.645,12.735,2010,3,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani,test
-AC019,77.645,12.735,2015,3,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani,test
-AC019,77.645,12.735,2020,3,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani,test
-AC019,77.645,12.735,2025,3,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani,test
-AC020,77.705,12.775,2005,3,worldcover_2020_auto,2005-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil,train
-AC020,77.705,12.775,2010,3,worldcover_2020_auto,2010-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil,train
-AC020,77.705,12.775,2015,3,worldcover_2020_auto,2015-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil,train
-AC020,77.705,12.775,2020,3,worldcover_2020_auto,2020-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil,train
-AC020,77.705,12.775,2025,3,worldcover_2020_auto,2025-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil,train
-AC021,77.764,12.776,2005,3,worldcover_2020_auto,2005-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele,train
-AC021,77.764,12.776,2010,3,worldcover_2020_auto,2010-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele,train
-AC021,77.764,12.776,2015,3,worldcover_2020_auto,2015-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele,train
-AC021,77.764,12.776,2020,3,worldcover_2020_auto,2020-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele,train
-AC021,77.764,12.776,2025,3,worldcover_2020_auto,2025-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele,train
-AC022,77.78,12.88,2005,3,worldcover_2020_auto,2005-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe,train
-AC022,77.78,12.88,2010,3,worldcover_2020_auto,2010-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe,train
-AC022,77.78,12.88,2015,3,worldcover_2020_auto,2015-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe,train
-AC022,77.78,12.88,2020,3,worldcover_2020_auto,2020-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe,train
-AC022,77.78,12.88,2025,3,worldcover_2020_auto,2025-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe,train
-AC023,77.6418,12.928,2005,4,worldcover_2020_auto,2005-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body,test
-AC023,77.6418,12.928,2010,4,worldcover_2020_auto,2010-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body,test
-AC023,77.6418,12.928,2015,4,worldcover_2020_auto,2015-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body,test
-AC023,77.6418,12.928,2020,4,worldcover_2020_auto,2020-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body,test
-AC023,77.6418,12.928,2025,4,worldcover_2020_auto,2025-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body,test
-AC024,77.736,12.941,2005,4,worldcover_2020_auto,2005-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body,test
-AC024,77.736,12.941,2010,4,worldcover_2020_auto,2010-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body,test
-AC024,77.736,12.941,2015,4,worldcover_2020_auto,2015-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body,test
-AC024,77.736,12.941,2020,4,worldcover_2020_auto,2020-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body,test
-AC024,77.736,12.941,2025,4,worldcover_2020_auto,2025-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body,test
-AC025,77.67,12.87,2005,4,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond,train
-AC025,77.67,12.87,2010,4,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond,train
-AC025,77.67,12.87,2015,4,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond,train
-AC025,77.67,12.87,2020,4,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond,train
-AC025,77.67,12.87,2025,4,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond,train
-AC026,77.696,12.719,2005,4,worldcover_2020_auto,2005-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank,train
-AC026,77.696,12.719,2010,4,worldcover_2020_auto,2010-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank,train
-AC026,77.696,12.719,2015,4,worldcover_2020_auto,2015-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank,train
-AC026,77.696,12.719,2020,4,worldcover_2020_auto,2020-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank,train
-AC026,77.696,12.719,2025,4,worldcover_2020_auto,2025-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank,train
-AC027,77.75,12.87,2005,4,worldcover_2020_auto,2005-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank,train
-AC027,77.75,12.87,2010,4,worldcover_2020_auto,2010-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank,train
-AC027,77.75,12.87,2015,4,worldcover_2020_auto,2015-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank,train
-AC027,77.75,12.87,2020,4,worldcover_2020_auto,2020-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank,train
-AC027,77.75,12.87,2025,4,worldcover_2020_auto,2025-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank,train
-AC028,77.668,12.756,2005,4,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank,test
-AC028,77.668,12.756,2010,4,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank,test
-AC028,77.668,12.756,2015,4,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank,test
-AC028,77.668,12.756,2020,4,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank,test
-AC028,77.668,12.756,2025,4,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank,test
+point_id,year,lon,lat,class_id,source,ref_date,block_id,sector,observer,confidence,notes,split
+AC001,2005,77.66,12.8449,3,landsat_spectral,2005-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED built-up→agriculture/barren NDVI=0.322 NDWI=-0.385 NDBI=-0.01] Infosys Electronic City campus — large impervious roof complex,train
+AC001,2010,77.66,12.8449,1,landsat_spectral,2010-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.234 NDWI=-0.256 NDBI=0.036] Infosys Electronic City campus — large impervious roof complex,train
+AC001,2015,77.66,12.8449,3,landsat_spectral,2015-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED built-up→agriculture/barren NDVI=0.294 NDWI=-0.329 NDBI=-0.094] Infosys Electronic City campus — large impervious roof complex,train
+AC001,2020,77.66,12.8449,3,landsat_spectral,2020-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED built-up→agriculture/barren NDVI=0.315 NDWI=-0.379 NDBI=-0.068] Infosys Electronic City campus — large impervious roof complex,train
+AC001,2025,77.66,12.8449,2,landsat_spectral,2025-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.389 NDWI=-0.42 NDBI=-0.065] Infosys Electronic City campus — large impervious roof complex,train
+AC002,2005,77.668,12.838,1,landsat_spectral,2005-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.322 NDWI=-0.405 NDBI=0.116] Electronic City Phase 2 industrial sheds,train
+AC002,2010,77.668,12.838,1,landsat_spectral,2010-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.185 NDWI=-0.247 NDBI=0.113] Electronic City Phase 2 industrial sheds,train
+AC002,2015,77.668,12.838,2,landsat_spectral,2015-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.376 NDWI=-0.438 NDBI=0.065] Electronic City Phase 2 industrial sheds,train
+AC002,2020,77.668,12.838,1,landsat_spectral,2020-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.274 NDWI=-0.381 NDBI=0.115] Electronic City Phase 2 industrial sheds,train
+AC002,2025,77.668,12.838,2,landsat_spectral,2025-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.386 NDWI=-0.471 NDBI=0.005] Electronic City Phase 2 industrial sheds,train
+AC003,2005,77.654,12.86,2,landsat_spectral,2005-02-15,BLK_7765_1285,1,parth,3,"[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.428 NDWI=-0.491 NDBI=-0.065] Dense residential settlement, concrete rooftops",train
+AC003,2010,77.654,12.86,1,landsat_spectral,2010-02-15,BLK_7765_1285,1,parth,3,"[SPECTRAL-CONFIRMED NDVI=0.23 NDWI=-0.317 NDBI=0.061] Dense residential settlement, concrete rooftops",train
+AC003,2015,77.654,12.86,2,landsat_spectral,2015-02-15,BLK_7765_1285,1,parth,3,"[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.366 NDWI=-0.406 NDBI=-0.075] Dense residential settlement, concrete rooftops",train
+AC003,2020,77.654,12.86,3,landsat_spectral,2020-02-15,BLK_7765_1285,1,parth,3,"[SPECTRAL-CORRECTED built-up→agriculture/barren NDVI=0.294 NDWI=-0.367 NDBI=-0.048] Dense residential settlement, concrete rooftops",train
+AC003,2025,77.654,12.86,3,landsat_spectral,2025-02-15,BLK_7765_1285,1,parth,3,"[SPECTRAL-CORRECTED built-up→agriculture/barren NDVI=0.346 NDWI=-0.387 NDBI=-0.036] Dense residential settlement, concrete rooftops",train
+AC004,2005,77.675,12.852,1,landsat_spectral,2005-02-15,BLK_7765_1285,2,dayal,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.229 NDWI=-0.351 NDBI=0.18] Hebbagodi — mixed industrial zone,train
+AC004,2010,77.675,12.852,1,landsat_spectral,2010-02-15,BLK_7765_1285,2,dayal,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.243 NDWI=-0.332 NDBI=0.132] Hebbagodi — mixed industrial zone,train
+AC004,2015,77.675,12.852,1,landsat_spectral,2015-02-15,BLK_7765_1285,2,dayal,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.236 NDWI=-0.368 NDBI=0.049] Hebbagodi — mixed industrial zone,train
+AC004,2020,77.675,12.852,1,landsat_spectral,2020-02-15,BLK_7765_1285,2,dayal,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.263 NDWI=-0.382 NDBI=0.072] Hebbagodi — mixed industrial zone,train
+AC004,2025,77.675,12.852,2,landsat_spectral,2025-02-15,BLK_7765_1285,2,dayal,3,[SPECTRAL-CONFIRMED NDVI=0.42 NDWI=-0.473 NDBI=-0.029] Hebbagodi — mixed industrial zone,train
+AC005,2005,77.696,12.711,1,landsat_spectral,2005-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CONFIRMED NDVI=0.169 NDWI=-0.287 NDBI=0.096] Anekal town core — dense built-up,train
+AC005,2010,77.696,12.711,1,landsat_spectral,2010-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CONFIRMED NDVI=0.205 NDWI=-0.294 NDBI=0.074] Anekal town core — dense built-up,train
+AC005,2015,77.696,12.711,1,landsat_spectral,2015-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CONFIRMED NDVI=0.224 NDWI=-0.351 NDBI=0.061] Anekal town core — dense built-up,train
+AC005,2020,77.696,12.711,1,landsat_spectral,2020-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CONFIRMED NDVI=0.226 NDWI=-0.291 NDBI=0.102] Anekal town core — dense built-up,train
+AC005,2025,77.696,12.711,1,landsat_spectral,2025-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CONFIRMED NDVI=0.236 NDWI=-0.291 NDBI=0.127] Anekal town core — dense built-up,train
+AC006,2005,77.684,12.784,1,landsat_spectral,2005-02-15,BLK_7770_1280,2,dayal,3,[SPECTRAL-CONFIRMED NDVI=0.215 NDWI=-0.343 NDBI=0.2] Chandapura — road junction with commercial built-up,train
+AC006,2010,77.684,12.784,1,landsat_spectral,2010-02-15,BLK_7770_1280,2,dayal,3,[SPECTRAL-CONFIRMED NDVI=0.289 NDWI=-0.387 NDBI=0.202] Chandapura — road junction with commercial built-up,train
+AC006,2015,77.684,12.784,1,landsat_spectral,2015-02-15,BLK_7770_1280,2,dayal,3,[SPECTRAL-CONFIRMED NDVI=0.264 NDWI=-0.394 NDBI=0.152] Chandapura — road junction with commercial built-up,train
+AC006,2020,77.684,12.784,1,landsat_spectral,2020-02-15,BLK_7770_1280,2,dayal,3,[SPECTRAL-CONFIRMED NDVI=0.335 NDWI=-0.45 NDBI=0.09] Chandapura — road junction with commercial built-up,train
+AC006,2025,77.684,12.784,2,landsat_spectral,2025-02-15,BLK_7770_1280,2,dayal,3,[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.507 NDWI=-0.547 NDBI=0.012] Chandapura — road junction with commercial built-up,train
+AC007,2005,77.695,12.813,1,landsat_spectral,2005-02-15,BLK_7770_1280,2,dayal,3,[SPECTRAL-CONFIRMED NDVI=0.224 NDWI=-0.312 NDBI=0.086] Bommasandra industrial area — large shed rooftops,train
+AC007,2010,77.695,12.813,1,landsat_spectral,2010-02-15,BLK_7770_1280,2,dayal,3,[SPECTRAL-CONFIRMED NDVI=0.269 NDWI=-0.326 NDBI=0.061] Bommasandra industrial area — large shed rooftops,train
+AC007,2015,77.695,12.813,1,landsat_spectral,2015-02-15,BLK_7770_1280,2,dayal,3,[SPECTRAL-CONFIRMED NDVI=0.319 NDWI=-0.405 NDBI=0.02] Bommasandra industrial area — large shed rooftops,train
+AC007,2020,77.695,12.813,2,landsat_spectral,2020-02-15,BLK_7770_1280,2,dayal,3,[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.487 NDWI=-0.519 NDBI=-0.1] Bommasandra industrial area — large shed rooftops,train
+AC007,2025,77.695,12.813,2,landsat_spectral,2025-02-15,BLK_7770_1280,2,dayal,3,[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.457 NDWI=-0.452 NDBI=0.002] Bommasandra industrial area — large shed rooftops,train
+AC008,2005,77.722,12.865,2,landsat_spectral,2005-02-15,BLK_7770_1285,2,dayal,3,[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.483 NDWI=-0.539 NDBI=-0.136] Sarjapur Road dense apartments,test
+AC008,2010,77.722,12.865,2,landsat_spectral,2010-02-15,BLK_7770_1285,2,dayal,3,[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.398 NDWI=-0.489 NDBI=0.033] Sarjapur Road dense apartments,test
+AC008,2015,77.722,12.865,3,landsat_spectral,2015-02-15,BLK_7770_1285,2,dayal,3,[SPECTRAL-CORRECTED built-up→agriculture/barren NDVI=0.264 NDWI=-0.304 NDBI=-0.001] Sarjapur Road dense apartments,test
+AC008,2020,77.722,12.865,1,landsat_spectral,2020-02-15,BLK_7770_1285,2,dayal,3,[SPECTRAL-CONFIRMED NDVI=0.337 NDWI=-0.442 NDBI=0.079] Sarjapur Road dense apartments,test
+AC008,2025,77.722,12.865,2,landsat_spectral,2025-02-15,BLK_7770_1285,2,dayal,3,[SPECTRAL-CORRECTED built-up→vegetation NDVI=0.431 NDWI=-0.483 NDBI=-0.0] Sarjapur Road dense apartments,test
+AC009,2005,77.596,12.801,1,landsat_spectral,2005-02-15,BLK_7759_1280,1,parth,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.283 NDWI=-0.389 NDBI=0.214] Dense deciduous forest — Bannerghatta fringe,train
+AC009,2010,77.596,12.801,2,landsat_spectral,2010-02-15,BLK_7759_1280,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.384 NDWI=-0.457 NDBI=0.154] Dense deciduous forest — Bannerghatta fringe,train
+AC009,2015,77.596,12.801,2,landsat_spectral,2015-02-15,BLK_7759_1280,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.366 NDWI=-0.448 NDBI=0.138] Dense deciduous forest — Bannerghatta fringe,train
+AC009,2020,77.596,12.801,1,landsat_spectral,2020-02-15,BLK_7759_1280,1,parth,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.327 NDWI=-0.452 NDBI=0.14] Dense deciduous forest — Bannerghatta fringe,train
+AC009,2025,77.596,12.801,2,landsat_spectral,2025-02-15,BLK_7759_1280,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.488 NDWI=-0.526 NDBI=0.062] Dense deciduous forest — Bannerghatta fringe,train
+AC010,2005,77.663,12.81,1,landsat_spectral,2005-02-15,BLK_7765_1280,1,parth,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.122 NDWI=-0.242 NDBI=0.181] Tree plantation / scrub south of EC,train
+AC010,2010,77.663,12.81,1,landsat_spectral,2010-02-15,BLK_7765_1280,1,parth,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.346 NDWI=-0.375 NDBI=0.074] Tree plantation / scrub south of EC,train
+AC010,2015,77.663,12.81,1,landsat_spectral,2015-02-15,BLK_7765_1280,1,parth,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.116 NDWI=-0.187 NDBI=0.029] Tree plantation / scrub south of EC,train
+AC010,2020,77.663,12.81,1,landsat_spectral,2020-02-15,BLK_7765_1280,1,parth,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.089 NDWI=-0.157 NDBI=0.043] Tree plantation / scrub south of EC,train
+AC010,2025,77.663,12.81,2,landsat_spectral,2025-02-15,BLK_7765_1280,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.363 NDWI=-0.329 NDBI=0.183] Tree plantation / scrub south of EC,train
+AC011,2005,77.638,12.752,2,landsat_spectral,2005-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CONFIRMED NDVI=0.522 NDWI=-0.552 NDBI=-0.1] Scrub/sparse forest Jigani area,test
+AC011,2010,77.638,12.752,2,landsat_spectral,2010-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CONFIRMED NDVI=0.462 NDWI=-0.513 NDBI=-0.051] Scrub/sparse forest Jigani area,test
+AC011,2015,77.638,12.752,2,landsat_spectral,2015-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CONFIRMED NDVI=0.402 NDWI=-0.486 NDBI=-0.017] Scrub/sparse forest Jigani area,test
+AC011,2020,77.638,12.752,2,landsat_spectral,2020-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CONFIRMED NDVI=0.618 NDWI=-0.643 NDBI=-0.19] Scrub/sparse forest Jigani area,test
+AC011,2025,77.638,12.752,2,landsat_spectral,2025-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CONFIRMED NDVI=0.505 NDWI=-0.542 NDBI=-0.0] Scrub/sparse forest Jigani area,test
+AC012,2005,77.71,12.73,1,landsat_spectral,2005-02-15,BLK_7770_1275,4,pulkit,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.202 NDWI=-0.351 NDBI=0.189] Sparse deciduous scrub Anekal taluk,train
+AC012,2010,77.71,12.73,2,landsat_spectral,2010-02-15,BLK_7770_1275,4,pulkit,3,[SPECTRAL-CONFIRMED NDVI=0.366 NDWI=-0.416 NDBI=0.014] Sparse deciduous scrub Anekal taluk,train
+AC012,2015,77.71,12.73,3,landsat_spectral,2015-02-15,BLK_7770_1275,4,pulkit,3,[SPECTRAL-CORRECTED vegetation→agriculture/barren NDVI=0.34 NDWI=-0.439 NDBI=-0.033] Sparse deciduous scrub Anekal taluk,train
+AC012,2020,77.71,12.73,2,landsat_spectral,2020-02-15,BLK_7770_1275,4,pulkit,3,[SPECTRAL-CONFIRMED NDVI=0.573 NDWI=-0.603 NDBI=-0.097] Sparse deciduous scrub Anekal taluk,train
+AC012,2025,77.71,12.73,2,landsat_spectral,2025-02-15,BLK_7770_1275,4,pulkit,3,[SPECTRAL-CONFIRMED NDVI=0.522 NDWI=-0.458 NDBI=-0.231] Sparse deciduous scrub Anekal taluk,train
+AC013,2005,77.65,12.79,1,landsat_spectral,2005-02-15,BLK_7765_1280,1,parth,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.33 NDWI=-0.398 NDBI=0.089] Mixed scrub and tree cover,train
+AC013,2010,77.65,12.79,2,landsat_spectral,2010-02-15,BLK_7765_1280,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.362 NDWI=-0.422 NDBI=0.083] Mixed scrub and tree cover,train
+AC013,2015,77.65,12.79,2,landsat_spectral,2015-02-15,BLK_7765_1280,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.379 NDWI=-0.469 NDBI=0.082] Mixed scrub and tree cover,train
+AC013,2020,77.65,12.79,1,landsat_spectral,2020-02-15,BLK_7765_1280,1,parth,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.288 NDWI=-0.405 NDBI=0.138] Mixed scrub and tree cover,train
+AC013,2025,77.65,12.79,2,landsat_spectral,2025-02-15,BLK_7765_1280,1,parth,3,[SPECTRAL-CONFIRMED NDVI=0.429 NDWI=-0.488 NDBI=0.04] Mixed scrub and tree cover,train
+AC014,2005,77.743,12.91,1,landsat_spectral,2005-02-15,BLK_7775_1290,2,dayal,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.336 NDWI=-0.446 NDBI=0.073] Tree plantation / open woodland,train
+AC014,2010,77.743,12.91,1,landsat_spectral,2010-02-15,BLK_7775_1290,2,dayal,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.332 NDWI=-0.418 NDBI=0.008] Tree plantation / open woodland,train
+AC014,2015,77.743,12.91,2,landsat_spectral,2015-02-15,BLK_7775_1290,2,dayal,3,[SPECTRAL-CONFIRMED NDVI=0.361 NDWI=-0.432 NDBI=0.013] Tree plantation / open woodland,train
+AC014,2020,77.743,12.91,1,landsat_spectral,2020-02-15,BLK_7775_1290,2,dayal,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.235 NDWI=-0.362 NDBI=0.088] Tree plantation / open woodland,train
+AC014,2025,77.743,12.91,1,landsat_spectral,2025-02-15,BLK_7775_1290,2,dayal,3,[SPECTRAL-CORRECTED vegetation→built-up NDVI=0.202 NDWI=-0.298 NDBI=0.064] Tree plantation / open woodland,train
+AC015,2005,77.67,12.76,2,landsat_spectral,2005-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.394 NDWI=-0.475 NDBI=-0.0] Active cropland / fallow — Haragadde village fields,test
+AC015,2010,77.67,12.76,1,landsat_spectral,2010-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.233 NDWI=-0.372 NDBI=0.187] Active cropland / fallow — Haragadde village fields,test
+AC015,2015,77.67,12.76,1,landsat_spectral,2015-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.182 NDWI=-0.388 NDBI=0.219] Active cropland / fallow — Haragadde village fields,test
+AC015,2020,77.67,12.76,1,landsat_spectral,2020-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.264 NDWI=-0.436 NDBI=0.175] Active cropland / fallow — Haragadde village fields,test
+AC015,2025,77.67,12.76,2,landsat_spectral,2025-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.358 NDWI=-0.489 NDBI=0.152] Active cropland / fallow — Haragadde village fields,test
+AC016,2005,77.75,12.928,2,landsat_spectral,2005-02-15,BLK_7775_1295,2,dayal,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.463 NDWI=-0.541 NDBI=-0.099] Fallow agricultural field,test
+AC016,2010,77.75,12.928,2,landsat_spectral,2010-02-15,BLK_7775_1295,2,dayal,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.432 NDWI=-0.485 NDBI=0.03] Fallow agricultural field,test
+AC016,2015,77.75,12.928,2,landsat_spectral,2015-02-15,BLK_7775_1295,2,dayal,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.503 NDWI=-0.593 NDBI=-0.033] Fallow agricultural field,test
+AC016,2020,77.75,12.928,2,landsat_spectral,2020-02-15,BLK_7775_1295,2,dayal,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.417 NDWI=-0.526 NDBI=-0.006] Fallow agricultural field,test
+AC016,2025,77.75,12.928,1,landsat_spectral,2025-02-15,BLK_7775_1295,2,dayal,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.277 NDWI=-0.39 NDBI=0.015] Fallow agricultural field,test
+AC017,2005,77.722,12.75,1,landsat_spectral,2005-02-15,BLK_7770_1275,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.292 NDWI=-0.4 NDBI=0.152] Exposed bare soil / quarry overburden near Marsur,train
+AC017,2010,77.722,12.75,1,landsat_spectral,2010-02-15,BLK_7770_1275,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.189 NDWI=-0.297 NDBI=0.141] Exposed bare soil / quarry overburden near Marsur,train
+AC017,2015,77.722,12.75,1,landsat_spectral,2015-02-15,BLK_7770_1275,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.229 NDWI=-0.383 NDBI=0.131] Exposed bare soil / quarry overburden near Marsur,train
+AC017,2020,77.722,12.75,1,landsat_spectral,2020-02-15,BLK_7770_1275,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.348 NDWI=-0.462 NDBI=0.085] Exposed bare soil / quarry overburden near Marsur,train
+AC017,2025,77.722,12.75,2,landsat_spectral,2025-02-15,BLK_7770_1275,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.389 NDWI=-0.452 NDBI=0.086] Exposed bare soil / quarry overburden near Marsur,train
+AC018,2005,77.69,12.69,2,landsat_spectral,2005-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.441 NDWI=-0.492 NDBI=-0.027] Rain-fed cropland south of Anekal,train
+AC018,2010,77.69,12.69,2,landsat_spectral,2010-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.522 NDWI=-0.546 NDBI=-0.064] Rain-fed cropland south of Anekal,train
+AC018,2015,77.69,12.69,2,landsat_spectral,2015-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.392 NDWI=-0.533 NDBI=0.07] Rain-fed cropland south of Anekal,train
+AC018,2020,77.69,12.69,1,landsat_spectral,2020-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.34 NDWI=-0.502 NDBI=0.11] Rain-fed cropland south of Anekal,train
+AC018,2025,77.69,12.69,2,landsat_spectral,2025-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.507 NDWI=-0.555 NDBI=-0.012] Rain-fed cropland south of Anekal,train
+AC019,2005,77.645,12.735,2,landsat_spectral,2005-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.469 NDWI=-0.517 NDBI=-0.157] Fallow field / disturbed land near Jigani,test
+AC019,2010,77.645,12.735,2,landsat_spectral,2010-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.506 NDWI=-0.524 NDBI=-0.064] Fallow field / disturbed land near Jigani,test
+AC019,2015,77.645,12.735,2,landsat_spectral,2015-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.477 NDWI=-0.563 NDBI=0.005] Fallow field / disturbed land near Jigani,test
+AC019,2020,77.645,12.735,2,landsat_spectral,2020-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.356 NDWI=-0.478 NDBI=0.164] Fallow field / disturbed land near Jigani,test
+AC019,2025,77.645,12.735,1,landsat_spectral,2025-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.243 NDWI=-0.418 NDBI=0.154] Fallow field / disturbed land near Jigani,test
+AC020,2005,77.705,12.775,1,landsat_spectral,2005-02-15,BLK_7770_1280,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.248 NDWI=-0.387 NDBI=0.193] Quarry area — exposed laterite/bare soil,train
+AC020,2010,77.705,12.775,1,landsat_spectral,2010-02-15,BLK_7770_1280,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.275 NDWI=-0.348 NDBI=0.114] Quarry area — exposed laterite/bare soil,train
+AC020,2015,77.705,12.775,1,landsat_spectral,2015-02-15,BLK_7770_1280,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.239 NDWI=-0.38 NDBI=0.088] Quarry area — exposed laterite/bare soil,train
+AC020,2020,77.705,12.775,1,landsat_spectral,2020-02-15,BLK_7770_1280,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.281 NDWI=-0.448 NDBI=0.088] Quarry area — exposed laterite/bare soil,train
+AC020,2025,77.705,12.775,2,landsat_spectral,2025-02-15,BLK_7770_1280,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.384 NDWI=-0.467 NDBI=-0.005] Quarry area — exposed laterite/bare soil,train
+AC021,2005,77.764,12.776,2,landsat_spectral,2005-02-15,BLK_7775_1280,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.424 NDWI=-0.463 NDBI=-0.105] Mixed cropland Attibele,train
+AC021,2010,77.764,12.776,2,landsat_spectral,2010-02-15,BLK_7775_1280,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.421 NDWI=-0.477 NDBI=0.04] Mixed cropland Attibele,train
+AC021,2015,77.764,12.776,1,landsat_spectral,2015-02-15,BLK_7775_1280,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.273 NDWI=-0.394 NDBI=0.138] Mixed cropland Attibele,train
+AC021,2020,77.764,12.776,1,landsat_spectral,2020-02-15,BLK_7775_1280,4,pulkit,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.28 NDWI=-0.365 NDBI=0.018] Mixed cropland Attibele,train
+AC021,2025,77.764,12.776,3,landsat_spectral,2025-02-15,BLK_7775_1280,4,pulkit,3,[SPECTRAL-CONFIRMED NDVI=0.288 NDWI=-0.358 NDBI=-0.018] Mixed cropland Attibele,train
+AC022,2005,77.78,12.88,1,landsat_spectral,2005-02-15,BLK_7780_1290,2,dayal,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.266 NDWI=-0.398 NDBI=0.111] Agricultural fields Sarjapur fringe,train
+AC022,2010,77.78,12.88,2,landsat_spectral,2010-02-15,BLK_7780_1290,2,dayal,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.398 NDWI=-0.459 NDBI=0.051] Agricultural fields Sarjapur fringe,train
+AC022,2015,77.78,12.88,2,landsat_spectral,2015-02-15,BLK_7780_1290,2,dayal,3,[SPECTRAL-CORRECTED agriculture/barren→vegetation NDVI=0.383 NDWI=-0.51 NDBI=0.107] Agricultural fields Sarjapur fringe,train
+AC022,2020,77.78,12.88,1,landsat_spectral,2020-02-15,BLK_7780_1290,2,dayal,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.262 NDWI=-0.424 NDBI=0.153] Agricultural fields Sarjapur fringe,train
+AC022,2025,77.78,12.88,1,landsat_spectral,2025-02-15,BLK_7780_1290,2,dayal,3,[SPECTRAL-CORRECTED agriculture/barren→built-up NDVI=0.317 NDWI=-0.416 NDBI=0.048] Agricultural fields Sarjapur fringe,train
+AC023,2005,77.6418,12.928,2,landsat_spectral,2005-02-15,BLK_7765_1295,1,parth,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.552 NDWI=-0.545 NDBI=-0.184] Bellandur Lake — large permanent water body,test
+AC023,2010,77.6418,12.928,2,landsat_spectral,2010-02-15,BLK_7765_1295,1,parth,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.515 NDWI=-0.528 NDBI=-0.189] Bellandur Lake — large permanent water body,test
+AC023,2015,77.6418,12.928,2,landsat_spectral,2015-02-15,BLK_7765_1295,1,parth,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.478 NDWI=-0.539 NDBI=-0.112] Bellandur Lake — large permanent water body,test
+AC023,2020,77.6418,12.928,2,landsat_spectral,2020-02-15,BLK_7765_1295,1,parth,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.363 NDWI=-0.426 NDBI=-0.057] Bellandur Lake — large permanent water body,test
+AC023,2025,77.6418,12.928,2,landsat_spectral,2025-02-15,BLK_7765_1295,1,parth,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.423 NDWI=-0.47 NDBI=-0.099] Bellandur Lake — large permanent water body,test
+AC024,2005,77.736,12.941,2,landsat_spectral,2005-02-15,BLK_7775_1295,2,dayal,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.381 NDWI=-0.462 NDBI=-0.017] Varthur Lake — permanent water body,test
+AC024,2010,77.736,12.941,2,landsat_spectral,2010-02-15,BLK_7775_1295,2,dayal,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.385 NDWI=-0.452 NDBI=-0.01] Varthur Lake — permanent water body,test
+AC024,2015,77.736,12.941,2,landsat_spectral,2015-02-15,BLK_7775_1295,2,dayal,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.478 NDWI=-0.523 NDBI=-0.088] Varthur Lake — permanent water body,test
+AC024,2020,77.736,12.941,1,landsat_spectral,2020-02-15,BLK_7775_1295,2,dayal,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.267 NDWI=-0.393 NDBI=0.037] Varthur Lake — permanent water body,test
+AC024,2025,77.736,12.941,3,landsat_spectral,2025-02-15,BLK_7775_1295,2,dayal,3,[SPECTRAL-CORRECTED water→agriculture/barren NDVI=0.343 NDWI=-0.412 NDBI=-0.046] Varthur Lake — permanent water body,test
+AC025,2005,77.67,12.87,1,landsat_spectral,2005-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.239 NDWI=-0.372 NDBI=0.163] Kyalasanahalli tank / pond,train
+AC025,2010,77.67,12.87,1,landsat_spectral,2010-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.232 NDWI=-0.303 NDBI=0.158] Kyalasanahalli tank / pond,train
+AC025,2015,77.67,12.87,1,landsat_spectral,2015-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.223 NDWI=-0.315 NDBI=0.067] Kyalasanahalli tank / pond,train
+AC025,2020,77.67,12.87,1,landsat_spectral,2020-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.209 NDWI=-0.29 NDBI=0.004] Kyalasanahalli tank / pond,train
+AC025,2025,77.67,12.87,3,landsat_spectral,2025-02-15,BLK_7765_1285,1,parth,3,[SPECTRAL-CORRECTED water→agriculture/barren NDVI=0.223 NDWI=-0.292 NDBI=-0.021] Kyalasanahalli tank / pond,train
+AC026,2005,77.696,12.719,2,landsat_spectral,2005-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.351 NDWI=-0.438 NDBI=0.074] Anekal lake — seasonal/permanent tank,train
+AC026,2010,77.696,12.719,3,landsat_spectral,2010-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CORRECTED water→agriculture/barren NDVI=0.347 NDWI=-0.427 NDBI=-0.012] Anekal lake — seasonal/permanent tank,train
+AC026,2015,77.696,12.719,1,landsat_spectral,2015-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.237 NDWI=-0.409 NDBI=0.155] Anekal lake — seasonal/permanent tank,train
+AC026,2020,77.696,12.719,1,landsat_spectral,2020-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.255 NDWI=-0.408 NDBI=0.152] Anekal lake — seasonal/permanent tank,train
+AC026,2025,77.696,12.719,2,landsat_spectral,2025-02-15,BLK_7770_1270,4,pulkit,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.377 NDWI=-0.458 NDBI=0.059] Anekal lake — seasonal/permanent tank,train
+AC027,2005,77.75,12.87,1,landsat_spectral,2005-02-15,BLK_7775_1285,2,dayal,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.29 NDWI=-0.401 NDBI=0.071] Dommasandra tank,train
+AC027,2010,77.75,12.87,2,landsat_spectral,2010-02-15,BLK_7775_1285,2,dayal,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.354 NDWI=-0.44 NDBI=0.058] Dommasandra tank,train
+AC027,2015,77.75,12.87,2,landsat_spectral,2015-02-15,BLK_7775_1285,2,dayal,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.402 NDWI=-0.508 NDBI=-0.016] Dommasandra tank,train
+AC027,2020,77.75,12.87,1,landsat_spectral,2020-02-15,BLK_7775_1285,2,dayal,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.208 NDWI=-0.369 NDBI=0.121] Dommasandra tank,train
+AC027,2025,77.75,12.87,1,landsat_spectral,2025-02-15,BLK_7775_1285,2,dayal,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.211 NDWI=-0.295 NDBI=0.053] Dommasandra tank,train
+AC028,2005,77.668,12.756,1,landsat_spectral,2005-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.345 NDWI=-0.432 NDBI=0.12] Haragadde irrigation tank,test
+AC028,2010,77.668,12.756,1,landsat_spectral,2010-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.313 NDWI=-0.401 NDBI=0.179] Haragadde irrigation tank,test
+AC028,2015,77.668,12.756,1,landsat_spectral,2015-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED water→built-up NDVI=0.327 NDWI=-0.456 NDBI=0.193] Haragadde irrigation tank,test
+AC028,2020,77.668,12.756,2,landsat_spectral,2020-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.406 NDWI=-0.536 NDBI=0.095] Haragadde irrigation tank,test
+AC028,2025,77.668,12.756,2,landsat_spectral,2025-02-15,BLK_7765_1275,3,navya,3,[SPECTRAL-CORRECTED water→vegetation NDVI=0.435 NDWI=-0.491 NDBI=0.113] Haragadde irrigation tank,test

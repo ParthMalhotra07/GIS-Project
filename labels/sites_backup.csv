@@ -1,0 +1,141 @@
+point_id,lon,lat,year,class_id,source,ref_date,block_id,sector,observer,confidence,notes
+AC001,77.66,12.8449,2005,1,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex
+AC001,77.66,12.8449,2010,1,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex
+AC001,77.66,12.8449,2015,1,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex
+AC001,77.66,12.8449,2020,1,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex
+AC001,77.66,12.8449,2025,1,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Infosys Electronic City campus — large impervious roof complex
+AC002,77.668,12.838,2005,1,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds
+AC002,77.668,12.838,2010,1,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds
+AC002,77.668,12.838,2015,1,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds
+AC002,77.668,12.838,2020,1,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds
+AC002,77.668,12.838,2025,1,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Electronic City Phase 2 industrial sheds
+AC003,77.654,12.86,2005,1,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops"
+AC003,77.654,12.86,2010,1,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops"
+AC003,77.654,12.86,2015,1,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops"
+AC003,77.654,12.86,2020,1,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops"
+AC003,77.654,12.86,2025,1,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,"[AUTO-CANDIDATE — VERIFY] Dense residential settlement, concrete rooftops"
+AC004,77.675,12.852,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone
+AC004,77.675,12.852,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone
+AC004,77.675,12.852,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone
+AC004,77.675,12.852,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone
+AC004,77.675,12.852,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Hebbagodi — mixed industrial zone
+AC005,77.696,12.711,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up
+AC005,77.696,12.711,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up
+AC005,77.696,12.711,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up
+AC005,77.696,12.711,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up
+AC005,77.696,12.711,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal town core — dense built-up
+AC006,77.684,12.784,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up
+AC006,77.684,12.784,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up
+AC006,77.684,12.784,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up
+AC006,77.684,12.784,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up
+AC006,77.684,12.784,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Chandapura — road junction with commercial built-up
+AC007,77.695,12.813,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops
+AC007,77.695,12.813,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops
+AC007,77.695,12.813,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops
+AC007,77.695,12.813,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops
+AC007,77.695,12.813,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1280,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Bommasandra industrial area — large shed rooftops
+AC008,77.722,12.865,2005,1,worldcover_2020_auto,2005-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments
+AC008,77.722,12.865,2010,1,worldcover_2020_auto,2010-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments
+AC008,77.722,12.865,2015,1,worldcover_2020_auto,2015-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments
+AC008,77.722,12.865,2020,1,worldcover_2020_auto,2020-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments
+AC008,77.722,12.865,2025,1,worldcover_2020_auto,2025-02-15,BLK_7770_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Sarjapur Road dense apartments
+AC009,77.596,12.801,2005,2,worldcover_2020_auto,2005-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe
+AC009,77.596,12.801,2010,2,worldcover_2020_auto,2010-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe
+AC009,77.596,12.801,2015,2,worldcover_2020_auto,2015-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe
+AC009,77.596,12.801,2020,2,worldcover_2020_auto,2020-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe
+AC009,77.596,12.801,2025,2,worldcover_2020_auto,2025-02-15,BLK_7759_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Dense deciduous forest — Bannerghatta fringe
+AC010,77.663,12.81,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC
+AC010,77.663,12.81,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC
+AC010,77.663,12.81,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC
+AC010,77.663,12.81,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC
+AC010,77.663,12.81,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / scrub south of EC
+AC011,77.638,12.752,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area
+AC011,77.638,12.752,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area
+AC011,77.638,12.752,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area
+AC011,77.638,12.752,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area
+AC011,77.638,12.752,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Scrub/sparse forest Jigani area
+AC012,77.71,12.73,2005,2,worldcover_2020_auto,2005-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk
+AC012,77.71,12.73,2010,2,worldcover_2020_auto,2010-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk
+AC012,77.71,12.73,2015,2,worldcover_2020_auto,2015-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk
+AC012,77.71,12.73,2020,2,worldcover_2020_auto,2020-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk
+AC012,77.71,12.73,2025,2,worldcover_2020_auto,2025-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Sparse deciduous scrub Anekal taluk
+AC013,77.65,12.79,2005,2,worldcover_2020_auto,2005-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover
+AC013,77.65,12.79,2010,2,worldcover_2020_auto,2010-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover
+AC013,77.65,12.79,2015,2,worldcover_2020_auto,2015-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover
+AC013,77.65,12.79,2020,2,worldcover_2020_auto,2020-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover
+AC013,77.65,12.79,2025,2,worldcover_2020_auto,2025-02-15,BLK_7765_1280,1,parth,2,[AUTO-CANDIDATE — VERIFY] Mixed scrub and tree cover
+AC014,77.743,12.91,2005,2,worldcover_2020_auto,2005-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland
+AC014,77.743,12.91,2010,2,worldcover_2020_auto,2010-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland
+AC014,77.743,12.91,2015,2,worldcover_2020_auto,2015-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland
+AC014,77.743,12.91,2020,2,worldcover_2020_auto,2020-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland
+AC014,77.743,12.91,2025,2,worldcover_2020_auto,2025-02-15,BLK_7775_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Tree plantation / open woodland
+AC015,77.67,12.76,2005,3,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields
+AC015,77.67,12.76,2010,3,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields
+AC015,77.67,12.76,2015,3,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields
+AC015,77.67,12.76,2020,3,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields
+AC015,77.67,12.76,2025,3,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Active cropland / fallow — Haragadde village fields
+AC016,77.75,12.928,2005,3,worldcover_2020_auto,2005-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field
+AC016,77.75,12.928,2010,3,worldcover_2020_auto,2010-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field
+AC016,77.75,12.928,2015,3,worldcover_2020_auto,2015-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field
+AC016,77.75,12.928,2020,3,worldcover_2020_auto,2020-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field
+AC016,77.75,12.928,2025,3,worldcover_2020_auto,2025-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Fallow agricultural field
+AC017,77.722,12.75,2005,3,worldcover_2020_auto,2005-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur
+AC017,77.722,12.75,2010,3,worldcover_2020_auto,2010-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur
+AC017,77.722,12.75,2015,3,worldcover_2020_auto,2015-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur
+AC017,77.722,12.75,2020,3,worldcover_2020_auto,2020-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur
+AC017,77.722,12.75,2025,3,worldcover_2020_auto,2025-02-15,BLK_7770_1275,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Exposed bare soil / quarry overburden near Marsur
+AC018,77.69,12.69,2005,3,worldcover_2020_auto,2005-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal
+AC018,77.69,12.69,2010,3,worldcover_2020_auto,2010-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal
+AC018,77.69,12.69,2015,3,worldcover_2020_auto,2015-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal
+AC018,77.69,12.69,2020,3,worldcover_2020_auto,2020-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal
+AC018,77.69,12.69,2025,3,worldcover_2020_auto,2025-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Rain-fed cropland south of Anekal
+AC019,77.645,12.735,2005,3,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani
+AC019,77.645,12.735,2010,3,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani
+AC019,77.645,12.735,2015,3,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani
+AC019,77.645,12.735,2020,3,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani
+AC019,77.645,12.735,2025,3,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Fallow field / disturbed land near Jigani
+AC020,77.705,12.775,2005,3,worldcover_2020_auto,2005-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil
+AC020,77.705,12.775,2010,3,worldcover_2020_auto,2010-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil
+AC020,77.705,12.775,2015,3,worldcover_2020_auto,2015-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil
+AC020,77.705,12.775,2020,3,worldcover_2020_auto,2020-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil
+AC020,77.705,12.775,2025,3,worldcover_2020_auto,2025-02-15,BLK_7770_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Quarry area — exposed laterite/bare soil
+AC021,77.764,12.776,2005,3,worldcover_2020_auto,2005-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele
+AC021,77.764,12.776,2010,3,worldcover_2020_auto,2010-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele
+AC021,77.764,12.776,2015,3,worldcover_2020_auto,2015-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele
+AC021,77.764,12.776,2020,3,worldcover_2020_auto,2020-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele
+AC021,77.764,12.776,2025,3,worldcover_2020_auto,2025-02-15,BLK_7775_1280,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Mixed cropland Attibele
+AC022,77.78,12.88,2005,3,worldcover_2020_auto,2005-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe
+AC022,77.78,12.88,2010,3,worldcover_2020_auto,2010-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe
+AC022,77.78,12.88,2015,3,worldcover_2020_auto,2015-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe
+AC022,77.78,12.88,2020,3,worldcover_2020_auto,2020-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe
+AC022,77.78,12.88,2025,3,worldcover_2020_auto,2025-02-15,BLK_7780_1290,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Agricultural fields Sarjapur fringe
+AC023,77.6418,12.928,2005,4,worldcover_2020_auto,2005-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body
+AC023,77.6418,12.928,2010,4,worldcover_2020_auto,2010-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body
+AC023,77.6418,12.928,2015,4,worldcover_2020_auto,2015-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body
+AC023,77.6418,12.928,2020,4,worldcover_2020_auto,2020-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body
+AC023,77.6418,12.928,2025,4,worldcover_2020_auto,2025-02-15,BLK_7765_1295,1,parth,2,[AUTO-CANDIDATE — VERIFY] Bellandur Lake — large permanent water body
+AC024,77.736,12.941,2005,4,worldcover_2020_auto,2005-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body
+AC024,77.736,12.941,2010,4,worldcover_2020_auto,2010-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body
+AC024,77.736,12.941,2015,4,worldcover_2020_auto,2015-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body
+AC024,77.736,12.941,2020,4,worldcover_2020_auto,2020-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body
+AC024,77.736,12.941,2025,4,worldcover_2020_auto,2025-02-15,BLK_7775_1295,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Varthur Lake — permanent water body
+AC025,77.67,12.87,2005,4,worldcover_2020_auto,2005-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond
+AC025,77.67,12.87,2010,4,worldcover_2020_auto,2010-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond
+AC025,77.67,12.87,2015,4,worldcover_2020_auto,2015-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond
+AC025,77.67,12.87,2020,4,worldcover_2020_auto,2020-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond
+AC025,77.67,12.87,2025,4,worldcover_2020_auto,2025-02-15,BLK_7765_1285,1,parth,2,[AUTO-CANDIDATE — VERIFY] Kyalasanahalli tank / pond
+AC026,77.696,12.719,2005,4,worldcover_2020_auto,2005-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank
+AC026,77.696,12.719,2010,4,worldcover_2020_auto,2010-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank
+AC026,77.696,12.719,2015,4,worldcover_2020_auto,2015-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank
+AC026,77.696,12.719,2020,4,worldcover_2020_auto,2020-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank
+AC026,77.696,12.719,2025,4,worldcover_2020_auto,2025-02-15,BLK_7770_1270,4,pulkit,2,[AUTO-CANDIDATE — VERIFY] Anekal lake — seasonal/permanent tank
+AC027,77.75,12.87,2005,4,worldcover_2020_auto,2005-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank
+AC027,77.75,12.87,2010,4,worldcover_2020_auto,2010-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank
+AC027,77.75,12.87,2015,4,worldcover_2020_auto,2015-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank
+AC027,77.75,12.87,2020,4,worldcover_2020_auto,2020-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank
+AC027,77.75,12.87,2025,4,worldcover_2020_auto,2025-02-15,BLK_7775_1285,2,dayal,2,[AUTO-CANDIDATE — VERIFY] Dommasandra tank
+AC028,77.668,12.756,2005,4,worldcover_2020_auto,2005-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank
+AC028,77.668,12.756,2010,4,worldcover_2020_auto,2010-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank
+AC028,77.668,12.756,2015,4,worldcover_2020_auto,2015-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank
+AC028,77.668,12.756,2020,4,worldcover_2020_auto,2020-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank
+AC028,77.668,12.756,2025,4,worldcover_2020_auto,2025-02-15,BLK_7765_1275,3,navya,2,[AUTO-CANDIDATE — VERIFY] Haragadde irrigation tank
