@@ -1,6 +1,6 @@
 Selected model family: RF
-Reason: Highest mean test OA on the corrected labels (RF=65.0% vs CART=52.5% vs SVM=60.0%)
-Mean test OA per family: {'RF': 0.650, 'CART': 0.525, 'SVM': 0.600}
+Reason: Highest mean annual test OA after adding AC029–AC040 (RF=80.0% vs SVM=79.0% vs CART=76.0%)
+Mean test OA per family: {'RF': 0.800, 'CART': 0.760, 'SVM': 0.790}
 Settings: {"n_estimators": 100, "random_state": 42, "n_jobs": -1}
-Run at: 2026-11-25T13:08:03.028966+00:00
-NOTE: Model family was re-selected after Landsat spectral label verification and water-site coordinate correction. The current metrics.csv reports RF as the top family by mean annual test OA. Water test support remains low or absent in several years.
+Run at: 2026-11-25
+NOTE: Model family was re-selected after adding Landsat-spectrally verified anchor sites AC029–AC040. The current metrics.csv reports RF as the top family by mean annual test OA. Water test support remains low or absent in several years.
