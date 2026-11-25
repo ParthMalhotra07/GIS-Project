@@ -50,12 +50,19 @@ def ensure_asset_folders():
             print(f"  [CREATED] EE asset folder: {folder_id}")
         except Exception:
             # A concurrent run may have created it after getAsset failed.
-            ee.data.getAsset(folder_id)
+            try:
+                ee.data.getAsset(folder_id)
+            except Exception as exc:
+                print(f"  [NOTICE] Project asset folder unavailable ({folder_id}): {exc}")
+                return False
+    return True
 
 def main():
     print("[INFO] Phase 3: Exporting Classified LULC Maps across 5 Epochs")
     ee.Initialize(project=PROJECT_ID)
-    ensure_asset_folders()
+    asset_folders_ready = ensure_asset_folders()
+    if not asset_folders_ready:
+        print("[NOTICE] EE project asset root is unavailable; Drive exports will run and asset_uri will be blank.")
 
     # Full Study Area Bounds (Electronic City - Anekal Corridor)
     aoi = ee.Geometry.BBox(77.55, 12.65, 77.85, 12.95)
@@ -165,24 +172,25 @@ def main():
 
         asset_task_id = ""
         manifest_asset_uri = ""
-        try:
-            asset_task = ee.batch.Export.image.toAsset(
-                image=classified,
-                description=f"{desc}_asset",
-                assetId=asset_id,
-                pyramidingPolicy={".default": "mode"},
-                overwrite=True,
-                region=aoi,
-                scale=30,
-                crs="EPSG:32643",
-                maxPixels=1e9,
-            )
-            asset_task.start()
-            asset_task_id = asset_task.id
-            manifest_asset_uri = asset_id
-            print(f"  [SUBMITTED] Asset export for {yr} (Task ID: {asset_task_id})")
-        except Exception as e:
-            print(f"  [ERROR] Asset export submission failed for {yr}: {e}")
+        if asset_folders_ready:
+            try:
+                asset_task = ee.batch.Export.image.toAsset(
+                    image=classified,
+                    description=f"{desc}_asset",
+                    assetId=asset_id,
+                    pyramidingPolicy={".default": "mode"},
+                    overwrite=True,
+                    region=aoi,
+                    scale=30,
+                    crs="EPSG:32643",
+                    maxPixels=1e9,
+                )
+                asset_task.start()
+                asset_task_id = asset_task.id
+                manifest_asset_uri = asset_id
+                print(f"  [SUBMITTED] Asset export for {yr} (Task ID: {asset_task_id})")
+            except Exception as e:
+                print(f"  [ERROR] Asset export submission failed for {yr}: {e}")
 
         manifest_records.append({
             "product": "lulc",
