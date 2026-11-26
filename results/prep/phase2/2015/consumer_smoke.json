@@ -1,0 +1,64 @@
+{
+  "year": 2015,
+  "checked_utc": "2026-11-26T17:03:02.820994+00:00",
+  "credential_context": "Dayal cached local EE OAuth; NOT Navya credentials",
+  "navya_code": "Not available in this checkout; this is a Dayal read-only smoke check",
+  "asset_ids": {
+    "stack": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2015",
+    "qa": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2015"
+  },
+  "samples": [
+    {
+      "site_id": "AC002",
+      "candidate_kind": "roof_candidate",
+      "lon": 77.668,
+      "lat": 12.838,
+      "local": {
+        "smoke_ndvi": 0.34753736636860033,
+        "smoke_lst_c": 37.5906921386719
+      },
+      "earth_engine": {
+        "n_opt": 3,
+        "n_temp": 3,
+        "smoke_lst_c": 37.5906921386719,
+        "smoke_ndvi": 0.3475373685359955
+      }
+    },
+    {
+      "site_id": "AC007",
+      "candidate_kind": "vegetation_candidate",
+      "lon": 77.695,
+      "lat": 12.813,
+      "local": {
+        "smoke_ndvi": 0.3437849412580128,
+        "smoke_lst_c": 37.4403015136719
+      },
+      "earth_engine": {
+        "n_opt": 4,
+        "n_temp": 4,
+        "smoke_lst_c": 37.4403015136719,
+        "smoke_ndvi": 0.3437849283218384
+      }
+    },
+    {
+      "site_id": "AC023",
+      "candidate_kind": "water_candidate",
+      "lon": 77.64108,
+      "lat": 12.92246,
+      "local": {
+        "smoke_ndvi": 0.6970189171070138,
+        "smoke_lst_c": 26.752160644531273
+      },
+      "earth_engine": {
+        "n_opt": 4,
+        "n_temp": 4,
+        "smoke_lst_c": 26.752160644531273,
+        "smoke_ndvi": 0.6970189213752747
+      }
+    }
+  ],
+  "local_remote_match": true,
+  "exported_environmental_outputs": false,
+  "navya_access": "pending",
+  "navya_acceptance": "pending"
+}

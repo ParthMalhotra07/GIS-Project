@@ -56,3 +56,22 @@ def test_year_specific_tiff_validation_and_grid_mismatch(tmp_path):
     assert result['stack']['width']==400
     with rasterio.open(tmp_path/'stack_2015.tif','r+') as s:s.transform=Affine(30,0,785670,0,-30,1430340)
     with pytest.raises(AssertionError,match='transform'):pilot.validate_pair(tmp_path,2,year=2015)
+
+
+def test_qa_unit_mismatch_is_rejected(tmp_path):
+    import rasterio
+    from tests.prep.test_pilot import write_pair
+    write_pair(tmp_path)
+    with rasterio.open(tmp_path/'qa_2020.tif','r+') as ds:ds.update_tags(1,units='kelvin')
+    with pytest.raises(AssertionError,match='QA unit'):pilot.validate_pair(tmp_path,2)
+
+
+def test_checksum_records_are_year_specific_and_require_both_products(tmp_path):
+    import hashlib
+    for year in [2015,2020]:
+        for product in ['stack','qa']:(tmp_path/f'{product}_{year}.tif').write_bytes(f'{product}-{year}'.encode())
+    hashes=pilot.raster_checksums(tmp_path,2015)
+    assert set(hashes)=={'stack_2015.tif','qa_2015.tif'}
+    assert hashes['stack_2015.tif']==hashlib.sha256(b'stack-2015').hexdigest()
+    (tmp_path/'qa_2015.tif').unlink()
+    with pytest.raises(FileNotFoundError):pilot.raster_checksums(tmp_path,2015)

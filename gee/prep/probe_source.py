@@ -1,4 +1,6 @@
 """Cross-check actual first-scene DN scaling at declared review sites."""
+import argparse
+from pathlib import Path
 import numpy as np
 import ee
 from .pilot import (contract, select_collection, mask_observation, scale_observation,
@@ -6,9 +8,13 @@ from .pilot import (contract, select_collection, mask_observation, scale_observa
 
 
 def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--year',type=int,choices=[2015,2020],default=2020)
+    p.add_argument('--results-dir',type=Path,default=RESULTS)
+    args=p.parse_args()
     ee.Initialize(project='gis-landcover-bengaluru-515517')
     g,a=contract()
-    source=ee.Image(select_collection(ee,ee.Geometry(a['features'][0]['geometry'],None,False),g).first())
+    source=ee.Image(select_collection(ee,ee.Geometry(a['features'][0]['geometry'],None,False),g,args.year).first())
     probe=source.select(SR+['ST_B10','QA_PIXEL','QA_RADSAT']).addBands(
         scale_observation(mask_observation(source,ee),ee))
     rows=[]
@@ -27,7 +33,7 @@ def main():
         assert checks and all(checks.values()), 'No supported scaling proof or a mismatch at this site'
         rows.append(dict(site=site,lon=xy[0],lat=xy[1],source_product=product,
             values=values,clear=clear,water_bit=bool(int(values['QA_PIXEL'])&128),scaling_checks=checks))
-    save(RESULTS/'source_sample.json',rows)
+    save(args.results_dir/'source_sample.json',rows)
     print('Real source scaling checks passed:',product)
 
 

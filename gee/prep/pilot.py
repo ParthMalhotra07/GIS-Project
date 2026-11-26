@@ -155,6 +155,8 @@ def validate_pair(directory, scene_count, evidence_kind="unclassified_reopened_g
         assert q.nodata is None, 'QA zero is a meaningful count, not nodata'
         for i,unit in enumerate(UNITS,1):
             assert s.tags(i).get('units') == unit, f'Missing/wrong band unit {i}'
+        for i in (1,2):
+            assert q.tags(i).get('units') == 'observations', f'Missing/wrong QA unit {i}'
         raw, masks, qa = s.read(), s.read_masks() > 0, q.read()
         assert np.array_equal(masks, raw != -9999), 'Per-band nodata masks disagree'
         assert np.isfinite(raw[masks]).all(), 'Nonfinite real observations'
@@ -214,6 +216,13 @@ def ids_for(root, version, year=2020):
     if not root or '/assets' not in root:
         raise ValueError('An observed Earth Engine asset root is required')
     return {p: f'{root.rstrip("/")}/pilot/{version}/{p}_{year}' for p in ['stack', 'qa']}
+
+
+def raster_checksums(directory, year):
+    directory = Path(directory)
+    return {f'{product}_{year}.tif': hashlib.sha256(
+        (directory/f'{product}_{year}.tif').read_bytes()).hexdigest()
+        for product in ['stack','qa']}
 
 
 def clean_commit():
@@ -321,6 +330,10 @@ def verify(ee, args):
         image = ee.Image(asset_id)
         info = image.getInfo()  # Reopen, never trust task status alone.
         assert info['properties']['producing_commit'] == run['producing_commit']
+        assert info['properties']['year'] == year
+        assert info['properties']['version'] == run['version']
+        assert (info['properties']['start_inclusive'],info['properties']['end_exclusive']) == season_for(year,grid)
+        assert info['properties']['source_scene_count'] == run['scene_count']
         names = BANDS if product == 'stack' else ['n_opt','n_temp']
         assert [b['id'] for b in info['bands']] == names
         assert info['properties']['grid_id'] == p['grid_id']
@@ -387,8 +400,7 @@ def verify(ee, args):
     save(RESULTS/'consumer_access.json',dict(year=year, producer_status=status,
         credential_context=evidence['credential_context'], navya_access='pending', navya_acceptance='pending',
         observed_output_acl_support=all(x['teammate_read_supported'] for x in reopened.values())))
-    save(RESULTS/'checksums.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in directory.glob('*.tif')})
+    save(RESULTS/'checksums.json',raster_checksums(directory,year))
     # Promotion requires recorded representative points and observed teammate ACL.
     print(f'Reopened and validated {year}; producer status={status}; Navya access/acceptance pending.')
     return evidence
@@ -441,8 +453,7 @@ def promote(ee, args):
         'Root ACL alone does not prove output access: share both real pilot assets with the recorded teammate')
     write_delivery_manifest(run,validation,'ready')
     save(RESULTS/'consumer_review.json',review)
-    save(RESULTS/'checksums.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in Path(validation['directory']).glob('*.tif')})
+    save(RESULTS/'checksums.json',raster_checksums(validation['directory'],run.get('year',2020)))
 
 
 def write_delivery_manifest(run, validation, status):

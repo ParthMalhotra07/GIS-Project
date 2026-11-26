@@ -1,0 +1,72 @@
+[
+  {
+    "site": "AC002",
+    "lon": 77.668,
+    "lat": 12.838,
+    "source_product": "LC08_L2SP_144051_20200111_20200823_02_T1",
+    "values": {
+      "QA_PIXEL": 21824,
+      "QA_RADSAT": 0,
+      "SR_B2": 8625,
+      "SR_B3": 9471,
+      "SR_B4": 9975,
+      "SR_B5": 15143,
+      "SR_B6": 15290,
+      "SR_B7": 12154,
+      "ST_B10": 45145,
+      "blue": 0.037187499999999984,
+      "green": 0.06045250000000002,
+      "lst_k": 303.30651290000003,
+      "nir": 0.21643250000000003,
+      "red": 0.0743125,
+      "swir1": 0.22047499999999998,
+      "swir2": 0.134235
+    },
+    "clear": true,
+    "water_bit": false,
+    "scaling_checks": {
+      "blue": true,
+      "green": true,
+      "red": true,
+      "nir": true,
+      "swir1": true,
+      "swir2": true,
+      "lst_k": true
+    }
+  },
+  {
+    "site": "AC023",
+    "lon": 77.64108,
+    "lat": 12.92246,
+    "source_product": "LC08_L2SP_144051_20200111_20200823_02_T1",
+    "values": {
+      "QA_PIXEL": 21952,
+      "QA_RADSAT": 0,
+      "SR_B2": 9066,
+      "SR_B3": 10710,
+      "SR_B4": 10051,
+      "SR_B5": 8311,
+      "SR_B6": 7711,
+      "SR_B7": 7576,
+      "ST_B10": 43442,
+      "blue": 0.049315,
+      "green": 0.09452500000000003,
+      "lst_k": 297.48562484,
+      "nir": 0.02855250000000001,
+      "red": 0.07640249999999998,
+      "swir1": 0.012052499999999994,
+      "swir2": 0.008339999999999986
+    },
+    "clear": true,
+    "water_bit": true,
+    "scaling_checks": {
+      "blue": true,
+      "green": true,
+      "red": true,
+      "nir": true,
+      "swir1": true,
+      "swir2": true,
+      "lst_k": true
+    }
+  }
+]

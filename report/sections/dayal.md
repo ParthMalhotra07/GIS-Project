@@ -30,3 +30,34 @@ reported sharing is not treated as observed consumer access. Parth's real TIFF
 was inaccessible; his season differs (ending April 30 exclusive). Pulkit's cell
 numbering and coverage denominator agreement remain unresolved. No teammate
 acceptance, export compatibility or completed downstream access is invented.
+
+## Phase 2 — matching 2015/2020 producer delivery
+
+The existing 2020 v2 assets were reused and reopened; no 2020 export was rerun.
+A matching real 2015 v2 pilot was exported from four Landsat 8 C2 T1 L2SP scenes
+(January 13/29, February 14, March 18), with the unchanged AOI, grid, pilot window,
+January 1–April 1 exclusive season and preprocessing rules. It was reopened with
+matching GeoTIFFs and checked against all metadata and mask/count contracts.
+
+Both years have 200,000 valid pilot pixels per band and 100% paired coverage.
+The 2015 QA counts are 1–4, versus 2–6 in 2020; separate per-band coverage and
+counts are retained. Temperature ranges are 296.6482–317.1563 K in 2015 and
+296.9114–318.0758 K in 2020. Distributions and quality flags are recorded without
+clipping QA-valid reflectance: 29 negative blue pixels and one SWIR2 value above
+one in 2015, versus 44 negative blue pixels and no values above one in 2020.
+Candidate lake/industrial/vegetation samples remain mixed pixels, not independent
+ground truth; the 2015 lake median has a stronger vegetation/NIR response.
+
+No Navya implementation was available. Dayal's small read-only consumer smoke
+loaded all bands and checked NDVI and Celsius at candidate sites against TIFF
+values for both years. Every run used Dayal's credentials, not Navya's; no
+consumer access or acceptance is claimed. Producer-ready manifest status is now
+tracked separately from consumer_access.json, as explicitly required by Phase 2.
+
+Current Parth aligned_v2 assets were also reopened read-only. Their affine and
+pilot window match, while full dimensions differ (1099×1119 versus 1100×1120).
+Their season is not encoded; original code's Jan–April choice remains a temporal
+provenance concern. Pulkit's cell-ID and denominator agreements remain open.
+No full-study five-year exports, environmental raster production, change/hotspot
+analysis, or Parth/Navya module changes were made. See results/prep/phase2/validation.md
+and docs/phase2_handoff.md for reproducible inputs, evidence and limitations.

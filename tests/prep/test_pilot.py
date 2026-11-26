@@ -87,8 +87,8 @@ def write_pair(path):
              count=len(data),dtype=data.dtype,crs=g['crs'],transform=Affine(*p['transform']),nodata=nodata) as ds:
             ds.write(data)
             for i,name in enumerate(names,1):ds.set_band_description(i,name)
-            if product == 'stack':
-                for i,unit in enumerate(pilot.UNITS,1):ds.update_tags(i,units=unit)
+            for i,unit in enumerate(pilot.UNITS if product=='stack' else ['observations']*2,1):
+                ds.update_tags(i,units=unit)
 
 
 def test_reopen_synthetic_raster_and_thermal_mask(tmp_path):

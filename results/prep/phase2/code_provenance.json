@@ -1,0 +1,11 @@
+{
+  "producing_commits": {
+    "2015": "3aeee998729eb142cd033dd38e15394f9479c905",
+    "2020": "87c1101fa9f95ca4727e604bd8530c54e0e77a0f"
+  },
+  "comparison_and_smoke_sha256": "46a452659e7e2bfe222cfe9da5f3e8872c4c6d159162b7d49cb7a93e8b903868",
+  "credentials": "Dayal; no Navya credentials used",
+  "remote_validation_verifier_sha256": "a83bde574b87b8a16bd71a7844dcb7d55b5516e6b415e4338eab553f3745f2fb",
+  "reproducible_verifier_sha256": "102333407be73106e0b3f52095e467d313cb7dc82bd0453ecfc8db53f60ff9dc",
+  "post_validation_change": "Checksum emission scoped to the two requested-year files; all scientific validation predicates unchanged"
+}

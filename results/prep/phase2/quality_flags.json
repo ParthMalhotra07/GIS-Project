@@ -1,0 +1,74 @@
+{
+  "2015": {
+    "n_temp_greater_than_n_opt_pixels": 16,
+    "n_opt_greater_than_n_temp_pixels": 0,
+    "reflectance_flags": {
+      "blue": {
+        "negative_pixels": 29,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      },
+      "green": {
+        "negative_pixels": 0,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      },
+      "red": {
+        "negative_pixels": 0,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      },
+      "nir": {
+        "negative_pixels": 0,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      },
+      "swir1": {
+        "negative_pixels": 0,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      },
+      "swir2": {
+        "negative_pixels": 0,
+        "above_one_pixels": 1,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      }
+    }
+  },
+  "2020": {
+    "n_temp_greater_than_n_opt_pixels": 67,
+    "n_opt_greater_than_n_temp_pixels": 0,
+    "reflectance_flags": {
+      "blue": {
+        "negative_pixels": 44,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      },
+      "green": {
+        "negative_pixels": 0,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      },
+      "red": {
+        "negative_pixels": 0,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      },
+      "nir": {
+        "negative_pixels": 0,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      },
+      "swir1": {
+        "negative_pixels": 0,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      },
+      "swir2": {
+        "negative_pixels": 0,
+        "above_one_pixels": 0,
+        "policy": "Screening flags only; QA-valid scaled values preserved"
+      }
+    }
+  }
+}

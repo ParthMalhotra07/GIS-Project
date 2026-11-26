@@ -17,17 +17,20 @@ def main():
     import matplotlib.pyplot as plt
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data-dir',default=str(ROOT/'GIS_DATA_DIR'))
+    p.add_argument('--year',type=int,choices=[2015,2020],default=2020)
+    p.add_argument('--results-dir',type=Path,default=RESULTS)
     args=p.parse_args()
-    run=json.loads((RESULTS/'run.json').read_text())
+    run=json.loads((args.results_dir/'run.json').read_text())
+    year=args.year
     directory=Path(args.data_dir)/'pilot'/run['version']
     g,_=contract()
-    with rasterio.open(directory/'stack_2020.tif') as s, rasterio.open(directory/'qa_2020.tif') as q:
+    with rasterio.open(directory/f'stack_{year}.tif') as s, rasterio.open(directory/f'qa_{year}.tif') as q:
         rgb=s.read([3,2,1],masked=True).filled(np.nan)
         rgb=np.moveaxis(np.sqrt(np.clip(rgb/0.3,0,1)),0,-1)
         temp=s.read(7,masked=True)
         counts=q.read(2)
     fig,axes=plt.subplots(1,3,figsize=(13,6),layout='constrained')
-    axes[0].imshow(rgb);axes[0].set_title('2020 reflectance RGB\nDisplay: 0–0.3, square-root stretch')
+    axes[0].imshow(rgb);axes[0].set_title(f'{year} reflectance RGB\nDisplay: 0–0.3, square-root stretch')
     im=axes[1].imshow(temp,cmap='inferno',vmin=290,vmax=320)
     axes[1].set_title('Surface temperature (K)\nMasked gaps retained')
     fig.colorbar(im,ax=axes[1],shrink=.65,label='kelvin')
@@ -45,9 +48,9 @@ def main():
                         color='cyan',fontsize=8,bbox=dict(facecolor='black',alpha=.5,pad=1))
     for ax in axes:
         ax.set_xlabel('Pilot column');ax.set_ylabel('Pilot row (north to south)')
-    fig.suptitle(f"Real Landsat 8 L2SP pilot {run['version']} | 2020-01-01 ≤ acquisition < 2020-04-01\n"
+    fig.suptitle(f"Real Landsat 8 L2SP pilot {run['version']} | {year}-01-01 ≤ acquisition < {year}-04-01\n"
                  'Candidate sample sites; mixed 30 m pixels are not independent land-cover ground truth')
-    fig.savefig(RESULTS/'pilot_2020_preview.png',dpi=160)
+    fig.savefig(args.results_dir/f'pilot_{year}_preview.png',dpi=160)
 
 
 if __name__=='__main__': main()

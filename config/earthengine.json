@@ -8,5 +8,20 @@
     "stack": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2020",
     "qa": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2020"
   },
-  "producer_access": "Verified by completed export, asset reopening and data sampling"
+  "producer_access": "Verified by completed export, asset reopening and data sampling",
+  "pilot_asset_ids_by_year": {
+    "2015": {
+      "stack": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2015",
+      "qa": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2015"
+    },
+    "2020": {
+      "stack": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2020",
+      "qa": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2020"
+    }
+  },
+  "producer_ready_years": [
+    2015,
+    2020
+  ],
+  "consumer_access": "pending separately from producer readiness; all recorded runs used Dayal credentials"
 }

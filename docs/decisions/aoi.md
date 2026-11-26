@@ -73,3 +73,15 @@ recorded in results/prep/validation.md; binary validity is consistent with QA.
 The owner reports team sharing, but consumer access is still pending Navya's
 account/read check. This is not teammate approval of the AOI or grid. Real Parth
 alignment and the previously recorded temporal/cell agreements remain unverified.
+
+## Phase 2 continuity and current Parth evidence
+
+Phase 2 reuses the same AOI, all numeric grid definitions, pilot offsets and
+January 1–April 1 exclusive month/day window for 2015 and 2020. No explicit
+team-approved seasonal replacement was found. Only the informational
+parth_alignment field in grid.json changed after read-only reopening of current
+Parth final/aligned_v2/lulc_2015 and lulc_2020 assets. Both match the full affine
+and contain the exact pilot at c300/r100; their raster extent is 1099×1119,
+versus Dayal's padded 1100×1120. Full extents are not claimed identical. Actual
+asset metadata lacks seasonal provenance, which still needs confirmation.
+No teammate approval of the grid or season is invented. See Phase 2 evidence.

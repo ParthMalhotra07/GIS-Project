@@ -1,0 +1,83 @@
+{
+  "checked_utc": "2026-11-26T17:04:01.767689+00:00",
+  "credential_context": "Dayal credentials",
+  "exact_grid_match": true,
+  "season_by_year": {
+    "2015": [
+      "2015-01-01",
+      "2015-04-01"
+    ],
+    "2020": [
+      "2020-01-01",
+      "2020-04-01"
+    ]
+  },
+  "source_scene_counts": {
+    "2015": 4,
+    "2020": 6
+  },
+  "paired_coverage": [
+    {
+      "band": "blue",
+      "eligible_pixels": 200000,
+      "valid_2015": 200000,
+      "valid_2020": 200000,
+      "paired_valid_pixels": 200000,
+      "paired_valid_fraction": 1.0
+    },
+    {
+      "band": "green",
+      "eligible_pixels": 200000,
+      "valid_2015": 200000,
+      "valid_2020": 200000,
+      "paired_valid_pixels": 200000,
+      "paired_valid_fraction": 1.0
+    },
+    {
+      "band": "red",
+      "eligible_pixels": 200000,
+      "valid_2015": 200000,
+      "valid_2020": 200000,
+      "paired_valid_pixels": 200000,
+      "paired_valid_fraction": 1.0
+    },
+    {
+      "band": "nir",
+      "eligible_pixels": 200000,
+      "valid_2015": 200000,
+      "valid_2020": 200000,
+      "paired_valid_pixels": 200000,
+      "paired_valid_fraction": 1.0
+    },
+    {
+      "band": "swir1",
+      "eligible_pixels": 200000,
+      "valid_2015": 200000,
+      "valid_2020": 200000,
+      "paired_valid_pixels": 200000,
+      "paired_valid_fraction": 1.0
+    },
+    {
+      "band": "swir2",
+      "eligible_pixels": 200000,
+      "valid_2015": 200000,
+      "valid_2020": 200000,
+      "paired_valid_pixels": 200000,
+      "paired_valid_fraction": 1.0
+    },
+    {
+      "band": "lst_k",
+      "eligible_pixels": 200000,
+      "valid_2015": 200000,
+      "valid_2020": 200000,
+      "paired_valid_pixels": 200000,
+      "paired_valid_fraction": 1.0
+    }
+  ],
+  "consumer_access": "pending",
+  "consumer_acceptance": "pending",
+  "source_versions": {
+    "2015": "v2",
+    "2020": "v2"
+  }
+}

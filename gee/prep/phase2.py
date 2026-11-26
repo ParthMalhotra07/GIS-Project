@@ -88,7 +88,7 @@ def merge_records(path, rows, keys):
 
 def compare(data_dir):
     g,a=pilot.contract();eligible=pilot.eligible_pixels(g,a)
-    validations={};arrays={};counts={};stats=[];qa_stats={};samples=[];scenes=[];coverage=[]
+    validations={};arrays={};counts={};stats=[];qa_stats={};quality={};samples=[];scenes=[];coverage=[]
     for year in [2015,2020]:
         run=run_for(year);directory=Path(data_dir)/'pilot'/run['version']
         val=pilot.validate_pair(directory,run['scene_count'],'real_reopened_geotiff',year=year)
@@ -114,8 +114,13 @@ def compare(data_dir):
             for i,name in enumerate(q.descriptions):
                 values,n=np.unique(counts[year][i],return_counts=True)
                 qa_stats[str(year)][name]={str(x):int(c) for x,c in zip(values,n)}
+            quality[str(year)]={'n_temp_greater_than_n_opt_pixels':int((counts[year][1]>counts[year][0]).sum()),
+                'n_opt_greater_than_n_temp_pixels':int((counts[year][0]>counts[year][1]).sum()),'reflectance_flags':{}}
             for i,band in enumerate(pilot.BANDS):
                 values=s.read(i+1,masked=True).compressed()
+                if i<6:
+                    quality[str(year)]['reflectance_flags'][band]={'negative_pixels':int((values<0).sum()),
+                        'above_one_pixels':int((values>1).sum()),'policy':'Screening flags only; QA-valid scaled values preserved'}
                 percentiles=np.percentile(values,[0,2,50,98,100])
                 stats.append(dict(year=year,band=band,valid_pixels=len(values),
                     minimum=float(percentiles[0]),p02=float(percentiles[1]),median=float(percentiles[2]),
@@ -132,6 +137,7 @@ def compare(data_dir):
     pilot.table(OUT/'paired_coverage.csv',list(paired[0]),paired)
     pilot.table(OUT/'band_distributions.csv',list(stats[0]),stats)
     pilot.save(OUT/'qa_histograms.json',qa_stats)
+    pilot.save(OUT/'quality_flags.json',quality)
     # Migrate legacy records with provenance known from the Phase 1 run, never guess a new output.
     legacy=json.loads((pilot.ROOT/'results/prep/run.json').read_text())
     for name,incoming,keys in [('scenes',scenes,['year','scope','version','LANDSAT_PRODUCT_ID']),

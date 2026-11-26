@@ -1,0 +1,32 @@
+{
+  "year": 2015,
+  "start_inclusive": "2015-01-01",
+  "end_exclusive": "2015-04-01",
+  "producing_commit": "3aeee998729eb142cd033dd38e15394f9479c905",
+  "project": "gis-landcover-bengaluru-515517",
+  "asset_root": "projects/gis-landcover-bengaluru-515517/assets",
+  "version": "v2",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1_PILOT_C300_R100_400X500",
+  "scene_count": 4,
+  "asset_ids": {
+    "stack": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2015",
+    "qa": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2015"
+  },
+  "tasks": {
+    "stack": "YYVBVLJUHLZRHJZNATKAJPSS",
+    "qa": "VIYHMUJ5PQPFIRA6GJEZDYXO"
+  },
+  "export_region_edge_inset_m": 1,
+  "expected_transform": [
+    30,
+    0,
+    785640,
+    0,
+    -30,
+    1430340
+  ],
+  "expected_dimensions": [
+    400,
+    500
+  ]
+}
