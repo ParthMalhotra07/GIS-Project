@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import time
 import urllib.request
+from urllib.parse import parse_qs, urlsplit
 import zipfile
 
 from affine import Affine
@@ -112,6 +113,13 @@ def listing(ee, parent):
         parent = {**parent, 'pageToken': token}
 
 
+def task_matches(task, ids, descriptions):
+    destinations = set(task.get('destination_uris', []))
+    for uri in tuple(destinations):
+        destinations.update(parse_qs(urlsplit(uri).query).get('asset', []))
+    return task.get('description') in descriptions or bool(destinations.intersection(ids))
+
+
 def submit(ee, args, grid, geometry, config, results):
     commit = pilot.clean_commit()
     root = config['asset_root']
@@ -135,8 +143,7 @@ def submit(ee, args, grid, geometry, config, results):
     for year in args.years:
         ids = {product: f'{parent}/{product}_{year}' for product in SCHEMA}
         descriptions = {product: f'dayal_final_{args.version}_{product}_{year}_asset' for product in SCHEMA}
-        matches = [t for t in tasks if t.get('description') in descriptions.values()
-                   or set(t.get('destination_uris', [])).intersection(ids.values())]
+        matches = [t for t in tasks if task_matches(t, ids.values(), descriptions.values())]
         if set(ids.values()) & existing or matches:
             raise RuntimeError(f'Matching assets/tasks exist for {year}; inspect before submission: {matches}')
         dates = season(year, grid)

@@ -1,0 +1,27 @@
+{
+  "year": 2025,
+  "scope": "final",
+  "version": "v1",
+  "project": "gis-landcover-bengaluru-515517",
+  "dates": [
+    "2025-01-01",
+    "2025-04-01"
+  ],
+  "producing_commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "aoi_version": "dayal-bbox-v1",
+  "scene_count": 18,
+  "sensors": {
+    "LANDSAT_8": 9,
+    "LANDSAT_9": 9
+  },
+  "asset_ids": {
+    "stack": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2025",
+    "qa": "projects/gis-landcover-bengaluru-515517/assets/final/v1/qa_2025"
+  },
+  "tasks": {
+    "stack": "4V3GOAI52QHTMIO45CCZUSWW",
+    "qa": "WZ6I7CE6EZIZLLAM2XQPP7CR"
+  },
+  "eligible_pixels": 1202707
+}
