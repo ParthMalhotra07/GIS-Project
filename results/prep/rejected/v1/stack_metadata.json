@@ -1,0 +1,231 @@
+{
+  "type": "Image",
+  "bands": [
+    {
+      "id": "blue",
+      "data_type": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "dimensions": [
+        401,
+        500
+      ],
+      "crs": "EPSG:32643",
+      "crs_transform": [
+        30,
+        0,
+        785610,
+        0,
+        -30,
+        1430340
+      ]
+    },
+    {
+      "id": "green",
+      "data_type": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "dimensions": [
+        401,
+        500
+      ],
+      "crs": "EPSG:32643",
+      "crs_transform": [
+        30,
+        0,
+        785610,
+        0,
+        -30,
+        1430340
+      ]
+    },
+    {
+      "id": "red",
+      "data_type": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "dimensions": [
+        401,
+        500
+      ],
+      "crs": "EPSG:32643",
+      "crs_transform": [
+        30,
+        0,
+        785610,
+        0,
+        -30,
+        1430340
+      ]
+    },
+    {
+      "id": "nir",
+      "data_type": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "dimensions": [
+        401,
+        500
+      ],
+      "crs": "EPSG:32643",
+      "crs_transform": [
+        30,
+        0,
+        785610,
+        0,
+        -30,
+        1430340
+      ]
+    },
+    {
+      "id": "swir1",
+      "data_type": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "dimensions": [
+        401,
+        500
+      ],
+      "crs": "EPSG:32643",
+      "crs_transform": [
+        30,
+        0,
+        785610,
+        0,
+        -30,
+        1430340
+      ]
+    },
+    {
+      "id": "swir2",
+      "data_type": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "dimensions": [
+        401,
+        500
+      ],
+      "crs": "EPSG:32643",
+      "crs_transform": [
+        30,
+        0,
+        785610,
+        0,
+        -30,
+        1430340
+      ]
+    },
+    {
+      "id": "lst_k",
+      "data_type": {
+        "type": "PixelType",
+        "precision": "float"
+      },
+      "dimensions": [
+        401,
+        500
+      ],
+      "crs": "EPSG:32643",
+      "crs_transform": [
+        30,
+        0,
+        785610,
+        0,
+        -30,
+        1430340
+      ]
+    }
+  ],
+  "version": 1795709322098026,
+  "id": "projects/gis-landcover-bengaluru-515517/assets/pilot/v1/stack_2020",
+  "properties": {
+    "grid_id": "DAYAL_32643_30M_BBOX_V1_PILOT_C300_R100_400X500",
+    "year": 2020,
+    "system:footprint": {
+      "type": "LinearRing",
+      "coordinates": [
+        [
+          77.63201800868761,
+          12.925204286958229
+        ],
+        [
+          77.63200883115721,
+          12.925160057939948
+        ],
+        [
+          77.63059915359273,
+          12.789910106722386
+        ],
+        [
+          77.6307103341618,
+          12.789784583620685
+        ],
+        [
+          77.6308045578599,
+          12.789646461968934
+        ],
+        [
+          77.63084992156023,
+          12.78963758873629
+        ],
+        [
+          77.74131716189125,
+          12.78851159033158
+        ],
+        [
+          77.7414458708231,
+          12.788620033900035
+        ],
+        [
+          77.74158750286729,
+          12.788711857972102
+        ],
+        [
+          77.7415966713966,
+          12.788756127503127
+        ],
+        [
+          77.74306572196257,
+          12.923993704206648
+        ],
+        [
+          77.7429544785622,
+          12.92411924590423
+        ],
+        [
+          77.74286034944399,
+          12.924257411583755
+        ],
+        [
+          77.74281494390385,
+          12.924266298547353
+        ],
+        [
+          77.63228843958004,
+          12.925404616924485
+        ],
+        [
+          77.63215969218072,
+          12.925296140953032
+        ],
+        [
+          77.63201800868761,
+          12.925204286958229
+        ]
+      ]
+    },
+    "scope": "pilot",
+    "source_scene_count": 6,
+    "producing_commit": "9df8fdbbec2fdfad69c1b4992e6f92452cfc397c",
+    "system:asset_size": 5156037,
+    "version": "v1",
+    "end_exclusive": "2020-04-01",
+    "start_inclusive": "2020-01-01"
+  }
+}

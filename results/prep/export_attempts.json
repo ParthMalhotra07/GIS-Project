@@ -1,0 +1,4 @@
+{
+  "pre_submission_failure": "Image.id returned a short scene index; metadata reload failed before any export submission",
+  "resolution": "Read metadata directly from images in the filtered collection, without reloading short indexes"
+}

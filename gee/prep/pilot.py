@@ -72,6 +72,17 @@ def select_collection(ee, aoi, grid):
             .filter(ee.Filter.eq('PROCESSING_LEVEL', 'L2SP')).sort('system:time_start'))
 
 
+def export_region(ee, grid):
+    # An inset < half a pixel preserves every intended pixel center while
+    # avoiding an extra edge column from projected-region reprojection tolerance.
+    west,south,east,north = grid['pilot_grid']['bounds']
+    return ee.Geometry.Rectangle([west+1,south+1,east-1,north-1], grid['crs'], False)
+
+
+def source_metadata(ee, source, count):
+    return source.toList(count).map(lambda x: ee.Image(x).toDictionary(SCENE_FIELDS))
+
+
 def mask_observation(img, ee):
     clear = img.select('QA_PIXEL').bitwiseAnd(63).eq(0).And(img.select('QA_RADSAT').eq(0))
     sr = img.select(SR)
@@ -168,12 +179,18 @@ def preflight(ee, project, asset_root, team_reader):
             raise ValueError('Missing verified team asset root; supply --asset-root')
         record['root_metadata'] = (ee.data.listAssets({'parent': asset_root})
                                    if asset_root.endswith('/assets') else ee.data.getAsset(asset_root))
-        record['root_acl'] = ee.data.getAssetAcl(asset_root)
-        acl = record['root_acl']
-        principals = acl.get('readers', []) + acl.get('writers', []) + acl.get('owners', [])
-        record['shared_access_verified'] = bool(team_reader and team_reader in principals)
+        # /assets is a virtual collection, not an asset with an asset-level ACL.
+        # Project IAM may grant inherited access that an empty folder ACL omits.
+        # Allow independent export, but never infer teammate access from our own.
+        if not asset_root.endswith('/assets'):
+            record['root_acl'] = ee.data.getAssetAcl(asset_root)
+            acl = record['root_acl']
+            principals = acl.get('readers', []) + acl.get('writers', []) + acl.get('owners', [])
+            record['shared_access_verified'] = bool(team_reader and team_reader in principals)
+        else:
+            record['root_acl_status'] = 'virtual root; inherited project IAM requires separate evidence'
         if not record['shared_access_verified']:
-            raise ValueError('Supply --team-reader matching an observed root ACL principal, or arrange a consumer access check')
+            record['access_limitation'] = 'Export may proceed; ready promotion still requires observed output read access or a real consumer check'
         record['status'] = 'accessible'
     except Exception as exc:
         record['error'] = str(exc)
@@ -206,19 +223,21 @@ def submit(ee, args):
     grid, geojson = contract()
     p = grid['pilot_grid']
     aoi = ee.Geometry(geojson['features'][0]['geometry'], None, False)
-    region = ee.Geometry.Rectangle(p['bounds'], grid['crs'], False)
+    region = export_region(ee, grid)
     source = select_collection(ee, aoi, grid)
     count = source.size().getInfo()
     assert_nonempty(count)
-    # Use IDs, not downloaded feature dictionaries, to construct metadata queries.
-    scene_ids = source.toList(count).map(lambda x: ee.Image(x).id()).getInfo()
-    scenes = [ee.Image(i).toDictionary(SCENE_FIELDS).getInfo() for i in scene_ids]
+    # Preserve metadata from collection images themselves: Image.id() can be a
+    # short scene index, which must never be reloaded as a global asset ID.
+    scenes = source_metadata(ee, source, count).getInfo()
     table(RESULTS / 'scenes.csv', SCENE_FIELDS, scenes)
     ids = ids_for(args.asset_root, args.version)
     tasks = access['tasks']
     images = composite(ee, source, aoi)
     run = dict(producing_commit=commit, project=args.project, asset_root=args.asset_root,
-               version=args.version, grid_id=p['grid_id'], scene_count=count, asset_ids=ids, tasks={})
+               version=args.version, grid_id=p['grid_id'], scene_count=count, asset_ids=ids, tasks={},
+               export_region_edge_inset_m=1, expected_transform=p['transform'],
+               expected_dimensions=[p['width'],p['height']])
     # Create only missing folders after successful root read and ACL check.
     for folder in [f'{args.asset_root}/pilot', f'{args.asset_root}/pilot/{args.version}']:
         children = ee.data.listAssets({'parent': folder.rsplit('/',1)[0]}).get('assets', [])
@@ -237,8 +256,9 @@ def submit(ee, args):
         image = images[product].set(dict(producing_commit=commit, grid_id=p['grid_id'],
             year=2020, scope='pilot', version=args.version, source_scene_count=count,
             start_inclusive=grid['season']['start_inclusive'], end_exclusive=grid['season']['end_exclusive'],
-            band_order=BANDS if product == 'stack' else ['n_opt','n_temp'],
-            band_units=UNITS if product == 'stack' else ['observations','observations']))
+            band_order_json=json.dumps(BANDS if product == 'stack' else ['n_opt','n_temp']),
+            band_units_json=json.dumps(UNITS if product == 'stack' else ['observations','observations']),
+            export_region_edge_inset_m=1))
         task = ee.batch.Export.image.toAsset(image=image,
             description=f'dayal_{args.version}_{product}_2020_asset', assetId=ids[product],
             region=region, crs=grid['crs'], crsTransform=p['transform'],
@@ -263,6 +283,13 @@ def monitor(ee, args):
         time.sleep(30)
 
 
+def qa_validity_difference(stack, qa):
+    # EE mask weights can be fractional; validity is strictly mask > 0.
+    # Compare validity to counts without equating positive opacity to nodata.
+    expected = qa.select(['n_opt']*6+['n_temp'], BANDS).gt(0)
+    return stack.mask().gt(0).unmask(0,False).neq(expected.unmask(0,False))
+
+
 def verify(ee, args):
     """Download reopened assets on exact pilot grid, compare pixel/mask/count data."""
     import io
@@ -283,7 +310,7 @@ def verify(ee, args):
         names = BANDS if product == 'stack' else ['n_opt','n_temp']
         assert [b['id'] for b in info['bands']] == names
         assert info['properties']['grid_id'] == p['grid_id']
-        assert info['properties']['band_units'] == (UNITS if product == 'stack' else ['observations','observations'])
+        assert json.loads(info['properties']['band_units_json']) == (UNITS if product == 'stack' else ['observations','observations'])
         for band in info['bands']:
             assert band['crs'] == grid['crs']
             assert np.allclose(band['crs_transform'], p['transform'],rtol=0,atol=1e-7)
@@ -319,16 +346,22 @@ def verify(ee, args):
     # All-pixel local checks above are backed by exact-grid EE mask/count comparison.
     region = ee.Geometry.Rectangle(p['bounds'],grid['crs'],False)
     stack, qa = ee.Image(run['asset_ids']['stack']), ee.Image(run['asset_ids']['qa'])
-    expected = qa.select(['n_opt']*6+['n_temp'], BANDS).gt(0)
-    disagreements = stack.mask().unmask(0,False).neq(expected.unmask(0,False)).reduceRegion(
-        ee.Reducer.sum(),region,crs=grid['crs'],crsTransform=p['transform'],maxPixels=1e7).getInfo()
+    disagreements = qa_validity_difference(stack,qa).reduceRegion(
+        ee.Reducer.sum().unweighted(),region,crs=grid['crs'],crsTransform=p['transform'],maxPixels=1e7).getInfo()
+    mask_histograms = stack.mask().unmask(0,False).reduceRegion(
+        ee.Reducer.frequencyHistogram().unweighted(),region,crs=grid['crs'],
+        crsTransform=p['transform'],maxPixels=1e7).getInfo()
     assert all(v == 0 for v in disagreements.values()), disagreements
     samples = sample_locations(ee, directory, run, grid)
     table(RESULTS/'samples.csv', list(samples[0]), samples)
     evidence.update(assets=reopened, samples=samples, ee_mask_qa_disagreements=disagreements,
+                    ee_mask_histograms=mask_histograms,
                     producing_commit=run['producing_commit'],directory=str(directory.resolve()))
     table(RESULTS/'coverage.csv',list(evidence['coverage'][0]),evidence['coverage'])
     save(RESULTS/'validation_real.json',evidence)
+    write_delivery_manifest(run,evidence,'consumer_access_pending')
+    save(RESULTS/'checksums.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in directory.glob('*.tif')})
     # Promotion requires recorded representative points and observed teammate ACL.
     print('Reopened and validated. Inspect results/prep/samples.csv; promote only after the site review.')
 
@@ -377,6 +410,15 @@ def promote(ee, args):
     assert validation['samples'] and (RESULTS/'scenes.csv').exists()
     assert all(x['teammate_read_supported'] for x in validation['assets'].values()), (
         'Root ACL alone does not prove output access: share both real pilot assets with the recorded teammate')
+    write_delivery_manifest(run,validation,'ready')
+    save(RESULTS/'consumer_review.json',review)
+    save(RESULTS/'checksums.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in Path(validation['directory']).glob('*.tif')})
+
+
+def write_delivery_manifest(run, validation, status):
+    """Record real paths while preserving every unrelated/final manifest row."""
+    assert status in ['ready', 'consumer_access_pending']
     fields = (ROOT/'manifests/dayal.csv').read_text().splitlines()[0].split(',')
     with (ROOT/'manifests/dayal.csv').open() as f:
         records = list(csv.DictReader(f))
@@ -393,12 +435,9 @@ def promote(ee, args):
             nodata='-9999' if product=='stack' else 'none; zero=no observations',
             valid_fraction=validation['aggregate_valid_fraction'],asset_uri=run['asset_ids'][product],
             file_uri=(Path(validation['directory'])/f'{product}_2020.tif').as_uri(),
-            relative_path=f"pilot/{run['version']}/{product}_2020.tif",commit=run['producing_commit'],status='ready')
+            relative_path=f"pilot/{run['version']}/{product}_2020.tif",commit=run['producing_commit'],status=status)
         if not matching: records.append(record)
     table(ROOT/'manifests/dayal.csv',fields,records)
-    save(RESULTS/'consumer_review.json',review)
-    save(RESULTS/'checksums.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in Path(validation['directory']).glob('*.tif')})
 
 
 def main():
@@ -407,12 +446,14 @@ def main():
     p.add_argument('--project', default='gis-landcover-bengaluru-515517')
     p.add_argument('--asset-root',default=os.environ.get('EE_ASSET_ROOT'))
     p.add_argument('--team-reader',default=os.environ.get('EE_TEAM_READER'))
-    p.add_argument('--version',default='v1')
+    p.add_argument('--version',default='v2')
     p.add_argument('--data-dir',default=os.environ.get('GIS_DATA_DIR',str(ROOT/'GIS_DATA_DIR')))
     p.add_argument('--output',default='/tmp/dayal_2020.js')
     p.add_argument('--parth-file')
     p.add_argument('--site-review',help='JSON file with reviewer, reviewed_utc, accepted=true, and comments for actual roof/vegetation/water samples')
     args = p.parse_args()
+    if args.asset_root:
+        args.asset_root = args.asset_root.rstrip('/')
     if args.action == 'inspect-parth':
         if not args.parth_file: p.error('--parth-file required')
         with rasterio.open(args.parth_file) as ds:

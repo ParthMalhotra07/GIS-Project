@@ -1,45 +1,60 @@
-# Navya 2020 pilot handoff — pending real inputs
+# Navya: real 2020 pilot v2 — consumer access pending
 
-Prepared locally on 2026-11-26; not sent externally.
+Prepared locally, not sent externally. Dayal has exported, reopened and validated
+real inputs. Please test them while signed in with your Google account; your
+access has not yet been independently confirmed. **Use v2 only; v1 failed grid QA.**
 
-Available now: `config/aoi.geojson`, `config/grid.json`, preprocessing code and
-fixture-verified validation tooling. **No ready raster input is available yet.**
+```javascript
+var stack = ee.Image('projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2020');
+var qa = ee.Image('projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2020');
+var pilotTransform = [30, 0, 785640, 0, -30, 1430340];
+print(stack);
+print(qa);
+print(stack.select('blue').projection());
+```
 
-Replace your six pilot placeholders in Earth Engine order with:
+For the actual data-read check, run the full `gee/prep/check_consumer.js` in Code
+Editor with your authorized compute project. It reads a real pixel; expected
+AC002 sample: lst_k≈314.3228 K, n_opt=5, n_temp=5. Send Dayal the console result
+and the Google account used. A printed asset ID alone is not proof of access.
+No need for Parth's maps to test temperature or spectral inputs.
 
-`[30, 0, 785640, 0, -30, 1430340]`, CRS `EPSG:32643`.
-
-Pilot grid ID: `DAYAL_32643_30M_BBOX_V1_PILOT_C300_R100_400X500`.
-400 columns × 500 rows; full-grid offsets column 300, row 100, zero-based.
+Shared root: `projects/gis-landcover-bengaluru-515517/assets`.
+Producer project: `gis-landcover-bengaluru-515517`; producing commit `87c1101`.
+AOI: `config/aoi.geojson`, WGS84, version dayal-bbox-v1.
+Grid: `config/grid.json`; EPSG:32643, 400 columns × 500 rows.
+Full-grid offsets: column 300 / row 100, zero-based.
 Bounds W,S,E,N = [785640,1415340,797640,1430340] metres.
+EE six-number order: xScale,xShear,xOrigin,yShear,yScale,yOrigin.
 GDAL order differs: [785640,30,0,1430340,0,-30].
 
-Candidate project: `gis-landcover-bengaluru-515517`.
-Actual shared asset root, stack_2020 asset ID and qa_2020 asset ID: **unverified**.
-Actual TIFF paths: **not produced**. After verified export, use ready pilot rows
-in `manifests/dayal.csv` and `$GIS_DATA_DIR/pilot/v1/`; no current URI is usable.
+Matching GeoTIFFs on Dayal's machine:
+- `/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/pilot/v2/stack_2020.tif`
+- `/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/pilot/v2/qa_2020.tif`
 
-Expected stack: Float32 [blue,green,red,nir,swir1,swir2,lst_k]; first six scaled
-reflectance, last scaled kelvin. QA: UInt16 [n_opt,n_temp], zero=no observations.
-TIFF nodata -9999, EE assets independently masked per band. Optical pixels
-remain usable during thermal gaps; do not apply a seven-band common mask to
-index processing. No temperature filling or interpolation is allowed.
+Stack: Float32 [blue,green,red,nir,swir1,swir2,lst_k]; first six are scaled
+reflectance and last is scaled kelvin. Do not apply DN scaling a second time.
+QA: UInt16 [n_opt,n_temp], zero=no observations, not nodata.
+TIFF stack nodata=-9999; EE assets retain per-band masks. Optical/thermal support
+is separate; no thermal filling is performed. This real pilot has 200,000 valid
+pixel centers per band (100% coverage), with 2–6 observations. Thermal gaps are
+supported by code/fixtures but no persistent gaps were observed in this pilot.
 
-Season [2020-01-01,2020-04-01). Parth ends April 30 exclusive, so temporal inputs
-are different. His raster affine is also unverified. Parth's maps are needed only
-for your class statistics. Your other processing can start once real pilot rows
-are ready and you can reopen their assets.
+EE has fractional mask weights on 1,000 edge pixels. They are valid (mask>0),
+not missing; all-pixel binary validity agrees with QA. Default weighted EE
+reducers may weight edges fractionally. Use a declared weighting convention;
+eligible-pixel coverage uses binary validity and unweighted pixel-center counts.
 
-Blocking operation observed after successful OAuth: EE initialization denied
-because the account lacks `serviceusage.services.use` on the candidate project.
-Parth must grant producer access, confirm registration/storage and provide a
-team-readable root; see `gee/prep/README.md` for the precise request and run steps.
-Then Dayal must export, reopen, compare every transform coefficient/dimension,
-record real scene IDs, per-band coverage and roof/vegetation/water samples,
-verify Navya access and promote the pilot records. None of that real validation
-is claimed complete by the synthetic tests.
+Season: [2020-01-01,2020-04-01); six actual acquisitions in results/prep/scenes.csv.
+Parth ends April 30 exclusive, and his real raster alignment is unverified.
+His maps are needed only for class statistics. Full method, actual samples,
+checksums, preview and tests: gee/prep/README.md and results/prep/validation.md.
 
-Pulkit coordination remains open: align 300 m fishnet to 10×10 full-grid pixels,
-use consistent full-grid cell numbering (pilot starts cell c30/r10), and agree
-coverage denominator. Recommend eligible in-AOI pixels per written plan;
-screenshot's full-cell denominator differs. No teammate acceptance is recorded.
+Manifest v2 rows say `consumer_access_pending` until your read check is confirmed.
+Do not use v1 rows: they are retained as `validation_failed`, without overwriting
+those products. No teammate approval or acceptance is claimed.
+
+Pulkit: 300 m cells must align to 10×10 full-grid pixels (pilot starts c30/r10).
+Cell IDs need a consistent full-grid numbering agreement. Recommend eligible
+in-AOI pixels as the ≥50% denominator per the written plan; screenshot uses
+full-cell area. That consumer agreement is still unresolved.

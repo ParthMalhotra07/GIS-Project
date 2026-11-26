@@ -1,0 +1,11 @@
+{
+  "projects/gis-landcover-bengaluru-515517/assets/final": {
+    "owners": [],
+    "readers": [],
+    "writers": []
+  },
+  "projects/gis-landcover-bengaluru-515517/assets": {
+    "error": "Ok",
+    "type": "EEException"
+  }
+}

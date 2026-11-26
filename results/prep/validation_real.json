@@ -1,0 +1,912 @@
+{
+  "stack": {
+    "crs": "EPSG:32643",
+    "transform": [
+      30.0,
+      0.0,
+      785640.0,
+      0.0,
+      -30.0,
+      1430340.0
+    ],
+    "bounds": [
+      785640.0,
+      1415340.0,
+      797640.0,
+      1430340.0
+    ],
+    "width": 400,
+    "height": 500,
+    "nodata": -9999.0,
+    "dtypes": [
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32"
+    ],
+    "descriptions": [
+      "blue",
+      "green",
+      "red",
+      "nir",
+      "swir1",
+      "swir2",
+      "lst_k"
+    ]
+  },
+  "qa": {
+    "crs": "EPSG:32643",
+    "transform": [
+      30.0,
+      0.0,
+      785640.0,
+      0.0,
+      -30.0,
+      1430340.0
+    ],
+    "bounds": [
+      785640.0,
+      1415340.0,
+      797640.0,
+      1430340.0
+    ],
+    "width": 400,
+    "height": 500,
+    "nodata": null,
+    "dtypes": [
+      "uint16",
+      "uint16"
+    ],
+    "descriptions": [
+      "n_opt",
+      "n_temp"
+    ]
+  },
+  "coverage": [
+    {
+      "product": "stack",
+      "band": "blue",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "green",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "red",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "nir",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "swir1",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "swir2",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "lst_k",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "qa",
+      "band": "n_opt",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "qa",
+      "band": "n_temp",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    }
+  ],
+  "aggregate_valid_fraction": 1.0,
+  "assets": {
+    "stack": {
+      "metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "blue",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              400,
+              500
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              785640,
+              0,
+              -30,
+              1430340
+            ]
+          },
+          {
+            "id": "green",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              400,
+              500
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              785640,
+              0,
+              -30,
+              1430340
+            ]
+          },
+          {
+            "id": "red",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              400,
+              500
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              785640,
+              0,
+              -30,
+              1430340
+            ]
+          },
+          {
+            "id": "nir",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              400,
+              500
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              785640,
+              0,
+              -30,
+              1430340
+            ]
+          },
+          {
+            "id": "swir1",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              400,
+              500
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              785640,
+              0,
+              -30,
+              1430340
+            ]
+          },
+          {
+            "id": "swir2",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              400,
+              500
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              785640,
+              0,
+              -30,
+              1430340
+            ]
+          },
+          {
+            "id": "lst_k",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              400,
+              500
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              785640,
+              0,
+              -30,
+              1430340
+            ]
+          }
+        ],
+        "version": 1795709591725520.0,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2020",
+        "properties": {
+          "year": 2020,
+          "producing_commit": "87c1101fa9f95ca4727e604bd8530c54e0e77a0f",
+          "band_order_json": "[\"blue\", \"green\", \"red\", \"nir\", \"swir1\", \"swir2\", \"lst_k\"]",
+          "band_units_json": "[\"reflectance\", \"reflectance\", \"reflectance\", \"reflectance\", \"reflectance\", \"reflectance\", \"kelvin\"]",
+          "version": "v2",
+          "start_inclusive": "2020-01-01",
+          "grid_id": "DAYAL_32643_30M_BBOX_V1_PILOT_C300_R100_400X500",
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.632294295704,
+                12.925201461310543
+              ],
+              [
+                77.63228511819617,
+                12.92515723226786
+              ],
+              [
+                77.63087526928462,
+                12.789907336559475
+              ],
+              [
+                77.63098644958063,
+                12.78978181321587
+              ],
+              [
+                77.63108067304731,
+                12.789643777433781
+              ],
+              [
+                77.6311260366362,
+                12.789634818036404
+              ],
+              [
+                77.74131716189125,
+                12.78851159033158
+              ],
+              [
+                77.7414458708231,
+                12.788620033900035
+              ],
+              [
+                77.74158750286729,
+                12.788711857972102
+              ],
+              [
+                77.7415966713966,
+                12.788756127503127
+              ],
+              [
+                77.74306572196257,
+                12.923993704206648
+              ],
+              [
+                77.7429544785622,
+                12.92411924590423
+              ],
+              [
+                77.74286034944399,
+                12.924257411583755
+              ],
+              [
+                77.74281494390385,
+                12.924266298547353
+              ],
+              [
+                77.63256472593169,
+                12.925401791097086
+              ],
+              [
+                77.63243597884883,
+                12.925293401402062
+              ],
+              [
+                77.632294295704,
+                12.925201461310543
+              ]
+            ]
+          },
+          "scope": "pilot",
+          "source_scene_count": 6,
+          "export_region_edge_inset_m": 1,
+          "system:asset_size": 5141686,
+          "end_exclusive": "2020-04-01"
+        }
+      },
+      "acl": {
+        "owners": [],
+        "readers": [],
+        "writers": []
+      },
+      "teammate_read_supported": false
+    },
+    "qa": {
+      "metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "n_opt",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 65535
+            },
+            "dimensions": [
+              400,
+              500
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              785640,
+              0,
+              -30,
+              1430340
+            ]
+          },
+          {
+            "id": "n_temp",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 65535
+            },
+            "dimensions": [
+              400,
+              500
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              785640,
+              0,
+              -30,
+              1430340
+            ]
+          }
+        ],
+        "version": 1795709608850892,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2020",
+        "properties": {
+          "year": 2020,
+          "producing_commit": "87c1101fa9f95ca4727e604bd8530c54e0e77a0f",
+          "band_order_json": "[\"n_opt\", \"n_temp\"]",
+          "band_units_json": "[\"observations\", \"observations\"]",
+          "version": "v2",
+          "start_inclusive": "2020-01-01",
+          "grid_id": "DAYAL_32643_30M_BBOX_V1_PILOT_C300_R100_400X500",
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.632294295704,
+                12.925201461310543
+              ],
+              [
+                77.63228511819617,
+                12.92515723226786
+              ],
+              [
+                77.63087526928462,
+                12.789907336559475
+              ],
+              [
+                77.63098644958063,
+                12.78978181321587
+              ],
+              [
+                77.63108067304731,
+                12.789643777433781
+              ],
+              [
+                77.6311260366362,
+                12.789634818036404
+              ],
+              [
+                77.74131716189125,
+                12.78851159033158
+              ],
+              [
+                77.7414458708231,
+                12.788620033900035
+              ],
+              [
+                77.74158750286729,
+                12.788711857972102
+              ],
+              [
+                77.7415966713966,
+                12.788756127503127
+              ],
+              [
+                77.74306572196257,
+                12.923993704206648
+              ],
+              [
+                77.7429544785622,
+                12.92411924590423
+              ],
+              [
+                77.74286034944399,
+                12.924257411583755
+              ],
+              [
+                77.74281494390385,
+                12.924266298547353
+              ],
+              [
+                77.63256472593169,
+                12.925401791097086
+              ],
+              [
+                77.63243597884883,
+                12.925293401402062
+              ],
+              [
+                77.632294295704,
+                12.925201461310543
+              ]
+            ]
+          },
+          "scope": "pilot",
+          "source_scene_count": 6,
+          "export_region_edge_inset_m": 1,
+          "system:asset_size": 30133,
+          "end_exclusive": "2020-04-01"
+        }
+      },
+      "acl": {
+        "owners": [],
+        "readers": [],
+        "writers": []
+      },
+      "teammate_read_supported": false
+    }
+  },
+  "samples": [
+    {
+      "site_id": "AC002",
+      "kind": "roof_candidate",
+      "lon": "77.668",
+      "lat": "12.838",
+      "row": 320,
+      "col": 132,
+      "band": "blue",
+      "units": "reflectance",
+      "value": 0.05090999975800514,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC002",
+      "kind": "roof_candidate",
+      "lon": "77.668",
+      "lat": "12.838",
+      "row": 320,
+      "col": 132,
+      "band": "green",
+      "units": "reflectance",
+      "value": 0.07739250361919403,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC002",
+      "kind": "roof_candidate",
+      "lon": "77.668",
+      "lat": "12.838",
+      "row": 320,
+      "col": 132,
+      "band": "red",
+      "units": "reflectance",
+      "value": 0.09771499782800674,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC002",
+      "kind": "roof_candidate",
+      "lon": "77.668",
+      "lat": "12.838",
+      "row": 320,
+      "col": 132,
+      "band": "nir",
+      "units": "reflectance",
+      "value": 0.1629450023174286,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC002",
+      "kind": "roof_candidate",
+      "lon": "77.668",
+      "lat": "12.838",
+      "row": 320,
+      "col": 132,
+      "band": "swir1",
+      "units": "reflectance",
+      "value": 0.2204750031232834,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC002",
+      "kind": "roof_candidate",
+      "lon": "77.668",
+      "lat": "12.838",
+      "row": 320,
+      "col": 132,
+      "band": "swir2",
+      "units": "reflectance",
+      "value": 0.17446750402450562,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC002",
+      "kind": "roof_candidate",
+      "lon": "77.668",
+      "lat": "12.838",
+      "row": 320,
+      "col": 132,
+      "band": "lst_k",
+      "units": "kelvin",
+      "value": 314.3227844238281,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC007",
+      "kind": "vegetation_candidate",
+      "lon": "77.695",
+      "lat": "12.813",
+      "row": 411,
+      "col": 230,
+      "band": "blue",
+      "units": "reflectance",
+      "value": 0.04080374911427498,
+      "valid": true,
+      "n_opt": 6,
+      "n_temp": 6,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC007",
+      "kind": "vegetation_candidate",
+      "lon": "77.695",
+      "lat": "12.813",
+      "row": 411,
+      "col": 230,
+      "band": "green",
+      "units": "reflectance",
+      "value": 0.07495874911546707,
+      "valid": true,
+      "n_opt": 6,
+      "n_temp": 6,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC007",
+      "kind": "vegetation_candidate",
+      "lon": "77.695",
+      "lat": "12.813",
+      "row": 411,
+      "col": 230,
+      "band": "red",
+      "units": "reflectance",
+      "value": 0.08733375370502472,
+      "valid": true,
+      "n_opt": 6,
+      "n_temp": 6,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC007",
+      "kind": "vegetation_candidate",
+      "lon": "77.695",
+      "lat": "12.813",
+      "row": 411,
+      "col": 230,
+      "band": "nir",
+      "units": "reflectance",
+      "value": 0.2294674962759018,
+      "valid": true,
+      "n_opt": 6,
+      "n_temp": 6,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC007",
+      "kind": "vegetation_candidate",
+      "lon": "77.695",
+      "lat": "12.813",
+      "row": 411,
+      "col": 230,
+      "band": "swir1",
+      "units": "reflectance",
+      "value": 0.22076374292373657,
+      "valid": true,
+      "n_opt": 6,
+      "n_temp": 6,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC007",
+      "kind": "vegetation_candidate",
+      "lon": "77.695",
+      "lat": "12.813",
+      "row": 411,
+      "col": 230,
+      "band": "swir2",
+      "units": "reflectance",
+      "value": 0.16436125338077545,
+      "valid": true,
+      "n_opt": 6,
+      "n_temp": 6,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC007",
+      "kind": "vegetation_candidate",
+      "lon": "77.695",
+      "lat": "12.813",
+      "row": 411,
+      "col": 230,
+      "band": "lst_k",
+      "units": "kelvin",
+      "value": 307.29364013671875,
+      "valid": true,
+      "n_opt": 6,
+      "n_temp": 6,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC023",
+      "kind": "water_candidate",
+      "lon": "77.64108",
+      "lat": "12.92246",
+      "row": 10,
+      "col": 31,
+      "band": "blue",
+      "units": "reflectance",
+      "value": 0.05401749908924103,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC023",
+      "kind": "water_candidate",
+      "lon": "77.64108",
+      "lat": "12.92246",
+      "row": 10,
+      "col": 31,
+      "band": "green",
+      "units": "reflectance",
+      "value": 0.09452500194311142,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC023",
+      "kind": "water_candidate",
+      "lon": "77.64108",
+      "lat": "12.92246",
+      "row": 10,
+      "col": 31,
+      "band": "red",
+      "units": "reflectance",
+      "value": 0.08745750039815903,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC023",
+      "kind": "water_candidate",
+      "lon": "77.64108",
+      "lat": "12.92246",
+      "row": 10,
+      "col": 31,
+      "band": "nir",
+      "units": "reflectance",
+      "value": 0.037379998713731766,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC023",
+      "kind": "water_candidate",
+      "lon": "77.64108",
+      "lat": "12.92246",
+      "row": 10,
+      "col": 31,
+      "band": "swir1",
+      "units": "reflectance",
+      "value": 0.01936749927699566,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC023",
+      "kind": "water_candidate",
+      "lon": "77.64108",
+      "lat": "12.92246",
+      "row": 10,
+      "col": 31,
+      "band": "swir2",
+      "units": "reflectance",
+      "value": 0.014967500232160091,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    },
+    {
+      "site_id": "AC023",
+      "kind": "water_candidate",
+      "lon": "77.64108",
+      "lat": "12.92246",
+      "row": 10,
+      "col": 31,
+      "band": "lst_k",
+      "units": "kelvin",
+      "value": 298.89044189453125,
+      "valid": true,
+      "n_opt": 5,
+      "n_temp": 5,
+      "interpretation_status": "unreviewed_site_candidate",
+      "evidence": "real_EE_and_TIFF"
+    }
+  ],
+  "ee_mask_qa_disagreements": {
+    "blue": 0,
+    "green": 0,
+    "lst_k": 0,
+    "nir": 0,
+    "red": 0,
+    "swir1": 0,
+    "swir2": 0
+  },
+  "ee_mask_histograms": {
+    "blue": {
+      "0.9647058844566345": 1000,
+      "1.0": 199000
+    },
+    "green": {
+      "0.9647058844566345": 1000,
+      "1.0": 199000
+    },
+    "lst_k": {
+      "0.9647058844566345": 1000,
+      "1.0": 199000
+    },
+    "nir": {
+      "0.9647058844566345": 1000,
+      "1.0": 199000
+    },
+    "red": {
+      "0.9647058844566345": 1000,
+      "1.0": 199000
+    },
+    "swir1": {
+      "0.9647058844566345": 1000,
+      "1.0": 199000
+    },
+    "swir2": {
+      "0.9647058844566345": 1000,
+      "1.0": 199000
+    }
+  },
+  "producing_commit": "87c1101fa9f95ca4727e604bd8530c54e0e77a0f",
+  "directory": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/pilot/v2"
+}

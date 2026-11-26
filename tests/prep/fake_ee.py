@@ -7,8 +7,11 @@ class Image:
         self.v = dict(values)
         self.m = dict(masks or {k:True for k in values})
 
-    def select(self, names):
+    def select(self, names, new_names=None):
         names = [names] if isinstance(names,str) else names
+        if new_names:
+            return Image({new:self.v[old] for old,new in zip(names,new_names)},
+                         {new:self.m[old] for old,new in zip(names,new_names)})
         return Image({k:self.v[k] for k in names},{k:self.m[k] for k in names})
 
     def op(self, other, fn):
@@ -19,6 +22,7 @@ class Image:
 
     def bitwiseAnd(self,x): return self.op(x,lambda a,b:int(a)&int(b))
     def eq(self,x): return self.op(x,lambda a,b:a==b)
+    def neq(self,x): return self.op(x,lambda a,b:a!=b)
     def gt(self,x): return self.op(x,lambda a,b:a>b)
     def And(self,x): return self.op(x,lambda a,b:bool(a and b))
     def multiply(self,x): return self.op(x,lambda a,b:a*b)
