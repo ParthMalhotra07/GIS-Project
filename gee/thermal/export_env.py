@@ -181,8 +181,7 @@ def submit(years: list[int], version: str) -> None:
     ensure_folders(asset_ids)
     out_dir = ROOT / "results" / "thermal"
     out_dir.mkdir(parents=True, exist_ok=True)
-    records: list[dict] = []
-
+    prepared = []
     for year, asset_id in zip(years, asset_ids):
         try:
             ee.data.getAsset(asset_id)
@@ -192,6 +191,11 @@ def submit(years: list[int], version: str) -> None:
             raise RuntimeError(f"refusing to overwrite existing asset {asset_id}")
         stack, scene_count = source_stack(year, grid)
         image = derive_image(stack)
+        prepared.append((year, asset_id, scene_count, image))
+
+    tasks_path = out_dir / "tasks.json"
+    previous = json.loads(tasks_path.read_text(encoding="utf-8")) if tasks_path.exists() else []
+    for year, asset_id, scene_count, image in prepared:
         # Add a grid-footprint band before selecting the four independently
         # masked outputs; this preserves the complete contract grid extent.
         extent = (
@@ -226,18 +230,15 @@ def submit(years: list[int], version: str) -> None:
         )
         drive.start()
         asset.start()
-        records.append({
+        record = {
             "year": year, "version": version, "scene_count": scene_count,
             "asset_uri": asset_id, "drive_task_id": drive.id,
             "asset_task_id": asset.id, "status": "submitted",
             "submitted_utc": datetime.now(timezone.utc).isoformat(),
-        })
+        }
+        previous.append(record)
+        tasks_path.write_text(json.dumps(previous, indent=2), encoding="utf-8")
         print(f"submitted {year}: {drive.id} / {asset.id}", flush=True)
-
-    tasks_path = out_dir / "tasks.json"
-    previous = json.loads(tasks_path.read_text(encoding="utf-8")) if tasks_path.exists() else []
-    previous.extend(records)
-    tasks_path.write_text(json.dumps(previous, indent=2), encoding="utf-8")
 
 
 def monitor(years: list[int], version: str) -> list[dict]:
@@ -295,8 +296,9 @@ def verify(years: list[int], version: str) -> list[dict]:
         )
         output = ee.Image(asset_id).select(list(OUTPUT_BANDS))
         region = region_for_grid(grid)
-        count_result = output.mask().reduceRegion(
-            reducer=ee.Reducer.sum(), geometry=region, crs=grid["crs"],
+        binary_validity = output.mask().gt(0).unmask(0, sameFootprint=False)
+        count_result = binary_validity.reduceRegion(
+            reducer=ee.Reducer.sum().unweighted(), geometry=region, crs=grid["crs"],
             crsTransform=grid["transform"], maxPixels=2e9, tileScale=4,
         ).getInfo()
         total_pixels = grid["width"] * grid["height"]
@@ -324,6 +326,45 @@ def verify(years: list[int], version: str) -> list[dict]:
         print("verified", year, json.dumps(rows[-1], sort_keys=True), flush=True)
     out_dir = ROOT / "results" / "thermal"
     (out_dir / f"validation_{version}.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    if version == "final":
+        import subprocess
+        tasks = json.loads((out_dir / "tasks.json").read_text(encoding="utf-8"))
+        current = {task["year"]: task for task in tasks if task["version"] == "final"}
+        ids = [current[year][key] for year in years for key in ("drive_task_id", "asset_task_id")]
+        states = ee.data.getTaskStatus(ids)
+        if any(item.get("state") != "COMPLETED" for item in states):
+            raise RuntimeError(f"Drive and EE asset tasks must complete before manifest promotion: {states}")
+        commit = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        records = []
+        for row in rows:
+            task = current[row["year"]]
+            valid_fraction = min(row["valid_fraction_by_band"].values())
+            records.append({
+                "product": "env", "year": row["year"], "scope": "final",
+                "version": "final", "grid_id": grid["grid_id"], "crs": grid["crs"],
+                "band_order": ",".join(OUTPUT_BANDS), "units": "degC,unitless,unitless,unitless",
+                "nodata": NODATA, "valid_fraction": valid_fraction,
+                "asset_uri": row["asset_uri"],
+                "file_uri": f"drive://GIS_ENV/env_{row['year']}.tif",
+                "relative_path": "", "commit": commit,
+                "drive_task_id": task["drive_task_id"], "asset_task_id": task["asset_task_id"],
+                "status": "ready",
+            })
+        import pandas as pd
+        pd.DataFrame(records).to_csv(ROOT / "manifests" / "navya.csv", index=False)
+        coverage_rows = []
+        for row in rows:
+            item = {"year": row["year"], "source_scene_count": row["source_scene_count"]}
+            for band in OUTPUT_BANDS:
+                item[f"valid_fraction_{band}"] = row["valid_fraction_by_band"][band]
+                item.update({f"{band}_{key}": value for key, value in row["quantiles"].items()
+                             if key.startswith(f"{band}_")})
+            item.update({f"obs_{key}": value for key, value in row["observation_count_quantiles"].items()})
+            coverage_rows.append(item)
+        pd.DataFrame(coverage_rows).to_csv(out_dir / "coverage.csv", index=False)
     return rows
 
 
@@ -335,9 +376,16 @@ def main() -> None:
     parser.add_argument("--submit", action="store_true")
     parser.add_argument("--monitor", action="store_true")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--preflight", action="store_true")
     args = parser.parse_args()
     years = list(YEARS) if args.years == "all" else (args.year or [2020])
     ee.Initialize(project=PROJECT)
+    if args.preflight:
+        grid = grid_contract()
+        for year in years:
+            _, count = source_stack(year, grid)
+            print(f"preflight {year}: {count} L2SP scenes", flush=True)
+        return
     if args.submit:
         submit(years, args.version)
     if args.monitor:
@@ -347,8 +395,8 @@ def main() -> None:
             raise RuntimeError(f"export tasks did not complete: {failed}")
     if args.verify:
         verify(years, args.version)
-    if not (args.submit or args.monitor or args.verify):
-        parser.error("choose --submit, --monitor or --verify")
+    if not (args.submit or args.monitor or args.verify or args.preflight):
+        parser.error("choose --submit, --monitor, --verify or --preflight")
 
 
 if __name__ == "__main__":

@@ -22,5 +22,65 @@
     "submitted_utc": "2026-11-26T17:44:45.037595+00:00",
     "drive_state": "COMPLETED",
     "asset_state": "COMPLETED"
+  },
+  {
+    "year": 2005,
+    "version": "final",
+    "scene_count": 10,
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2005",
+    "drive_task_id": "2TTAYCDCPPS7XA7G6MGFQ2WW",
+    "asset_task_id": "OZRDOQQN3PBQN45BGV22V3B3",
+    "status": "exports_completed",
+    "submitted_utc": "2026-11-26T18:07:43.633596+00:00",
+    "drive_state": "COMPLETED",
+    "asset_state": "COMPLETED"
+  },
+  {
+    "year": 2010,
+    "version": "final",
+    "scene_count": 7,
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2010",
+    "drive_task_id": "WGO3KXB3HDCFPLDTHOVT5IY7",
+    "asset_task_id": "X2XD2NV2ABLICEPMV3PBFCST",
+    "status": "exports_completed",
+    "submitted_utc": "2026-11-26T18:07:45.723213+00:00",
+    "drive_state": "COMPLETED",
+    "asset_state": "COMPLETED"
+  },
+  {
+    "year": 2015,
+    "version": "final",
+    "scene_count": 9,
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2015",
+    "drive_task_id": "GIUB4RAEVQSPZ27KW4OJSNMU",
+    "asset_task_id": "XS5R47N7SQXIKYE3OIWHSD56",
+    "status": "exports_completed",
+    "submitted_utc": "2026-11-26T18:07:47.876237+00:00",
+    "drive_state": "COMPLETED",
+    "asset_state": "COMPLETED"
+  },
+  {
+    "year": 2020,
+    "version": "final",
+    "scene_count": 8,
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2020",
+    "drive_task_id": "EF3FWOIWTXFFMITP2IYO4JCO",
+    "asset_task_id": "BLZVAEGGJ4JFZHW7GYZRUVID",
+    "status": "exports_completed",
+    "submitted_utc": "2026-11-26T18:07:50.965388+00:00",
+    "drive_state": "COMPLETED",
+    "asset_state": "COMPLETED"
+  },
+  {
+    "year": 2025,
+    "version": "final",
+    "scene_count": 12,
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2025",
+    "drive_task_id": "QLAB77XQDWFWUHG6BIZGCV7C",
+    "asset_task_id": "K7L4MBGNYODZULIB5MSKWXXH",
+    "status": "exports_completed",
+    "submitted_utc": "2026-11-26T18:07:51.978241+00:00",
+    "drive_state": "COMPLETED",
+    "asset_state": "COMPLETED"
   }
 ]

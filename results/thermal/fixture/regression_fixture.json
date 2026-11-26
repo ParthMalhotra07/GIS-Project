@@ -1,0 +1,41 @@
+{
+  "n_cells": 16,
+  "n_cells_total": 16,
+  "n_cells_with_eligible_pixels": 16,
+  "n_cells_retained": 16,
+  "n_cells_excluded_below_threshold": 0,
+  "intercept": 30.024130548757633,
+  "coefficients": {
+    "ndvi": 4.742564441524615,
+    "ndbi": 1.8460165759509475,
+    "ndwi": -1.8184297936880025
+  },
+  "r2": 0.9510452428164331,
+  "rank": 4,
+  "condition_number": 87.45154440748719,
+  "max_abs_predictor_correlation": 0.4585824773702548,
+  "residual_mean": -2.220446049250313e-14,
+  "residual_sd": 0.027230199911000123,
+  "residual_median": 0.0013507895798881009,
+  "residual_skew": -0.24109034754098063,
+  "residual_excess_kurtosis": -1.478740523088297,
+  "residual_normality_p": 0.11054568543828353,
+  "single_index_fits": {
+    "ndvi": {
+      "intercept": 30.20375384944069,
+      "slope": 6.155996711265306,
+      "r2": 0.8083443108299552
+    },
+    "ndbi": {
+      "intercept": 32.3859610738189,
+      "slope": 2.8250553495247956,
+      "r2": 0.3603276027637148
+    },
+    "ndwi": {
+      "intercept": 32.22134389546235,
+      "slope": -1.4375332278299213,
+      "r2": 0.0733970746025081
+    }
+  },
+  "moran_i_residuals": 0.1382523833195076
+}
