@@ -1,19 +1,19 @@
-/* Landsat 8 C2 T1 L2SP, Phase 1 only. Generate a Code Editor script with
+/* Landsat 8 C2 T1 L2SP, 2015/2020 pilot only. Generate a Code Editor script with
  * python -m gee.prep.pilot code-editor --output /tmp/dayal_2020.js
  * CONTRACT is injected from the versioned JSON files; never retype a grid.
  */
-var YEAR = 2020;
+var YEAR = typeof CONTRACT !== 'undefined' && CONTRACT.year ? CONTRACT.year : 2020;
 var REGION_MODE = 'pilot';
 var SR = ['SR_B2','SR_B3','SR_B4','SR_B5','SR_B6','SR_B7'];
 var OPT = ['blue','green','red','nir','swir1','swir2'];
 
 function selectCollection(aoi) {
-  if (YEAR !== 2020 || REGION_MODE !== 'pilot') {
-    throw new Error('Phase 1 permits only YEAR=2020 and REGION_MODE=pilot');
+  if ((YEAR !== 2015 && YEAR !== 2020) || REGION_MODE !== 'pilot') {
+    throw new Error('Only YEAR=2015/2020 and REGION_MODE=pilot are authorized');
   }
   return ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
     .filterBounds(aoi)
-    .filterDate(CONTRACT.grid.season.start_inclusive, CONTRACT.grid.season.end_exclusive)
+    .filterDate(YEAR + CONTRACT.grid.season.start_inclusive.slice(4), YEAR + CONTRACT.grid.season.end_exclusive.slice(4))
     .filter(ee.Filter.eq('PROCESSING_LEVEL', 'L2SP'))
     .sort('system:time_start');
 }
@@ -53,18 +53,18 @@ function exportProducts(images, region, sourceCount) {
     var image = images[product].set({year:YEAR, scope:REGION_MODE,
       grid_id:p.grid_id, source_scene_count:sourceCount,
       producing_commit:CONTRACT.commit, version:CONTRACT.version,
-      start_inclusive:CONTRACT.grid.season.start_inclusive,
-      end_exclusive:CONTRACT.grid.season.end_exclusive,
+      start_inclusive:YEAR + CONTRACT.grid.season.start_inclusive.slice(4),
+      end_exclusive:YEAR + CONTRACT.grid.season.end_exclusive.slice(4),
       band_order_json:JSON.stringify(product === 'stack' ? OPT.concat(['lst_k']) : ['n_opt','n_temp']),
       band_units_json:JSON.stringify(product === 'stack' ? ['reflectance','reflectance','reflectance','reflectance','reflectance','reflectance','kelvin'] : ['observations','observations']), export_region_edge_inset_m:1});
     // Asset export preserves PER-BAND masks; never unmask(-9999) in an asset.
     Export.image.toAsset({image:image,
-      description:'dayal_'+CONTRACT.version+'_'+product+'_2020_asset',
+      description:'dayal_'+CONTRACT.version+'_'+product+'_'+YEAR+'_asset',
       assetId:ids[product], crs:CONTRACT.grid.crs, crsTransform:p.transform,
       region:region, maxPixels:1e7, pyramidingPolicy:{'.default':'sample'}});
     Export.image.toDrive({image:product === 'stack' ? image.unmask(-9999,false) : image,
-      description:'dayal_'+CONTRACT.version+'_'+product+'_2020_drive',
-      folder:CONTRACT.driveFolder, fileNamePrefix:product+'_2020',
+      description:'dayal_'+CONTRACT.version+'_'+product+'_'+YEAR+'_drive',
+      folder:CONTRACT.driveFolder, fileNamePrefix:product+'_'+YEAR,
       crs:CONTRACT.grid.crs, crsTransform:p.transform, region:region,
       fileFormat:'GeoTIFF', formatOptions:product === 'stack' ?
         {cloudOptimized:true,noData:-9999} : {cloudOptimized:true}, maxPixels:1e7});

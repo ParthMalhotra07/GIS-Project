@@ -185,7 +185,7 @@ def test_virtual_root_preflight_does_not_invent_shared_access(tmp_path, monkeypa
     result=pilot.preflight(fake,'test-project','projects/test-project/assets',None)
     assert result['status']=='accessible'
     assert result['shared_access_verified'] is False
-    assert 'ready promotion' in result['access_limitation']
+    assert 'consumer access' in result['access_limitation']
 
 
 def test_validated_pending_manifest_preserves_existing_final_rows(tmp_path, monkeypatch):

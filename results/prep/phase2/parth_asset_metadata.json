@@ -1,0 +1,10 @@
+{
+  "2015": {
+    "asset": "projects/gis-landcover-bengaluru-515517/assets/final/v1/lulc_2015",
+    "error": "Image.load: Image asset 'projects/gis-landcover-bengaluru-515517/assets/final/v1/lulc_2015' not found (does not exist or caller does not have access)."
+  },
+  "2020": {
+    "asset": "projects/gis-landcover-bengaluru-515517/assets/final/v1/lulc_2020",
+    "error": "Image.load: Image asset 'projects/gis-landcover-bengaluru-515517/assets/final/v1/lulc_2020' not found (does not exist or caller does not have access)."
+  }
+}
