@@ -1,0 +1,403 @@
+{
+  "final_version": "v1",
+  "credentials": "Dayal local Earth Engine OAuth",
+  "navya_final_access": "pending",
+  "pulkit_final_access": "pending",
+  "parth_final_access": "pending",
+  "pilot_window_pixel_comparison": {
+    "2015": {
+      "stack": {
+        "values_equal": true,
+        "binary_masks_equal": true,
+        "pixel_window_transform_equal": true
+      },
+      "qa": {
+        "values_equal": true,
+        "binary_masks_equal": true,
+        "pixel_window_transform_equal": true
+      }
+    },
+    "2020": {
+      "stack": {
+        "values_equal": true,
+        "binary_masks_equal": true,
+        "pixel_window_transform_equal": true
+      },
+      "qa": {
+        "values_equal": true,
+        "binary_masks_equal": true,
+        "pixel_window_transform_equal": true
+      }
+    }
+  },
+  "optical_range_flags": {
+    "2005": {
+      "negative_pixels_by_band": {
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "nir": 0,
+        "swir1": 0,
+        "swir2": 0
+      },
+      "above_one_pixels_by_band": {
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "nir": 0,
+        "swir1": 2,
+        "swir2": 0
+      }
+    },
+    "2010": {
+      "negative_pixels_by_band": {
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "nir": 0,
+        "swir1": 0,
+        "swir2": 0
+      },
+      "above_one_pixels_by_band": {
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "nir": 0,
+        "swir1": 7,
+        "swir2": 0
+      }
+    },
+    "2015": {
+      "negative_pixels_by_band": {
+        "blue": 116,
+        "green": 0,
+        "red": 0,
+        "nir": 0,
+        "swir1": 0,
+        "swir2": 0
+      },
+      "above_one_pixels_by_band": {
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "nir": 0,
+        "swir1": 0,
+        "swir2": 1
+      }
+    },
+    "2020": {
+      "negative_pixels_by_band": {
+        "blue": 134,
+        "green": 0,
+        "red": 0,
+        "nir": 0,
+        "swir1": 0,
+        "swir2": 0
+      },
+      "above_one_pixels_by_band": {
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "nir": 0,
+        "swir1": 9,
+        "swir2": 12
+      }
+    },
+    "2025": {
+      "negative_pixels_by_band": {
+        "blue": 252,
+        "green": 1,
+        "red": 4,
+        "nir": 0,
+        "swir1": 0,
+        "swir2": 0
+      },
+      "above_one_pixels_by_band": {
+        "blue": 0,
+        "green": 0,
+        "red": 0,
+        "nir": 0,
+        "swir1": 8,
+        "swir2": 18
+      }
+    }
+  },
+  "records": {
+    "2005": {
+      "sensors": {
+        "LANDSAT_5": 8
+      },
+      "scene_count": 8,
+      "optical": {
+        "product": "stack",
+        "band": "joint_optical",
+        "eligible_pixels": 1202707,
+        "valid_pixels": 1202669,
+        "valid_fraction": 0.9999684046072734,
+        "evidence": "real_reopened_geotiff"
+      },
+      "thermal": {
+        "product": "stack",
+        "band": "lst_k",
+        "eligible_pixels": 1202707,
+        "valid_pixels": 1202669,
+        "valid_fraction": 0.9999684046072734,
+        "evidence": "real_reopened_geotiff"
+      },
+      "lst_k_percentiles": [
+        296.6789855957031,
+        303.0604248046875,
+        309.5392761230469,
+        315.60113525390625,
+        322.0680236816406
+      ],
+      "qa_histograms": {
+        "n_opt": [
+          38,
+          40490,
+          969342,
+          190204,
+          2632,
+          1
+        ],
+        "n_temp": [
+          38,
+          40490,
+          969342,
+          190204,
+          2632,
+          1
+        ]
+      },
+      "optical_without_thermal": 0,
+      "thermal_without_optical": 0
+    },
+    "2010": {
+      "sensors": {
+        "LANDSAT_5": 7
+      },
+      "scene_count": 7,
+      "optical": {
+        "product": "stack",
+        "band": "joint_optical",
+        "eligible_pixels": 1202707,
+        "valid_pixels": 1202673,
+        "valid_fraction": 0.9999717304380867,
+        "evidence": "real_reopened_geotiff"
+      },
+      "thermal": {
+        "product": "stack",
+        "band": "lst_k",
+        "eligible_pixels": 1202707,
+        "valid_pixels": 1202673,
+        "valid_fraction": 0.9999717304380867,
+        "evidence": "real_reopened_geotiff"
+      },
+      "lst_k_percentiles": [
+        293.8898620605469,
+        301.7273864746094,
+        308.10711669921875,
+        313.1675109863281,
+        322.8097229003906
+      ],
+      "qa_histograms": {
+        "n_opt": [
+          34,
+          255,
+          855396,
+          327088,
+          6558,
+          7019,
+          5508,
+          849
+        ],
+        "n_temp": [
+          34,
+          255,
+          855396,
+          327088,
+          6558,
+          7019,
+          5508,
+          849
+        ]
+      },
+      "optical_without_thermal": 0,
+      "thermal_without_optical": 0
+    },
+    "2015": {
+      "sensors": {
+        "LANDSAT_8": 4
+      },
+      "scene_count": 4,
+      "optical": {
+        "product": "stack",
+        "band": "joint_optical",
+        "eligible_pixels": 1202707,
+        "valid_pixels": 1202704,
+        "valid_fraction": 0.99999750562689,
+        "evidence": "real_reopened_geotiff"
+      },
+      "thermal": {
+        "product": "stack",
+        "band": "lst_k",
+        "eligible_pixels": 1202707,
+        "valid_pixels": 1202704,
+        "valid_fraction": 0.99999750562689,
+        "evidence": "real_reopened_geotiff"
+      },
+      "lst_k_percentiles": [
+        293.8112487792969,
+        302.5716247558594,
+        309.6811218261719,
+        315.06451416015625,
+        320.3846435546875
+      ],
+      "qa_histograms": {
+        "n_opt": [
+          3,
+          3002,
+          57887,
+          425315,
+          716500
+        ],
+        "n_temp": [
+          3,
+          3001,
+          57875,
+          425249,
+          716579
+        ]
+      },
+      "optical_without_thermal": 0,
+      "thermal_without_optical": 0
+    },
+    "2020": {
+      "sensors": {
+        "LANDSAT_8": 6
+      },
+      "scene_count": 6,
+      "optical": {
+        "product": "stack",
+        "band": "joint_optical",
+        "eligible_pixels": 1202707,
+        "valid_pixels": 1202707,
+        "valid_fraction": 1.0,
+        "evidence": "real_reopened_geotiff"
+      },
+      "thermal": {
+        "product": "stack",
+        "band": "lst_k",
+        "eligible_pixels": 1202707,
+        "valid_pixels": 1202707,
+        "valid_fraction": 1.0,
+        "evidence": "real_reopened_geotiff"
+      },
+      "lst_k_percentiles": [
+        294.0898132324219,
+        302.6878662109375,
+        307.90716552734375,
+        312.0634765625,
+        321.8492736816406
+      ],
+      "qa_histograms": {
+        "n_opt": [
+          0,
+          21,
+          626,
+          1119,
+          42157,
+          622769,
+          536015
+        ],
+        "n_temp": [
+          0,
+          21,
+          620,
+          1112,
+          42061,
+          622767,
+          536126
+        ]
+      },
+      "optical_without_thermal": 0,
+      "thermal_without_optical": 0
+    },
+    "2025": {
+      "sensors": {
+        "LANDSAT_8": 9,
+        "LANDSAT_9": 9
+      },
+      "scene_count": 18,
+      "optical": {
+        "product": "stack",
+        "band": "joint_optical",
+        "eligible_pixels": 1202707,
+        "valid_pixels": 1202699,
+        "valid_fraction": 0.9999933483383734,
+        "evidence": "real_reopened_geotiff"
+      },
+      "thermal": {
+        "product": "stack",
+        "band": "lst_k",
+        "eligible_pixels": 1202707,
+        "valid_pixels": 1202699,
+        "valid_fraction": 0.9999933483383734,
+        "evidence": "real_reopened_geotiff"
+      },
+      "lst_k_percentiles": [
+        288.0006103515625,
+        303.0194091796875,
+        308.41986083984375,
+        312.794921875,
+        320.2393798828125
+      ],
+      "qa_histograms": {
+        "n_opt": [
+          8,
+          101,
+          70,
+          329,
+          1022,
+          3409,
+          33261,
+          158491,
+          374994,
+          424808,
+          203858,
+          1649,
+          439,
+          121,
+          68,
+          32,
+          25,
+          18,
+          4
+        ],
+        "n_temp": [
+          8,
+          101,
+          69,
+          322,
+          1018,
+          3404,
+          33199,
+          158455,
+          374974,
+          424871,
+          203928,
+          1651,
+          439,
+          121,
+          68,
+          32,
+          25,
+          18,
+          4
+        ]
+      },
+      "optical_without_thermal": 0,
+      "thermal_without_optical": 0
+    }
+  }
+}

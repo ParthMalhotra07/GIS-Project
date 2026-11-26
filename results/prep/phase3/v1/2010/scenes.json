@@ -1,0 +1,72 @@
+[
+  {
+    "CLOUD_COVER": 55,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_144051_20100115_20200825_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LT05_144051_20100115",
+    "system:time_start": 1263531700299
+  },
+  {
+    "CLOUD_COVER": 18,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_143051_20100124_20200825_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LT05_143051_20100124",
+    "system:time_start": 1264308931385
+  },
+  {
+    "CLOUD_COVER": 1,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_144051_20100131_20200825_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LT05_144051_20100131",
+    "system:time_start": 1264914104003
+  },
+  {
+    "CLOUD_COVER": 0,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_143051_20100209_20200824_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LT05_143051_20100209",
+    "system:time_start": 1265691334969
+  },
+  {
+    "CLOUD_COVER": 0,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_144051_20100216_20200824_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LT05_144051_20100216",
+    "system:time_start": 1266296506967
+  },
+  {
+    "CLOUD_COVER": 5,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_143051_20100225_20200824_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LT05_143051_20100225",
+    "system:time_start": 1267073737436
+  },
+  {
+    "CLOUD_COVER": 16,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_143051_20100329_20200824_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LT05_143051_20100329",
+    "system:time_start": 1269838537247
+  }
+]

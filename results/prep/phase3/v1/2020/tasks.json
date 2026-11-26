@@ -1,0 +1,34 @@
+[
+  {
+    "state": "COMPLETED",
+    "description": "dayal_final_v1_stack_2020_asset",
+    "priority": 100,
+    "creation_timestamp_ms": 1795721564306,
+    "update_timestamp_ms": 1795721880808,
+    "start_timestamp_ms": 1795721787948,
+    "task_type": "EXPORT_IMAGE",
+    "destination_uris": [
+      "https://code.earthengine.google.com/?asset=projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2020"
+    ],
+    "attempt": 1,
+    "batch_eecu_usage_seconds": 131.3665313720703,
+    "id": "MHMU57VPVEMERQCEP4W7WJCK",
+    "name": "projects/gis-landcover-bengaluru-515517/operations/MHMU57VPVEMERQCEP4W7WJCK"
+  },
+  {
+    "state": "COMPLETED",
+    "description": "dayal_final_v1_qa_2020_asset",
+    "priority": 100,
+    "creation_timestamp_ms": 1795721564778,
+    "update_timestamp_ms": 1795721883925,
+    "start_timestamp_ms": 1795721808890,
+    "task_type": "EXPORT_IMAGE",
+    "destination_uris": [
+      "https://code.earthengine.google.com/?asset=projects/gis-landcover-bengaluru-515517/assets/final/v1/qa_2020"
+    ],
+    "attempt": 1,
+    "batch_eecu_usage_seconds": 38.08595657348633,
+    "id": "6672HWEV7VI4WVH5INSUK2SV",
+    "name": "projects/gis-landcover-bengaluru-515517/operations/6672HWEV7VI4WVH5INSUK2SV"
+  }
+]

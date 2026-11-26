@@ -1,0 +1,62 @@
+[
+  {
+    "CLOUD_COVER": 1.26,
+    "LANDSAT_PRODUCT_ID": "LC08_L2SP_144051_20200111_20200823_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_8",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC08_144051_20200111",
+    "system:time_start": 1578719463738
+  },
+  {
+    "CLOUD_COVER": 0.01,
+    "LANDSAT_PRODUCT_ID": "LC08_L2SP_144051_20200127_20200823_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_8",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC08_144051_20200127",
+    "system:time_start": 1580101859409
+  },
+  {
+    "CLOUD_COVER": 7.5,
+    "LANDSAT_PRODUCT_ID": "LC08_L2SP_144051_20200212_20200823_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_8",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC08_144051_20200212",
+    "system:time_start": 1581484254961
+  },
+  {
+    "CLOUD_COVER": 10.52,
+    "LANDSAT_PRODUCT_ID": "LC08_L2SP_144051_20200228_20200822_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_8",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC08_144051_20200228",
+    "system:time_start": 1582866650713
+  },
+  {
+    "CLOUD_COVER": 0.08,
+    "LANDSAT_PRODUCT_ID": "LC08_L2SP_144051_20200315_20200822_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_8",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC08_144051_20200315",
+    "system:time_start": 1584249043898
+  },
+  {
+    "CLOUD_COVER": 0.01,
+    "LANDSAT_PRODUCT_ID": "LC08_L2SP_144051_20200331_20200822_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_8",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC08_144051_20200331",
+    "system:time_start": 1585631434632
+  }
+]

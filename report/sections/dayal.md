@@ -61,3 +61,37 @@ provenance concern. Pulkit's cell-ID and denominator agreements remain open.
 No full-study five-year exports, environmental raster production, change/hotspot
 analysis, or Parth/Navya module changes were made. See results/prep/phase2/validation.md
 and docs/phase2_handoff.md for reproducible inputs, evidence and limitations.
+
+## Phase 3 full-study Landsat composites
+
+The final v1 release uses the WGS84 `dayal-bbox-v1` study boundary and the
+padded 1,100 × 1,120 EPSG:32643 common grid at 30 m. Pixel centers inside the
+boundary define the 1,202,707 eligible observations per raster. The same
+January 1 inclusive to April 1 exclusive window applies to all five years.
+USGS Landsat Collection 2 Tier 1 Level-2 L2SP sources contribute eight Landsat 5
+scenes in 2005, seven Landsat 5 scenes in 2010, four Landsat 8 scenes in 2015,
+six Landsat 8 scenes in 2020 and eighteen scenes in 2025 from Landsat 8 and 9
+(nine each).
+
+The preprocessing adapter maps the sensor-specific reflectance and temperature
+bands to a common schema, screens fill and adverse QA before scale and offset,
+and calculates valid seasonal medians. All reflectance bands use joint optical
+validity, and temperature uses its own validity and QA count. Coverage is
+measured against in-AOI pixel centers. The QA mask distinguishes outside-AOI
+pixels from in-AOI zeros. The full pixel arrays remain available through
+versioned Earth Engine assets and matching GeoTIFFs. See the Phase 3 validation
+record and manifest for provenance and observed distributions.
+
+The five Parth aligned_v4 Earth Engine maps match the full affine and extent.
+These products and Navya's existing thermal rasters have their own provenance.
+Navya's source settings include April and use only Landsat 9 for 2025. This
+difference remains relevant when comparing existing results with the Phase 3
+release. Cross-sensor differences in reflectance response, sampling and scene
+quality remain in the composites. Final consumer reads are pending.
+
+Joint optical and thermal coverage were computed separately. Both groups had
+1,202,669 valid centers in 2005, 1,202,673 in 2010, 1,202,704 in 2015, 1,202,707
+in 2020 and 1,202,699 in 2025. Observation counts differed between groups in
+2015, 2020 and 2025. The retained optical tails include a few Landsat 5 SWIR1
+values above one and OLI-era negative reflectance values. The source probes
+and distributions in the validation record identify these limitations.

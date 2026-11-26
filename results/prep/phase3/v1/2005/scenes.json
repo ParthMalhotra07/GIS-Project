@@ -1,0 +1,82 @@
+[
+  {
+    "CLOUD_COVER": 15,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_143051_20050110_20200902_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LT05_143051_20050110",
+    "system:time_start": 1105332643333
+  },
+  {
+    "CLOUD_COVER": 9,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_144051_20050117_20200902_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LT05_144051_20050117",
+    "system:time_start": 1105937820391
+  },
+  {
+    "CLOUD_COVER": 8,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_143051_20050126_20200902_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LT05_143051_20050126",
+    "system:time_start": 1106715056532
+  },
+  {
+    "CLOUD_COVER": 69,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_144051_20050202_20200902_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LT05_144051_20050202",
+    "system:time_start": 1107320232026
+  },
+  {
+    "CLOUD_COVER": 0,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_144051_20050218_20200902_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LT05_144051_20050218",
+    "system:time_start": 1108702649079
+  },
+  {
+    "CLOUD_COVER": 25,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_144051_20050306_20200902_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LT05_144051_20050306",
+    "system:time_start": 1110085063512
+  },
+  {
+    "CLOUD_COVER": 18,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_143051_20050315_20200902_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LT05_143051_20050315",
+    "system:time_start": 1110862299006
+  },
+  {
+    "CLOUD_COVER": 41,
+    "LANDSAT_PRODUCT_ID": "LT05_L2SP_143051_20050331_20200902_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_5",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LT05_143051_20050331",
+    "system:time_start": 1112244705852
+  }
+]

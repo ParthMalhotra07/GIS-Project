@@ -1,0 +1,216 @@
+{
+  "credentials": "Dayal local Earth Engine OAuth",
+  "pilots": [
+    {
+      "asset_id": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2015",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "bounds": [
+        785640,
+        1415340,
+        797640,
+        1430340
+      ],
+      "dimensions": [
+        400,
+        500
+      ],
+      "tiff_hash_verified": true
+    },
+    {
+      "asset_id": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2015",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "bounds": [
+        785640,
+        1415340,
+        797640,
+        1430340
+      ],
+      "dimensions": [
+        400,
+        500
+      ],
+      "tiff_hash_verified": true
+    },
+    {
+      "asset_id": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2020",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "bounds": [
+        785640,
+        1415340,
+        797640,
+        1430340
+      ],
+      "dimensions": [
+        400,
+        500
+      ],
+      "tiff_hash_verified": true
+    },
+    {
+      "asset_id": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2020",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "bounds": [
+        785640,
+        1415340,
+        797640,
+        1430340
+      ],
+      "dimensions": [
+        400,
+        500
+      ],
+      "tiff_hash_verified": true
+    }
+  ],
+  "parth_assets": [
+    {
+      "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2005",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "bounds": [
+        776640,
+        1399740,
+        809640,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "tiff_hash_verified": false
+    },
+    {
+      "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2010",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "bounds": [
+        776640,
+        1399740,
+        809640,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "tiff_hash_verified": false
+    },
+    {
+      "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2015",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "bounds": [
+        776640,
+        1399740,
+        809640,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "tiff_hash_verified": false
+    },
+    {
+      "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2020",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "bounds": [
+        776640,
+        1399740,
+        809640,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "tiff_hash_verified": false
+    },
+    {
+      "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2025",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "bounds": [
+        776640,
+        1399740,
+        809640,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "tiff_hash_verified": false
+    }
+  ],
+  "pulkit_consumer_access": "pending",
+  "navya_final_access": "pending"
+}

@@ -1,3 +1,58 @@
+# Dayal Landsat preprocessing
+
+## Phase 3 full-study production
+
+Use [the Phase 3 handoff](../../docs/phase3_handoff.md) for the release paths,
+coverage and loading instructions. The production entry point is Python
+`gee.prep.final`. The Code Editor export generator below remains for pilots.
+
+| Setting | Full-study final v1 | Pilots v2 |
+|---|---|---|
+| CRS | EPSG:32643 | EPSG:32643 |
+| EE affine | [30,0,776640,0,-30,1433340] | [30,0,785640,0,-30,1430340] |
+| Columns × rows | 1100 × 1120 | 400 × 500 |
+| Bounds west, south, east, north in metres | [776640,1399740,809640,1433340] | [785640,1415340,797640,1430340] |
+
+The pilot begins at zero-based column 300 and row 100 of the full grid.
+The full grid ID is `DAYAL_32643_30M_BBOX_V1`; the WGS84 AOI version is
+`dayal-bbox-v1`. All five seasons start January 1 inclusive and end April 1
+exclusive. The sources are Landsat 5 in 2005/2010, Landsat 8 in 2015/2020,
+and Landsat 8 plus 9 in 2025. Each collection is USGS Collection 2 Tier 1
+Level-2, filtered to L2SP. See the official catalogs for
+[Landsat 5](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_L2),
+[Landsat 8](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2)
+and [Landsat 9](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2).
+
+Use the Python 3.13 setup below and authenticate Earth Engine with an authorized
+account. The configured project and asset root come from `config/earthengine.json`.
+To reopen existing exports and rebuild evidence without resubmitting tasks:
+
+```bash
+export SSL_CERT_FILE="$(.venv/bin/python -m certifi)"
+.venv/bin/python -m gee.prep.final monitor --version v1
+.venv/bin/python -m gee.prep.final verify --version v1
+.venv/bin/python -m gee.prep.final publish-evidence --version v1
+```
+
+Run `submit --version NEW_VERSION` only for a new release from committed
+producing code. Check versioned run records before restarting a session.
+`--years` limits commands to specific years. A checked existing TIFF must
+match the reopened asset pixel for pixel. Delivery TIFFs are written to
+`$GIS_DATA_DIR/final/v1/` (default `GIS_DATA_DIR/final/v1/` in this checkout).
+The asset namespace is `projects/gis-landcover-bengaluru-515517/assets/final/v1/`.
+Select both product rows per year with `scope=final,version=v1,status=ready`
+in `manifests/dayal.csv`. Ready means producer validation passed. Consumer
+access has its own record. GeoTIFFs are local files and are ignored by Git.
+
+QA GeoTIFFs use an internal AOI mask and no nodata value. A valid in-AOI
+zero means zero valid observations. Outside the AOI, QA stores zero under
+the mask. Each stack band has its own mask through the -9999 TIFF nodata
+tag, while Earth Engine preserves the native band masks. Only pixel centers
+inside the AOI enter the per-band coverage denominator. Stack and QA
+manifest `valid_fraction` is the fraction of eligible centers with both
+joint optical and thermal support. See `results/prep/coverage.csv` for each
+support group and individual band.
+
 # Dayal 2015/2020 Landsat pilots — Phase 2 real delivery
 
 **Both real v2 pilot years are producer-ready after reopening and validation.**

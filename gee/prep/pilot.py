@@ -92,19 +92,19 @@ def source_metadata(ee, source, count):
     return source.toList(count).map(lambda x: ee.Image(x).toDictionary(SCENE_FIELDS))
 
 
-def mask_observation(img, ee):
-    clear = img.select('QA_PIXEL').bitwiseAnd(63).eq(0).And(img.select('QA_RADSAT').eq(0))
-    sr = img.select(SR)
+def mask_observation(img, ee, sr_bands=SR, thermal_band="ST_B10", excluded_bits=63):
+    clear = img.select('QA_PIXEL').bitwiseAnd(excluded_bits).eq(0).And(img.select('QA_RADSAT').eq(0))
+    sr = img.select(sr_bands)
     valid_opt = sr.mask().reduce(ee.Reducer.min()).And(
         sr.gt(0).reduce(ee.Reducer.min())).And(clear)
-    temp = img.select('ST_B10')
+    temp = img.select(thermal_band)
     return ee.Image(sr.updateMask(valid_opt).addBands(temp.updateMask(clear.And(temp.gt(0))))
                     .copyProperties(img, SCENE_FIELDS[1:]))
 
 
-def scale_observation(img, ee):
-    return ee.Image(img.select(SR).multiply(0.0000275).add(-0.2).rename(OPT)
-            .addBands(img.select('ST_B10').multiply(0.00341802).add(149).rename('lst_k'))
+def scale_observation(img, ee, sr_bands=SR, thermal_band="ST_B10"):
+    return ee.Image(img.select(sr_bands).multiply(0.0000275).add(-0.2).rename(OPT)
+            .addBands(img.select(thermal_band).multiply(0.00341802).add(149).rename('lst_k'))
             .copyProperties(img, SCENE_FIELDS[1:]))
 
 
