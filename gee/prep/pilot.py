@@ -72,6 +72,10 @@ def select_collection(ee, aoi, grid):
             .filter(ee.Filter.eq('PROCESSING_LEVEL', 'L2SP')).sort('system:time_start'))
 
 
+def source_metadata(ee, source, count):
+    return source.toList(count).map(lambda x: ee.Image(x).toDictionary(SCENE_FIELDS))
+
+
 def mask_observation(img, ee):
     clear = img.select('QA_PIXEL').bitwiseAnd(63).eq(0).And(img.select('QA_RADSAT').eq(0))
     sr = img.select(SR)
@@ -216,9 +220,9 @@ def submit(ee, args):
     source = select_collection(ee, aoi, grid)
     count = source.size().getInfo()
     assert_nonempty(count)
-    # Use IDs, not downloaded feature dictionaries, to construct metadata queries.
-    scene_ids = source.toList(count).map(lambda x: ee.Image(x).id()).getInfo()
-    scenes = [ee.Image(i).toDictionary(SCENE_FIELDS).getInfo() for i in scene_ids]
+    # Preserve metadata from collection images themselves: Image.id() can be a
+    # short scene index, which must never be reloaded as a global asset ID.
+    scenes = source_metadata(ee, source, count).getInfo()
     table(RESULTS / 'scenes.csv', SCENE_FIELDS, scenes)
     ids = ids_for(args.asset_root, args.version)
     tasks = access['tasks']

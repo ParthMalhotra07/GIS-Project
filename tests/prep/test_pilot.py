@@ -141,6 +141,9 @@ def test_ee_api_graph_and_export_configuration_offline():
         graph=json.loads(source.serialize())
         serialized=json.dumps(graph)
         assert 'L2SP' in serialized and '2020-04-01' in serialized
+        metadata_graph=pilot.source_metadata(ee,source,6).serialize()
+        assert 'Element.toDictionary' in metadata_graph
+        assert 'LANDSAT_PRODUCT_ID' in metadata_graph
         images=pilot.composite(ee,source,geom)
         for product in ['stack','qa']:
             graph=images[product].serialize()
