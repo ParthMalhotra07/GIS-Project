@@ -1,0 +1,11 @@
+{
+  "year": 2020,
+  "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/pilot/v1/env_2020",
+  "bands": ["lst_c", "ndvi", "ndbi", "ndwi"],
+  "crs": "EPSG:32643",
+  "dimensions": {"width": 1101, "height": 1121},
+  "transform": [30, 0, 776610, 0, -30, 1433340],
+  "verified": false,
+  "failure": "Earth Engine included an extra west column and south row after projecting the full-footprint extent.",
+  "preserved": true
+}

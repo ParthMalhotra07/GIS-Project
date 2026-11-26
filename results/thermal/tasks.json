@@ -1,0 +1,26 @@
+[
+  {
+    "year": 2020,
+    "version": "pilot",
+    "scene_count": 8,
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/pilot/v1/env_2020",
+    "drive_task_id": "A4426CEZOQAI5HPLW7ABLMN6",
+    "asset_task_id": "AJCH72TZHLQU5XFWLDOCNVRQ",
+    "status": "validation_failed",
+    "submitted_utc": "2026-11-26T17:41:11.845657+00:00",
+    "drive_state": "COMPLETED",
+    "asset_state": "COMPLETED"
+  },
+  {
+    "year": 2020,
+    "version": "pilot2",
+    "scene_count": 8,
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/pilot/v2/env_2020",
+    "drive_task_id": "77A6OYHSTMFETHAHFNDX2635",
+    "asset_task_id": "IYNV5JHRK6H4XSNIZZR5QYGB",
+    "status": "exports_completed",
+    "submitted_utc": "2026-11-26T17:44:45.037595+00:00",
+    "drive_state": "COMPLETED",
+    "asset_state": "COMPLETED"
+  }
+]
