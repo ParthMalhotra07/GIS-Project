@@ -1,0 +1,8 @@
+{
+  "checked_utc": "2026-11-26T01:18:29.836525+00:00",
+  "project": "gis-landcover-bengaluru-515517",
+  "asset_root": null,
+  "status": "blocked",
+  "shared_access_verified": false,
+  "error": "Caller does not have required permission to use project gis-landcover-bengaluru-515517. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gis-landcover-bengaluru-515517 and then retry. Propagation of the new permission may take a few minutes."
+}

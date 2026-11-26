@@ -1,0 +1,168 @@
+"""All imagery in this module is SYNTHETIC, not delivery evidence."""
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pytest
+import rasterio
+from affine import Affine
+from pyproj import Transformer
+from gee.prep import pilot
+from tests.prep.fake_ee import Image, Collection, EE
+
+
+def observation(qa=0, sat=0, temp=45000, missing=None):
+    v={b:10000 for b in pilot.SR}
+    v.update(ST_B10=temp,QA_PIXEL=qa,QA_RADSAT=sat)
+    return Image(v,{k:k!=missing for k in v})
+
+
+def test_known_dn_band_mapping_units():
+    v=pilot.scale_observation(pilot.mask_observation(observation(),EE),EE)
+    assert list(v.v)==pilot.BANDS
+    assert list(v.v.values())==pytest.approx([0.075]*6+[302.8109])
+    assert pilot.UNITS==['reflectance']*6+['kelvin']
+
+
+@pytest.mark.parametrize('bit',range(6))
+def test_excluded_qa_bits(bit):
+    assert not any(pilot.mask_observation(observation(qa=1<<bit),EE).m.values())
+
+
+def test_water_valid_and_radsat_excluded():
+    assert all(pilot.mask_observation(observation(qa=128),EE).m.values())
+    assert not any(pilot.mask_observation(observation(sat=2),EE).m.values())
+
+
+def test_thermal_gap_does_not_erase_optical():
+    v=pilot.mask_observation(observation(temp=0),EE)
+    assert all(v.m[b] for b in pilot.SR)
+    assert not v.m['ST_B10']
+    v=pilot.mask_observation(observation(missing='SR_B4'),EE)
+    assert not any(v.m[b] for b in pilot.SR)
+    assert v.m['ST_B10']
+
+
+def test_counts_and_medians_are_independent():
+    source=Collection([observation(qa=128),observation(temp=0),observation(qa=8),
+                       observation(missing='SR_B4')])
+    images=pilot.composite(EE,source,None)
+    assert images['qa'].v=={'n_opt':2,'n_temp':2}
+    assert images['stack'].v['lst_k']==pytest.approx(302.8109)
+    gap=pilot.composite(EE,Collection([observation(temp=0)]),None)
+    assert gap['qa'].v=={'n_opt':1,'n_temp':0}
+    assert gap['stack'].m['blue'] and not gap['stack'].m['lst_k']
+
+
+def test_empty_and_overflow_fail():
+    for count in [0,65536]:
+        with pytest.raises(ValueError): pilot.assert_nonempty(count)
+
+
+def test_grid_aoi_window_and_300m_alignment():
+    g,a=pilot.contract();p=g['pilot_grid'];t=g['transform'];pt=p['transform']
+    assert pt==[30,0,t[2]+p['col_offset']*30,0,-30,t[5]-p['row_offset']*30]
+    assert p['col_offset']+p['width']<=g['width']
+    assert p['row_offset']+p['height']<=g['height']
+    assert all(p[k]%10==0 for k in ['col_offset','row_offset','width','height'])
+    assert p['bounds']==[pt[2],pt[5]-30*p['height'],pt[2]+30*p['width'],pt[5]]
+    coords=a['features'][0]['geometry']['coordinates'][0]
+    tr=Transformer.from_crs(4326,g['crs'],always_xy=True)
+    for x,y in coords:
+        e,n=tr.transform(x,y)
+        assert g['bounds'][0]<=e<=g['bounds'][2] and g['bounds'][1]<=n<=g['bounds'][3]
+    assert g['season']['end_exclusive']=='2020-04-01'
+    assert pilot.eligible_pixels(g,a).sum()==p['width']*p['height']
+
+
+def write_pair(path):
+    g,a=pilot.contract();p=g['pilot_grid'];h,w=p['height'],p['width']
+    stack=np.full((7,h,w),0.075,dtype='float32');stack[6]=302.8109
+    qa=np.full((2,h,w),2,dtype='uint16')
+    stack[6,2,3]=-9999;qa[1,2,3]=0
+    stack[:,3,4]=-9999;qa[:,3,4]=0
+    for product,data,names,nodata in [('stack',stack,pilot.BANDS,-9999),('qa',qa,['n_opt','n_temp'],None)]:
+        with rasterio.open(path/f'{product}_2020.tif','w',driver='GTiff',width=w,height=h,
+             count=len(data),dtype=data.dtype,crs=g['crs'],transform=Affine(*p['transform']),nodata=nodata) as ds:
+            ds.write(data)
+            for i,name in enumerate(names,1):ds.set_band_description(i,name)
+            if product == 'stack':
+                for i,unit in enumerate(pilot.UNITS,1):ds.update_tags(i,units=unit)
+
+
+def test_reopen_synthetic_raster_and_thermal_mask(tmp_path):
+    write_pair(tmp_path)
+    v=pilot.validate_pair(tmp_path,2)
+    assert v['coverage'][0]['valid_pixels']==199999
+    assert v['coverage'][6]['valid_pixels']==199998
+    assert v['aggregate_valid_fraction']==199998/200000
+
+
+def test_wrong_affine_rejected(tmp_path):
+    write_pair(tmp_path)
+    with rasterio.open(tmp_path/'qa_2020.tif','r+') as ds:
+        ds.transform=Affine(30,0,785655,0,-30,1430340)
+    with pytest.raises(AssertionError,match='transform'):pilot.validate_pair(tmp_path,2)
+
+
+def test_corrupt_qa_rejected(tmp_path):
+    write_pair(tmp_path)
+    with rasterio.open(tmp_path/'qa_2020.tif','r+') as ds:
+        q=ds.read();q[1,2,3]=1;ds.write(q)
+    with pytest.raises(AssertionError,match='QA/mask'):pilot.validate_pair(tmp_path,2)
+
+
+def test_js_mask_scale_matches_python():
+    script=Path(__file__).with_name('test_build_stack.cjs')
+    subprocess.run(['node',str(script)],check=True,cwd=pilot.ROOT)
+
+
+def test_optical_fill_rejected_before_scaling():
+    raw=observation();raw.v['SR_B3']=0
+    masked=pilot.mask_observation(raw,EE)
+    assert not any(masked.m[b] for b in pilot.SR)
+    assert masked.m['ST_B10']
+    raw=observation();raw.v.update({b:10000+i*1000 for i,b in enumerate(pilot.SR)})
+    scaled=pilot.scale_observation(pilot.mask_observation(raw,EE),EE)
+    assert [scaled.v[b] for b in pilot.OPT]==pytest.approx([0.075+i*0.0275 for i in range(6)])
+
+
+def test_ee_api_graph_and_export_configuration_offline():
+    # Official client registry, mocked transport: no real EE evaluation claimed.
+    import ee
+    from ee import apitestcase
+    case=apitestcase.ApiTestCase()
+    case.setUp()
+    try:
+        grid,aoi=pilot.contract();w=grid['pilot_grid']
+        geom=ee.Geometry(aoi['features'][0]['geometry'],None,False)
+        source=pilot.select_collection(ee,geom,grid)
+        graph=json.loads(source.serialize())
+        serialized=json.dumps(graph)
+        assert 'L2SP' in serialized and '2020-04-01' in serialized
+        images=pilot.composite(ee,source,geom)
+        for product in ['stack','qa']:
+            graph=images[product].serialize()
+            assert ('reduce.median' if product == 'stack' else 'reduce.count') in graph
+            task=ee.batch.Export.image.toAsset(image=images[product],
+                description='synthetic_graph_only',assetId='projects/test-project/assets/pilot/v1/'+product,
+                crs=grid['crs'],crsTransform=w['transform'],
+                region=ee.Geometry.Rectangle(w['bounds'],grid['crs'],False),
+                pyramidingPolicy={'.default':'sample'},maxPixels=10_000_000)
+            exported=json.loads(task.config['expression'].serialize())
+            def invocations(value):
+                if isinstance(value,dict):
+                    if 'functionInvocationValue' in value: yield value['functionInvocationValue']
+                    for child in value.values(): yield from invocations(child)
+                elif isinstance(value,list):
+                    for child in value: yield from invocations(child)
+            reprojections=[x for x in invocations(exported) if x['functionName']=='Image.reproject']
+            assert len(reprojections)==1
+            args=reprojections[0]['arguments']
+            assert args['crsTransform']['constantValue']==w['transform']
+            projection=exported['values'][args['crs']['valueReference']]
+            assert projection['functionInvocationValue']['arguments']['crs']['constantValue']=='EPSG:32643'
+            assert 'scale' not in args
+    finally:
+        case.tearDown()

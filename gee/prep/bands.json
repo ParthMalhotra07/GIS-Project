@@ -1,0 +1,17 @@
+{
+  "stack": {
+    "dtype": "float32", "nodata": -9999,
+    "band_order": ["blue", "green", "red", "nir", "swir1", "swir2", "lst_k"],
+    "source_order": ["SR_B2", "SR_B3", "SR_B4", "SR_B5", "SR_B6", "SR_B7", "ST_B10"],
+    "units": ["reflectance", "reflectance", "reflectance", "reflectance", "reflectance", "reflectance", "kelvin"],
+    "optical_scale": 0.0000275, "optical_offset": -0.2,
+    "thermal_scale": 0.00341802, "thermal_offset": 149.0,
+    "ee_nodata": "per-band masked; -9999 is never exported as a valid EE asset observation"
+  },
+  "qa": {
+    "dtype": "uint16", "nodata": null,
+    "band_order": ["n_opt", "n_temp"],
+    "units": ["observations", "observations"],
+    "zero": "no valid observations (meaningful value, not nodata)"
+  }
+}
