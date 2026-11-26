@@ -1,20 +1,54 @@
-# Dayal 2020 Landsat pilot — real v2 delivery
+# Dayal 2015/2020 Landsat pilots — Phase 2 real delivery
 
-**v2 assets and GeoTIFFs reopened and validated. Consumer access pending.**
-The owner reports sharing with Navya/Pulkit; Navya's actual account/read result
-has not been confirmed. Manifest status is `consumer_access_pending`, not ready.
-Phase 1's complete downstream-access success condition remains pending that check.
+**Both real v2 pilot years are producer-ready after reopening and validation.**
+Consumer access/acceptance remains pending separately; all recorded checks used
+Dayal's credentials. No Navya credential check or acceptance is claimed.
+Phase 2 is complete under its producer-side success condition.
+
+Current handoff: `docs/phase2_handoff.md`.
+Current evidence: `results/prep/phase2/validation.md`, `comparison.json`,
+`paired_coverage.csv`, year-specific `validation_real.json`/`consumer_smoke.json`.
+Manifest `status=ready` now means producer readiness per the explicit Phase 2
+instruction. Per-year `consumer_access.json` keeps Navya access/acceptance pending.
+This replaces Phase 1's combined `consumer_access_pending` manifest convention.
+
+## Phase 2 commands (use existing exports; do not submit duplicates)
+
+```bash
+export SSL_CERT_FILE="$(.venv/bin/python -m certifi)"
+for year in 2015 2020; do
+  .venv/bin/python -m gee.prep.pilot verify --year "$year" --results-dir "results/prep/phase2/$year" --producer-ready
+  .venv/bin/python -m gee.prep.phase2 smoke --year "$year"
+done
+.venv/bin/python -m gee.prep.phase2 compare
+```
+
+The smoke is a small, read-only Dayal check (NDVI and kelvin-to-Celsius at three
+candidate points), not Navya's module. No Navya code is available in this checkout.
+It exports no environmental rasters and compares EE results with the local TIFFs.
+Direct arithmetic retains QA-valid negative reflectance; a zero denominator is
+masked, and missing thermal data does not erase the optical derivation.
+[EE's normalizedDifference masks negative inputs](https://developers.google.com/earth-engine/apidocs/ee-image-normalizeddifference).
+
+2015 has four selected L2SP scenes and QA counts 1–4; 2020 has six and counts
+2–6. Both have 100% valid coverage per band across 200,000 eligible pilot centers;
+paired coverage is also 100%, calculated rather than forced. Full source dates,
+per-band distributions, QA histograms and quality flags are in Phase 2 evidence.
+The seasonal month/day window remains January 1 to April 1 exclusive.
 
 ## Exact inputs and outputs
 
 Project: `gis-landcover-bengaluru-515517`.
 Verified producer asset root: `projects/gis-landcover-bengaluru-515517/assets`.
-Configuration: `config/earthengine.json`. Producing commit:
+Configuration: `config/earthengine.json`. 2015 producing commit:
+`3aeee998729eb142cd033dd38e15394f9479c905`. 2020 producing commit:
 `87c1101fa9f95ca4727e604bd8530c54e0e77a0f`.
 
 Use **v2 only**:
 
 ```
+projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2015
+projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2015
 projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2020
 projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2020
 ```
@@ -22,14 +56,16 @@ projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2020
 Actual matching local files:
 
 ```
+/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/pilot/v2/stack_2015.tif
+/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/pilot/v2/qa_2015.tif
 /Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/pilot/v2/stack_2020.tif
 /Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/pilot/v2/qa_2020.tif
 ```
 
-Portable paths: `$GIS_DATA_DIR/pilot/v2/{stack,qa}_2020.tif`.
-GeoTIFFs are ignored by Git. `results/prep/checksums.json` records SHA256 hashes.
+Portable paths: `$GIS_DATA_DIR/pilot/v2/{stack,qa}_{2015,2020}.tif`.
+GeoTIFFs are ignored by Git. `results/prep/phase2/<year>/checksums.json` records SHA256 hashes (the root file preserves Phase 1 hashes).
 Asset metadata, tasks, source acquisitions and exact producing commit are in
-`results/prep/validation_real.json`, `tasks.json`, `scenes.csv`, and `run.json`.
+`results/prep/phase2/<year>/validation_real.json`, `tasks.json`, `scenes.csv`, and `run.json`. Root scene/coverage/sample CSVs retain both years with explicit year/scope/version/commit columns.
 No Drive delivery is claimed; matching TIFFs were downloaded from reopened assets.
 
 **v1 is rejected.** Reopening found a 401-column grid with xOrigin=785610,
@@ -63,7 +99,8 @@ rounding expanding an edge, v2's export polygon is inset 1 m at each edge:
 all 200,000 intended pixel centers. Reopening verified the exact target bounds,
 400×500 dimensions and every band's six coefficients; no check was relaxed.
 
-Season: **[2020-01-01,2020-04-01)**. Six real L2SP acquisitions, WRS 144/51:
+2015 season: **[2015-01-01,2015-04-01)**; four actual L2SP dates: January 13/29, February 14, March 18.
+2020 season: **[2020-01-01,2020-04-01)**. Six real L2SP acquisitions, WRS 144/51:
 January 11, January 27, February 12, February 28, March 15, March 31.
 Exact product IDs and acquisition timestamps are in `results/prep/scenes.csv`.
 Parth's code ends April 30 exclusive, so these are different temporal inputs.
@@ -107,7 +144,7 @@ Default weighted EE reductions can weight those edge pixels fractionally; local
 TIFF nodata masks are binary. Consumers must state their weighting convention.
 See `results/prep/mask_diagnostics.json` and `validation_real.json`.
 
-## Actual validation results
+## 2020 validation details (2015 and paired results in Phase 2 record)
 
 - Both assets and TIFFs reopened; all bands match CRS, affine, bounds and size.
 - Seven stack bands: 200,000 / 200,000 valid pixels each (100%).
@@ -143,8 +180,8 @@ export SSL_CERT_FILE="$(.venv/bin/python -m certifi)"
 # Only if local credentials are absent/expired; keep auth codes out of Git/chat:
 .venv/bin/earthengine authenticate --auth_mode=localhost
 export GIS_DATA_DIR="$PWD/GIS_DATA_DIR"
-.venv/bin/python -m gee.prep.pilot verify
-.venv/bin/python -m gee.prep.probe_source
+.venv/bin/python -m gee.prep.pilot verify --year 2020 --results-dir results/prep/phase2/2020 --producer-ready
+.venv/bin/python -m gee.prep.probe_source --year 2020 --results-dir results/prep/phase2/2020
 .venv/bin/python -m pytest tests/ -q
 node --check gee/prep/build_stack.js
 node tests/prep/test_build_stack.cjs
@@ -152,7 +189,7 @@ node tests/prep/test_build_stack.cjs
 
 Existing run.json refers to actual v2 assets. **Do not submit duplicate exports.**
 `verify` reopens remote products, downloads and reopens TIFFs, checks data and
-writes real coverage/samples/checksums, keeping status consumer_access_pending.
+writes real coverage/samples/checksums, recording producer status ready when --producer-ready is used; consumer access remains a separate pending record.
 `probe_source` independently checks real raw DN scaling and water QA at two sites.
 For the optional preview:
 
@@ -169,7 +206,7 @@ Submission requires a clean committed tree and checks existing tasks/assets.
 No overwrite is used. Tasks are recorded immediately; failures remain evidence.
 Both products use explicit crs and crsTransform, not scale=30 alone.
 
-Optional Code Editor implementation: `build_stack.js`, YEAR=2020,
+Optional Code Editor implementation: `build_stack.js`, YEAR=2015 or 2020,
 REGION_MODE=pilot. Generate config from JSON using `pilot code-editor` with the
 verified root, inspect existing exact IDs/task descriptions, and never start
 that script for existing v2 destinations. The CLI is the recorded export route.
@@ -179,10 +216,9 @@ that script for existing v2 destinations. The CLI is the recorded export route.
 Run **`gee/prep/check_consumer.js`** in Code Editor as Navya, using her authorized
 EE compute project. It opens the exact v2 assets, prints grid metadata and reads
 real pixel values. Return the console data-read result and Google account identity.
-This check may test pending assets; processing handoff becomes ready only after
-confirmed consumer access. `promote` retains its strict reopening/site-review/
-observed-reader gate; inherited IAM needs an actual recorded consumer check or
-observable output permission, not an assumed ACL.
+This check may test pending assets; consumer access/acceptance remains pending until her actual result is received.
+Producer readiness is already verified; it does not imply her access. The legacy
+Phase 1 promote command is not required for Phase 2 producer readiness.
 
 OAuth and producer exports work. Project IAM cannot be inspected by this account:
 Console lacks resourcemanager.projects.getIamPolicy, and the API route's Resource
@@ -190,9 +226,13 @@ Manager service is disabled. Virtual /assets has no asset-level ACL; explicit
 folder/output ACLs do not prove inherited consumer access. No access changes or
 external messages were performed. Owner-reported sharing remains recorded as such.
 
-Parth: Drive lookup found no accessible lulc_2020.tif; no real LULC metadata was
-reopened. CRS/scale/grid_id do not prove alignment. No Parth code, labels, models,
-metrics, maps or manifest changed. His maps are only needed for class statistics.
+Parth: Current task destinations exposed real final/aligned_v2/lulc_2015 and
+lulc_2020 assets, both reopened read-only. Their full affine matches Dayal's;
+the pilot fits at c300/r100. Their full extent is 1099×1119, while Dayal's padded
+full grid is 1100×1120. Raster alignment is verified for the pilot, not identical
+full extents. Their seasonal provenance is not encoded; original repo code uses
+Jan–April, so temporal comparability remains unverified. No Parth code, labels,
+models, metrics, maps or manifest changed. His maps are needed only for class statistics.
 Pulkit: align 300 m cells to 10×10 full-grid pixels; pilot starts at cell c30/r10
 and spans 40×50 cells. Cell-ID numbering needs agreement. Recommend the written
 plan's eligible in-AOI denominator for ≥50% validity; the screenshot's full-cell

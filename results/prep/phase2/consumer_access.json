@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-11-26T17:08:47.281184+00:00",
+  "producer_ready": {
+    "2015": true,
+    "2020": true
+  },
+  "checks_ran_under": "Dayal local EE OAuth credentials",
+  "navya_credentials_used": false,
+  "navya_access": "pending",
+  "navya_acceptance": "pending",
+  "instruction": "Navya can run gee/prep/check_consumer.js using her own account; no account request repeated",
+  "navya_module_available": false,
+  "smoke_scope": "Dayal read-only NDVI/Celsius checks; no exports"
+}

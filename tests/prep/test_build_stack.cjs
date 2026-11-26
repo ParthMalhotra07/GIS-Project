@@ -32,3 +32,20 @@ const scaled=api.scaleObservation(api.maskObservation(observation()));
 assert.deepEqual(Object.keys(scaled.v),['blue','green','red','nir','swir1','swir2','lst_k']);
 assert(Math.abs(scaled.v.blue-0.075)<1e-10);assert(Math.abs(scaled.v.lst_k-302.8109)<1e-8);
 console.log('Synthetic JavaScript mask/scaling checks passed');
+// Synthetic collection-chain probe for newly supported year selection.
+ctx.CONTRACT={grid:{season:{start_inclusive:'2020-01-01',end_exclusive:'2020-04-01'}}};
+ctx.ee.Filter={eq:(field,value)=>({field,value})};
+for(const year of [2015,2020]) {
+  ctx.YEAR=year;
+  const calls={};
+  const chain={filterBounds(){return this;},filterDate(start,end){calls.start=start;calls.end=end;return this;},
+    filter(value){calls.filter=value;return this;},sort(){return this;}};
+  ctx.ee.ImageCollection=id=>{calls.id=id;return chain;};
+  api.selectCollection(null);
+  assert.equal(calls.id,'LANDSAT/LC08/C02/T1_L2');
+  assert.equal(calls.start,year+'-01-01');assert.equal(calls.end,year+'-04-01');
+  assert.equal(calls.filter.field,'PROCESSING_LEVEL');assert.equal(calls.filter.value,'L2SP');
+}
+ctx.YEAR=2025;assert.throws(()=>api.selectCollection(null),/authorized/);
+ctx.YEAR=2015;ctx.REGION_MODE='final';assert.throws(()=>api.selectCollection(null),/authorized/);
+console.log('Synthetic JavaScript 2015/2020 season and pilot-only checks passed');

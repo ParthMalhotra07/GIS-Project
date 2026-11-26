@@ -1,3 +1,5 @@
+> Phase 2 update: both years are now producer-ready. Use docs/phase2_handoff.md and the updated two-year check_consumer.js. Consumer access/acceptance remains pending; this earlier Phase 1 record is retained below.
+
 # Navya: real 2020 pilot v2 — consumer access pending
 
 Prepared locally, not sent externally. Dayal has exported, reopened and validated

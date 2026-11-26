@@ -87,8 +87,8 @@ def write_pair(path):
              count=len(data),dtype=data.dtype,crs=g['crs'],transform=Affine(*p['transform']),nodata=nodata) as ds:
             ds.write(data)
             for i,name in enumerate(names,1):ds.set_band_description(i,name)
-            if product == 'stack':
-                for i,unit in enumerate(pilot.UNITS,1):ds.update_tags(i,units=unit)
+            for i,unit in enumerate(pilot.UNITS if product=='stack' else ['observations']*2,1):
+                ds.update_tags(i,units=unit)
 
 
 def test_reopen_synthetic_raster_and_thermal_mask(tmp_path):
@@ -185,7 +185,7 @@ def test_virtual_root_preflight_does_not_invent_shared_access(tmp_path, monkeypa
     result=pilot.preflight(fake,'test-project','projects/test-project/assets',None)
     assert result['status']=='accessible'
     assert result['shared_access_verified'] is False
-    assert 'ready promotion' in result['access_limitation']
+    assert 'consumer access' in result['access_limitation']
 
 
 def test_validated_pending_manifest_preserves_existing_final_rows(tmp_path, monkeypatch):

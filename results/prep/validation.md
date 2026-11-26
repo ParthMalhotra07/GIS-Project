@@ -1,3 +1,5 @@
+> Historical Phase 1 record. Current Phase 2 producer readiness, two-year evidence and separate pending consumer checks are documented in results/prep/phase2/validation.md. Root scene/coverage/sample tables now include both years with explicit provenance columns.
+
 # Phase 1 real validation — 2026-11-26
 
 **Real v2 delivery validated; consumer access pending.**

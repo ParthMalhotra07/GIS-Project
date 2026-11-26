@@ -1,0 +1,13 @@
+{
+  "all_checks_passed": true,
+  "tests_passed": 60,
+  "numeric_grid_and_aoi_unchanged": true,
+  "legacy_manifest_and_data_records_preserved": true,
+  "original_2020_tiff_bytes_unchanged": true,
+  "year_specific_hashes_verified": true,
+  "all_four_assets_and_tiffs_reopened": true,
+  "both_consumer_smokes_passed_under": "Dayal credentials",
+  "navya_access": "pending",
+  "navya_acceptance": "pending",
+  "phase2_producer_delivery_complete": true
+}
