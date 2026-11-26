@@ -1,0 +1,108 @@
+{
+  "dayal_pilot_formula_crosschecks": {
+    "2015": {
+      "source_asset": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2015",
+      "source_dimensions": {
+        "width": 400,
+        "height": 500
+      },
+      "source_transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "derived_band_order": [
+        "lst_c",
+        "ndvi",
+        "ndbi",
+        "ndwi"
+      ],
+      "sample_checks": [
+        {
+          "site": "AC001",
+          "values": {
+            "lst_c": 31.340845108032227,
+            "ndbi": -0.033863287419080734,
+            "ndvi": 0.23125500977039337,
+            "ndwi": -0.30601590871810913
+          }
+        },
+        {
+          "site": "AC002",
+          "values": {
+            "lst_c": 37.59069061279297,
+            "ndbi": 0.10444555431604385,
+            "ndvi": 0.3475373685359955,
+            "ndwi": -0.4343855381011963
+          }
+        },
+        {
+          "site": "AC007",
+          "values": {
+            "lst_c": 37.44029998779297,
+            "ndbi": -0.006346217356622219,
+            "ndvi": 0.3437849283218384,
+            "ndwi": -0.4186631143093109
+          }
+        }
+      ],
+      "source_is_pilot_window_only": true,
+      "used_for_formula_crosscheck_not_full_grid_export": true
+    },
+    "2020": {
+      "source_asset": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2020",
+      "source_dimensions": {
+        "width": 400,
+        "height": 500
+      },
+      "source_transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "derived_band_order": [
+        "lst_c",
+        "ndvi",
+        "ndbi",
+        "ndwi"
+      ],
+      "sample_checks": [
+        {
+          "site": "AC001",
+          "values": {
+            "lst_c": 39.556053161621094,
+            "ndbi": -0.056387484073638916,
+            "ndvi": 0.33453404903411865,
+            "ndwi": -0.4104537069797516
+          }
+        },
+        {
+          "site": "AC002",
+          "values": {
+            "lst_c": 41.17278289794922,
+            "ndbi": 0.15004433691501617,
+            "ndvi": 0.25024938583374023,
+            "ndwi": -0.3559681475162506
+          }
+        },
+        {
+          "site": "AC007",
+          "values": {
+            "lst_c": 34.143638610839844,
+            "ndbi": -0.019331740215420723,
+            "ndvi": 0.4486527144908905,
+            "ndwi": -0.5075408220291138
+          }
+        }
+      ],
+      "source_is_pilot_window_only": true,
+      "used_for_formula_crosscheck_not_full_grid_export": true
+    }
+  }
+}

@@ -81,7 +81,7 @@
     ]
   },
   "pixel_inclusion": "pixel center inside WGS84 AOI and selected grid window",
-  "parth_alignment": "2015/2020 aligned_v2 EE assets reopened: same lattice; pilot window c300/r100 fits; Parth full extent is 1099x1119, not Dayal padded 1100x1120; map season unverified",
+  "parth_alignment": "all five aligned_v4 EE assets reopened: EPSG:32643, transform [30,0,776640,0,-30,1433340], 1100x1120; Drive tasks completed; local TIFF metadata not reopened",
   "grid_status": "exact provisional contract; no teammate approval",
   "construction": "Densified WGS84 bbox transformed to UTM43N; outward snapped to 30m; width/height padded to multiples of 10 for 300m cells"
 }

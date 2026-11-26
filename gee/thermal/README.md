@@ -9,8 +9,8 @@ NDVI, NDBI and NDWI masks remain independent.
 ## Inputs and grid
 
 The current Dayal manifest has no full-grid stacks. It has 400×500 v2 pilot
-stacks for 2015 and 2020. The 2020 stack was reopened and used for sample
-formula checks (`results/thermal/dayal_2020_pilot_check.json`). Full-grid
+stacks for 2015 and 2020. Both stacks were reopened and used for sample
+formula checks (`results/thermal/dayal_pilot_checks.json`). Full-grid
 environment exports therefore composite Landsat Collection 2 Level 2 over
 January 1 through May 1 (January–April) and apply the grid from
 `config/grid.json`: EPSG:32643, 1100×1120, transform
@@ -53,3 +53,8 @@ metadata and per-band coverage/quantiles are written to
 mask and in-AOI pixel-center denominator. Class temperature summaries use a
 separate denominator for each class and year. Results describe clear-sky
 daytime surface temperature and index associations, not causal effects.
+
+Install the workstream dependencies with
+`python -m pip install -r gee/thermal/requirements.txt`. Fixture mode writes
+synthetic CSVs and plots only under `results/thermal/fixture/`; it is kept
+separate from the real annual outputs.
