@@ -1,0 +1,131 @@
+{
+  "credentials": "Dayal local Earth Engine OAuth",
+  "products": [
+    {
+      "product": "stack",
+      "year": "2020",
+      "version": "v1",
+      "manifest_status": "validation_failed",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/pilot/v1/stack_2020",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        785610,
+        0,
+        -30,
+        1430340
+      ],
+      "dimensions": [
+        401,
+        500
+      ],
+      "local_verified": false
+    },
+    {
+      "product": "qa",
+      "year": "2020",
+      "version": "v1",
+      "manifest_status": "validation_failed",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/pilot/v1/qa_2020",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        785610,
+        0,
+        -30,
+        1430340
+      ],
+      "dimensions": [
+        401,
+        500
+      ],
+      "local_verified": false
+    },
+    {
+      "product": "stack",
+      "year": "2020",
+      "version": "v2",
+      "manifest_status": "ready",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2020",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "dimensions": [
+        400,
+        500
+      ],
+      "local_verified": true
+    },
+    {
+      "product": "qa",
+      "year": "2020",
+      "version": "v2",
+      "manifest_status": "ready",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2020",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "dimensions": [
+        400,
+        500
+      ],
+      "local_verified": true
+    },
+    {
+      "product": "stack",
+      "year": "2015",
+      "version": "v2",
+      "manifest_status": "ready",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2015",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "dimensions": [
+        400,
+        500
+      ],
+      "local_verified": true
+    },
+    {
+      "product": "qa",
+      "year": "2015",
+      "version": "v2",
+      "manifest_status": "ready",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2015",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "dimensions": [
+        400,
+        500
+      ],
+      "local_verified": true
+    }
+  ]
+}

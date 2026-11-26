@@ -1,5 +1,63 @@
 # Dayal Landsat preprocessing
 
+## Phase 4 audit and real pilot reproduction
+
+See the [final handoff](../../docs/phase4_handoff.md) and the
+[product audit](../../results/prep/phase4/delivery_audit.csv). Use Python 3.13
+and install the repository and preprocessing requirements. No credentials
+belong in the checkout. Skip authentication if an authorized session is
+active. The project and asset root are recorded in `config/earthengine.json`.
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt -r gee/prep/requirements.txt
+export SSL_CERT_FILE="$(.venv/bin/python -m certifi)"
+# Run only when Earth Engine needs authentication:
+.venv/bin/earthengine authenticate --auth_mode=localhost
+export GIS_DATA_DIR="$PWD/GIS_DATA_DIR"
+.venv/bin/python -m gee.prep.audit_delivery --version v1
+.venv/bin/python -m pytest tests gee/thermal/tests -q
+```
+
+The audit resolves all ten ready products from the manifest and reopens both
+formats. When using transferred files, point `GIS_DATA_DIR` at the directory
+above `final/`. A missing local TIFF is an audit failure. Use the published
+Earth Engine asset or obtain a matching TIFF, and rerun verification. Use
+`relative_path` for local portability and `file_uri` as publisher provenance.
+
+To recompute a pilot, run this from the main checkout. Use a new version only
+for a genuinely new audit. The recorded Phase 4 version is
+`audit_phase4_2020` and already has task and product records. The final
+comparison runs from the main checkout with the original v2 TIFFs accessible
+under `GIS_DATA_DIR`.
+
+```bash
+repo="$PWD"
+audit_dir="$(mktemp -d)"
+git clone --no-hardlinks "$repo" "$audit_dir/checkout"
+cd "$audit_dir/checkout"
+git checkout --detach cbaad0a96c7f292eb4c444095b3d9a48851d5159
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt -r gee/prep/requirements.txt
+export SSL_CERT_FILE="$(.venv/bin/python -m certifi)"
+export EE_ASSET_ROOT="$(.venv/bin/python -c 'import json; print(json.load(open("config/earthengine.json"))["asset_root"])')"
+.venv/bin/python -m pytest tests/prep -q
+version="audit_2020_$(date -u +%Y%m%dT%H%M%SZ)"
+.venv/bin/python -m gee.prep.pilot submit --year 2020 --version "$version" --results-dir "$audit_dir/evidence" --data-dir "$audit_dir/data"
+.venv/bin/python -m gee.prep.pilot monitor --year 2020 --version "$version" --results-dir "$audit_dir/evidence"
+.venv/bin/python -m gee.prep.pilot verify --year 2020 --version "$version" --results-dir "$audit_dir/evidence" --data-dir "$audit_dir/data" --producer-ready
+cd "$repo"
+.venv/bin/python -m gee.prep.compare_audit_pilot "$audit_dir/evidence" --output "$audit_dir/comparison.json"
+```
+
+The audit export writes only to its distinct version under `pilot/` and its
+temporary clone. Existing audit tasks can be tracked with `monitor` using
+their original evidence directory. If the source inventory changes,
+comparison stops and reports the mismatch. For floating stack values, the
+comparison uses absolute tolerance 1e-6 and relative tolerance 1e-7. Masks
+and QA counts must match exactly. See the verification record for actual
+results and pending teammate checks.
+
 ## Phase 3 full-study production
 
 Use [the Phase 3 handoff](../../docs/phase3_handoff.md) for the release paths,

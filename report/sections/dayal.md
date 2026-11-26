@@ -95,3 +95,35 @@ in 2020 and 1,202,699 in 2025. Observation counts differed between groups in
 2015, 2020 and 2025. The retained optical tails include a few Landsat 5 SWIR1
 values above one and OLI-era negative reflectance values. The source probes
 and distributions in the validation record identify these limitations.
+
+## Phase 4 audit and reproducibility
+
+The study AOI is the WGS84 rectangle 77.55–77.85°E and 12.65–12.95°N.
+Its projected boundary was densified, snapped outward to a 30 m UTM zone
+43N lattice and padded to multiples of ten pixels for 300 m cells.
+Coverage uses projected pixel centers inside the original boundary.
+The optical and thermal scales are DN × 0.0000275 − 0.2 and
+DN × 0.00341802 + 149 K. Landsat 5 uses QA_PIXEL fill, dilated cloud, cloud,
+shadow and snow bits. Landsat 8 and 9 additionally use the cirrus bit.
+QA_RADSAT must be zero. Water is retained when valid. All medians use
+only valid observations, with independent optical and thermal masks.
+
+All ten final v1 assets and TIFFs passed a manifest-driven audit in both
+formats. Independent coverage matched the published counts. No thermal-only
+composite gaps occurred with optical support in the five delivered medians.
+No-observation pixels remain distinct from areas outside the AOI. Sensor
+response, scene selection and the flagged reflectance tails limit direct
+interpretation of inter-year histogram differences.
+
+The 2020 pilot was recomputed in a fresh Python environment and a detached
+checkout at `cbaad0a96c7f292eb4c444095b3d9a48851d5159`. The six original
+L2SP acquisitions matched, and the new audit stack and QA matched the
+baseline values, binary masks and coverage after export and reopening.
+Teammate access and review remain pending. See the
+[Phase 4 validation record](../../results/prep/phase4/validation.md).
+
+Source documentation includes the Earth Engine catalogs for
+[Landsat 5](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_L2),
+[Landsat 8](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2),
+and [Landsat 9](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2),
+plus the [USGS quality assessment band definitions](https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands).
