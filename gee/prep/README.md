@@ -1,12 +1,13 @@
 # Dayal Phase 1: 2020 Landsat pilot
 
-**Status: implemented and fixture-tested; real delivery blocked by project IAM.**
+**Status: producer project/root access verified; real pilot export and consumer verification in progress.**
 Do not run Navya on a pending manifest entry. No pilot assets or TIFFs exist yet.
-Candidate project: `gis-landcover-bengaluru-515517` (from Parth's actual code).
-Verified shared asset root: **unavailable**. Exact asset IDs: **unavailable**.
-No root or export location is asserted to exist.
+Verified producer project: `gis-landcover-bengaluru-515517`.
+Verified root: `projects/gis-landcover-bengaluru-515517/assets`.
+See `config/earthengine.json`. Project IAM sharing is owner-reported; independent
+Navya read verification remains required before ready promotion.
 
-## Access and next human action
+## Access history and consumer check
 
 On 2026-11-26, official CLI OAuth completed and saved local credentials (never
 committed). API initialization then failed: caller lacks permission to use the
@@ -28,6 +29,14 @@ Ask Parth, as the presumed project owner (ownership itself is not verified):
 > affine metadata inspection; the manifest's Drive URI alone is insufficient.
 
 No permission changes, project registration, or external messages were performed.
+After the owner reported granting access, initialization and listing the virtual
+asset root succeeded on 2026-11-26. The virtual `/assets` root has no asset ACL.
+The existing `final` folder has an empty explicit ACL; project IAM may grant
+inherited access. Reading the project IAM policy is unavailable to this account
+(`resourcemanager.projects.getIamPolicy` missing in Console; Resource Manager
+API disabled for the API route). These limitations do not prevent exporting.
+No ready claim is made until real output read permission or a consumer check is observed.
+
 Project use needs Service Usage Consumer plus appropriate EE permissions;
 [official access control](https://developers.google.com/earth-engine/guides/access_control).
 The minimum consumer role is EE Resource Viewer plus Service Usage Consumer on
@@ -126,9 +135,10 @@ band's counts and tests that EE exposes no valid -9999 values.
 .venv/bin/python -m gee.prep.pilot preflight
 ```
 
-Preflight requires readable storage and observed teammate ACL support; project
+Preflight requires readable storage. It separately records teammate access; project
 IAM inheritance that is absent from an asset ACL needs a real consumer access
-check and a reviewed adaptation, never an invented ACL. No public sharing is
+check and recorded evidence, never an invented ACL. Export may proceed independently,
+with ready promotion still gated on observed consumer access. No public sharing is
 requested. Commit the verified configuration/evidence before submission, so the
 recorded producing commit names the actual code and grid. Preserve previous
 versions and every existing manifest row. An existing run.json must be resumed.

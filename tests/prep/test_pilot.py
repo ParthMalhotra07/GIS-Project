@@ -166,3 +166,18 @@ def test_ee_api_graph_and_export_configuration_offline():
             assert 'scale' not in args
     finally:
         case.tearDown()
+
+
+def test_virtual_root_preflight_does_not_invent_shared_access(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.setattr(pilot,'RESULTS',tmp_path)
+    def forbidden(*_):
+        raise AssertionError('Virtual root is not an ACL-bearing asset')
+    fake=SimpleNamespace(Initialize=lambda **_:None,
+        batch=SimpleNamespace(Task=SimpleNamespace(list=lambda:[])),
+        data=SimpleNamespace(getAssetRoots=lambda:[],listAssets=lambda _:dict(assets=[]),
+                             getAssetAcl=forbidden))
+    result=pilot.preflight(fake,'test-project','projects/test-project/assets',None)
+    assert result['status']=='accessible'
+    assert result['shared_access_verified'] is False
+    assert 'ready promotion' in result['access_limitation']

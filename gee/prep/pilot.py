@@ -168,12 +168,18 @@ def preflight(ee, project, asset_root, team_reader):
             raise ValueError('Missing verified team asset root; supply --asset-root')
         record['root_metadata'] = (ee.data.listAssets({'parent': asset_root})
                                    if asset_root.endswith('/assets') else ee.data.getAsset(asset_root))
-        record['root_acl'] = ee.data.getAssetAcl(asset_root)
-        acl = record['root_acl']
-        principals = acl.get('readers', []) + acl.get('writers', []) + acl.get('owners', [])
-        record['shared_access_verified'] = bool(team_reader and team_reader in principals)
+        # /assets is a virtual collection, not an asset with an asset-level ACL.
+        # Project IAM may grant inherited access that an empty folder ACL omits.
+        # Allow independent export, but never infer teammate access from our own.
+        if not asset_root.endswith('/assets'):
+            record['root_acl'] = ee.data.getAssetAcl(asset_root)
+            acl = record['root_acl']
+            principals = acl.get('readers', []) + acl.get('writers', []) + acl.get('owners', [])
+            record['shared_access_verified'] = bool(team_reader and team_reader in principals)
+        else:
+            record['root_acl_status'] = 'virtual root; inherited project IAM requires separate evidence'
         if not record['shared_access_verified']:
-            raise ValueError('Supply --team-reader matching an observed root ACL principal, or arrange a consumer access check')
+            record['access_limitation'] = 'Export may proceed; ready promotion still requires observed output read access or a real consumer check'
         record['status'] = 'accessible'
     except Exception as exc:
         record['error'] = str(exc)
@@ -413,6 +419,8 @@ def main():
     p.add_argument('--parth-file')
     p.add_argument('--site-review',help='JSON file with reviewer, reviewed_utc, accepted=true, and comments for actual roof/vegetation/water samples')
     args = p.parse_args()
+    if args.asset_root:
+        args.asset_root = args.asset_root.rstrip('/')
     if args.action == 'inspect-parth':
         if not args.parth_file: p.error('--parth-file required')
         with rasterio.open(args.parth_file) as ds:

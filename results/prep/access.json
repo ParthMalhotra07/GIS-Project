@@ -1,8 +1,187 @@
 {
-  "checked_utc": "2026-11-26T01:18:29.836525+00:00",
+  "checked_utc": "2026-11-26T16:05:59.097356+00:00",
   "project": "gis-landcover-bengaluru-515517",
-  "asset_root": null,
-  "status": "blocked",
+  "asset_root": "projects/gis-landcover-bengaluru-515517/assets",
+  "status": "accessible",
   "shared_access_verified": false,
-  "error": "Caller does not have required permission to use project gis-landcover-bengaluru-515517. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=gis-landcover-bengaluru-515517 and then retry. Propagation of the new permission may take a few minutes."
+  "tasks": [
+    {
+      "state": "COMPLETED",
+      "description": "lulc_2025",
+      "priority": 100,
+      "creation_timestamp_ms": 1795624764171,
+      "update_timestamp_ms": 1795625170112,
+      "start_timestamp_ms": 1795625083769,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://drive.google.com/#folders/1EWtP4uhgYr8-r77Rd-T-8AgDlNFA5srV"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 54.59499740600586,
+      "id": "THFPKNIRPGUNSU7V73RLDE4D",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/THFPKNIRPGUNSU7V73RLDE4D"
+    },
+    {
+      "state": "COMPLETED",
+      "description": "lulc_2020",
+      "priority": 100,
+      "creation_timestamp_ms": 1795624760939,
+      "update_timestamp_ms": 1795625079458,
+      "start_timestamp_ms": 1795625017183,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://drive.google.com/#folders/1EWtP4uhgYr8-r77Rd-T-8AgDlNFA5srV"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 54.378761291503906,
+      "id": "LE6PJZINBNEU25ZTHXQ7RFV2",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/LE6PJZINBNEU25ZTHXQ7RFV2"
+    },
+    {
+      "state": "COMPLETED",
+      "description": "lulc_2015",
+      "priority": 100,
+      "creation_timestamp_ms": 1795624756800,
+      "update_timestamp_ms": 1795625012783,
+      "start_timestamp_ms": 1795624905190,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://drive.google.com/#folders/1EWtP4uhgYr8-r77Rd-T-8AgDlNFA5srV"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 54.35237121582031,
+      "id": "7TEGIEERY562U5PHNF6WATE5",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/7TEGIEERY562U5PHNF6WATE5"
+    },
+    {
+      "state": "COMPLETED",
+      "description": "lulc_2010",
+      "priority": 100,
+      "creation_timestamp_ms": 1795624754168,
+      "update_timestamp_ms": 1795624901176,
+      "start_timestamp_ms": 1795624824967,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://drive.google.com/#folders/1EWtP4uhgYr8-r77Rd-T-8AgDlNFA5srV"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 57.46311569213867,
+      "id": "PYNL5P7VVG5DWUS36VI6ZTSX",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/PYNL5P7VVG5DWUS36VI6ZTSX"
+    },
+    {
+      "state": "COMPLETED",
+      "description": "lulc_2005",
+      "priority": 100,
+      "creation_timestamp_ms": 1795624751255,
+      "update_timestamp_ms": 1795624822917,
+      "start_timestamp_ms": 1795624754320,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://drive.google.com/#folders/1EWtP4uhgYr8-r77Rd-T-8AgDlNFA5srV"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 44.41693878173828,
+      "id": "EUEROMQY2HGH5YYTAQ5C2IPA",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/EUEROMQY2HGH5YYTAQ5C2IPA"
+    },
+    {
+      "state": "COMPLETED",
+      "description": "lulc_2025",
+      "priority": 100,
+      "creation_timestamp_ms": 1795370848815,
+      "update_timestamp_ms": 1795370944401,
+      "start_timestamp_ms": 1795370898867,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://drive.google.com/#folders/1EWtP4uhgYr8-r77Rd-T-8AgDlNFA5srV"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 72.77726745605469,
+      "id": "SWG7V4LAETL5FUR3EIRNWWWQ",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/SWG7V4LAETL5FUR3EIRNWWWQ"
+    },
+    {
+      "state": "COMPLETED",
+      "description": "lulc_2020",
+      "priority": 100,
+      "creation_timestamp_ms": 1795370847313,
+      "update_timestamp_ms": 1795370895502,
+      "start_timestamp_ms": 1795370862575,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://drive.google.com/#folders/1EWtP4uhgYr8-r77Rd-T-8AgDlNFA5srV"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 68.81588745117188,
+      "id": "INJTBO2UMSYMDKP7JWAV6LKP",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/INJTBO2UMSYMDKP7JWAV6LKP"
+    },
+    {
+      "state": "COMPLETED",
+      "description": "lulc_2015",
+      "priority": 100,
+      "creation_timestamp_ms": 1795370845758,
+      "update_timestamp_ms": 1795370973254,
+      "start_timestamp_ms": 1795370847732,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://drive.google.com/#folders/1EWtP4uhgYr8-r77Rd-T-8AgDlNFA5srV"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 115.69491577148438,
+      "id": "ASDEHKEJVYTNGASB5COY2K5N",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/ASDEHKEJVYTNGASB5COY2K5N"
+    },
+    {
+      "state": "COMPLETED",
+      "description": "lulc_2010",
+      "priority": 100,
+      "creation_timestamp_ms": 1795370845239,
+      "update_timestamp_ms": 1795370898208,
+      "start_timestamp_ms": 1795370847732,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://drive.google.com/#folders/1ZzkGGq29jL2cfEOuSI9oEAhP3s91o-qb"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 45.449161529541016,
+      "id": "B2G2VCGG6NNPFO7ZXLSRNECM",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/B2G2VCGG6NNPFO7ZXLSRNECM"
+    },
+    {
+      "state": "COMPLETED",
+      "description": "lulc_2005",
+      "priority": 100,
+      "creation_timestamp_ms": 1795370843666,
+      "update_timestamp_ms": 1795370960753,
+      "start_timestamp_ms": 1795370847730,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://drive.google.com/#folders/17VdLqAXoblDgD4HiQXyja88K1z8a2aqb"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 67.1943588256836,
+      "id": "HTSE3QTIJQ6SK76I6WXRSNHM",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/HTSE3QTIJQ6SK76I6WXRSNHM"
+    }
+  ],
+  "asset_roots": [
+    {
+      "type": "Folder",
+      "id": "projects/gis-landcover-bengaluru-515517/assets/final"
+    }
+  ],
+  "root_metadata": {
+    "assets": [
+      {
+        "type": "FOLDER",
+        "name": "projects/gis-landcover-bengaluru-515517/assets/final",
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final",
+        "updateTime": "2026-11-26T16:00:14.742698Z"
+      }
+    ]
+  },
+  "root_acl_status": "virtual root; inherited project IAM requires separate evidence",
+  "access_limitation": "Export may proceed; ready promotion still requires observed output read access or a real consumer check"
 }
