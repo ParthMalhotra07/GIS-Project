@@ -283,6 +283,13 @@ def monitor(ee, args):
         time.sleep(30)
 
 
+def qa_validity_difference(stack, qa):
+    # EE mask weights can be fractional; validity is strictly mask > 0.
+    # Compare validity to counts without equating positive opacity to nodata.
+    expected = qa.select(['n_opt']*6+['n_temp'], BANDS).gt(0)
+    return stack.mask().gt(0).unmask(0,False).neq(expected.unmask(0,False))
+
+
 def verify(ee, args):
     """Download reopened assets on exact pilot grid, compare pixel/mask/count data."""
     import io
@@ -339,13 +346,16 @@ def verify(ee, args):
     # All-pixel local checks above are backed by exact-grid EE mask/count comparison.
     region = ee.Geometry.Rectangle(p['bounds'],grid['crs'],False)
     stack, qa = ee.Image(run['asset_ids']['stack']), ee.Image(run['asset_ids']['qa'])
-    expected = qa.select(['n_opt']*6+['n_temp'], BANDS).gt(0)
-    disagreements = stack.mask().unmask(0,False).neq(expected.unmask(0,False)).reduceRegion(
-        ee.Reducer.sum(),region,crs=grid['crs'],crsTransform=p['transform'],maxPixels=1e7).getInfo()
+    disagreements = qa_validity_difference(stack,qa).reduceRegion(
+        ee.Reducer.sum().unweighted(),region,crs=grid['crs'],crsTransform=p['transform'],maxPixels=1e7).getInfo()
+    mask_histograms = stack.mask().unmask(0,False).reduceRegion(
+        ee.Reducer.frequencyHistogram().unweighted(),region,crs=grid['crs'],
+        crsTransform=p['transform'],maxPixels=1e7).getInfo()
     assert all(v == 0 for v in disagreements.values()), disagreements
     samples = sample_locations(ee, directory, run, grid)
     table(RESULTS/'samples.csv', list(samples[0]), samples)
     evidence.update(assets=reopened, samples=samples, ee_mask_qa_disagreements=disagreements,
+                    ee_mask_histograms=mask_histograms,
                     producing_commit=run['producing_commit'],directory=str(directory.resolve()))
     table(RESULTS/'coverage.csv',list(evidence['coverage'][0]),evidence['coverage'])
     save(RESULTS/'validation_real.json',evidence)
@@ -436,7 +446,7 @@ def main():
     p.add_argument('--project', default='gis-landcover-bengaluru-515517')
     p.add_argument('--asset-root',default=os.environ.get('EE_ASSET_ROOT'))
     p.add_argument('--team-reader',default=os.environ.get('EE_TEAM_READER'))
-    p.add_argument('--version',default='v1')
+    p.add_argument('--version',default='v2')
     p.add_argument('--data-dir',default=os.environ.get('GIS_DATA_DIR',str(ROOT/'GIS_DATA_DIR')))
     p.add_argument('--output',default='/tmp/dayal_2020.js')
     p.add_argument('--parth-file')

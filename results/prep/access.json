@@ -1,10 +1,42 @@
 {
-  "checked_utc": "2026-11-26T16:07:50.668321+00:00",
+  "checked_utc": "2026-11-26T16:12:31.382487+00:00",
   "project": "gis-landcover-bengaluru-515517",
   "asset_root": "projects/gis-landcover-bengaluru-515517/assets",
   "status": "accessible",
   "shared_access_verified": false,
   "tasks": [
+    {
+      "state": "COMPLETED",
+      "description": "dayal_v1_qa_2020_asset",
+      "priority": 100,
+      "creation_timestamp_ms": 1795709285670,
+      "update_timestamp_ms": 1795709340346,
+      "start_timestamp_ms": 1795709326194,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://code.earthengine.google.com/?asset=projects/gis-landcover-bengaluru-515517/assets/pilot/v1/qa_2020"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 5.146378993988037,
+      "id": "CCEY7QJPSF6MD2GZCQ5T4W7J",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/CCEY7QJPSF6MD2GZCQ5T4W7J"
+    },
+    {
+      "state": "COMPLETED",
+      "description": "dayal_v1_stack_2020_asset",
+      "priority": 100,
+      "creation_timestamp_ms": 1795709285099,
+      "update_timestamp_ms": 1795709322233,
+      "start_timestamp_ms": 1795709286851,
+      "task_type": "EXPORT_IMAGE",
+      "destination_uris": [
+        "https://code.earthengine.google.com/?asset=projects/gis-landcover-bengaluru-515517/assets/pilot/v1/stack_2020"
+      ],
+      "attempt": 1,
+      "batch_eecu_usage_seconds": 9.591055870056152,
+      "id": "4FXQJCFKL2QUKXU5BLH25DDG",
+      "name": "projects/gis-landcover-bengaluru-515517/operations/4FXQJCFKL2QUKXU5BLH25DDG"
+    },
     {
       "state": "COMPLETED",
       "description": "lulc_2025",
@@ -170,6 +202,10 @@
     {
       "type": "Folder",
       "id": "projects/gis-landcover-bengaluru-515517/assets/final"
+    },
+    {
+      "type": "Folder",
+      "id": "projects/gis-landcover-bengaluru-515517/assets/pilot"
     }
   ],
   "root_metadata": {
@@ -179,6 +215,12 @@
         "name": "projects/gis-landcover-bengaluru-515517/assets/final",
         "id": "projects/gis-landcover-bengaluru-515517/assets/final",
         "updateTime": "2026-11-26T16:00:14.742698Z"
+      },
+      {
+        "type": "FOLDER",
+        "name": "projects/gis-landcover-bengaluru-515517/assets/pilot",
+        "id": "projects/gis-landcover-bengaluru-515517/assets/pilot",
+        "updateTime": "2026-11-26T16:08:02.351771Z"
       }
     ]
   },

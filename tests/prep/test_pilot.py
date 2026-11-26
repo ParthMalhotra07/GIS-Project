@@ -219,3 +219,13 @@ def test_export_edge_inset_preserves_all_target_pixel_centers():
     inset={'type':'Polygon','coordinates':[[[w+1,s+1],[e-1,s+1],[e-1,n-1],[w+1,n-1],[w+1,s+1]]]}
     eligible=geometry_mask([inset],(p['height'],p['width']),Affine(*p['transform']),invert=True)
     assert eligible.all() and eligible.sum()==200000
+
+
+def test_fractional_positive_mask_is_valid_but_zero_is_missing():
+    stack=Image(dict.fromkeys(pilot.BANDS,0.075),dict.fromkeys(pilot.BANDS,0.9647058844566345))
+    qa=Image({'n_opt':6,'n_temp':6})
+    difference=pilot.qa_validity_difference(stack,qa)
+    assert not any(difference.v.values())
+    stack.m['lst_k']=0
+    difference=pilot.qa_validity_difference(stack,qa)
+    assert difference.v['lst_k'] and not difference.v['blue']

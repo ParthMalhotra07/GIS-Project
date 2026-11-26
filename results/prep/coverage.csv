@@ -1,1 +1,10 @@
 product,band,eligible_pixels,valid_pixels,valid_fraction,evidence
+stack,blue,200000,200000,1.0,real_reopened_geotiff
+stack,green,200000,200000,1.0,real_reopened_geotiff
+stack,red,200000,200000,1.0,real_reopened_geotiff
+stack,nir,200000,200000,1.0,real_reopened_geotiff
+stack,swir1,200000,200000,1.0,real_reopened_geotiff
+stack,swir2,200000,200000,1.0,real_reopened_geotiff
+stack,lst_k,200000,200000,1.0,real_reopened_geotiff
+qa,n_opt,200000,200000,1.0,real_reopened_geotiff
+qa,n_temp,200000,200000,1.0,real_reopened_geotiff

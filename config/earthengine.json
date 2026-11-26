@@ -2,5 +2,11 @@
   "project": "gis-landcover-bengaluru-515517",
   "asset_root": "projects/gis-landcover-bengaluru-515517/assets",
   "root_verification": "project initialized and root listAssets succeeded on 2026-11-26",
-  "teammate_access": "owner-reported; independent consumer verification pending"
+  "teammate_access": "consumer access pending; owner reported sharing; no Navya read result yet",
+  "pilot_version": "v2",
+  "pilot_asset_ids": {
+    "stack": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2020",
+    "qa": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2020"
+  },
+  "producer_access": "Verified by completed export, asset reopening and data sampling"
 }

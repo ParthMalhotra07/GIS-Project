@@ -60,3 +60,16 @@ in-AOI pixel centers, excluding empty cells. Consumer agreement remains unresolv
 The screenshot at the WhatsApp path supplied by the user was opened and
 visually inspected; it confirms these blockers and says Parth maps are needed
 only for class statistics. This agreement does not block pilot preparation.
+
+## Real pilot check on 2026-11-26
+
+Producer IAM and asset storage were verified after the owner updated access.
+Real v1 reopening failed the target window (401 columns, one extra west-edge
+column); v1 is preserved and rejected. The separately exported v2 uses a 1 m
+inset export polygon that includes all intended pixel centers, without changing
+this grid contract. Reopened v2 assets and TIFFs match 400×500, all six affine
+coefficients and the target cell bounds. Fractional EE edge-mask weights are
+recorded in results/prep/validation.md; binary validity is consistent with QA.
+The owner reports team sharing, but consumer access is still pending Navya's
+account/read check. This is not teammate approval of the AOI or grid. Real Parth
+alignment and the previously recorded temporal/cell agreements remain unverified.

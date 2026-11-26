@@ -1,0 +1,9 @@
+{
+  "producing_commit": "87c1101fa9f95ca4727e604bd8530c54e0e77a0f",
+  "verification_script_sha256": "c41239d218eac66e26656a44c41d162dd0917228cde00615e1b340dcec9f44f2",
+  "validation_written_utc": "2026-11-26T16:16:21.867913+00:00",
+  "source_collection": "LANDSAT/LC08/C02/T1_L2",
+  "source_scene_count": 6,
+  "consumer_access": "pending; user will confirm Navya account and actual read result",
+  "v1": "rejected; preserved in results/prep/rejected/v1"
+}
