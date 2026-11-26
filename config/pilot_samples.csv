@@ -1,0 +1,4 @@
+site_id,kind,lon,lat,interpretation_status,reference
+AC002,roof_candidate,77.668,12.838,unreviewed_site_candidate,labels/sites.csv industrial sheds; not independent ground truth
+AC007,vegetation_candidate,77.695,12.813,unreviewed_site_candidate,labels/sites.csv 2020 spectral vegetation; mixed industrial context
+AC023,water_candidate,77.64108,12.92246,unreviewed_site_candidate,labels/sites.csv Bellandur Lake; water confirmed spectrally by Parth not by this run

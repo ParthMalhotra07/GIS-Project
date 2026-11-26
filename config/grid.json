@@ -1,0 +1,87 @@
+{
+  "grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "crs": "EPSG:32643",
+  "transform_order": [
+    "xScale",
+    "xShear",
+    "xOrigin",
+    "yShear",
+    "yScale",
+    "yOrigin"
+  ],
+  "transform": [
+    30,
+    0,
+    776640,
+    0,
+    -30,
+    1433340
+  ],
+  "bounds_order": [
+    "west",
+    "south",
+    "east",
+    "north"
+  ],
+  "bounds": [
+    776640,
+    1399740,
+    809640,
+    1433340
+  ],
+  "width": 1100,
+  "height": 1120,
+  "aoi_version": "dayal-bbox-v1",
+  "aoi_path": "config/aoi.geojson",
+  "season": {
+    "start_inclusive": "2020-01-01",
+    "end_exclusive": "2020-04-01",
+    "parth_end_exclusive": "2020-04-30",
+    "team_agreement": "unresolved; use Dayal plan for pilot"
+  },
+  "full_grid": {
+    "scope": "final",
+    "transform": [
+      30,
+      0,
+      776640,
+      0,
+      -30,
+      1433340
+    ],
+    "bounds": [
+      776640,
+      1399740,
+      809640,
+      1433340
+    ],
+    "width": 1100,
+    "height": 1120
+  },
+  "pilot_grid": {
+    "grid_id": "DAYAL_32643_30M_BBOX_V1_PILOT_C300_R100_400X500",
+    "scope": "pilot",
+    "col_offset": 300,
+    "row_offset": 100,
+    "width": 400,
+    "height": 500,
+    "transform": [
+      30,
+      0,
+      785640,
+      0,
+      -30,
+      1430340
+    ],
+    "bounds": [
+      785640,
+      1415340,
+      797640,
+      1430340
+    ]
+  },
+  "pixel_inclusion": "pixel center inside WGS84 AOI and selected grid window",
+  "parth_alignment": "unverified: no accessible real export",
+  "grid_status": "exact provisional contract; no teammate approval",
+  "construction": "Densified WGS84 bbox transformed to UTM43N; outward snapped to 30m; width/height padded to multiples of 10 for 300m cells"
+}
