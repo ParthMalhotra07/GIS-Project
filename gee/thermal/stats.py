@@ -215,7 +215,11 @@ def run_fixture(out_dir: Path = OUT / "fixture") -> dict:
 
 def _load_aoi(ee: Any) -> Any:
     geojson = json.loads((ROOT / "config" / "aoi.geojson").read_text(encoding="utf-8"))
-    return ee.Geometry(geojson["geometry"])
+    if geojson.get("type") == "FeatureCollection":
+        return ee.FeatureCollection(geojson).geometry()
+    if geojson.get("type") == "Feature":
+        return ee.Geometry(geojson["geometry"])
+    return ee.Geometry(geojson)
 
 
 def _server_cells(ee: Any, grid: dict, cell_pixels: int = 10) -> Any:
