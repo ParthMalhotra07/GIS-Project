@@ -1,0 +1,32 @@
+{
+  "year": 2020,
+  "start_inclusive": "2020-01-01",
+  "end_exclusive": "2020-04-01",
+  "producing_commit": "cbaad0a96c7f292eb4c444095b3d9a48851d5159",
+  "project": "gis-landcover-bengaluru-515517",
+  "asset_root": "projects/gis-landcover-bengaluru-515517/assets",
+  "version": "audit_phase4_2020",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1_PILOT_C300_R100_400X500",
+  "scene_count": 6,
+  "asset_ids": {
+    "stack": "projects/gis-landcover-bengaluru-515517/assets/pilot/audit_phase4_2020/stack_2020",
+    "qa": "projects/gis-landcover-bengaluru-515517/assets/pilot/audit_phase4_2020/qa_2020"
+  },
+  "tasks": {
+    "stack": "RUPZZYYAGMOA2YMKAFBMOF4U",
+    "qa": "KXWD4KOLTTZXYW63VW55A4XS"
+  },
+  "export_region_edge_inset_m": 1,
+  "expected_transform": [
+    30,
+    0,
+    785640,
+    0,
+    -30,
+    1430340
+  ],
+  "expected_dimensions": [
+    400,
+    500
+  ]
+}

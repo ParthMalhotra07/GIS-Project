@@ -1,0 +1,106 @@
+{
+  "year": 2020,
+  "baseline_commit": "87c1101fa9f95ca4727e604bd8530c54e0e77a0f",
+  "isolated_checkout_commit": "cbaad0a96c7f292eb4c444095b3d9a48851d5159",
+  "version": "audit_phase4_2020",
+  "task_ids": {
+    "stack": "RUPZZYYAGMOA2YMKAFBMOF4U",
+    "qa": "KXWD4KOLTTZXYW63VW55A4XS"
+  },
+  "scene_count": 6,
+  "identical_scene_inventory": true,
+  "coverage": [
+    {
+      "product": "stack",
+      "band": "blue",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "green",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "red",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "nir",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "swir1",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "swir2",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "stack",
+      "band": "lst_k",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "qa",
+      "band": "n_opt",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    },
+    {
+      "product": "qa",
+      "band": "n_temp",
+      "eligible_pixels": 200000,
+      "valid_pixels": 200000,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_geotiff"
+    }
+  ],
+  "representative_band_comparisons": 21,
+  "absolute_tolerance": 1e-06,
+  "relative_tolerance": 1e-07,
+  "products": {
+    "stack": {
+      "baseline_asset": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/stack_2020",
+      "audit_asset": "projects/gis-landcover-bengaluru-515517/assets/pilot/audit_phase4_2020/stack_2020",
+      "mask_equal": true,
+      "max_absolute_difference": 0.0,
+      "all_values_exact": true
+    },
+    "qa": {
+      "baseline_asset": "projects/gis-landcover-bengaluru-515517/assets/pilot/v2/qa_2020",
+      "audit_asset": "projects/gis-landcover-bengaluru-515517/assets/pilot/audit_phase4_2020/qa_2020",
+      "mask_equal": true,
+      "max_absolute_difference": 0.0,
+      "all_values_exact": true
+    }
+  },
+  "credentials": "Dayal local EE OAuth; not Navya credentials"
+}

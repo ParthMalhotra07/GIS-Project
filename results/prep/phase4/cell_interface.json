@@ -1,0 +1,295 @@
+{
+  "cells_by_year": [
+    {
+      "file": "results/thermal/cell_stats_2005.csv",
+      "cells": 12320,
+      "convention": "zero-based rNNN_cNNN",
+      "denominator": "eligible_pixels",
+      "eligible_count_mismatch_cells": 46,
+      "total_dayal_eligible": 1202707,
+      "total_consumer_eligible": 1202711
+    },
+    {
+      "file": "results/thermal/cell_stats_2010.csv",
+      "cells": 12320,
+      "convention": "zero-based rNNN_cNNN",
+      "denominator": "eligible_pixels",
+      "eligible_count_mismatch_cells": 46,
+      "total_dayal_eligible": 1202707,
+      "total_consumer_eligible": 1202711
+    },
+    {
+      "file": "results/thermal/cell_stats_2015.csv",
+      "cells": 12320,
+      "convention": "zero-based rNNN_cNNN",
+      "denominator": "eligible_pixels",
+      "eligible_count_mismatch_cells": 46,
+      "total_dayal_eligible": 1202707,
+      "total_consumer_eligible": 1202711
+    },
+    {
+      "file": "results/thermal/cell_stats_2020.csv",
+      "cells": 12320,
+      "convention": "zero-based rNNN_cNNN",
+      "denominator": "eligible_pixels",
+      "eligible_count_mismatch_cells": 46,
+      "total_dayal_eligible": 1202707,
+      "total_consumer_eligible": 1202711
+    },
+    {
+      "file": "results/thermal/cell_stats_2025.csv",
+      "cells": 12320,
+      "convention": "zero-based rNNN_cNNN",
+      "denominator": "eligible_pixels",
+      "eligible_count_mismatch_cells": 46,
+      "total_dayal_eligible": 1202707,
+      "total_consumer_eligible": 1202711
+    }
+  ],
+  "shape_rows_cols": [
+    112,
+    110
+  ],
+  "transform": [
+    300,
+    0,
+    776640,
+    0,
+    -300,
+    1433340
+  ],
+  "grid_inputs": "config/grid.json and Navya results CSVs; no Pulkit geometry supplied",
+  "identical_eligible_differences_across_years": true,
+  "boundary_cells": [
+    {
+      "cell_id": "r000_c021",
+      "dayal_pixel_centers": 0,
+      "navya_eligible_pixels": 4
+    },
+    {
+      "cell_id": "r000_c022",
+      "dayal_pixel_centers": 4,
+      "navya_eligible_pixels": 10
+    },
+    {
+      "cell_id": "r000_c031",
+      "dayal_pixel_centers": 10,
+      "navya_eligible_pixels": 19
+    },
+    {
+      "cell_id": "r000_c032",
+      "dayal_pixel_centers": 17,
+      "navya_eligible_pixels": 20
+    },
+    {
+      "cell_id": "r000_c040",
+      "dayal_pixel_centers": 20,
+      "navya_eligible_pixels": 25
+    },
+    {
+      "cell_id": "r000_c041",
+      "dayal_pixel_centers": 21,
+      "navya_eligible_pixels": 30
+    },
+    {
+      "cell_id": "r000_c050",
+      "dayal_pixel_centers": 30,
+      "navya_eligible_pixels": 40
+    },
+    {
+      "cell_id": "r000_c051",
+      "dayal_pixel_centers": 35,
+      "navya_eligible_pixels": 40
+    },
+    {
+      "cell_id": "r000_c059",
+      "dayal_pixel_centers": 40,
+      "navya_eligible_pixels": 45
+    },
+    {
+      "cell_id": "r000_c060",
+      "dayal_pixel_centers": 41,
+      "navya_eligible_pixels": 50
+    },
+    {
+      "cell_id": "r000_c068",
+      "dayal_pixel_centers": 50,
+      "navya_eligible_pixels": 51
+    },
+    {
+      "cell_id": "r000_c069",
+      "dayal_pixel_centers": 50,
+      "navya_eligible_pixels": 60
+    },
+    {
+      "cell_id": "r000_c070",
+      "dayal_pixel_centers": 57,
+      "navya_eligible_pixels": 60
+    },
+    {
+      "cell_id": "r000_c078",
+      "dayal_pixel_centers": 60,
+      "navya_eligible_pixels": 66
+    },
+    {
+      "cell_id": "r000_c079",
+      "dayal_pixel_centers": 64,
+      "navya_eligible_pixels": 70
+    },
+    {
+      "cell_id": "r000_c087",
+      "dayal_pixel_centers": 70,
+      "navya_eligible_pixels": 72
+    },
+    {
+      "cell_id": "r000_c088",
+      "dayal_pixel_centers": 73,
+      "navya_eligible_pixels": 80
+    },
+    {
+      "cell_id": "r000_c097",
+      "dayal_pixel_centers": 82,
+      "navya_eligible_pixels": 87
+    },
+    {
+      "cell_id": "r000_c106",
+      "dayal_pixel_centers": 91,
+      "navya_eligible_pixels": 92
+    },
+    {
+      "cell_id": "r001_c002",
+      "dayal_pixel_centers": 82,
+      "navya_eligible_pixels": 83
+    },
+    {
+      "cell_id": "r001_c012",
+      "dayal_pixel_centers": 92,
+      "navya_eligible_pixels": 99
+    },
+    {
+      "cell_id": "r017_c108",
+      "dayal_pixel_centers": 81,
+      "navya_eligible_pixels": 80
+    },
+    {
+      "cell_id": "r063_c109",
+      "dayal_pixel_centers": 39,
+      "navya_eligible_pixels": 38
+    },
+    {
+      "cell_id": "r079_c000",
+      "dayal_pixel_centers": 11,
+      "navya_eligible_pixels": 12
+    },
+    {
+      "cell_id": "r081_c109",
+      "dayal_pixel_centers": 57,
+      "navya_eligible_pixels": 56
+    },
+    {
+      "cell_id": "r099_c001",
+      "dayal_pixel_centers": 95,
+      "navya_eligible_pixels": 96
+    },
+    {
+      "cell_id": "r109_c001",
+      "dayal_pixel_centers": 88,
+      "navya_eligible_pixels": 89
+    },
+    {
+      "cell_id": "r110_c089",
+      "dayal_pixel_centers": 100,
+      "navya_eligible_pixels": 94
+    },
+    {
+      "cell_id": "r110_c090",
+      "dayal_pixel_centers": 93,
+      "navya_eligible_pixels": 90
+    },
+    {
+      "cell_id": "r110_c099",
+      "dayal_pixel_centers": 86,
+      "navya_eligible_pixels": 81
+    },
+    {
+      "cell_id": "r111_c012",
+      "dayal_pixel_centers": 75,
+      "navya_eligible_pixels": 70
+    },
+    {
+      "cell_id": "r111_c021",
+      "dayal_pixel_centers": 70,
+      "navya_eligible_pixels": 66
+    },
+    {
+      "cell_id": "r111_c022",
+      "dayal_pixel_centers": 66,
+      "navya_eligible_pixels": 60
+    },
+    {
+      "cell_id": "r111_c031",
+      "dayal_pixel_centers": 60,
+      "navya_eligible_pixels": 53
+    },
+    {
+      "cell_id": "r111_c032",
+      "dayal_pixel_centers": 56,
+      "navya_eligible_pixels": 50
+    },
+    {
+      "cell_id": "r111_c041",
+      "dayal_pixel_centers": 50,
+      "navya_eligible_pixels": 40
+    },
+    {
+      "cell_id": "r111_c042",
+      "dayal_pixel_centers": 44,
+      "navya_eligible_pixels": 40
+    },
+    {
+      "cell_id": "r111_c050",
+      "dayal_pixel_centers": 40,
+      "navya_eligible_pixels": 37
+    },
+    {
+      "cell_id": "r111_c051",
+      "dayal_pixel_centers": 40,
+      "navya_eligible_pixels": 30
+    },
+    {
+      "cell_id": "r111_c052",
+      "dayal_pixel_centers": 32,
+      "navya_eligible_pixels": 30
+    },
+    {
+      "cell_id": "r111_c060",
+      "dayal_pixel_centers": 30,
+      "navya_eligible_pixels": 24
+    },
+    {
+      "cell_id": "r111_c061",
+      "dayal_pixel_centers": 29,
+      "navya_eligible_pixels": 20
+    },
+    {
+      "cell_id": "r111_c070",
+      "dayal_pixel_centers": 20,
+      "navya_eligible_pixels": 11
+    },
+    {
+      "cell_id": "r111_c071",
+      "dayal_pixel_centers": 14,
+      "navya_eligible_pixels": 10
+    },
+    {
+      "cell_id": "r111_c079",
+      "dayal_pixel_centers": 10,
+      "navya_eligible_pixels": 8
+    },
+    {
+      "cell_id": "r111_c080",
+      "dayal_pixel_centers": 9,
+      "navya_eligible_pixels": 0
+    }
+  ]
+}

@@ -1,0 +1,931 @@
+{
+  "checked_utc": "2026-11-26T20:26:54.262402+00:00",
+  "version": "v1",
+  "credentials": "Dayal local Earth Engine OAuth",
+  "years": [
+    {
+      "year": 2005,
+      "scene_count": 8,
+      "sensors": {
+        "LANDSAT_5": 8
+      },
+      "season": [
+        "2005-01-01",
+        "2005-04-01"
+      ],
+      "coverage_counts": {
+        "blue": 1202669,
+        "green": 1202669,
+        "red": 1202669,
+        "nir": 1202669,
+        "swir1": 1202669,
+        "swir2": 1202669,
+        "lst_k": 1202669,
+        "joint_optical": 1202669,
+        "n_opt": 1202669,
+        "n_temp": 1202669
+      },
+      "eligible": 1202707,
+      "daylight_sample": {
+        "blue": 0.08641249686479568,
+        "green": 0.13882750272750854,
+        "lst_k": 315.60113525390625,
+        "n_opt": 3,
+        "n_temp": 3,
+        "nir": 0.25028499960899353,
+        "red": 0.1839275062084198,
+        "swir1": 0.36619749665260315,
+        "swir2": 0.29681500792503357
+      },
+      "ee_mask_totals": {
+        "blue": 0,
+        "blue_sentinel": 0,
+        "green": 0,
+        "green_sentinel": 0,
+        "lst_k": 0,
+        "lst_k_sentinel": 0,
+        "nir": 0,
+        "nir_sentinel": 0,
+        "qa_opt_mask": 1202707,
+        "qa_temp_mask": 1202707,
+        "red": 0,
+        "red_sentinel": 0,
+        "swir1": 0,
+        "swir1_sentinel": 0,
+        "swir2": 0,
+        "swir2_sentinel": 0
+      },
+      "navya_celsius_at_sample": 42.451133728027344
+    },
+    {
+      "year": 2010,
+      "scene_count": 7,
+      "sensors": {
+        "LANDSAT_5": 7
+      },
+      "season": [
+        "2010-01-01",
+        "2010-04-01"
+      ],
+      "coverage_counts": {
+        "blue": 1202673,
+        "green": 1202673,
+        "red": 1202673,
+        "nir": 1202673,
+        "swir1": 1202673,
+        "swir2": 1202673,
+        "lst_k": 1202673,
+        "joint_optical": 1202673,
+        "n_opt": 1202673,
+        "n_temp": 1202673
+      },
+      "eligible": 1202707,
+      "daylight_sample": {
+        "blue": 0.05114375054836273,
+        "green": 0.06250125169754028,
+        "lst_k": 317.1956481933594,
+        "n_opt": 2,
+        "n_temp": 2,
+        "nir": 0.10167499631643295,
+        "red": 0.07124625146389008,
+        "swir1": 0.14578500390052795,
+        "swir2": 0.1343725025653839
+      },
+      "ee_mask_totals": {
+        "blue": 0,
+        "blue_sentinel": 0,
+        "green": 0,
+        "green_sentinel": 0,
+        "lst_k": 0,
+        "lst_k_sentinel": 0,
+        "nir": 0,
+        "nir_sentinel": 0,
+        "qa_opt_mask": 1202707,
+        "qa_temp_mask": 1202707,
+        "red": 0,
+        "red_sentinel": 0,
+        "swir1": 0,
+        "swir1_sentinel": 0,
+        "swir2": 0,
+        "swir2_sentinel": 0
+      },
+      "navya_celsius_at_sample": 44.04564666748047
+    },
+    {
+      "year": 2015,
+      "scene_count": 4,
+      "sensors": {
+        "LANDSAT_8": 4
+      },
+      "season": [
+        "2015-01-01",
+        "2015-04-01"
+      ],
+      "coverage_counts": {
+        "blue": 1202704,
+        "green": 1202704,
+        "red": 1202704,
+        "nir": 1202704,
+        "swir1": 1202704,
+        "swir2": 1202704,
+        "lst_k": 1202704,
+        "joint_optical": 1202704,
+        "n_opt": 1202704,
+        "n_temp": 1202704
+      },
+      "eligible": 1202707,
+      "daylight_sample": {
+        "blue": 0.046867500990629196,
+        "green": 0.0719200000166893,
+        "lst_k": 310.7406921386719,
+        "n_opt": 3,
+        "n_temp": 3,
+        "nir": 0.18238750100135803,
+        "red": 0.08831000328063965,
+        "swir1": 0.22493000328540802,
+        "swir2": 0.16214750707149506
+      },
+      "ee_mask_totals": {
+        "blue": 0,
+        "blue_sentinel": 0,
+        "green": 0,
+        "green_sentinel": 0,
+        "lst_k": 0,
+        "lst_k_sentinel": 0,
+        "nir": 0,
+        "nir_sentinel": 0,
+        "qa_opt_mask": 1202707,
+        "qa_temp_mask": 1202707,
+        "red": 0,
+        "red_sentinel": 0,
+        "swir1": 0,
+        "swir1_sentinel": 0,
+        "swir2": 0,
+        "swir2_sentinel": 0
+      },
+      "navya_celsius_at_sample": 37.59069061279297
+    },
+    {
+      "year": 2020,
+      "scene_count": 6,
+      "sensors": {
+        "LANDSAT_8": 6
+      },
+      "season": [
+        "2020-01-01",
+        "2020-04-01"
+      ],
+      "coverage_counts": {
+        "blue": 1202707,
+        "green": 1202707,
+        "red": 1202707,
+        "nir": 1202707,
+        "swir1": 1202707,
+        "swir2": 1202707,
+        "lst_k": 1202707,
+        "joint_optical": 1202707,
+        "n_opt": 1202707,
+        "n_temp": 1202707
+      },
+      "eligible": 1202707,
+      "daylight_sample": {
+        "blue": 0.05090999975800514,
+        "green": 0.07739250361919403,
+        "lst_k": 314.3227844238281,
+        "n_opt": 5,
+        "n_temp": 5,
+        "nir": 0.1629450023174286,
+        "red": 0.09771499782800674,
+        "swir1": 0.2204750031232834,
+        "swir2": 0.17446750402450562
+      },
+      "ee_mask_totals": {
+        "blue": 0,
+        "blue_sentinel": 0,
+        "green": 0,
+        "green_sentinel": 0,
+        "lst_k": 0,
+        "lst_k_sentinel": 0,
+        "nir": 0,
+        "nir_sentinel": 0,
+        "qa_opt_mask": 1202707,
+        "qa_temp_mask": 1202707,
+        "red": 0,
+        "red_sentinel": 0,
+        "swir1": 0,
+        "swir1_sentinel": 0,
+        "swir2": 0,
+        "swir2_sentinel": 0
+      },
+      "navya_celsius_at_sample": 41.17278289794922
+    },
+    {
+      "year": 2025,
+      "scene_count": 18,
+      "sensors": {
+        "LANDSAT_8": 9,
+        "LANDSAT_9": 9
+      },
+      "season": [
+        "2025-01-01",
+        "2025-04-01"
+      ],
+      "coverage_counts": {
+        "blue": 1202699,
+        "green": 1202699,
+        "red": 1202699,
+        "nir": 1202699,
+        "swir1": 1202699,
+        "swir2": 1202699,
+        "lst_k": 1202699,
+        "joint_optical": 1202699,
+        "n_opt": 1202699,
+        "n_temp": 1202699
+      },
+      "eligible": 1202707,
+      "daylight_sample": {
+        "blue": 0.08214999735355377,
+        "green": 0.13882750272750854,
+        "lst_k": 309.2914733886719,
+        "n_opt": 9,
+        "n_temp": 9,
+        "nir": 0.30388250946998596,
+        "red": 0.1886575073003769,
+        "swir1": 0.3966124951839447,
+        "swir2": 0.30643999576568604
+      },
+      "ee_mask_totals": {
+        "blue": 0,
+        "blue_sentinel": 0,
+        "green": 0,
+        "green_sentinel": 0,
+        "lst_k": 0,
+        "lst_k_sentinel": 0,
+        "nir": 0,
+        "nir_sentinel": 0,
+        "qa_opt_mask": 1202707,
+        "qa_temp_mask": 1202707,
+        "red": 0,
+        "red_sentinel": 0,
+        "swir1": 0,
+        "swir1_sentinel": 0,
+        "swir2": 0,
+        "swir2_sentinel": 0
+      },
+      "navya_celsius_at_sample": 36.14147186279297
+    }
+  ],
+  "consumer_grids": [
+    {
+      "owner": "parth",
+      "year": 2005,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2005",
+      "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2005.tif",
+      "local_tiff_status": "Drive reference; not reopened",
+      "bands": [
+        {
+          "id": "class_id",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        }
+      ],
+      "aligned": true
+    },
+    {
+      "owner": "parth",
+      "year": 2010,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2010",
+      "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2010.tif",
+      "local_tiff_status": "Drive reference; not reopened",
+      "bands": [
+        {
+          "id": "class_id",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        }
+      ],
+      "aligned": true
+    },
+    {
+      "owner": "parth",
+      "year": 2015,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2015",
+      "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2015.tif",
+      "local_tiff_status": "Drive reference; not reopened",
+      "bands": [
+        {
+          "id": "class_id",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        }
+      ],
+      "aligned": true
+    },
+    {
+      "owner": "parth",
+      "year": 2020,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2020",
+      "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2020.tif",
+      "local_tiff_status": "Drive reference; not reopened",
+      "bands": [
+        {
+          "id": "class_id",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        }
+      ],
+      "aligned": true
+    },
+    {
+      "owner": "parth",
+      "year": 2025,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2025",
+      "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2025.tif",
+      "local_tiff_status": "Drive reference; not reopened",
+      "bands": [
+        {
+          "id": "class_id",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        }
+      ],
+      "aligned": true
+    },
+    {
+      "owner": "navya",
+      "year": 2005,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2005",
+      "file_uri": "drive://GIS_ENV/env_2005.tif",
+      "local_tiff_status": "Drive reference; not reopened",
+      "bands": [
+        {
+          "id": "lst_c",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndvi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndbi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndwi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        }
+      ],
+      "aligned": true
+    },
+    {
+      "owner": "navya",
+      "year": 2010,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2010",
+      "file_uri": "drive://GIS_ENV/env_2010.tif",
+      "local_tiff_status": "Drive reference; not reopened",
+      "bands": [
+        {
+          "id": "lst_c",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndvi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndbi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndwi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        }
+      ],
+      "aligned": true
+    },
+    {
+      "owner": "navya",
+      "year": 2015,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2015",
+      "file_uri": "drive://GIS_ENV/env_2015.tif",
+      "local_tiff_status": "Drive reference; not reopened",
+      "bands": [
+        {
+          "id": "lst_c",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndvi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndbi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndwi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        }
+      ],
+      "aligned": true
+    },
+    {
+      "owner": "navya",
+      "year": 2020,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2020",
+      "file_uri": "drive://GIS_ENV/env_2020.tif",
+      "local_tiff_status": "Drive reference; not reopened",
+      "bands": [
+        {
+          "id": "lst_c",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndvi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndbi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndwi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        }
+      ],
+      "aligned": true
+    },
+    {
+      "owner": "navya",
+      "year": 2025,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2025",
+      "file_uri": "drive://GIS_ENV/env_2025.tif",
+      "local_tiff_status": "Drive reference; not reopened",
+      "bands": [
+        {
+          "id": "lst_c",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndvi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndbi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        },
+        {
+          "id": "ndwi",
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ],
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "bounds": [
+            776640,
+            1399740,
+            809640,
+            1433340
+          ]
+        }
+      ],
+      "aligned": true
+    }
+  ],
+  "teammate_access": "pending under teammate accounts"
+}
