@@ -72,6 +72,13 @@ def select_collection(ee, aoi, grid):
             .filter(ee.Filter.eq('PROCESSING_LEVEL', 'L2SP')).sort('system:time_start'))
 
 
+def export_region(ee, grid):
+    # An inset < half a pixel preserves every intended pixel center while
+    # avoiding an extra edge column from projected-region reprojection tolerance.
+    west,south,east,north = grid['pilot_grid']['bounds']
+    return ee.Geometry.Rectangle([west+1,south+1,east-1,north-1], grid['crs'], False)
+
+
 def source_metadata(ee, source, count):
     return source.toList(count).map(lambda x: ee.Image(x).toDictionary(SCENE_FIELDS))
 
@@ -216,7 +223,7 @@ def submit(ee, args):
     grid, geojson = contract()
     p = grid['pilot_grid']
     aoi = ee.Geometry(geojson['features'][0]['geometry'], None, False)
-    region = ee.Geometry.Rectangle(p['bounds'], grid['crs'], False)
+    region = export_region(ee, grid)
     source = select_collection(ee, aoi, grid)
     count = source.size().getInfo()
     assert_nonempty(count)
@@ -228,7 +235,9 @@ def submit(ee, args):
     tasks = access['tasks']
     images = composite(ee, source, aoi)
     run = dict(producing_commit=commit, project=args.project, asset_root=args.asset_root,
-               version=args.version, grid_id=p['grid_id'], scene_count=count, asset_ids=ids, tasks={})
+               version=args.version, grid_id=p['grid_id'], scene_count=count, asset_ids=ids, tasks={},
+               export_region_edge_inset_m=1, expected_transform=p['transform'],
+               expected_dimensions=[p['width'],p['height']])
     # Create only missing folders after successful root read and ACL check.
     for folder in [f'{args.asset_root}/pilot', f'{args.asset_root}/pilot/{args.version}']:
         children = ee.data.listAssets({'parent': folder.rsplit('/',1)[0]}).get('assets', [])
@@ -247,8 +256,9 @@ def submit(ee, args):
         image = images[product].set(dict(producing_commit=commit, grid_id=p['grid_id'],
             year=2020, scope='pilot', version=args.version, source_scene_count=count,
             start_inclusive=grid['season']['start_inclusive'], end_exclusive=grid['season']['end_exclusive'],
-            band_order=BANDS if product == 'stack' else ['n_opt','n_temp'],
-            band_units=UNITS if product == 'stack' else ['observations','observations']))
+            band_order_json=json.dumps(BANDS if product == 'stack' else ['n_opt','n_temp']),
+            band_units_json=json.dumps(UNITS if product == 'stack' else ['observations','observations']),
+            export_region_edge_inset_m=1))
         task = ee.batch.Export.image.toAsset(image=image,
             description=f'dayal_{args.version}_{product}_2020_asset', assetId=ids[product],
             region=region, crs=grid['crs'], crsTransform=p['transform'],
@@ -293,7 +303,7 @@ def verify(ee, args):
         names = BANDS if product == 'stack' else ['n_opt','n_temp']
         assert [b['id'] for b in info['bands']] == names
         assert info['properties']['grid_id'] == p['grid_id']
-        assert info['properties']['band_units'] == (UNITS if product == 'stack' else ['observations','observations'])
+        assert json.loads(info['properties']['band_units_json']) == (UNITS if product == 'stack' else ['observations','observations'])
         for band in info['bands']:
             assert band['crs'] == grid['crs']
             assert np.allclose(band['crs_transform'], p['transform'],rtol=0,atol=1e-7)
@@ -339,6 +349,9 @@ def verify(ee, args):
                     producing_commit=run['producing_commit'],directory=str(directory.resolve()))
     table(RESULTS/'coverage.csv',list(evidence['coverage'][0]),evidence['coverage'])
     save(RESULTS/'validation_real.json',evidence)
+    write_delivery_manifest(run,evidence,'consumer_access_pending')
+    save(RESULTS/'checksums.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in directory.glob('*.tif')})
     # Promotion requires recorded representative points and observed teammate ACL.
     print('Reopened and validated. Inspect results/prep/samples.csv; promote only after the site review.')
 
@@ -387,6 +400,15 @@ def promote(ee, args):
     assert validation['samples'] and (RESULTS/'scenes.csv').exists()
     assert all(x['teammate_read_supported'] for x in validation['assets'].values()), (
         'Root ACL alone does not prove output access: share both real pilot assets with the recorded teammate')
+    write_delivery_manifest(run,validation,'ready')
+    save(RESULTS/'consumer_review.json',review)
+    save(RESULTS/'checksums.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in Path(validation['directory']).glob('*.tif')})
+
+
+def write_delivery_manifest(run, validation, status):
+    """Record real paths while preserving every unrelated/final manifest row."""
+    assert status in ['ready', 'consumer_access_pending']
     fields = (ROOT/'manifests/dayal.csv').read_text().splitlines()[0].split(',')
     with (ROOT/'manifests/dayal.csv').open() as f:
         records = list(csv.DictReader(f))
@@ -403,12 +425,9 @@ def promote(ee, args):
             nodata='-9999' if product=='stack' else 'none; zero=no observations',
             valid_fraction=validation['aggregate_valid_fraction'],asset_uri=run['asset_ids'][product],
             file_uri=(Path(validation['directory'])/f'{product}_2020.tif').as_uri(),
-            relative_path=f"pilot/{run['version']}/{product}_2020.tif",commit=run['producing_commit'],status='ready')
+            relative_path=f"pilot/{run['version']}/{product}_2020.tif",commit=run['producing_commit'],status=status)
         if not matching: records.append(record)
     table(ROOT/'manifests/dayal.csv',fields,records)
-    save(RESULTS/'consumer_review.json',review)
-    save(RESULTS/'checksums.json',{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in Path(validation['directory']).glob('*.tif')})
 
 
 def main():

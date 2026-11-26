@@ -1,0 +1,16 @@
+{
+  "producing_commit": "9df8fdbbec2fdfad69c1b4992e6f92452cfc397c",
+  "project": "gis-landcover-bengaluru-515517",
+  "asset_root": "projects/gis-landcover-bengaluru-515517/assets",
+  "version": "v1",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1_PILOT_C300_R100_400X500",
+  "scene_count": 6,
+  "asset_ids": {
+    "stack": "projects/gis-landcover-bengaluru-515517/assets/pilot/v1/stack_2020",
+    "qa": "projects/gis-landcover-bengaluru-515517/assets/pilot/v1/qa_2020"
+  },
+  "tasks": {
+    "stack": "4FXQJCFKL2QUKXU5BLH25DDG",
+    "qa": "CCEY7QJPSF6MD2GZCQ5T4W7J"
+  }
+}

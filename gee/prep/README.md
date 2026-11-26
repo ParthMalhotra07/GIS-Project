@@ -258,3 +258,19 @@ full-cell area; written plan is eligible in-AOI pixels. Recommend the latter,
 exclude empty cells and report valid/eligible counts. No acceptance is claimed.
 
 See docs/navya_pilot_handoff.md and results/prep/validation.md for current gaps.
+
+## Real v1 rejection and v2 correction
+
+Reopening v1 found 401 columns with xOrigin=785610, rather than the unchanged
+required 400 columns with xOrigin=785640. It also found that list-valued units
+and band-order properties were omitted by asset export. v1 is rejected and
+preserved under results/prep/rejected/v1 and in the manifest as validation_failed.
+Do not consume v1.
+
+The v2 exporter uses an explicit 1 m inset at each projected export-region edge:
+[785641,1415341,797639,1430339]. This inset is smaller than the 15 m distance
+from the outer grid boundary to the nearest pixel center, so every one of the
+200,000 intended centers remains included. It prevents numerical boundary
+expansion when EE transforms the region. The target affine, bounds and size
+remain unchanged and must still pass reopening checks. Units and band order
+are encoded as scalar JSON strings and must decode to the required arrays.

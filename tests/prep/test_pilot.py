@@ -151,7 +151,7 @@ def test_ee_api_graph_and_export_configuration_offline():
             task=ee.batch.Export.image.toAsset(image=images[product],
                 description='synthetic_graph_only',assetId='projects/test-project/assets/pilot/v1/'+product,
                 crs=grid['crs'],crsTransform=w['transform'],
-                region=ee.Geometry.Rectangle(w['bounds'],grid['crs'],False),
+                region=pilot.export_region(ee,grid),
                 pyramidingPolicy={'.default':'sample'},maxPixels=10_000_000)
             exported=json.loads(task.config['expression'].serialize())
             def invocations(value):
@@ -167,6 +167,8 @@ def test_ee_api_graph_and_export_configuration_offline():
             projection=exported['values'][args['crs']['valueReference']]
             assert projection['functionInvocationValue']['arguments']['crs']['constantValue']=='EPSG:32643'
             assert 'scale' not in args
+            rectangles=[x for x in invocations(exported) if x['functionName']=='GeometryConstructors.Rectangle']
+            assert rectangles[0]['arguments']['coordinates']['constantValue']==[785641,1415341,797639,1430339]
     finally:
         case.tearDown()
 
@@ -184,3 +186,36 @@ def test_virtual_root_preflight_does_not_invent_shared_access(tmp_path, monkeypa
     assert result['status']=='accessible'
     assert result['shared_access_verified'] is False
     assert 'ready promotion' in result['access_limitation']
+
+
+def test_validated_pending_manifest_preserves_existing_final_rows(tmp_path, monkeypatch):
+    import csv
+    g,a=pilot.contract()
+    (tmp_path/'config').mkdir();(tmp_path/'manifests').mkdir()
+    (tmp_path/'config/grid.json').write_text(json.dumps(g))
+    (tmp_path/'config/aoi.geojson').write_text(json.dumps(a))
+    with (pilot.ROOT/'manifests/dayal.csv').open() as f:
+        original=list(csv.DictReader(f))
+    fields=list(original[0])
+    final_rows=[r for r in original if r['scope']=='final']
+    pilot.table(tmp_path/'manifests/dayal.csv',fields,original)
+    monkeypatch.setattr(pilot,'ROOT',tmp_path)
+    run=dict(version='v1',producing_commit='synthetic-test-commit',
+             asset_ids={'stack':'projects/test-project/assets/pilot/v1/stack_2020',
+                        'qa':'projects/test-project/assets/pilot/v1/qa_2020'})
+    validation=dict(aggregate_valid_fraction=0.9,directory=str(tmp_path.resolve()))
+    pilot.write_delivery_manifest(run,validation,'consumer_access_pending')
+    with (tmp_path/'manifests/dayal.csv').open() as f: rows=list(csv.DictReader(f))
+    assert [r for r in rows if r['scope']=='final']==final_rows
+    pilots=[r for r in rows if r['scope']=='pilot' and r['version']=='v1']
+    assert len(pilots)==2
+    assert all(r['status']=='consumer_access_pending' for r in pilots)
+    assert all(r['commit']=='synthetic-test-commit' for r in pilots)
+
+
+def test_export_edge_inset_preserves_all_target_pixel_centers():
+    from rasterio.features import geometry_mask
+    g,_=pilot.contract();p=g['pilot_grid'];w,s,e,n=p['bounds']
+    inset={'type':'Polygon','coordinates':[[[w+1,s+1],[e-1,s+1],[e-1,n-1],[w+1,n-1],[w+1,s+1]]]}
+    eligible=geometry_mask([inset],(p['height'],p['width']),Affine(*p['transform']),invert=True)
+    assert eligible.all() and eligible.sum()==200000

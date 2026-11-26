@@ -55,8 +55,8 @@ function exportProducts(images, region, sourceCount) {
       producing_commit:CONTRACT.commit, version:CONTRACT.version,
       start_inclusive:CONTRACT.grid.season.start_inclusive,
       end_exclusive:CONTRACT.grid.season.end_exclusive,
-      band_order:product === 'stack' ? OPT.concat(['lst_k']) : ['n_opt','n_temp'],
-      band_units:product === 'stack' ? ['reflectance','reflectance','reflectance','reflectance','reflectance','reflectance','kelvin'] : ['observations','observations']});
+      band_order_json:JSON.stringify(product === 'stack' ? OPT.concat(['lst_k']) : ['n_opt','n_temp']),
+      band_units_json:JSON.stringify(product === 'stack' ? ['reflectance','reflectance','reflectance','reflectance','reflectance','reflectance','kelvin'] : ['observations','observations']), export_region_edge_inset_m:1});
     // Asset export preserves PER-BAND masks; never unmask(-9999) in an asset.
     Export.image.toAsset({image:image,
       description:'dayal_'+CONTRACT.version+'_'+product+'_2020_asset',
@@ -74,7 +74,9 @@ function main() {
   if (typeof CONTRACT === 'undefined') throw new Error('Generate CONTRACT using pilot.py');
   var aoi = ee.Geometry(CONTRACT.aoi.features[0].geometry, null, false);
   var p = CONTRACT.grid.pilot_grid;
-  var region = ee.Geometry.Rectangle(p.bounds, CONTRACT.grid.crs, false);
+  // Inset is smaller than half a pixel; all intended pixel centers stay included.
+  var b = p.bounds;
+  var region = ee.Geometry.Rectangle([b[0]+1,b[1]+1,b[2]-1,b[3]-1], CONTRACT.grid.crs, false);
   var source = selectCollection(aoi);
   source.size().evaluate(function(count, error) {
     if (error) throw new Error(error);

@@ -1,0 +1,29 @@
+{
+  "status": "rejected",
+  "expected_transform": [
+    30,
+    0,
+    785640,
+    0,
+    -30,
+    1430340
+  ],
+  "actual_transform": [
+    30,
+    0,
+    785610,
+    0,
+    -30,
+    1430340
+  ],
+  "expected_dimensions": [
+    400,
+    500
+  ],
+  "actual_dimensions": [
+    401,
+    500
+  ],
+  "additional_failure": "List-valued band_units and band_order properties omitted on asset export",
+  "resolution": "Preserve v1. Export v2 using a 1 m pixel-edge inset (all intended pixel centers unchanged) and scalar JSON-encoded units/order; recheck unchanged exact grid."
+}
