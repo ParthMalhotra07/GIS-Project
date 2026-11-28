@@ -1,0 +1,608 @@
+{
+  "evidence_kind": "real data; independent Python Counter, inverse-WGS84 eligibility and direct per-class counting",
+  "passed": true,
+  "source_run_id": "isolated-phase4-transition",
+  "window": {
+    "row": 100,
+    "col": 300,
+    "height": 500,
+    "width": 400
+  },
+  "eligible_n_pixels": 200000,
+  "pair_valid_n_pixels": 200000,
+  "all_years_common_n_pixels": 199997,
+  "pixel_area_m2": 900.0,
+  "all_16_transition_counts_match": true,
+  "common_class_counts_match": true,
+  "persisted_tables": {
+    "reopened": true,
+    "passed": true,
+    "comparisons": [
+      {
+        "y0": 2015,
+        "y1": 2020,
+        "status": "ok",
+        "passed": true,
+        "count_total": true,
+        "start_marginals": true,
+        "end_marginals": true,
+        "gain_loss_identity": true,
+        "diagonal_offdiagonal": true,
+        "area_total": true,
+        "unchanged_n_pixels": 125062,
+        "mapped_change_n_pixels": 74938
+      }
+    ],
+    "common_footprint_n_pixels": 199997,
+    "common_denominators_identical": true,
+    "output_hashes_verified": true
+  },
+  "sampled_pixels": [
+    {
+      "global_row": 100,
+      "global_col": 321,
+      "old_class": 1,
+      "new_class": 1,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 100,
+      "global_col": 347,
+      "old_class": 1,
+      "new_class": 2,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 100,
+      "global_col": 342,
+      "old_class": 1,
+      "new_class": 3,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 100,
+      "global_col": 681,
+      "old_class": 1,
+      "new_class": 4,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 100,
+      "global_col": 302,
+      "old_class": 2,
+      "new_class": 1,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 100,
+      "global_col": 305,
+      "old_class": 2,
+      "new_class": 2,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 100,
+      "global_col": 300,
+      "old_class": 2,
+      "new_class": 3,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 100,
+      "global_col": 392,
+      "old_class": 2,
+      "new_class": 4,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 100,
+      "global_col": 317,
+      "old_class": 3,
+      "new_class": 1,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 100,
+      "global_col": 341,
+      "old_class": 3,
+      "new_class": 2,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 100,
+      "global_col": 362,
+      "old_class": 3,
+      "new_class": 3,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    },
+    {
+      "global_row": 110,
+      "global_col": 528,
+      "old_class": 3,
+      "new_class": 4,
+      "eligible": true,
+      "start_mask": true,
+      "end_mask": true,
+      "pair_valid": true
+    }
+  ],
+  "small_window": {
+    "global_row": 100,
+    "global_col": 300,
+    "height": 8,
+    "width": 12,
+    "old_classes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2
+      ]
+    ],
+    "new_classes": [
+      [
+        3,
+        3,
+        1,
+        1,
+        3,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2
+      ],
+      [
+        2,
+        2,
+        1,
+        1,
+        2,
+        3,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    ],
+    "pair_valid": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "transitions": [
+      {
+        "from_id": 1,
+        "to_id": 1,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 1,
+        "to_id": 2,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 1,
+        "to_id": 3,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 1,
+        "to_id": 4,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 2,
+        "to_id": 1,
+        "n_pixels": 17,
+        "area_km2": 0.0153
+      },
+      {
+        "from_id": 2,
+        "to_id": 2,
+        "n_pixels": 53,
+        "area_km2": 0.0477
+      },
+      {
+        "from_id": 2,
+        "to_id": 3,
+        "n_pixels": 11,
+        "area_km2": 0.009899999999999999
+      },
+      {
+        "from_id": 2,
+        "to_id": 4,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 3,
+        "to_id": 1,
+        "n_pixels": 15,
+        "area_km2": 0.0135
+      },
+      {
+        "from_id": 3,
+        "to_id": 2,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 3,
+        "to_id": 3,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 3,
+        "to_id": 4,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 4,
+        "to_id": 1,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 4,
+        "to_id": 2,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 4,
+        "to_id": 3,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      },
+      {
+        "from_id": 4,
+        "to_id": 4,
+        "n_pixels": 0,
+        "area_km2": 0.0
+      }
+    ]
+  }
+}

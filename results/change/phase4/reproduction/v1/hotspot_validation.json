@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "reopened": true,
+  "annual_keys": 2000,
+  "canonical_geometry_verified": true,
+  "null_inference_flags_preserved": true,
+  "annual_summary_counts_verified": true,
+  "independent_raw_temperature_checks": [
+    {
+      "year": 2020,
+      "cell_id": "r035_c030",
+      "source_row": 350,
+      "source_col": 300,
+      "eligible_pixel_count": 100,
+      "valid_pixel_count": 100,
+      "mean_c": 33.24117359161377,
+      "mean_k": 306.3911735916138,
+      "valid_fraction": 1.0,
+      "passed": true
+    }
+  ],
+  "independent_p_and_bh_checks": [
+    {
+      "year": 2020,
+      "cell_id": "r035_c030",
+      "neighbours": [
+        "r034_c030",
+        "r034_c031",
+        "r035_c031",
+        "r036_c030",
+        "r036_c031"
+      ],
+      "self_included_exactly_once": true,
+      "p_upper": 0.991,
+      "q_bh": 1.0,
+      "z": -2.9785330358916546,
+      "inclusive_exceedances": 990,
+      "B": 999,
+      "independent_scipy_bh": true
+    }
+  ],
+  "persistence_counts": {
+    "defined": 0,
+    "persistent": 0,
+    "nonpersistent": 0,
+    "undefined": 2000
+  },
+  "all_persistence_records_checked_against_five_years": true
+}

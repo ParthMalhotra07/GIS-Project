@@ -1,0 +1,11 @@
+{
+  "common_definitively_tested_n_pixels": 1202707,
+  "common_definitively_tested_area_km2": 1082.4363,
+  "persistent_300_area_km2": 102.66839999999999,
+  "persistent_600_area_km2": 64.9566,
+  "common_persistent_300_area_km2": 102.66839999999999,
+  "common_persistent_600_area_km2": 64.9566,
+  "overlap_persistent_common_area_km2": 44.4168,
+  "different_persistence_common_area_km2": 78.7914,
+  "comparable_denominator": "Eligible in-AOI 30m pixel centres with definitive five-year tests at both scales; no polygon display overlaps"
+}

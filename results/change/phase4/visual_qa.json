@@ -1,0 +1,253 @@
+{
+  "passed": true,
+  "reviewed_at_utc": "2026-11-28T04:19:29.010575+00:00",
+  "reviewer": "Dayal implementation session visual inspection; independent team review not claimed",
+  "figures": [
+    {
+      "path": "maps/phase4/v1/01_study_grid.png",
+      "size_pixels": [
+        3900,
+        2100
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "ec089c802a39d8909fd3efc3ac7dd2fe3204e0fd5de8c0d892874c6d718ebc19",
+      "matches_inspected_corrected_draft": true
+    },
+    {
+      "path": "maps/phase4/v1/02_land_cover.png",
+      "size_pixels": [
+        4200,
+        3000
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "306112cb8f34e091014d7a6ef6418891ab7153493b06ee2c3ec397515135a57a",
+      "matches_inspected_corrected_draft": true
+    },
+    {
+      "path": "maps/phase4/v1/03_class_area_trends.png",
+      "size_pixels": [
+        4200,
+        1800
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "49161be00903a29ab5502a078cdf51120c7db861503ff010592a9edf25f8a6cc",
+      "matches_inspected_corrected_draft": true
+    },
+    {
+      "path": "maps/phase4/v1/04_transition_matrices.png",
+      "size_pixels": [
+        4200,
+        2700
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "4c973a4ba2307caea547bf79eb70f6df57b9585148f50405fddf037f1e7275a9",
+      "matches_inspected_corrected_draft": true
+    },
+    {
+      "path": "maps/phase4/v1/05_builtup_change.png",
+      "size_pixels": [
+        4200,
+        1800
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "1448a49e37d88019f705910951f2be02ac5d2648acd7e4286131ed7a1292f4f6",
+      "matches_inspected_corrected_draft": true
+    },
+    {
+      "path": "maps/phase4/v1/06_surface_temperature.png",
+      "size_pixels": [
+        4200,
+        3000
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "0f3b7a65ad99572f9cff6fbbff153763ec8f8a11218a6f0a40c8c72694281494",
+      "matches_inspected_corrected_draft": true
+    },
+    {
+      "path": "maps/phase4/v1/07_annual_hotspots.png",
+      "size_pixels": [
+        4200,
+        3000
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "6d09fcd6270cb0143f74f3c8e80871cad38dd1e10497cc0e5c593710ea6cfdf8",
+      "matches_inspected_corrected_draft": true
+    },
+    {
+      "path": "maps/phase4/v1/08_persistence_scales.png",
+      "size_pixels": [
+        3900,
+        2100
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "86b7c4b35602b0e6f60b6953c22ff0fc117688a9bff1e9b549bdba9097685ff3",
+      "matches_inspected_corrected_draft": true
+    },
+    {
+      "path": "maps/phase4/v1/09_hotspot_transition_comparison.png",
+      "size_pixels": [
+        4200,
+        3300
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "673c4b89e6e90260bde345f2cd320574a4dab5f5a41e76d38b679f8b110d6922",
+      "matches_inspected_corrected_draft": true
+    },
+    {
+      "path": "maps/phase4/v1/10_scale_and_permutation_sensitivity.png",
+      "size_pixels": [
+        4200,
+        1800
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "db7bdff580c4176710d55b96ca793947de5ec97a20432429aa38ca2099426a64",
+      "matches_inspected_corrected_draft": true
+    },
+    {
+      "path": "maps/phase4/v1/11_coverage_and_exclusions.png",
+      "size_pixels": [
+        4200,
+        1800
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "a774fd4fcfa068d3659530e5509184ab3d4a3310f9e7d2dabede5dfc54649bd1",
+      "matches_inspected_corrected_draft": true
+    }
+  ],
+  "editable_sources": "Matching SVG exports, layout JSON and Python builder retained",
+  "corrections": [
+    "Separated row year labels from map axes",
+    "Moved persistence legend below map frames",
+    "Fixed transition colourbar ticks",
+    "Kept report tables and their headings together",
+    "Separated reference bullets; avoided single-line paragraph fragments"
+  ],
+  "pdf": {
+    "path": "report/integrated/v1/integrated_report.pdf",
+    "sha256": "f151aecd9c980635f74fa3e0d9fe3f4e9678246d1d9dc1f86122d03d3a2e3e3c",
+    "pages": 17,
+    "render_command": "pdftoppm -r 80 -png report/integrated/v1/integrated_report.pdf /private/tmp/gis-phase4-release-page",
+    "all_pages_rendered_and_visually_inspected": true,
+    "body_pages": 6,
+    "figure_atlas_pages": 11,
+    "text_extraction_nonempty_no_replacement_glyphs": true,
+    "observations": "No clipped/overlapping labels or obscuring legends; tables and page numbers readable; source/CRS/scale/units/coverage legends present",
+    "rendered_page_sha256": [
+      {
+        "page": 1,
+        "sha256": "881050d7f11a899e155d6ac3bdf302e354676e55cbb9540cd5855f6e8b9c34cf"
+      },
+      {
+        "page": 2,
+        "sha256": "056391bf7daf0c883c3bb432206716c9fc4c722f2d458f7259774da75498d15c"
+      },
+      {
+        "page": 3,
+        "sha256": "fce9322af4bae719b95eff522a94cc6878069f63e36717b51870b3423492b5b7"
+      },
+      {
+        "page": 4,
+        "sha256": "56b9040e8d8ba1c062348e0c9adab943884189aba2d449346774ea23cb2e2cfb"
+      },
+      {
+        "page": 5,
+        "sha256": "247dfc17925b4b0fc4eba33b2c1cc7be9db74777bd4384610d8252d6866eb3fb"
+      },
+      {
+        "page": 6,
+        "sha256": "780852c3808343983acd909979ff4177230d138e1f145c94f354db2072a075d9"
+      },
+      {
+        "page": 7,
+        "sha256": "95c8cedda8c5e3c804d01f4979fe6fa739e98b1e4ae870e7265a47377f63a6aa"
+      },
+      {
+        "page": 8,
+        "sha256": "37c5f1c8c9630235c0705ffec1472e137e75f7c4f8948a48be0abb0f59b9859e"
+      },
+      {
+        "page": 9,
+        "sha256": "dbfc39b6524a5c236afe49ec14a46ea4d8d08e3fa1fae810ab3e88edbbb7940e"
+      },
+      {
+        "page": 10,
+        "sha256": "11514107616e0cf674bd78dcfd0f615835c832b452ab8cf70571cb3d433a0388"
+      },
+      {
+        "page": 11,
+        "sha256": "94a6251c0321b89027929bf44ef6bf557de191676d0d806010b38fc5a0a58c52"
+      },
+      {
+        "page": 12,
+        "sha256": "8c54e442bca5765cd529efd62685668df1bcd920e593fb2751864764a9305960"
+      },
+      {
+        "page": 13,
+        "sha256": "5aa741366a6c0bc11f450dc4a5b579c2cb9731195e1abe868355b757ca276863"
+      },
+      {
+        "page": 14,
+        "sha256": "d6870976b57f9e47a892361e210e9631808419d196924696b1ae3e58559f1d9c"
+      },
+      {
+        "page": 15,
+        "sha256": "b250fa2b1405666c16b5c2b0505cb342077f75f5f9f5ec42ac69ef6aebc2767d"
+      },
+      {
+        "page": 16,
+        "sha256": "b4552815cf8308de11870a6d5df215c555589a3ea43e72720b552625f6d0b6a7"
+      },
+      {
+        "page": 17,
+        "sha256": "07c4b0df1f44835a1d9704b3a5bf74a694ce0223efe4bf4d5d86e599bde44021"
+      }
+    ]
+  },
+  "retained_contact_sheets": [
+    {
+      "path": "results/change/phase4/qa/report-contact-0.png",
+      "sha256": "6da9a9c13050b3efdcba223f69fb7b8f08aeab5062db28285bf8ce147858bf2c"
+    },
+    {
+      "path": "results/change/phase4/qa/report-contact-1.png",
+      "sha256": "b2c8279f4c3beab5462db70bedc1c83c507482f16dc74a152dea1aaff458edf6"
+    },
+    {
+      "path": "results/change/phase4/qa/report-contact-2.png",
+      "sha256": "f08936b3b1ca736dd7b849f831110cef863349a619d661be0299415247624724"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "run_id": "phase4-600m_b4999-v1",
+  "scale_m": 600,
+  "grid_id": "DAYAL_32643_30M_BBOX_V1_600M_V1",
+  "aoi_version": "dayal-bbox-v1",
+  "analysis_footprint": "eligible_in_AOI",
+  "source_grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "input_version": "Parth aligned_v4",
+  "input_refs": {
+    "2005": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2005.tif",
+      "sha256": "ce8fc7302dd2faebc318090fe95890dcb106d7e8192962727227ccf3120114e0",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2005",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2005",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2005.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "O2Z3IXLCB6K4LHZ5ZAPAQUHR",
+        "asset_task_id": "JPEJNUXLWVDZBQLTAMKH4NUA",
+        "status": "asset_grid_verified_drive_export_completed"
+      }
+    },
+    "2025": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2025.tif",
+      "sha256": "3ce8c37037376bb00e8089f117216c917adc53e54d2e5e98b2f0ed67de556c31",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2025",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2025",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2025.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "2FP7KF45NY727W7SZ32ANWZF",
+        "asset_task_id": "HDDPJD37J4ORMP7BQPNAUM3U",
+        "status": "asset_grid_verified_drive_export_completed"
+      }
+    }
+  },
+  "persistence_path": "/Users/dayalgupta/Desktop/GIS-Project/results/change/phase4/final/v1/scale600/b4999/persistence.csv",
+  "persistence_sha256": "d8e41bca9d0bd65a77d47913c30f9dc50628f75d00bd1c575092bca9b7260f5f",
+  "denominators": {
+    "within_group": "transition pixels / endpoint-valid pixels in that definitive group",
+    "share_of_transition": "group transition pixels / total same transition pixels across both definitive groups"
+  },
+  "exclusion_priority": [
+    "missing endpoint",
+    "incomplete thermal coverage",
+    "untested/undefined persistence",
+    "missing persistence record"
+  ],
+  "code_commit": "9b14b850fdb7280059915076da26ad773d054add",
+  "output_sha256": {
+    "builtup_by_persistence.csv": "b268b8c9f5fbd067defcd22d3a93fa5512ddcb115522e1df322b7e3e91028544",
+    "validation.json": "d5ee577533b6abb207b80a861ff57f8979c6d768fd1eebdc51ea91238f8ee39a",
+    "hotspot_transitions.csv": "99cd6e38aaadb868afa8d725ef0ccefd3141a3370e633e342841667f2acb794f",
+    "footprint.csv": "037cd4bcce92d5457c4989c91d77c603a80dac3188193a3bec8ed98063663a8a"
+  }
+}

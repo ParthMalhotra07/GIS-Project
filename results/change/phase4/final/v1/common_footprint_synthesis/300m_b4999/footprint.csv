@@ -1,0 +1,8 @@
+category,n_pixels,area_km2,denominator
+eligible,1202707,1082.4363,"eligible AOI; missing endpoints excluded first, then coverage/test/record status"
+missing_endpoint,3,0.0027,"eligible AOI; missing endpoints excluded first, then coverage/test/record status"
+incomplete_thermal_coverage,0,0.0,"eligible AOI; missing endpoints excluded first, then coverage/test/record status"
+untested_or_undefined_persistence,0,0.0,"eligible AOI; missing endpoints excluded first, then coverage/test/record status"
+missing_persistence_record,0,0.0,"eligible AOI; missing endpoints excluded first, then coverage/test/record status"
+persistent,114074,102.6666,"eligible AOI; missing endpoints excluded first, then coverage/test/record status"
+nonpersistent,1088630,979.7669999999999,"eligible AOI; missing endpoints excluded first, then coverage/test/record status"

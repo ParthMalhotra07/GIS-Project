@@ -1,0 +1,19 @@
+{
+  "created_at_utc": "2026-11-28T04:13:07.029067+00:00",
+  "status": "integrated technical review draft; independent approval pending",
+  "producing_builder_commit": "8ac546279be6a900b6d3dce69ae3f513e4c0e469",
+  "builder_sha256": "30a11e37094a734f40e0c135a1aedcfee2273fe93a3096267d76250cdcdc4abe",
+  "source_section_sha256": {
+    "report/sections/dayal.md": "6a118c455dd4db6f8afaa85a361f18e756abac6823d83d1105d3a9e65f6dfe77",
+    "report/sections/parth.md": "7179f4362464d908c640bb2f9c7c7dca41deed869c717733b6689097e1947cb5",
+    "report/sections/navya.md": "67edeb72da771c89fc33693d1e333d46119bed4e68ec84f2e5407c6cece180ab",
+    "report/sections/pulkit.md": "830f86fbfcec04bb9eeccac4700a356fd2f88ce987b57b0a92c5baad71172f1e",
+    "report/sections/pulkit_phase4.md": "b4448aabe82106c87564bc6ae1cb23b03ce9abde58f10787166bbed7f25fe30e"
+  },
+  "figure_manifest_sha256": "16ca76651da781658d5caaa5d6d42c20b1d610754c27947bdea8f0c91a51938c",
+  "output_sha256": {
+    "verified_temperature_summary.csv": "240cff014b0d10744fe9d3457cbc0168bd117f2512d9b853624ca50de7c3b867",
+    "integrated_report.md": "ae8dc7c2ff6f47c9d28f66644914396cf991de49298e4fc579a2a2d3150c2579",
+    "integrated_report.pdf": "f151aecd9c980635f74fa3e0d9fe3f4e9678246d1d9dc1f86122d03d3a2e3e3c"
+  }
+}
