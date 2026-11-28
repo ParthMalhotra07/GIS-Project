@@ -41,6 +41,84 @@ def _write_csv(path, fields, rows):
         writer.writerows(rows)
 
 
+def _recover_manifest(ee, fields, tasks):
+    """Rebuild export rows if an interrupted write left only the CSV header."""
+    parth_path = ROOT / "manifests" / "parth.csv"
+    _, parth_rows = _read_csv(parth_path)
+    sources = {int(year): json.loads((OUTPUT_DIR / f"input_{year}.json").read_text(encoding="utf-8"))
+               for year in (2005, 2010, 2015, 2020, 2025)}
+    grid = json.loads((ROOT / "config" / "grid.json").read_text(encoding="utf-8"))
+    labels = pd.read_csv(ROOT / "labels" / "labels.csv")
+    task_by_asset = {item["asset_uri"]: item for item in tasks}
+    sensitivity_path = OUTPUT_DIR / "sensitivity_2025.json"
+    sensitivity = json.loads(sensitivity_path.read_text(encoding="utf-8")) if sensitivity_path.exists() else {}
+    period_path = OUTPUT_DIR / "period_comparison_2020_2025.json"
+    period = json.loads(period_path.read_text(encoding="utf-8")) if period_path.exists() else {}
+    eligible = int(sensitivity.get("eligible_aoi_pixel_centers", 0))
+    rows = []
+    for source_row in parth_rows:
+        if source_row.get("release_id") != RELEASE_VERSION:
+            continue
+        year, asset_id = int(source_row["year"]), source_row["asset_uri"]
+        task = task_by_asset.get(asset_id)
+        if not task:
+            raise ValueError(f"Cannot recover manifest row without task IDs for {asset_id}")
+        props = ee.Image(asset_id).getInfo().get("properties", {})
+        input_meta = sources[year]
+        sensors = json.loads(source_row["sensors"])
+        # Per-sensor 2025 variants are checked against their own reopened asset
+        # inventory; the primary year input document remains the shared source.
+        source_values = dict(input_meta)
+        for name in ("sensors_json", "scene_ids_json", "scene_dates_json", "scene_count_by_sensor_json",
+                     "scene_inventory_json", "band_mapping_json", "qa_pixel_excluded_bits_json",
+                     "qa_radsat_used_bits_json", "qa_radsat_invalid_flag_bits_json", "sr_scale", "sr_offset",
+                     "model_parameters_json"):
+            if name in props:
+                source_values[name] = props[name]
+        row = {name: "" for name in fields}
+        row.update({
+            "release_id": RELEASE_VERSION, "year": year, "variant": source_row["variant"],
+            "model_family": source_row["model_family"], "sensors": source_row["sensors"],
+            "scene_count": props.get("scene_count", input_meta["scene_count"]),
+            "scene_count_by_sensor": source_values.get("scene_count_by_sensor_json", json.dumps(input_meta["scene_count_by_sensor"])),
+            "scene_inventory": source_values.get("scene_inventory_json", json.dumps(input_meta["scenes"])),
+            "scene_ids": source_row["scene_ids"], "scene_dates": source_row["scene_dates"],
+            "start_inclusive": source_row["start_inclusive"], "end_exclusive": source_row["end_exclusive"],
+            "processing_level": source_row["processing_level"], "band_mapping": source_row["band_mapping"],
+            "qa_pixel_excluded_bits": source_values.get("qa_pixel_excluded_bits_json", json.dumps(input_meta["qa_pixel_excluded_bits"])),
+            "qa_radsat_used_bits": source_values.get("qa_radsat_used_bits_json", json.dumps(input_meta["qa_radsat_used_bits"])),
+            "qa_radsat_invalid_flag_bits": source_values.get("qa_radsat_invalid_flag_bits_json", json.dumps(input_meta["qa_radsat_invalid_flag_bits"])),
+            "scale": source_values.get("sr_scale", input_meta["scale"]), "offset": source_values.get("sr_offset", input_meta["offset"]),
+            "mask_rule": source_row["mask_rule"], "model_parameters": source_values.get("model_parameters_json", "{}"),
+            "source_release_id": source_row["source_release_id"], "shared_grid_release_id": source_row["shared_grid_release_id"],
+            "grid_id": source_row["grid_id"], "crs": source_row["crs"],
+            "transform": json.dumps(grid["transform"]), "width": grid["width"], "height": grid["height"], "nodata": 0,
+            "label_rows": input_meta["label_rows"], "valid_training_rows": input_meta["valid_sample_rows"],
+            "training_class_support": json.dumps({str(k): int(v) for k, v in labels[labels.year == year].class_id.value_counts().items()}, sort_keys=True),
+            "valid_pixel_count": source_row["valid_pixel_count"], "class_pixel_counts": source_row["class_pixel_counts"],
+            "class_fractions_valid_support": source_row["class_fractions_valid_support"], "class_area_m2": source_row["class_area_m2"],
+            "class_pixel_counts_common": "{}", "class_fractions_common_support": "{}",
+            "eligible_aoi_pixel_centers": eligible,
+            "valid_fraction": source_row["valid_fraction"], "common_valid_pixel_count": source_row["common_valid_pixel_count"],
+            "quality_gate": "pending_export_reopen_and_independent_reference",
+            "asset_uri": asset_id, "drive_uri": source_row["file_uri"],
+            "asset_task_id": task["asset_task_id"], "drive_task_id": task["drive_task_id"],
+            "status": "export_submitted", "commit": task["commit"],
+        })
+        if year == 2025:
+            common = sensitivity.get("class_pixel_counts_on_common_support", {}).get(source_row["variant"], {})
+            row["class_pixel_counts_common"] = json.dumps(common, sort_keys=True)
+            row["class_fractions_common_support"] = json.dumps(
+                sensitivity.get("class_fraction_on_common_support", {}).get(source_row["variant"], {}), sort_keys=True
+            )
+        elif year in (2020, 2025):
+            row["common_valid_pixel_count"] = period.get("common_valid_pixel_count", "")
+        rows.append(row)
+    if len(rows) != 7:
+        raise ValueError(f"Expected 7 manifest rows for recovery; found {len(rows)}")
+    return rows
+
+
 def _poll(ee, tasks, interval):
     ids = [item.get("asset_task_id") for item in tasks] + [item.get("drive_task_id") for item in tasks]
     ids = [task_id for task_id in ids if task_id]
@@ -254,6 +332,10 @@ def main(poll_interval=30):
     tasks_path = OUTPUT_DIR / "tasks.json"
     fields, manifest = _read_csv(manifest_path)
     tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
+    if "quality_gate" not in fields:
+        fields.append("quality_gate")
+    if not manifest:
+        manifest = _recover_manifest(ee, fields, tasks)
     states = _poll(ee, tasks, poll_interval)
 
     expected_samples = json.loads((OUTPUT_DIR / "expected_samples.json").read_text(encoding="utf-8"))
