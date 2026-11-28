@@ -76,8 +76,8 @@ def _classify(ee, image, labels, projection):
         decisionProcedure="Voting", svmType="C_SVC", kernelType="RBF",
         gamma=gamma, cost=1.0,
     ).train(features=scaled_samples, classProperty="class_id", inputProperties=list(BAND_NAMES))
-    mean_image = ee.Image.constant(scaler.mean_).rename(list(BAND_NAMES))
-    scale_image = ee.Image.constant(scaler.scale_).rename(list(BAND_NAMES))
+    mean_image = ee.Image.constant([float(value) for value in scaler.mean_]).rename(list(BAND_NAMES))
+    scale_image = ee.Image.constant([float(value) for value in scaler.scale_]).rename(list(BAND_NAMES))
     scaled_image = image.subtract(mean_image).divide(scale_image).rename(list(BAND_NAMES))
     valid = image.mask().reduce(ee.Reducer.min())
     classified = scaled_image.classify(classifier).rename("class_id").updateMask(valid)
