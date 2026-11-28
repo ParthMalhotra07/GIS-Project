@@ -88,3 +88,25 @@ def test_pixel_groups_global_mapping_and_unknown_not_outside():
     assert np.array_equal(mapped,pixel_groups(g,list(reversed(features)),list(reversed(p)),eligible))
     p[1]['persistent']=False
     with pytest.raises(ValueError,match='five eligible/tested'): pixel_groups(g,features,p,eligible)
+
+
+def test_scale_validator_rejects_shifted_display_geometry():
+    from shapely.affinity import translate
+    from shapely.geometry import shape,mapping
+    g=grid(); eligible=np.ones(g.shape,dtype=bool); features=scale_cells(g,eligible)
+    features[0]['geometry']=mapping(translate(shape(features[0]['geometry']),xoff=15))
+    with pytest.raises(ValueError,match='geometry/alignment'): validate_scale(g,features,eligible)
+
+
+def test_code_provenance_distinguishes_committed_source_from_edits(tmp_path):
+    import subprocess
+    from analysis.change.transitions import code_provenance
+    for name in ('analysis/change/example.py','gee/prep/final.py','gee/prep/pilot.py'):
+        path=tmp_path/name; path.parent.mkdir(parents=True,exist_ok=True); path.write_text('# SYNTHETIC source fixture\n')
+    subprocess.run(['git','init','-q'],cwd=tmp_path,check=True)
+    subprocess.run(['git','add','.'],cwd=tmp_path,check=True)
+    subprocess.run(['git','-c','user.name=Synthetic Fixture','-c','user.email=fixture@example.invalid','commit','-qm','Synthetic provenance fixture'],cwd=tmp_path,check=True)
+    first=code_provenance(tmp_path)
+    assert first['producing_code_commit']==first['git_head_commit']
+    (tmp_path/'analysis/change/example.py').write_text('# SYNTHETIC changed source\n')
+    assert code_provenance(tmp_path)['producing_code_commit'] is None

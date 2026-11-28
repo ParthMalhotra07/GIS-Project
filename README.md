@@ -86,3 +86,23 @@ Each producer maintains `manifests/<owner>.csv`. Use `status=ready` only after r
 - Commit only owned files. Run `git status` and `git diff --staged` before committing.
 - Large TIFFs go to the shared Drive/EE asset folder; commit code, small samples and manifests.
 - Never invent asset IDs, accuracy scores or export success.
+
+## Integrated analysis and review package
+
+Dayal Gupta implemented Pulkit Pandey's assigned GIS analysis/integration
+workstream under the user's takeover instruction, preserving existing producer
+attribution. The fixed grid, real transitions, annual Gi*, persistence, endpoint
+synthesis and 600 m/permutation sensitivity have versioned evidence under
+`results/change/`. Independent team review and source-provenance limitations
+remain explicit; merging the implementation does not imply submission approval.
+
+- [Exact setup, commands and analysis contracts](analysis/change/README.md)
+- [Phase 4 validation and reproduction](results/change/phase4/validation.md)
+- [Release inventory](results/change/phase4/release_inventory.json)
+- [Integrated review report](report/integrated/v1/integrated_report.pdf)
+- [Editable map/figure inventory](maps/phase4/v1/figure_manifest.json)
+
+Use `analysis/change/requirements-release.txt` for the recorded Python 3.13
+environment, and set `GIS_DATA_DIR` to the transferred manifest-bound consumer
+data directory. Producer rasters stay in established shared/local data storage;
+credentials are never part of the release.

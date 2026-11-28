@@ -505,3 +505,82 @@ See [`Phase 3 validation`](../../results/change/phase3/validation.md),
 [`Navya handoff`](phase3_handoff_navya.md), the generated
 [`review package`](../../results/change/phase3/review/v1/review.json) and the
 appended [`report section`](../../report/sections/pulkit.md).
+
+## Phase 4 — synthesis, 600 m sensitivity and integrated review package
+
+The user authorised Dayal to finish Phase 4 and merge the work into main.
+Original producer attribution and all earlier results are preserved. The
+integrated report is review-ready with explicit limitations; teammate acceptance
+and final submission approval are not implied by the merge.
+
+```bash
+.venv/bin/python -m pip install -r analysis/change/requirements-release.txt
+export GIS_DATA_DIR="/absolute/path/to/transferred/GIS_DATA_DIR"
+.venv/bin/python -m analysis.change.phase4 run --output /absolute/new/phase4-run
+.venv/bin/python -m analysis.change.phase4 validate --output results/change/phase4/final/v1
+.venv/bin/python -m pytest tests/change/test_phase4.py -q
+.venv/bin/python -m pytest tests gee/thermal/tests -q
+node tests/prep/test_build_stack.cjs
+```
+
+The canonical Phase 4 run is `results/change/phase4/final/v1/`. The 600 m cells
+and raw-source thermal inference are in `scale600/`; B999 and B4999 are separate.
+IDs are `S600_rNNN_cNNN`, anchored to the same full-study origin and derived from
+20×20 source-pixel windows. No 300 m statistics/flags are averaged. The inherited
+coverage, Kelvin input, Queen/self, p/z/BH and missing-data conventions remain.
+
+`synthesis/{300,600}m_b{999,4999}/` contains 32 transition rows (16 per group),
+built-up group summaries, mutually exclusive exclusion areas, validation and
+exact provenance. Inside/outside uses endpoint-valid 2005/2025 pixels in
+definitively persistent/nonpersistent cells. Unknown persistence is excluded.
+`within_group_fraction` measures transition composition within a group's valid
+area; `share_of_transition_across_definitive_groups` measures allocation of one
+transition across groups. Empty denominators remain missing. Integer source
+windows map pixels to groups; display overlap is never used for counting.
+
+`scale_comparison_b*.csv` compares tested/eligible and significant-hotspot areas;
+`common_footprint_b*.json` compares persistence on the common definitive source
+footprint. `common_footprint_synthesis/` recomputes both scales' transition groups
+on that same footprint. Primary persistent eligible area is 85.3056 km² at 300 m
+and 47.4012 km² at 600 m, with identical 1082.4363 km² definitive coverage.
+B4999 gives 102.6684 and 64.9566 km² respectively. These are material sensitivities.
+
+### Figures and report
+
+```bash
+MPLCONFIGDIR=/private/tmp/gis-phase4-mpl .venv/bin/python -m analysis.change.build_phase4_figures --output /absolute/new/maps
+.venv/bin/python -m analysis.change.build_phase4_report --figures maps/phase4/v1 --output /absolute/new/report
+```
+
+`maps/phase4/v1/` contains 11 final 300-dpi PNGs and editable SVGs, with
+`maps/layouts/phase4.json` and the Python builder as editable layout sources.
+Every map states CRS/scale/source/season/coverage, uses consistent class colours
+and distinguishes untested data. Temperature display is 20–55°C for all years,
+with no clipping. `figure_manifest.json` binds source and export hashes.
+
+The integrated Markdown/PDF report is under `report/integrated/v1/`, with its
+build manifest and a verified canonical-AOI temperature-summary table. Original
+author files are preserved; `report/sections/pulkit_phase4.md` records Dayal's
+synthesis. Historical producer milestones and unharmonised Navya boundary tables
+are clearly distinguished from current verified inference.
+
+### Actual isolated reproduction
+
+```bash
+.venv/bin/python -m analysis.change.reproduce_phase4 run --commit 57a27b2ae43614be10793078b2ab6835e8cefee3 --output /absolute/new/reproduction
+```
+
+This command creates a safe temporary clone and fresh venv, installs the exact
+70-package environment, copies only the ten manifest-bound consumer TIFFs and
+sidecars by hash, runs all relevant tests, regenerates the grid, recomputes real
+transition/hotspot pilots, and compares actual values. Frozen verified annual
+rows are reused to recompute persistence and synthesis. It does not describe
+reopening frozen annual statistics as recomputing them. Source stays clean;
+no credentials are copied. Actual passed records are in
+`results/change/phase4/reproduction/v1/`. If reproducing from a later commit,
+record that exact revision and a new output directory instead.
+
+All destination paths are versioned/protected. New source provenance recognises
+clean committed source blobs; old snapshots and historical uncommitted metadata
+are preserved. See `results/change/phase4/validation.md` and
+`results/change/phase4/release_inventory.json` for detailed evidence and gaps.
