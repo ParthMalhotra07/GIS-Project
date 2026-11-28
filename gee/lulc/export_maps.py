@@ -328,7 +328,9 @@ def main():
             except ee.EEException as exc:
                 if "not found" not in str(exc).lower() and "does not exist" not in str(exc).lower():
                     raise
-            tagged = classified.byte().set({
+            # Expand masked AOI data to the full grid footprint before export;
+            # otherwise EE infers a raster one pixel shorter on clipped edges.
+            tagged = classified.byte().unmask(0, False).set({
                 "release_id": RELEASE_VERSION, "year": year, "model_family": selected_model,
                 "model_parameters_json": json.dumps(model_provenance, sort_keys=True),
                 "variant": variant, "sensors_json": json.dumps(sensors),
