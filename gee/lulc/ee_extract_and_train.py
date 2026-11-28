@@ -16,6 +16,7 @@ Author: Parth Malhotra (BT2024197)
 
 import sys
 import json
+import subprocess
 from pathlib import Path
 from datetime import datetime, timezone
 import numpy as np
@@ -29,15 +30,19 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import confusion_matrix, accuracy_score, cohen_kappa_score
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from gee.lulc.contracts import (
+    BAND_NAMES, build_composite, load_shared_contract, validate_feature_frame,
+    wilson_interval,
+)
 
 PROJECT_ID = "gis-landcover-bengaluru-515517"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LABELS_CSV = REPO_ROOT / "labels" / "labels.csv"
 SPLIT_CSV = REPO_ROOT / "labels" / "split.csv"
-RESULTS_DIR = REPO_ROOT / "results" / "lulc"
+RESULTS_DIR = REPO_ROOT / "results" / "lulc" / "release" / "lulc_v2"
 MANIFESTS_DIR = REPO_ROOT / "manifests"
 
-BAND_NAMES = ["blue", "green", "red", "nir", "swir1", "swir2"]
 VALID_CLASSES = [1, 2, 3, 4]
 CLASS_NAMES = {1: "built-up", 2: "vegetation", 3: "agriculture/barren", 4: "water"}
 
@@ -55,48 +60,7 @@ def init_ee():
         print(f"[ERROR] Failed to initialize Earth Engine: {e}", file=sys.stderr)
         sys.exit(1)
 
-def get_landsat_composite(year, aoi):
-    start_date = f"{year}-01-01"
-    end_date = f"{year}-04-30"
-
-    if year <= 2011:
-        collection_id = "LANDSAT/LT05/C02/T1_L2"
-        band_map = {"SR_B1": "blue", "SR_B2": "green", "SR_B3": "red",
-                    "SR_B4": "nir", "SR_B5": "swir1", "SR_B7": "swir2"}
-    elif year <= 2021:
-        collection_id = "LANDSAT/LC08/C02/T1_L2"
-        band_map = {"SR_B2": "blue", "SR_B3": "green", "SR_B4": "red",
-                    "SR_B5": "nir", "SR_B6": "swir1", "SR_B7": "swir2"}
-    else:
-        collection_id = "LANDSAT/LC09/C02/T1_L2"
-        band_map = {"SR_B2": "blue", "SR_B3": "green", "SR_B4": "red",
-                    "SR_B5": "nir", "SR_B6": "swir1", "SR_B7": "swir2"}
-
-    def apply_scale_factors(img):
-        opt = img.select("SR_B.").multiply(0.0000275).add(-0.2)
-        return img.addBands(opt, None, True).copyProperties(img, img.propertyNames())
-
-    def mask_clouds(img):
-        qa = img.select("QA_PIXEL")
-        cloud_shadow_mask = qa.bitwiseAnd(1 << 3).eq(0)
-        return img.updateMask(cloud_shadow_mask)
-
-    src_bands = list(band_map.keys())
-    dst_bands = list(band_map.values())
-
-    composite = (
-        ee.ImageCollection(collection_id)
-        .filterBounds(aoi)
-        .filterDate(start_date, end_date)
-        .map(apply_scale_factors)
-        .map(mask_clouds)
-        .select(src_bands, dst_bands)
-        .median()
-        .clip(aoi)
-    )
-    return composite
-
-def extract_features(df_year, composite):
+def extract_features(df_year, composite, projection):
     """Samples Earth Engine image at given points via Python API."""
     features = []
     for idx, row in df_year.iterrows():
@@ -114,7 +78,7 @@ def extract_features(df_year, composite):
     sampled = composite.sampleRegions(
         collection=fc,
         properties=["point_id", "class_id", "block_id", "split", "row_idx"],
-        scale=30,
+        projection=projection,
         geometries=False
     )
 
@@ -125,6 +89,26 @@ def extract_features(df_year, composite):
         rows.append(props)
 
     return pd.DataFrame(rows)
+
+
+def extract_band_validity_counts(df_year, composite, projection):
+    """Count valid samples per band without dropping partially valid pixels."""
+    features = []
+    for idx, row in df_year.iterrows():
+        features.append(ee.Feature(
+            ee.Geometry.Point([row["lon"], row["lat"]]), {"row_idx": int(idx)}
+        ))
+    validity = composite.mask().unmask(0, False).rename(list(BAND_NAMES))
+    sampled = validity.sampleRegions(
+        collection=ee.FeatureCollection(features), properties=["row_idx"],
+        projection=projection, geometries=False,
+    ).getInfo().get("features", [])
+    counts = {name: 0 for name in BAND_NAMES}
+    for feature in sampled:
+        for band in BAND_NAMES:
+            if feature.get("properties", {}).get(band, 0):
+                counts[band] += 1
+    return counts
 
 def compute_metrics(y_true, y_pred, classes=VALID_CLASSES):
     cm = confusion_matrix(y_true, y_pred, labels=classes)
@@ -137,7 +121,15 @@ def compute_metrics(y_true, y_pred, classes=VALID_CLASSES):
         pa[cls] = cm[i, i] / ref_tot if ref_tot > 0 else float("nan")
         ua[cls] = cm[i, i] / pred_tot if pred_tot > 0 else float("nan")
         support[cls] = int(ref_tot)
-    return {"oa": oa, "kappa": kappa, "pa": pa, "ua": ua, "support": support, "cm": cm}
+    predicted_support = {cls: int(cm[:, i].sum()) for i, cls in enumerate(classes)}
+    oa_ci = wilson_interval(int(np.trace(cm)), int(cm.sum()))
+    pa_ci = {cls: wilson_interval(int(cm[i, i]), int(cm[i, :].sum()))
+             for i, cls in enumerate(classes)}
+    ua_ci = {cls: wilson_interval(int(cm[i, i]), int(cm[:, i].sum()))
+             for i, cls in enumerate(classes)}
+    return {"oa": oa, "kappa": kappa, "pa": pa, "ua": ua, "support": support,
+            "predicted_support": predicted_support, "oa_ci": oa_ci,
+            "pa_ci": pa_ci, "ua_ci": ua_ci, "cm": cm}
 
 def make_model(family):
     if family == "RF":
@@ -160,12 +152,16 @@ def write_model_selection(cv_scores, cv_scores_by_year):
         raise RuntimeError(f"Incomplete GroupKFold scores; cannot select model: {means}")
 
     winner = max(means, key=means.get)
+    producing_commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True
+    ).strip()
     lines = [
         f"Selected model family: {winner}",
         "Selection method: GroupKFold by block_id, training split only; test OA is not used for selection.",
         "Mean training-fold CV OA per family: " + json.dumps(means, sort_keys=True),
         "Per-year mean training-fold CV OA: " + json.dumps(cv_scores_by_year, sort_keys=True),
         "Settings: " + json.dumps(MODEL_SETTINGS[winner], sort_keys=True),
+        f"Producing commit: {producing_commit}",
         f"Run at: {datetime.now(timezone.utc).isoformat()}",
     ]
     out_path = RESULTS_DIR / "model_selection.txt"
@@ -179,8 +175,10 @@ def main():
     print(f"[INFO] Starting Earth Engine Direct Python Pipeline for Parth LULC")
     init_ee()
 
-    # AOI: Electronic City-Anekal Corridor
-    aoi = ee.Geometry.BBox(77.55, 12.65, 77.85, 12.95)
+    shared_contract = load_shared_contract(REPO_ROOT)
+    aoi_geojson = json.loads((REPO_ROOT / "config" / "aoi.geojson").read_text(encoding="utf-8"))
+    aoi = ee.Geometry(aoi_geojson["features"][0]["geometry"], None, False)
+    analysis_projection = ee.Projection(shared_contract["crs"], shared_contract["transform"])
 
     if not LABELS_CSV.exists() or not SPLIT_CSV.exists():
         print(f"[ERROR] Required label files missing.", file=sys.stderr)
@@ -203,23 +201,34 @@ def main():
         print(f"\n{'='*60}\n  Extracting & Processing Year: {yr}\n{'='*60}")
         yr_data = merged[merged["year"] == yr].copy()
         if yr_data.empty:
-            print(f"  [WARN] No data for {yr}")
-            continue
+            raise RuntimeError(f"No label support for required year {yr}")
 
         print(f"  Building Landsat cloud-masked composite for {yr}...")
-        composite = get_landsat_composite(yr, aoi)
+        composite, scene_metadata = build_composite(ee, aoi, yr, grid=shared_contract)
+        scene_metadata["shared_grid_release_id"] = shared_contract["source_manifest_release_ids"].get(str(yr), {})
+        scene_metadata["producing_commit"] = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True
+        ).strip()
 
         print(f"  Querying Earth Engine at {len(yr_data)} site locations...")
-        sampled_df = extract_features(yr_data, composite)
+        sampled_df = extract_features(yr_data, composite, analysis_projection)
+        per_band_counts = extract_band_validity_counts(yr_data, composite, analysis_projection)
         print(f"  Extracted {len(sampled_df)} points successfully from Earth Engine!")
 
-        if sampled_df.empty or len(sampled_df[BAND_NAMES].dropna()) < 4:
-            print(f"  [WARN] Insufficient valid cloud-free samples for year {yr}")
-            continue
+        validate_feature_frame(sampled_df, expected_rows=len(sampled_df))
+        scene_metadata["label_rows"] = int(len(yr_data))
+        scene_metadata["valid_sample_rows"] = int(len(sampled_df))
+        scene_metadata["valid_sample_fraction"] = float(len(sampled_df) / len(yr_data))
+        scene_metadata["valid_sample_counts_by_band"] = per_band_counts
+        (RESULTS_DIR / f"input_{yr}.json").write_text(
+            json.dumps(scene_metadata, indent=2) + "\n", encoding="utf-8"
+        )
 
         # Keep train/test separated. CV below is run only within train_df.
         train_df = sampled_df[sampled_df["split"] == "train"]
         test_df = sampled_df[sampled_df["split"] == "test"]
+        validate_feature_frame(train_df, expected_rows=len(train_df), require_support=True)
+        validate_feature_frame(test_df, expected_rows=len(test_df), require_support=True)
         samples_by_year[yr] = (train_df.copy(), test_df.copy())
 
     # Leakage-free model selection: each fold is grouped by spatial block and
@@ -233,7 +242,7 @@ def main():
         if n_groups < 2:
             raise RuntimeError(f"Year {yr} has fewer than two training blocks for GroupKFold")
         splitter = GroupKFold(n_splits=min(5, n_groups))
-        X_train = train_df[BAND_NAMES].to_numpy()
+        X_train = train_df[list(BAND_NAMES)].to_numpy()
         y_train = train_df["class_id"].to_numpy()
         for family in MODEL_SETTINGS:
             year_scores = []
@@ -260,9 +269,9 @@ def main():
     # written, preserving the test split for reporting rather than selection.
     all_metrics_rows = []
     for yr, (train_df, test_df) in samples_by_year.items():
-        X_tr = train_df[BAND_NAMES].to_numpy()
+        X_tr = train_df[list(BAND_NAMES)].to_numpy()
         y_tr = train_df["class_id"].to_numpy()
-        X_te = test_df[BAND_NAMES].to_numpy()
+        X_te = test_df[list(BAND_NAMES)].to_numpy()
         y_te = test_df["class_id"].to_numpy()
 
         for family in MODEL_SETTINGS:
@@ -290,6 +299,13 @@ def main():
                     "pa": round(mets["pa"][cls], 4) if not np.isnan(mets["pa"][cls]) else "NaN",
                     "ua": round(mets["ua"][cls], 4) if not np.isnan(mets["ua"][cls]) else "NaN",
                     "support": mets["support"][cls],
+                    "predicted_support": mets["predicted_support"][cls],
+                    "oa_ci_low": round(mets["oa_ci"][0], 4) if mets["oa_ci"][0] is not None else "NaN",
+                    "oa_ci_high": round(mets["oa_ci"][1], 4) if mets["oa_ci"][1] is not None else "NaN",
+                    "pa_ci_low": round(mets["pa_ci"][cls][0], 4) if mets["pa_ci"][cls][0] is not None else "NaN",
+                    "pa_ci_high": round(mets["pa_ci"][cls][1], 4) if mets["pa_ci"][cls][1] is not None else "NaN",
+                    "ua_ci_low": round(mets["ua_ci"][cls][0], 4) if mets["ua_ci"][cls][0] is not None else "NaN",
+                    "ua_ci_high": round(mets["ua_ci"][cls][1], 4) if mets["ua_ci"][cls][1] is not None else "NaN",
                     "oa": round(mets["oa"], 4),
                     "kappa": round(mets["kappa"], 4),
                 })
