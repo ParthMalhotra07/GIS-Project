@@ -1,0 +1,2 @@
+Synthetic JavaScript mask/scaling checks passed
+Synthetic JavaScript 2015/2020 season and pilot-only checks passed

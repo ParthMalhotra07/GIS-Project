@@ -1,0 +1,43 @@
+{
+  "generated_at_utc": "2026-11-27T17:31:48.442627+00:00",
+  "implementer": "Dayal Gupta",
+  "workstream": "Pulkit Pandey (original assignment); Dayal Gupta Phase 1 takeover",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1_300M_V1",
+  "source_grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "aoi_version": "dayal-bbox-v1",
+  "crs": "EPSG:32643",
+  "ee_affine": [
+    30.0,
+    0.0,
+    776640.0,
+    0.0,
+    -30.0,
+    1433340.0
+  ],
+  "gdal_geotransform": [
+    776640.0,
+    30.0,
+    0.0,
+    1433340.0,
+    0.0,
+    -30.0
+  ],
+  "width": 1100,
+  "height": 1120,
+  "bounds": [
+    776640.0,
+    1399740.0,
+    809640.0,
+    1433340.0
+  ],
+  "cells": 12211,
+  "eligible_pixels": 1202707,
+  "sha256": "0dc617fac21ef1edde4e134b77b6e8b53ed39df636d3b90262e6fc94e6afbf18",
+  "source_config_sha256": {
+    "config/grid.json": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f",
+    "config/aoi.geojson": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+    "config/classes.csv": "61039c5bfb6c4d90f5ff720cde7c8f9d08d8a397b1ca3057dc22d585a1c567df"
+  },
+  "eligibility": "gee.prep.final.eligible_pixels inverse WGS84 pixel centres for rectangle",
+  "acceptance": "Dayal delivered contract; teammate acceptance and coverage agreement pending"
+}

@@ -1,0 +1,5 @@
+-r ../../requirements.txt
+# Versions actually validated in Dayal's Phase 1 environment; see environment.json.
+pyproj==3.8.0
+fiona==1.10.1
+matplotlib==3.11.2

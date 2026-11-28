@@ -1,0 +1,251 @@
+{
+  "run_id": "phase2-pilot-v1",
+  "created_at_utc": "2026-11-27T18:01:21.818192+00:00",
+  "status": "ok",
+  "implementer": "Dayal Gupta",
+  "original_workstream_assignment": "Pulkit Pandey",
+  "scope": "pilot_window_from_final",
+  "input_scope": "final",
+  "input_version": "aligned_v4",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "aoi_version": "dayal-bbox-v1",
+  "crs": "EPSG:32643",
+  "affine_ee": [
+    30.0,
+    0.0,
+    776640.0,
+    0.0,
+    -30.0,
+    1433340.0
+  ],
+  "gdal_geotransform": [
+    776640.0,
+    30.0,
+    0.0,
+    1433340.0,
+    0.0,
+    -30.0
+  ],
+  "source_width": 1100,
+  "source_height": 1120,
+  "analysis_window": {
+    "row": 100,
+    "col": 300,
+    "height": 500,
+    "width": 400
+  },
+  "years": [
+    2005,
+    2010,
+    2015,
+    2020,
+    2025
+  ],
+  "pairs": [
+    [
+      2015,
+      2020
+    ]
+  ],
+  "pixel_area_km2": 0.0009,
+  "pixel_area_method": "absolute affine determinant; projected metres; require 900 m2",
+  "mask_rules": {
+    "eligible": "Phase 1 inverse-WGS84 source pixel centres inside/on AOI and declared source domain",
+    "pairwise": "eligible AND start mask>0 AND end mask>0 AND both classes in 1..4; nodata 0 excluded",
+    "all_years_common": "eligible AND valid class and mask in every target year",
+    "invalid_class": "unexpected unmasked/noninteger/nonfinite values are rejected, never recoded",
+    "pixel_area": "full 900 m2 pixels, no fractional AOI boundary areas"
+  },
+  "all_years_common_validation": {
+    "passed": true,
+    "identical_denominators": true,
+    "status": "ok",
+    "counts_by_year": {
+      "2005": 199997,
+      "2010": 199997,
+      "2015": 199997,
+      "2020": 199997,
+      "2025": 199997
+    }
+  },
+  "processing_block_size": 256,
+  "input_references": {
+    "2005": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2005.tif",
+      "sha256": "ce8fc7302dd2faebc318090fe95890dcb106d7e8192962727227ccf3120114e0",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2005",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2005",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2005.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "O2Z3IXLCB6K4LHZ5ZAPAQUHR",
+        "asset_task_id": "JPEJNUXLWVDZBQLTAMKH4NUA",
+        "status": "asset_grid_verified_drive_export_completed"
+      }
+    },
+    "2010": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2010.tif",
+      "sha256": "b038e178eee337c902a10fcb2511e75983330585865983a1e4e5245655fd765e",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2010",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2010",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2010.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "5DKG5GLODFNPB5FJKI4URMP7",
+        "asset_task_id": "NXHA5R5DASQ77ZMQRTJYBKPG",
+        "status": "asset_grid_verified_drive_export_completed"
+      }
+    },
+    "2015": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2015.tif",
+      "sha256": "b64ce6dae582c4a0f1ddb6601efdbbe0858578826fb493fc406467b34b65a84a",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2015",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2015",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2015.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "3274OEETOCLHKZLQUKIWQ7V5",
+        "asset_task_id": "W7K6YOLIOL46KVIHNHVI7LXU",
+        "status": "asset_grid_verified_drive_export_completed"
+      }
+    },
+    "2020": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2020.tif",
+      "sha256": "52956e4e8b7c9543dd246981ac2e67b038392b3c519da71cc7b3d5b877feee02",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2020",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2020",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2020.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "VVE4JXVNHTHMWOE5ZDBI6FUD",
+        "asset_task_id": "5ZM4ZLFTVC7KEHYI2T7PXH4Z",
+        "status": "asset_grid_verified_drive_export_completed"
+      }
+    },
+    "2025": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2025.tif",
+      "sha256": "3ce8c37037376bb00e8089f117216c917adc53e54d2e5e98b2f0ed67de556c31",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2025",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2025",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2025.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "2FP7KF45NY727W7SZ32ANWZF",
+        "asset_task_id": "HDDPJD37J4ORMP7BQPNAUM3U",
+        "status": "asset_grid_verified_drive_export_completed"
+      }
+    }
+  },
+  "config_sha256": {
+    "config/grid.json": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f",
+    "config/aoi.geojson": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+    "config/classes.csv": "61039c5bfb6c4d90f5ff720cde7c8f9d08d8a397b1ca3057dc22d585a1c567df",
+    "manifests/parth.csv": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc"
+  },
+  "command": [
+    "/Users/dayalgupta/Desktop/GIS-Project/.venv/bin/python",
+    "-m",
+    "analysis.change.transitions",
+    "run",
+    "--lulc-version",
+    "aligned_v4",
+    "--mode",
+    "pilot",
+    "--run-id",
+    "phase2-pilot-v1",
+    "--output",
+    "results/change/phase2/pilot/v1",
+    "--download-ee"
+  ],
+  "software": {
+    "python": "3.13.5",
+    "packages": {
+      "numpy": "2.5.5",
+      "rasterio": "1.5.2",
+      "pyproj": "3.8.0",
+      "shapely": "2.2.0",
+      "earthengine-api": "1.7.53"
+    },
+    "gdal": "3.12.2"
+  },
+  "code": {
+    "git_head_commit": "4eaf646388b9dde041b6122fa676e2cb38917ab6",
+    "producing_code_commit": null,
+    "producing_code_state": "local uncommitted implementation; exact source snapshots and SHA256 supplied, HEAD is baseline only",
+    "source_sha256": {
+      "analysis/change/__init__.py": "43f18bb116d75f0de0b1749c0aa13ac6813d1c8eb6de7bc7b3fd4b780f440634",
+      "analysis/change/audit.py": "16605b7b13176a5c92577605143b15b8ac01206081bc686e2b663432a70d170a",
+      "analysis/change/check_transition_pilot.py": "c43d39516716c613f9ed50e012b17904c5ed7de029b438c3a6bf369786988955",
+      "analysis/change/coverage.py": "fade9fcbac2b63d95f0970c86bf8f6ed592c7b455bd37148a92686731c5a280c",
+      "analysis/change/grid.py": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395",
+      "analysis/change/lulc_inputs.py": "099a0ea348efe5af732b61a52acc552b593099190efcaa535acdbd546bf7bbb0",
+      "analysis/change/transitions.py": "a92269083fdca9ec664f6115877468c6256f1a6744bfcda0b077f17342cd4f1a",
+      "analysis/change/validate.py": "29b0fd9e98531a05dcf38eb69559e535b5b8e9f8cf2c2dd5c6b24bdc861895ca",
+      "gee/prep/final.py": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18",
+      "gee/prep/pilot.py": "cbcacdd02f66a15845b8d6b19e5c6839f9cb3e065a8a30be02fb9634a3513549"
+    }
+  },
+  "limitations": [
+    "Mapped transitions inherit classification error; spectral labels are not independent external validation",
+    "Agriculture/barren and water test support is weak or absent in multiple years",
+    "Source-season/execution provenance and consumer/team acceptance remain unconfirmed"
+  ],
+  "output_sha256": {
+    "comparison_coverage.csv": "acd17270ef561e25d16cdf90d00b883a7ad39a39d18cc461eb0f484e7c81f998",
+    "validation.csv": "7c70a0c64797256f789a5ec945d628d61251b46fc3cde485d192f666849f90c3",
+    "transitions.csv": "f309261163cec51f7a8b419f71066b5c7d3f6a2db6d8fac54ff899b73c3246a1",
+    "class_area.csv": "3a7c838b398e46d3b79570844ea631e4e32bd4e80c4b715d0b9ac09471052988",
+    "builtup_change.csv": "3394ea565711dffedf6a12568a9eb05d61b1029fdee48c5aeb56c902bbf3eca2",
+    "input_audit.json": "8ebf66d3a56ec3dd46e16cf8356a956562c266d71f8159255928d6a6109aecb7"
+  }
+}

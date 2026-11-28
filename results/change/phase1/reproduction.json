@@ -1,0 +1,11 @@
+{
+  "evidence_kind": "real CLI regeneration and GeoPackage reopening",
+  "command": ".venv/bin/python -m analysis.change.grid --output <temporary>/cells.gpkg",
+  "cells": 12211,
+  "same_ids": true,
+  "identical_attributes": true,
+  "identical_geometry_coordinates": true,
+  "row_order_independent": true,
+  "byte_identity_not_required": true,
+  "checked_original_sha256": "0dc617fac21ef1edde4e134b77b6e8b53ed39df636d3b90262e6fc94e6afbf18"
+}

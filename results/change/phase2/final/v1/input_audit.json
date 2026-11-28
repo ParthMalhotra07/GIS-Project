@@ -1,0 +1,1074 @@
+[
+  {
+    "year": 2005,
+    "manifest_row": {
+      "product": "lulc",
+      "year": "2005",
+      "scope": "final",
+      "version": "aligned_v4",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "crs": "EPSG:32643",
+      "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+      "units": "class code",
+      "nodata": "0",
+      "valid_fraction": "1",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2005",
+      "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2005.tif",
+      "relative_path": "",
+      "commit": "c192b14",
+      "drive_task_id": "O2Z3IXLCB6K4LHZ5ZAPAQUHR",
+      "asset_task_id": "JPEJNUXLWVDZBQLTAMKH4NUA",
+      "status": "asset_grid_verified_drive_export_completed"
+    },
+    "manifest_sha256": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+    "origin": "exact-grid consumer download of manifest EE asset",
+    "local": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2005.tif",
+      "sha256": "ce8fc7302dd2faebc318090fe95890dcb106d7e8192962727227ccf3120114e0",
+      "crs": "EPSG:32643",
+      "ee_affine": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "gdal_geotransform": [
+        776640.0,
+        30.0,
+        0.0,
+        1433340.0,
+        0.0,
+        -30.0
+      ],
+      "bounds": [
+        776640.0,
+        1399740.0,
+        809640.0,
+        1433340.0
+      ],
+      "width": 1100,
+      "height": 1120,
+      "band_count": 1,
+      "descriptions": [
+        "class_id"
+      ],
+      "dtypes": [
+        "uint8"
+      ],
+      "nodata": 0.0,
+      "mask_flags": [
+        [
+          "per_dataset"
+        ]
+      ],
+      "unmasked_class_codes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_mask_nonzero_pixels": 1232000,
+      "valid_class_pixels_full_domain": 1204768
+    },
+    "source_provenance": {
+      "downloaded_at_utc": "2026-11-27T18:00:11.227865+00:00",
+      "manifest_sha256": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2005",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2005",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2005.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "O2Z3IXLCB6K4LHZ5ZAPAQUHR",
+        "asset_task_id": "JPEJNUXLWVDZBQLTAMKH4NUA",
+        "status": "asset_grid_verified_drive_export_completed"
+      },
+      "ee_info": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "class_id",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 255
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795712613528324,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2005",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 185436
+        }
+      },
+      "sha256": "ce8fc7302dd2faebc318090fe95890dcb106d7e8192962727227ccf3120114e0",
+      "transport": "native affine/dimensions; original Byte values + separate EE mask>0",
+      "nodata": "0 excluded in addition to source mask; consumer GeoTIFF nodata tag=0",
+      "producing_commit": "c192b14",
+      "producing_commit_status": "manifest declaration; exact producer execution not independently established",
+      "source_identity": "authenticated EE asset selected by manifest; not the unreopened Drive TIFF",
+      "source_scope": "final"
+    },
+    "status": "verified",
+    "limitations": [
+      "Exact map-source season and execution provenance require Parth confirmation",
+      "Classification accuracy is not independently established by spectral labels"
+    ]
+  },
+  {
+    "year": 2010,
+    "manifest_row": {
+      "product": "lulc",
+      "year": "2010",
+      "scope": "final",
+      "version": "aligned_v4",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "crs": "EPSG:32643",
+      "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+      "units": "class code",
+      "nodata": "0",
+      "valid_fraction": "1",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2010",
+      "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2010.tif",
+      "relative_path": "",
+      "commit": "c192b14",
+      "drive_task_id": "5DKG5GLODFNPB5FJKI4URMP7",
+      "asset_task_id": "NXHA5R5DASQ77ZMQRTJYBKPG",
+      "status": "asset_grid_verified_drive_export_completed"
+    },
+    "manifest_sha256": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+    "origin": "exact-grid consumer download of manifest EE asset",
+    "local": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2010.tif",
+      "sha256": "b038e178eee337c902a10fcb2511e75983330585865983a1e4e5245655fd765e",
+      "crs": "EPSG:32643",
+      "ee_affine": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "gdal_geotransform": [
+        776640.0,
+        30.0,
+        0.0,
+        1433340.0,
+        0.0,
+        -30.0
+      ],
+      "bounds": [
+        776640.0,
+        1399740.0,
+        809640.0,
+        1433340.0
+      ],
+      "width": 1100,
+      "height": 1120,
+      "band_count": 1,
+      "descriptions": [
+        "class_id"
+      ],
+      "dtypes": [
+        "uint8"
+      ],
+      "nodata": 0.0,
+      "mask_flags": [
+        [
+          "per_dataset"
+        ]
+      ],
+      "unmasked_class_codes": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "source_mask_nonzero_pixels": 1232000,
+      "valid_class_pixels_full_domain": 1204763
+    },
+    "source_provenance": {
+      "downloaded_at_utc": "2026-11-27T18:00:28.441936+00:00",
+      "manifest_sha256": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2010",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2010",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2010.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "5DKG5GLODFNPB5FJKI4URMP7",
+        "asset_task_id": "NXHA5R5DASQ77ZMQRTJYBKPG",
+        "status": "asset_grid_verified_drive_export_completed"
+      },
+      "ee_info": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "class_id",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 255
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795712701416161,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2010",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 195792
+        }
+      },
+      "sha256": "b038e178eee337c902a10fcb2511e75983330585865983a1e4e5245655fd765e",
+      "transport": "native affine/dimensions; original Byte values + separate EE mask>0",
+      "nodata": "0 excluded in addition to source mask; consumer GeoTIFF nodata tag=0",
+      "producing_commit": "c192b14",
+      "producing_commit_status": "manifest declaration; exact producer execution not independently established",
+      "source_identity": "authenticated EE asset selected by manifest; not the unreopened Drive TIFF",
+      "source_scope": "final"
+    },
+    "status": "verified",
+    "limitations": [
+      "Exact map-source season and execution provenance require Parth confirmation",
+      "Classification accuracy is not independently established by spectral labels"
+    ]
+  },
+  {
+    "year": 2015,
+    "manifest_row": {
+      "product": "lulc",
+      "year": "2015",
+      "scope": "final",
+      "version": "aligned_v4",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "crs": "EPSG:32643",
+      "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+      "units": "class code",
+      "nodata": "0",
+      "valid_fraction": "1",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2015",
+      "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2015.tif",
+      "relative_path": "",
+      "commit": "c192b14",
+      "drive_task_id": "3274OEETOCLHKZLQUKIWQ7V5",
+      "asset_task_id": "W7K6YOLIOL46KVIHNHVI7LXU",
+      "status": "asset_grid_verified_drive_export_completed"
+    },
+    "manifest_sha256": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+    "origin": "exact-grid consumer download of manifest EE asset",
+    "local": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2015.tif",
+      "sha256": "b64ce6dae582c4a0f1ddb6601efdbbe0858578826fb493fc406467b34b65a84a",
+      "crs": "EPSG:32643",
+      "ee_affine": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "gdal_geotransform": [
+        776640.0,
+        30.0,
+        0.0,
+        1433340.0,
+        0.0,
+        -30.0
+      ],
+      "bounds": [
+        776640.0,
+        1399740.0,
+        809640.0,
+        1433340.0
+      ],
+      "width": 1100,
+      "height": 1120,
+      "band_count": 1,
+      "descriptions": [
+        "class_id"
+      ],
+      "dtypes": [
+        "uint8"
+      ],
+      "nodata": 0.0,
+      "mask_flags": [
+        [
+          "per_dataset"
+        ]
+      ],
+      "unmasked_class_codes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_mask_nonzero_pixels": 1232000,
+      "valid_class_pixels_full_domain": 1204768
+    },
+    "source_provenance": {
+      "downloaded_at_utc": "2026-11-27T18:00:47.056673+00:00",
+      "manifest_sha256": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2015",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2015",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2015.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "3274OEETOCLHKZLQUKIWQ7V5",
+        "asset_task_id": "W7K6YOLIOL46KVIHNHVI7LXU",
+        "status": "asset_grid_verified_drive_export_completed"
+      },
+      "ee_info": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "class_id",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 255
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795712761129490.0,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2015",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 230013
+        }
+      },
+      "sha256": "b64ce6dae582c4a0f1ddb6601efdbbe0858578826fb493fc406467b34b65a84a",
+      "transport": "native affine/dimensions; original Byte values + separate EE mask>0",
+      "nodata": "0 excluded in addition to source mask; consumer GeoTIFF nodata tag=0",
+      "producing_commit": "c192b14",
+      "producing_commit_status": "manifest declaration; exact producer execution not independently established",
+      "source_identity": "authenticated EE asset selected by manifest; not the unreopened Drive TIFF",
+      "source_scope": "final"
+    },
+    "status": "verified",
+    "limitations": [
+      "Exact map-source season and execution provenance require Parth confirmation",
+      "Classification accuracy is not independently established by spectral labels"
+    ]
+  },
+  {
+    "year": 2020,
+    "manifest_row": {
+      "product": "lulc",
+      "year": "2020",
+      "scope": "final",
+      "version": "aligned_v4",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "crs": "EPSG:32643",
+      "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+      "units": "class code",
+      "nodata": "0",
+      "valid_fraction": "1",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2020",
+      "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2020.tif",
+      "relative_path": "",
+      "commit": "c192b14",
+      "drive_task_id": "VVE4JXVNHTHMWOE5ZDBI6FUD",
+      "asset_task_id": "5ZM4ZLFTVC7KEHYI2T7PXH4Z",
+      "status": "asset_grid_verified_drive_export_completed"
+    },
+    "manifest_sha256": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+    "origin": "exact-grid consumer download of manifest EE asset",
+    "local": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2020.tif",
+      "sha256": "52956e4e8b7c9543dd246981ac2e67b038392b3c519da71cc7b3d5b877feee02",
+      "crs": "EPSG:32643",
+      "ee_affine": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "gdal_geotransform": [
+        776640.0,
+        30.0,
+        0.0,
+        1433340.0,
+        0.0,
+        -30.0
+      ],
+      "bounds": [
+        776640.0,
+        1399740.0,
+        809640.0,
+        1433340.0
+      ],
+      "width": 1100,
+      "height": 1120,
+      "band_count": 1,
+      "descriptions": [
+        "class_id"
+      ],
+      "dtypes": [
+        "uint8"
+      ],
+      "nodata": 0.0,
+      "mask_flags": [
+        [
+          "per_dataset"
+        ]
+      ],
+      "unmasked_class_codes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_mask_nonzero_pixels": 1232000,
+      "valid_class_pixels_full_domain": 1204768
+    },
+    "source_provenance": {
+      "downloaded_at_utc": "2026-11-27T18:01:08.694195+00:00",
+      "manifest_sha256": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2020",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2020",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2020.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "VVE4JXVNHTHMWOE5ZDBI6FUD",
+        "asset_task_id": "5ZM4ZLFTVC7KEHYI2T7PXH4Z",
+        "status": "asset_grid_verified_drive_export_completed"
+      },
+      "ee_info": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "class_id",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 255
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795712818344796,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2020",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 217966
+        }
+      },
+      "sha256": "52956e4e8b7c9543dd246981ac2e67b038392b3c519da71cc7b3d5b877feee02",
+      "transport": "native affine/dimensions; original Byte values + separate EE mask>0",
+      "nodata": "0 excluded in addition to source mask; consumer GeoTIFF nodata tag=0",
+      "producing_commit": "c192b14",
+      "producing_commit_status": "manifest declaration; exact producer execution not independently established",
+      "source_identity": "authenticated EE asset selected by manifest; not the unreopened Drive TIFF",
+      "source_scope": "final"
+    },
+    "status": "verified",
+    "limitations": [
+      "Exact map-source season and execution provenance require Parth confirmation",
+      "Classification accuracy is not independently established by spectral labels"
+    ]
+  },
+  {
+    "year": 2025,
+    "manifest_row": {
+      "product": "lulc",
+      "year": "2025",
+      "scope": "final",
+      "version": "aligned_v4",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "crs": "EPSG:32643",
+      "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+      "units": "class code",
+      "nodata": "0",
+      "valid_fraction": "1",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2025",
+      "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2025.tif",
+      "relative_path": "",
+      "commit": "c192b14",
+      "drive_task_id": "2FP7KF45NY727W7SZ32ANWZF",
+      "asset_task_id": "HDDPJD37J4ORMP7BQPNAUM3U",
+      "status": "asset_grid_verified_drive_export_completed"
+    },
+    "manifest_sha256": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+    "origin": "exact-grid consumer download of manifest EE asset",
+    "local": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2025.tif",
+      "sha256": "3ce8c37037376bb00e8089f117216c917adc53e54d2e5e98b2f0ed67de556c31",
+      "crs": "EPSG:32643",
+      "ee_affine": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "gdal_geotransform": [
+        776640.0,
+        30.0,
+        0.0,
+        1433340.0,
+        0.0,
+        -30.0
+      ],
+      "bounds": [
+        776640.0,
+        1399740.0,
+        809640.0,
+        1433340.0
+      ],
+      "width": 1100,
+      "height": 1120,
+      "band_count": 1,
+      "descriptions": [
+        "class_id"
+      ],
+      "dtypes": [
+        "uint8"
+      ],
+      "nodata": 0.0,
+      "mask_flags": [
+        [
+          "per_dataset"
+        ]
+      ],
+      "unmasked_class_codes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_mask_nonzero_pixels": 1232000,
+      "valid_class_pixels_full_domain": 1204765
+    },
+    "source_provenance": {
+      "downloaded_at_utc": "2026-11-27T18:01:21.630684+00:00",
+      "manifest_sha256": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+      "manifest_row": {
+        "product": "lulc",
+        "year": "2025",
+        "scope": "final",
+        "version": "aligned_v4",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "class_id:1=built-up,2=vegetation,3=agriculture/barren,4=water",
+        "units": "class code",
+        "nodata": "0",
+        "valid_fraction": "1",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2025",
+        "file_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_2025.tif",
+        "relative_path": "",
+        "commit": "c192b14",
+        "drive_task_id": "2FP7KF45NY727W7SZ32ANWZF",
+        "asset_task_id": "HDDPJD37J4ORMP7BQPNAUM3U",
+        "status": "asset_grid_verified_drive_export_completed"
+      },
+      "ee_info": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "class_id",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 255
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795712876161710.0,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2025",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 239217
+        }
+      },
+      "sha256": "3ce8c37037376bb00e8089f117216c917adc53e54d2e5e98b2f0ed67de556c31",
+      "transport": "native affine/dimensions; original Byte values + separate EE mask>0",
+      "nodata": "0 excluded in addition to source mask; consumer GeoTIFF nodata tag=0",
+      "producing_commit": "c192b14",
+      "producing_commit_status": "manifest declaration; exact producer execution not independently established",
+      "source_identity": "authenticated EE asset selected by manifest; not the unreopened Drive TIFF",
+      "source_scope": "final"
+    },
+    "status": "verified",
+    "limitations": [
+      "Exact map-source season and execution provenance require Parth confirmation",
+      "Classification accuracy is not independently established by spectral labels"
+    ]
+  }
+]

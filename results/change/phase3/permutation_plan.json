@@ -1,0 +1,12 @@
+{
+  "decision_timing": "Fixed before any real pilot or annual Gi* hotspot output was inspected",
+  "seed": 42,
+  "initial_B": 999,
+  "higher_B": 4999,
+  "higher_scope": "Every tested cell in every full-study year, with the unchanged annual graph/population; no selective cell reruns",
+  "threshold": 0.05,
+  "weights": "Binary Queen; Gi* star=True; self exactly once",
+  "parallelism": "n_jobs=1, NUMBA_NUM_THREADS=1, OMP_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1",
+  "memory_plan": "Host has 8 GiB RAM. One annual simulation array at a time, capped at 512 MiB. 12211*4999*8 bytes is about 466 MiB. Do not retain all annual simulations; save upper-tail exceedance counts and one labelled sample vector per year.",
+  "interpretation": "Initial B=999 is primary; B=4999 is reported separately as a full annual permutation-resolution sensitivity, not a threshold-tuned replacement. This is not 600 m spatial sensitivity."
+}

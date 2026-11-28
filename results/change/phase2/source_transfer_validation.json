@@ -1,0 +1,773 @@
+{
+  "passed": true,
+  "evidence_kind": "Fresh read-only EE/native-grid sample and complete-domain histogram comparison with local consumer copies",
+  "run_id": "phase2-final-v1",
+  "source_run_sha256": "b50d565652b7206ff9f35cd8ac970df7e147bf3af5bd391b55870696d48f52cf",
+  "year_checks": [
+    {
+      "year": 2005,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2005",
+      "consumer_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2005.tif",
+      "sha256": "ce8fc7302dd2faebc318090fe95890dcb106d7e8192962727227ccf3120114e0",
+      "histogram_full_domain": {
+        "class_id": {
+          "0": 27232,
+          "1": 785351,
+          "2": 403735,
+          "3": 1909,
+          "4": 13773
+        },
+        "source_mask": {
+          "1": 1232000
+        }
+      },
+      "source_mask_and_values_histograms_match": true,
+      "native_grid_samples_match": true,
+      "samples": [
+        {
+          "row": 0,
+          "col": 0,
+          "class_id": 0,
+          "source_mask": 1
+        },
+        {
+          "row": 0,
+          "col": 1026,
+          "class_id": 1,
+          "source_mask": 1
+        },
+        {
+          "row": 0,
+          "col": 1041,
+          "class_id": 2,
+          "source_mask": 1
+        },
+        {
+          "row": 3,
+          "col": 1045,
+          "class_id": 3,
+          "source_mask": 1
+        },
+        {
+          "row": 4,
+          "col": 673,
+          "class_id": 4,
+          "source_mask": 1
+        }
+      ],
+      "ee_metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "class_id",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 255
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795712613528324,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2005",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 185436
+        }
+      }
+    },
+    {
+      "year": 2010,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2010",
+      "consumer_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2010.tif",
+      "sha256": "b038e178eee337c902a10fcb2511e75983330585865983a1e4e5245655fd765e",
+      "histogram_full_domain": {
+        "class_id": {
+          "0": 27237,
+          "1": 659415,
+          "2": 543406,
+          "4": 1942
+        },
+        "source_mask": {
+          "1": 1232000
+        }
+      },
+      "source_mask_and_values_histograms_match": true,
+      "native_grid_samples_match": true,
+      "samples": [
+        {
+          "row": 0,
+          "col": 0,
+          "class_id": 0,
+          "source_mask": 1
+        },
+        {
+          "row": 0,
+          "col": 1026,
+          "class_id": 1,
+          "source_mask": 1
+        },
+        {
+          "row": 0,
+          "col": 1041,
+          "class_id": 2,
+          "source_mask": 1
+        },
+        {
+          "row": 1,
+          "col": 977,
+          "class_id": 4,
+          "source_mask": 1
+        }
+      ],
+      "ee_metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "class_id",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 255
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795712701416161,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2010",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 195792
+        }
+      }
+    },
+    {
+      "year": 2015,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2015",
+      "consumer_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2015.tif",
+      "sha256": "b64ce6dae582c4a0f1ddb6601efdbbe0858578826fb493fc406467b34b65a84a",
+      "histogram_full_domain": {
+        "class_id": {
+          "0": 27232,
+          "1": 465322,
+          "2": 672717,
+          "3": 66729
+        },
+        "source_mask": {
+          "1": 1232000
+        }
+      },
+      "source_mask_and_values_histograms_match": true,
+      "native_grid_samples_match": true,
+      "samples": [
+        {
+          "row": 0,
+          "col": 0,
+          "class_id": 0,
+          "source_mask": 1
+        },
+        {
+          "row": 0,
+          "col": 1026,
+          "class_id": 1,
+          "source_mask": 1
+        },
+        {
+          "row": 0,
+          "col": 1041,
+          "class_id": 2,
+          "source_mask": 1
+        },
+        {
+          "row": 1,
+          "col": 977,
+          "class_id": 3,
+          "source_mask": 1
+        }
+      ],
+      "ee_metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "class_id",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 255
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795712761129490.0,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2015",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 230013
+        }
+      }
+    },
+    {
+      "year": 2020,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2020",
+      "consumer_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2020.tif",
+      "sha256": "52956e4e8b7c9543dd246981ac2e67b038392b3c519da71cc7b3d5b877feee02",
+      "histogram_full_domain": {
+        "class_id": {
+          "0": 27232,
+          "1": 741648,
+          "2": 429171,
+          "3": 21694,
+          "4": 12255
+        },
+        "source_mask": {
+          "1": 1232000
+        }
+      },
+      "source_mask_and_values_histograms_match": true,
+      "native_grid_samples_match": true,
+      "samples": [
+        {
+          "row": 0,
+          "col": 0,
+          "class_id": 0,
+          "source_mask": 1
+        },
+        {
+          "row": 0,
+          "col": 1026,
+          "class_id": 1,
+          "source_mask": 1
+        },
+        {
+          "row": 0,
+          "col": 1051,
+          "class_id": 2,
+          "source_mask": 1
+        },
+        {
+          "row": 1,
+          "col": 967,
+          "class_id": 3,
+          "source_mask": 1
+        },
+        {
+          "row": 1,
+          "col": 976,
+          "class_id": 4,
+          "source_mask": 1
+        }
+      ],
+      "ee_metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "class_id",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 255
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795712818344796,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2020",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 217966
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2025",
+      "consumer_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2025.tif",
+      "sha256": "3ce8c37037376bb00e8089f117216c917adc53e54d2e5e98b2f0ed67de556c31",
+      "histogram_full_domain": {
+        "class_id": {
+          "0": 27235,
+          "1": 290092,
+          "2": 793057,
+          "3": 121616
+        },
+        "source_mask": {
+          "1": 1232000
+        }
+      },
+      "source_mask_and_values_histograms_match": true,
+      "native_grid_samples_match": true,
+      "samples": [
+        {
+          "row": 0,
+          "col": 0,
+          "class_id": 0,
+          "source_mask": 1
+        },
+        {
+          "row": 0,
+          "col": 1026,
+          "class_id": 1,
+          "source_mask": 1
+        },
+        {
+          "row": 0,
+          "col": 1041,
+          "class_id": 2,
+          "source_mask": 1
+        },
+        {
+          "row": 1,
+          "col": 941,
+          "class_id": 3,
+          "source_mask": 1
+        }
+      ],
+      "ee_metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "class_id",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "int",
+              "min": 0,
+              "max": 255
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795712876161710.0,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2025",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 239217
+        }
+      }
+    }
+  ],
+  "interpretation": "Data transfer checks only; not independent classification accuracy or source-season validation"
+}

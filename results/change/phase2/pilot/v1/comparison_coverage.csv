@@ -1,0 +1,2 @@
+scope,grid_id,aoi_version,input_version,run_id,input_scope,y0,y1,mask_basis,eligible_n_pixels,eligible_area_km2,pair_valid_n_pixels,pair_valid_area_km2,excluded_n_pixels,excluded_area_km2,pair_valid_fraction,all_years_common_n_pixels,all_years_common_area_km2,all_years_common_fraction,status
+pilot_window_from_final,DAYAL_32643_30M_BBOX_V1,dayal-bbox-v1,aligned_v4,phase2-pilot-v1,final,2015,2020,pairwise,200000,180.0,200000,180.0,0,0.0,1.0,199997,179.9973,0.999985,ok

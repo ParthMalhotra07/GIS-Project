@@ -1,0 +1,13 @@
+{
+  "protected_producer_files_unchanged": true,
+  "inherited_phase1_preserved": true,
+  "phase1_readme_original_prefix_preserved": true,
+  "both_run_outputs_reopened_and_hash_verified": true,
+  "generating_code_and_snapshots_unchanged": true,
+  "all_input_hashes_current": true,
+  "documentation_links_valid": true,
+  "source_transfer_validation_sha256": "7e1f8c42078caa178001a4d2de0244928586ff901b6a4c1ec1007dab9f9847ea",
+  "additional_verifier_sha256": "306d96757e2578a507578870090aaaac6a824ea0739420d1317a949f0d1ea1e1",
+  "ca_bundle_package_version": "2026.11.20",
+  "branch": "codex/dayal-pulkit-phase2-transitions"
+}
