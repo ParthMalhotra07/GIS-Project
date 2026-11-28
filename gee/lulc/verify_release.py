@@ -14,7 +14,6 @@ import ee
 import numpy as np
 import pandas as pd
 from PIL import Image
-from pyproj import Transformer
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
 
@@ -112,6 +111,7 @@ def _validate_asset(ee, row, expected_samples, grid, projection, inside, region)
         "qa_radsat_used_bits_json": row["qa_radsat_used_bits"],
         "qa_radsat_invalid_flag_bits_json": row["qa_radsat_invalid_flag_bits"],
         "sr_scale": float(row["scale"]), "sr_offset": float(row["offset"]),
+        "model_parameters_json": row["model_parameters"],
     }
     mismatches = {key: {"expected": value, "actual": props.get(key)}
                   for key, value in expected.items() if props.get(key) != value}
@@ -171,7 +171,7 @@ def _validate_asset(ee, row, expected_samples, grid, projection, inside, region)
     }
 
 
-def _validate_drive(service, folder_id, task, grid, expected_samples):
+def _validate_drive(ee, service, folder_id, task, grid, expected_samples):
     file_name = task["drive_uri"].rsplit("/", 1)[-1]
     result = service.files().list(
         q=f"name = '{file_name}' and '{folder_id}' in parents and trashed = false",
@@ -225,10 +225,21 @@ def _validate_drive(service, folder_id, task, grid, expected_samples):
             if not values.issubset({0, 1, 2, 3, 4}):
                 raise ValueError(f"Drive GeoTIFF contains unrecognized class values: {sorted(values)}")
             array = np.asarray(raster)
-            transformer = Transformer.from_crs("EPSG:4326", "EPSG:32643", always_xy=True)
+            sample_list = expected_samples[task["asset_uri"]]["samples"]
+            point_features = ee.FeatureCollection([
+                ee.Feature(ee.Geometry.Point([sample["lon"], sample["lat"]]),
+                           {"point_id": sample["point_id"]})
+                for sample in sample_list
+            ]).map(lambda feature: feature.set(
+                "projected_xy", feature.geometry().transform(ee.Projection(grid["crs"]), 0.001).coordinates()
+            ))
+            projected = {
+                item["properties"]["point_id"]: item["properties"]["projected_xy"]
+                for item in point_features.getInfo().get("features", [])
+            }
             sample_differences = []
-            for sample in expected_samples[task["asset_uri"]]["samples"]:
-                x, y = transformer.transform(sample["lon"], sample["lat"])
+            for sample in sample_list:
+                x, y = projected[sample["point_id"]]
                 col = int((x - got_transform[2]) // got_transform[0])
                 row = int((got_transform[5] - y) // abs(got_transform[4]))
                 actual = int(array[row, col]) if 0 <= row < array.shape[0] and 0 <= col < array.shape[1] else None
@@ -240,7 +251,7 @@ def _validate_drive(service, folder_id, task, grid, expected_samples):
             record.update({"crs": f"EPSG:{epsg}", "transform": got_transform,
                            "nodata": int(nodata), "values": sorted(values),
                            "raster_reopened": True,
-                           "sample_count": len(expected_samples[task["asset_uri"]]["samples"]),
+                           "sample_count": len(sample_list),
                            "sample_values_match": True})
     return record
 
@@ -261,7 +272,7 @@ def main(poll_interval=30):
     assets, drives = [], []
     for row, task in zip(manifest, tasks):
         assets.append(_validate_asset(ee, row, expected_samples, grid, projection, inside, region))
-        drives.append(_validate_drive(drive, destination["folder_id"], task, grid, expected_samples))
+        drives.append(_validate_drive(ee, drive, destination["folder_id"], task, grid, expected_samples))
         status_by_id = {task_id: states[task_id].get("state")
                         for task_id in (task.get("asset_task_id"), task.get("drive_task_id")) if task_id}
         task["terminal_states"] = status_by_id
