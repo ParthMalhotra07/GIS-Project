@@ -1,0 +1,1297 @@
+[
+  {
+    "year": 2005,
+    "manifest_row": {
+      "product": "env",
+      "year": "2005",
+      "scope": "final",
+      "version": "final",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "crs": "EPSG:32643",
+      "band_order": "lst_c,ndvi,ndbi,ndwi",
+      "units": "degC,unitless,unitless,unitless",
+      "nodata": "-9999",
+      "valid_fraction": "0.9999691558441558",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2005",
+      "file_uri": "drive://GIS_ENV/env_2005.tif",
+      "relative_path": "",
+      "commit": "56736fa",
+      "drive_task_id": "2TTAYCDCPPS7XA7G6MGFQ2WW",
+      "asset_task_id": "OZRDOQQN3PBQN45BGV22V3B3",
+      "status": "ready"
+    },
+    "manifest_sha256": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+    "local": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2005_lst_c.tif",
+      "sha256": "12a2aef4778dedd2fe91642b608d6b096b65b10e9182ee47b00c714d2d65c299",
+      "lst_band": 1,
+      "descriptions": [
+        "lst_c"
+      ],
+      "crs": "EPSG:32643",
+      "ee_affine": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "gdal_geotransform": [
+        776640.0,
+        30.0,
+        0.0,
+        1433340.0,
+        0.0,
+        -30.0
+      ],
+      "width": 1100,
+      "height": 1120,
+      "bounds": [
+        776640.0,
+        1399740.0,
+        809640.0,
+        1433340.0
+      ],
+      "nodata": -9999.0,
+      "dtype": "float32",
+      "units": "degC",
+      "embedded_units": "degC",
+      "mask_flags": [
+        "per_dataset"
+      ],
+      "valid_pixels_full_domain": 1231962,
+      "min_c": 23.528972625732422,
+      "max_c": 48.918025970458984
+    },
+    "provenance": {
+      "downloaded_at_utc": "2026-11-27T18:15:22.514757+00:00",
+      "manifest_sha256": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+      "manifest_row": {
+        "product": "env",
+        "year": "2005",
+        "scope": "final",
+        "version": "final",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "lst_c,ndvi,ndbi,ndwi",
+        "units": "degC,unitless,unitless,unitless",
+        "nodata": "-9999",
+        "valid_fraction": "0.9999691558441558",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2005",
+        "file_uri": "drive://GIS_ENV/env_2005.tif",
+        "relative_path": "",
+        "commit": "56736fa",
+        "drive_task_id": "2TTAYCDCPPS7XA7G6MGFQ2WW",
+        "asset_task_id": "OZRDOQQN3PBQN45BGV22V3B3",
+        "status": "ready"
+      },
+      "ee_metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "lst_c",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndvi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndbi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndwi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795716519611378,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2005",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 19340593
+        }
+      },
+      "sha256": "12a2aef4778dedd2fe91642b608d6b096b65b10e9182ee47b00c714d2d65c299",
+      "selected_band": "lst_c",
+      "transport": "native exact grid, original Float32 Celsius values plus independent EE mask>0",
+      "units_evidence": "Manifest degC and named lst_c; Navya derivation subtracts 273.15 once; real ranges corroborate producer records. EE unit properties may be absent.",
+      "season": "January 1 inclusive to May 1 exclusive (Navya published workflow)",
+      "provenance_limit": "Producing commit is manifest declaration; asset execution/season properties absent. No Dayal lst_k substitution."
+    },
+    "status": "verified"
+  },
+  {
+    "year": 2010,
+    "manifest_row": {
+      "product": "env",
+      "year": "2010",
+      "scope": "final",
+      "version": "final",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "crs": "EPSG:32643",
+      "band_order": "lst_c,ndvi,ndbi,ndwi",
+      "units": "degC,unitless,unitless,unitless",
+      "nodata": "-9999",
+      "valid_fraction": "0.9999724025974026",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2010",
+      "file_uri": "drive://GIS_ENV/env_2010.tif",
+      "relative_path": "",
+      "commit": "56736fa",
+      "drive_task_id": "WGO3KXB3HDCFPLDTHOVT5IY7",
+      "asset_task_id": "X2XD2NV2ABLICEPMV3PBFCST",
+      "status": "ready"
+    },
+    "manifest_sha256": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+    "local": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2010_lst_c.tif",
+      "sha256": "21bd374214704a1620868e5ca9c62a6eb1f87a1e20017b400be1486b176104b2",
+      "lst_band": 1,
+      "descriptions": [
+        "lst_c"
+      ],
+      "crs": "EPSG:32643",
+      "ee_affine": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "gdal_geotransform": [
+        776640.0,
+        30.0,
+        0.0,
+        1433340.0,
+        0.0,
+        -30.0
+      ],
+      "width": 1100,
+      "height": 1120,
+      "bounds": [
+        776640.0,
+        1399740.0,
+        809640.0,
+        1433340.0
+      ],
+      "nodata": -9999.0,
+      "dtype": "float32",
+      "units": "degC",
+      "embedded_units": "degC",
+      "mask_flags": [
+        "per_dataset"
+      ],
+      "valid_pixels_full_domain": 1231966,
+      "min_c": 20.7398681640625,
+      "max_c": 49.65973663330078
+    },
+    "provenance": {
+      "downloaded_at_utc": "2026-11-27T18:15:55.511533+00:00",
+      "manifest_sha256": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+      "manifest_row": {
+        "product": "env",
+        "year": "2010",
+        "scope": "final",
+        "version": "final",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "lst_c,ndvi,ndbi,ndwi",
+        "units": "degC,unitless,unitless,unitless",
+        "nodata": "-9999",
+        "valid_fraction": "0.9999724025974026",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2010",
+        "file_uri": "drive://GIS_ENV/env_2010.tif",
+        "relative_path": "",
+        "commit": "56736fa",
+        "drive_task_id": "WGO3KXB3HDCFPLDTHOVT5IY7",
+        "asset_task_id": "X2XD2NV2ABLICEPMV3PBFCST",
+        "status": "ready"
+      },
+      "ee_metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "lst_c",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndvi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndbi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndwi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795716587663896,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2010",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 19389045
+        }
+      },
+      "sha256": "21bd374214704a1620868e5ca9c62a6eb1f87a1e20017b400be1486b176104b2",
+      "selected_band": "lst_c",
+      "transport": "native exact grid, original Float32 Celsius values plus independent EE mask>0",
+      "units_evidence": "Manifest degC and named lst_c; Navya derivation subtracts 273.15 once; real ranges corroborate producer records. EE unit properties may be absent.",
+      "season": "January 1 inclusive to May 1 exclusive (Navya published workflow)",
+      "provenance_limit": "Producing commit is manifest declaration; asset execution/season properties absent. No Dayal lst_k substitution."
+    },
+    "status": "verified"
+  },
+  {
+    "year": 2015,
+    "manifest_row": {
+      "product": "env",
+      "year": "2015",
+      "scope": "final",
+      "version": "final",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "crs": "EPSG:32643",
+      "band_order": "lst_c,ndvi,ndbi,ndwi",
+      "units": "degC,unitless,unitless,unitless",
+      "nodata": "-9999",
+      "valid_fraction": "1.0",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2015",
+      "file_uri": "drive://GIS_ENV/env_2015.tif",
+      "relative_path": "",
+      "commit": "56736fa",
+      "drive_task_id": "GIUB4RAEVQSPZ27KW4OJSNMU",
+      "asset_task_id": "XS5R47N7SQXIKYE3OIWHSD56",
+      "status": "ready"
+    },
+    "manifest_sha256": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+    "local": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2015_lst_c.tif",
+      "sha256": "d7356dee7e3aedc54a6816c6f1e5603654fa5fc0d9758bd14c0eb6f09390eee8",
+      "lst_band": 1,
+      "descriptions": [
+        "lst_c"
+      ],
+      "crs": "EPSG:32643",
+      "ee_affine": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "gdal_geotransform": [
+        776640.0,
+        30.0,
+        0.0,
+        1433340.0,
+        0.0,
+        -30.0
+      ],
+      "width": 1100,
+      "height": 1120,
+      "bounds": [
+        776640.0,
+        1399740.0,
+        809640.0,
+        1433340.0
+      ],
+      "nodata": -9999.0,
+      "dtype": "float32",
+      "units": "degC",
+      "embedded_units": "degC",
+      "mask_flags": [
+        "per_dataset"
+      ],
+      "valid_pixels_full_domain": 1232000,
+      "min_c": 22.13954734802246,
+      "max_c": 52.4539680480957
+    },
+    "provenance": {
+      "downloaded_at_utc": "2026-11-27T18:16:24.359523+00:00",
+      "manifest_sha256": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+      "manifest_row": {
+        "product": "env",
+        "year": "2015",
+        "scope": "final",
+        "version": "final",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "lst_c,ndvi,ndbi,ndwi",
+        "units": "degC,unitless,unitless,unitless",
+        "nodata": "-9999",
+        "valid_fraction": "1.0",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2015",
+        "file_uri": "drive://GIS_ENV/env_2015.tif",
+        "relative_path": "",
+        "commit": "56736fa",
+        "drive_task_id": "GIUB4RAEVQSPZ27KW4OJSNMU",
+        "asset_task_id": "XS5R47N7SQXIKYE3OIWHSD56",
+        "status": "ready"
+      },
+      "ee_metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "lst_c",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndvi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndbi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndwi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795716653058537,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2015",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 19467286
+        }
+      },
+      "sha256": "d7356dee7e3aedc54a6816c6f1e5603654fa5fc0d9758bd14c0eb6f09390eee8",
+      "selected_band": "lst_c",
+      "transport": "native exact grid, original Float32 Celsius values plus independent EE mask>0",
+      "units_evidence": "Manifest degC and named lst_c; Navya derivation subtracts 273.15 once; real ranges corroborate producer records. EE unit properties may be absent.",
+      "season": "January 1 inclusive to May 1 exclusive (Navya published workflow)",
+      "provenance_limit": "Producing commit is manifest declaration; asset execution/season properties absent. No Dayal lst_k substitution."
+    },
+    "status": "verified"
+  },
+  {
+    "year": 2020,
+    "manifest_row": {
+      "product": "env",
+      "year": "2020",
+      "scope": "final",
+      "version": "final",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "crs": "EPSG:32643",
+      "band_order": "lst_c,ndvi,ndbi,ndwi",
+      "units": "degC,unitless,unitless,unitless",
+      "nodata": "-9999",
+      "valid_fraction": "1.0",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2020",
+      "file_uri": "drive://GIS_ENV/env_2020.tif",
+      "relative_path": "",
+      "commit": "56736fa",
+      "drive_task_id": "EF3FWOIWTXFFMITP2IYO4JCO",
+      "asset_task_id": "BLZVAEGGJ4JFZHW7GYZRUVID",
+      "status": "ready"
+    },
+    "manifest_sha256": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+    "local": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2020_lst_c.tif",
+      "sha256": "b12e60ea87d91110b303d5765f22617c7e5140546c011c290b7bb7b74759a07d",
+      "lst_band": 1,
+      "descriptions": [
+        "lst_c"
+      ],
+      "crs": "EPSG:32643",
+      "ee_affine": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "gdal_geotransform": [
+        776640.0,
+        30.0,
+        0.0,
+        1433340.0,
+        0.0,
+        -30.0
+      ],
+      "width": 1100,
+      "height": 1120,
+      "bounds": [
+        776640.0,
+        1399740.0,
+        809640.0,
+        1433340.0
+      ],
+      "nodata": -9999.0,
+      "dtype": "float32",
+      "units": "degC",
+      "embedded_units": "degC",
+      "mask_flags": [
+        "per_dataset"
+      ],
+      "valid_pixels_full_domain": 1232000,
+      "min_c": 21.443979263305664,
+      "max_c": 49.526432037353516
+    },
+    "provenance": {
+      "downloaded_at_utc": "2026-11-27T18:16:51.336758+00:00",
+      "manifest_sha256": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+      "manifest_row": {
+        "product": "env",
+        "year": "2020",
+        "scope": "final",
+        "version": "final",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "lst_c,ndvi,ndbi,ndwi",
+        "units": "degC,unitless,unitless,unitless",
+        "nodata": "-9999",
+        "valid_fraction": "1.0",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2020",
+        "file_uri": "drive://GIS_ENV/env_2020.tif",
+        "relative_path": "",
+        "commit": "56736fa",
+        "drive_task_id": "EF3FWOIWTXFFMITP2IYO4JCO",
+        "asset_task_id": "BLZVAEGGJ4JFZHW7GYZRUVID",
+        "status": "ready"
+      },
+      "ee_metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "lst_c",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndvi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndbi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndwi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795716715217920.0,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2020",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 19606044
+        }
+      },
+      "sha256": "b12e60ea87d91110b303d5765f22617c7e5140546c011c290b7bb7b74759a07d",
+      "selected_band": "lst_c",
+      "transport": "native exact grid, original Float32 Celsius values plus independent EE mask>0",
+      "units_evidence": "Manifest degC and named lst_c; Navya derivation subtracts 273.15 once; real ranges corroborate producer records. EE unit properties may be absent.",
+      "season": "January 1 inclusive to May 1 exclusive (Navya published workflow)",
+      "provenance_limit": "Producing commit is manifest declaration; asset execution/season properties absent. No Dayal lst_k substitution."
+    },
+    "status": "verified"
+  },
+  {
+    "year": 2025,
+    "manifest_row": {
+      "product": "env",
+      "year": "2025",
+      "scope": "final",
+      "version": "final",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "crs": "EPSG:32643",
+      "band_order": "lst_c,ndvi,ndbi,ndwi",
+      "units": "degC,unitless,unitless,unitless",
+      "nodata": "-9999",
+      "valid_fraction": "0.9999878246753247",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2025",
+      "file_uri": "drive://GIS_ENV/env_2025.tif",
+      "relative_path": "",
+      "commit": "56736fa",
+      "drive_task_id": "QLAB77XQDWFWUHG6BIZGCV7C",
+      "asset_task_id": "K7L4MBGNYODZULIB5MSKWXXH",
+      "status": "ready"
+    },
+    "manifest_sha256": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+    "local": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2025_lst_c.tif",
+      "sha256": "a32efccbccaad60ebb7de6e65ff94417a64212d2ff752cde7444f7a0dbae06ff",
+      "lst_band": 1,
+      "descriptions": [
+        "lst_c"
+      ],
+      "crs": "EPSG:32643",
+      "ee_affine": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "gdal_geotransform": [
+        776640.0,
+        30.0,
+        0.0,
+        1433340.0,
+        0.0,
+        -30.0
+      ],
+      "width": 1100,
+      "height": 1120,
+      "bounds": [
+        776640.0,
+        1399740.0,
+        809640.0,
+        1433340.0
+      ],
+      "nodata": -9999.0,
+      "dtype": "float32",
+      "units": "degC",
+      "embedded_units": "degC",
+      "mask_flags": [
+        "per_dataset"
+      ],
+      "valid_pixels_full_domain": 1231985,
+      "min_c": 20.032337188720703,
+      "max_c": 51.201263427734375
+    },
+    "provenance": {
+      "downloaded_at_utc": "2026-11-27T18:17:19.415866+00:00",
+      "manifest_sha256": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+      "manifest_row": {
+        "product": "env",
+        "year": "2025",
+        "scope": "final",
+        "version": "final",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "crs": "EPSG:32643",
+        "band_order": "lst_c,ndvi,ndbi,ndwi",
+        "units": "degC,unitless,unitless,unitless",
+        "nodata": "-9999",
+        "valid_fraction": "0.9999878246753247",
+        "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2025",
+        "file_uri": "drive://GIS_ENV/env_2025.tif",
+        "relative_path": "",
+        "commit": "56736fa",
+        "drive_task_id": "QLAB77XQDWFWUHG6BIZGCV7C",
+        "asset_task_id": "K7L4MBGNYODZULIB5MSKWXXH",
+        "status": "ready"
+      },
+      "ee_metadata": {
+        "type": "Image",
+        "bands": [
+          {
+            "id": "lst_c",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndvi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndbi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          },
+          {
+            "id": "ndwi",
+            "data_type": {
+              "type": "PixelType",
+              "precision": "float"
+            },
+            "dimensions": [
+              1100,
+              1120
+            ],
+            "crs": "EPSG:32643",
+            "crs_transform": [
+              30,
+              0,
+              776640,
+              0,
+              -30,
+              1433340
+            ]
+          }
+        ],
+        "version": 1795716804287582,
+        "id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2025",
+        "properties": {
+          "system:footprint": {
+            "type": "LinearRing",
+            "coordinates": [
+              [
+                77.5496856198041,
+                12.953125612656063
+              ],
+              [
+                77.54967652305059,
+                12.953081384188827
+              ],
+              [
+                77.54662906960219,
+                12.649792173364029
+              ],
+              [
+                77.54674033283148,
+                12.649666744736765
+              ],
+              [
+                77.54683453911257,
+                12.64952873297147
+              ],
+              [
+                77.5468798490695,
+                12.649519866465154
+              ],
+              [
+                77.85017709189606,
+                12.64644597443282
+              ],
+              [
+                77.85030576103242,
+                12.646554291099692
+              ],
+              [
+                77.85044734052441,
+                12.64664607773746
+              ],
+              [
+                77.85045650000464,
+                12.64669038438463
+              ],
+              [
+                77.8538663031956,
+                12.949903357733284
+              ],
+              [
+                77.85375517157694,
+                12.950028930041452
+              ],
+              [
+                77.8536610498117,
+                12.950167121897877
+              ],
+              [
+                77.85361560266533,
+                12.950176029065442
+              ],
+              [
+                77.54995607295031,
+                12.953326056308397
+              ],
+              [
+                77.54982723167092,
+                12.953217608563323
+              ],
+              [
+                77.5496856198041,
+                12.953125612656063
+              ]
+            ]
+          },
+          "system:asset_size": 19803117
+        }
+      },
+      "sha256": "a32efccbccaad60ebb7de6e65ff94417a64212d2ff752cde7444f7a0dbae06ff",
+      "selected_band": "lst_c",
+      "transport": "native exact grid, original Float32 Celsius values plus independent EE mask>0",
+      "units_evidence": "Manifest degC and named lst_c; Navya derivation subtracts 273.15 once; real ranges corroborate producer records. EE unit properties may be absent.",
+      "season": "January 1 inclusive to May 1 exclusive (Navya published workflow)",
+      "provenance_limit": "Producing commit is manifest declaration; asset execution/season properties absent. No Dayal lst_k substitution."
+    },
+    "status": "verified"
+  }
+]

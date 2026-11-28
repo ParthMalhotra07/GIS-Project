@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "independent_scalar_counts": true,
+  "restricted_phase2_reconciles": true,
+  "matches_unrestricted_phase2": true,
+  "group_counts": {
+    "eligible": 1202707,
+    "missing_endpoint": 3,
+    "incomplete_thermal_coverage": 0,
+    "untested_or_undefined_persistence": 0,
+    "missing_persistence_record": 0,
+    "persistent": 52668,
+    "nonpersistent": 1150036
+  },
+  "reference_restricted_counts": [
+    [
+      226934,
+      479374,
+      77641,
+      0
+    ],
+    [
+      62212,
+      304520,
+      36406,
+      0
+    ],
+    [
+      357,
+      1145,
+      403,
+      0
+    ],
+    [
+      249,
+      6572,
+      6891,
+      0
+    ]
+  ],
+  "sample": {
+    "run_id": "phase4-600m_b999-v1",
+    "scale_m": 600,
+    "y0": 2005,
+    "y1": 2025,
+    "group": "persistent",
+    "from_id": 1,
+    "to_id": 2,
+    "n_pixels": 28632,
+    "area_km2": 25.7688,
+    "group_valid_n_pixels": 52668,
+    "group_valid_area_km2": 47.401199999999996,
+    "within_group_fraction": 0.5436318067897016,
+    "transition_total_definitive_n_pixels": 479374,
+    "share_of_transition_across_definitive_groups": 0.059727895129898574,
+    "mask_basis": "endpoint_valid_AND_definitive_five_year_persistence",
+    "status": "ok",
+    "analysis_footprint": "eligible_in_AOI"
+  }
+}

@@ -1,0 +1,8 @@
+Verified Navya 2005: /var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/data/consumers/pulkit/thermal/final/env_2005_lst_c.tif
+Verified Navya 2010: /var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/data/consumers/pulkit/thermal/final/env_2010_lst_c.tif
+Verified Navya 2015: /var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/data/consumers/pulkit/thermal/final/env_2015_lst_c.tif
+Verified Navya 2020: /var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/data/consumers/pulkit/thermal/final/env_2020_lst_c.tif
+Verified Navya 2025: /var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/data/consumers/pulkit/thermal/final/env_2025_lst_c.tif
+Aggregating and testing real 2020, B=999
+{"year": 2020, "cells": 2000, "coverage_eligible": 2000, "coverage_excluded": 0, "tested": 2000, "inference_excluded_eligible": 0, "hot": 169, "tested_nonhot": 1831, "hot_undefined": 0, "islands": 0, "components": 1, "B": 999, "seed": 42, "status": "ok"}
+{"output": "/private/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/outputs/hotspots", "persistence": {"defined": 0, "persistent": 0, "nonpersistent": 0, "undefined": 2000}, "validated": true}

@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "reopened": true,
+  "annual_keys": 15400,
+  "canonical_geometry_verified": true,
+  "null_inference_flags_preserved": true,
+  "annual_summary_counts_verified": true,
+  "independent_raw_temperature_checks": [
+    {
+      "year": 2005,
+      "cell_id": "S600_r028_c000",
+      "source_row": 560,
+      "source_col": 0,
+      "eligible_pixel_count": 280,
+      "valid_pixel_count": 280,
+      "mean_c": 41.004295226505825,
+      "mean_k": 314.1542952265058,
+      "valid_fraction": 1.0,
+      "passed": true
+    },
+    {
+      "year": 2010,
+      "cell_id": "S600_r028_c000",
+      "source_row": 560,
+      "source_col": 0,
+      "eligible_pixel_count": 280,
+      "valid_pixel_count": 280,
+      "mean_c": 39.56769518171038,
+      "mean_k": 312.7176951817104,
+      "valid_fraction": 1.0,
+      "passed": true
+    },
+    {
+      "year": 2015,
+      "cell_id": "S600_r028_c000",
+      "source_row": 560,
+      "source_col": 0,
+      "eligible_pixel_count": 280,
+      "valid_pixel_count": 280,
+      "mean_c": 41.50270357131958,
+      "mean_k": 314.65270357131953,
+      "valid_fraction": 1.0,
+      "passed": true
+    },
+    {
+      "year": 2020,
+      "cell_id": "S600_r028_c000",
+      "source_row": 560,
+      "source_col": 0,
+      "eligible_pixel_count": 280,
+      "valid_pixel_count": 280,
+      "mean_c": 38.2404048374721,
+      "mean_k": 311.3904048374721,
+      "valid_fraction": 1.0,
+      "passed": true
+    },
+    {
+      "year": 2025,
+      "cell_id": "S600_r028_c000",
+      "source_row": 560,
+      "source_col": 0,
+      "eligible_pixel_count": 280,
+      "valid_pixel_count": 280,
+      "mean_c": 37.949274975912914,
+      "mean_k": 311.09927497591286,
+      "valid_fraction": 1.0,
+      "passed": true
+    }
+  ],
+  "independent_p_and_bh_checks": [
+    {
+      "year": 2005,
+      "cell_id": "S600_r028_c000",
+      "neighbours": [
+        "S600_r027_c000",
+        "S600_r027_c001",
+        "S600_r028_c001",
+        "S600_r029_c000",
+        "S600_r029_c001"
+      ],
+      "self_included_exactly_once": true,
+      "p_upper": 0.003,
+      "q_bh": 0.04070484581497798,
+      "z": 3.283347703466152,
+      "inclusive_exceedances": 2,
+      "B": 999,
+      "independent_scipy_bh": true
+    },
+    {
+      "year": 2010,
+      "cell_id": "S600_r028_c000",
+      "neighbours": [
+        "S600_r027_c000",
+        "S600_r027_c001",
+        "S600_r028_c001",
+        "S600_r029_c000",
+        "S600_r029_c001"
+      ],
+      "self_included_exactly_once": true,
+      "p_upper": 0.022,
+      "q_bh": 0.150913140311804,
+      "z": 2.666937526085646,
+      "inclusive_exceedances": 21,
+      "B": 999,
+      "independent_scipy_bh": true
+    },
+    {
+      "year": 2015,
+      "cell_id": "S600_r028_c000",
+      "neighbours": [
+        "S600_r027_c000",
+        "S600_r027_c001",
+        "S600_r028_c001",
+        "S600_r029_c000",
+        "S600_r029_c001"
+      ],
+      "self_included_exactly_once": true,
+      "p_upper": 0.003,
+      "q_bh": 0.02834355828220859,
+      "z": 3.279583569728395,
+      "inclusive_exceedances": 2,
+      "B": 999,
+      "independent_scipy_bh": true
+    },
+    {
+      "year": 2020,
+      "cell_id": "S600_r028_c000",
+      "neighbours": [
+        "S600_r027_c000",
+        "S600_r027_c001",
+        "S600_r028_c001",
+        "S600_r029_c000",
+        "S600_r029_c001"
+      ],
+      "self_included_exactly_once": true,
+      "p_upper": 0.668,
+      "q_bh": 1.0,
+      "z": -0.048162929850801235,
+      "inclusive_exceedances": 667,
+      "B": 999,
+      "independent_scipy_bh": true
+    },
+    {
+      "year": 2025,
+      "cell_id": "S600_r028_c000",
+      "neighbours": [
+        "S600_r027_c000",
+        "S600_r027_c001",
+        "S600_r028_c001",
+        "S600_r029_c000",
+        "S600_r029_c001"
+      ],
+      "self_included_exactly_once": true,
+      "p_upper": 0.365,
+      "q_bh": 0.8796557120500783,
+      "z": 0.5943429295289273,
+      "inclusive_exceedances": 364,
+      "B": 999,
+      "independent_scipy_bh": true
+    }
+  ],
+  "persistence_counts": {
+    "defined": 3080,
+    "persistent": 137,
+    "nonpersistent": 2943,
+    "undefined": 0
+  },
+  "all_persistence_records_checked_against_five_years": true
+}

@@ -1,0 +1,6 @@
+scope,grid_id,aoi_version,input_version,run_id,input_scope,y0,y1,mask_basis,status,passed,count_total,start_marginals,end_marginals,gain_loss_identity,diagonal_offdiagonal,area_total,unchanged_n_pixels,mapped_change_n_pixels,n_pixels,area_km2
+final,DAYAL_32643_30M_BBOX_V1,dayal-bbox-v1,aligned_v4,phase2-final-v1,final,2005,2010,pairwise,ok,True,True,True,True,True,True,True,863991,338711,1202702,1082.4318
+final,DAYAL_32643_30M_BBOX_V1,dayal-bbox-v1,aligned_v4,phase2-final-v1,final,2010,2015,pairwise,ok,True,True,True,True,True,True,True,821677,381025,1202702,1082.4318
+final,DAYAL_32643_30M_BBOX_V1,dayal-bbox-v1,aligned_v4,phase2-final-v1,final,2015,2020,pairwise,ok,True,True,True,True,True,True,True,805406,397301,1202707,1082.4363
+final,DAYAL_32643_30M_BBOX_V1,dayal-bbox-v1,aligned_v4,phase2-final-v1,final,2020,2025,pairwise,ok,True,True,True,True,True,True,True,637989,564715,1202704,1082.4336
+final,DAYAL_32643_30M_BBOX_V1,dayal-bbox-v1,aligned_v4,phase2-final-v1,final,2005,2025,pairwise,ok,True,True,True,True,True,True,True,531857,670847,1202704,1082.4336

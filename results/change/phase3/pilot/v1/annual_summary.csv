@@ -1,0 +1,2 @@
+year,cells,coverage_eligible,coverage_excluded,tested,inference_excluded_eligible,hot,tested_nonhot,hot_undefined,islands,components,B,seed,status
+2020,2000,2000,0,2000,0,169,1831,0,0,1,999,42,ok

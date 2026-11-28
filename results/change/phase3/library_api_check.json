@@ -1,0 +1,31 @@
+{
+  "esda": "2.10.0",
+  "libpysal": "4.15.1",
+  "numba": "0.68.1",
+  "signature": "(y, w, transform='R', permutations=999, star=False, keep_simulations=True, n_jobs=-1, seed=None, island_weight=0, alternative=None)",
+  "source_sha256": {
+    "getisord.py": "e1ab9c57edb32e19f4608386e47ac8f7e839906f01ecd9223fcd00747d227345",
+    "crand.py": "36069e4fd06737caf0bc6ff14b6bcfaf22eb4b5787b73e7e7faab352ca316fac"
+  },
+  "verified_behaviour": [
+    "transform=B and star=True add self weight 1 when original Queen diagonal is zero",
+    "G_Local.calc exposes analytical Gs, EGs, VGs and Zs",
+    "self.sim=self.rGs.T has shape (B,n), float64",
+    "crand extracts self_weights then removes sparse diagonal in-place; observed calculation precedes this and conditional kernel adds self_weight*zi",
+    "n_jobs=1 and explicit seed are passed to conditional randomization",
+    "default p_sim not substituted; project inclusive upper-tail recomputed from sim"
+  ],
+  "official_documentation": [
+    "https://pysal.org/esda/stable/generated/esda.G_Local.html",
+    "https://pysal.org/libpysal/stable/generated/libpysal.weights.Queen.html"
+  ],
+  "inspected_source": [
+    "G_Local.__init__",
+    "G_Local.calc",
+    "_infer_star_and_structure_w",
+    "_g_local_star_crand",
+    "crand",
+    "compute_chunk",
+    "vec_permutations"
+  ]
+}

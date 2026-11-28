@@ -1,0 +1,2 @@
+scope,grid_id,aoi_version,input_version,run_id,input_scope,y0,y1,mask_basis,status,passed,count_total,start_marginals,end_marginals,gain_loss_identity,diagonal_offdiagonal,area_total,unchanged_n_pixels,mapped_change_n_pixels,n_pixels,area_km2
+pilot_window_from_final,DAYAL_32643_30M_BBOX_V1,dayal-bbox-v1,aligned_v4,phase2-pilot-v1,final,2015,2020,pairwise,ok,True,True,True,True,True,True,True,125062,74938,200000,180.0

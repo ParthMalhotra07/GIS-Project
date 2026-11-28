@@ -1,0 +1,77 @@
+{
+  "reopened": true,
+  "crs": "EPSG:32643",
+  "cells": 12211,
+  "unique_ids": 12211,
+  "valid_geometries": 12211,
+  "overlap_area_m2": 0.0,
+  "eligible_pixels": 1202707,
+  "partition_exact": true,
+  "max_vertex_alignment_error_source_pixels": 0.0,
+  "examples": {
+    "interior": {
+      "cell_id": "r000_c107",
+      "cell_row": 0,
+      "cell_col": 107,
+      "source_row_start": 0,
+      "source_col_start": 1070,
+      "source_row_stop": 10,
+      "source_col_stop": 1080,
+      "eligible_pixel_count": 100,
+      "eligible_area_km2": 0.09,
+      "grid_id": "DAYAL_32643_30M_BBOX_V1_300M_V1",
+      "source_grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "aoi_version": "dayal-bbox-v1"
+    },
+    "boundary": {
+      "cell_id": "r000_c022",
+      "cell_row": 0,
+      "cell_col": 22,
+      "source_row_start": 0,
+      "source_col_start": 220,
+      "source_row_stop": 10,
+      "source_col_stop": 230,
+      "eligible_pixel_count": 4,
+      "eligible_area_km2": 0.0036,
+      "grid_id": "DAYAL_32643_30M_BBOX_V1_300M_V1",
+      "source_grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "aoi_version": "dayal-bbox-v1"
+    }
+  },
+  "pilot": {
+    "cells": 2000,
+    "row_offset": 100,
+    "col_offset": 300,
+    "ids_match_global": true,
+    "first": "r010_c030",
+    "last": "r059_c069"
+  },
+  "checked_at_utc": "2026-11-27T17:38:14.494279+00:00",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1_300M_V1",
+  "aoi_version": "dayal-bbox-v1",
+  "cell_sha256": "0dc617fac21ef1edde4e134b77b6e8b53ed39df636d3b90262e6fc94e6afbf18",
+  "input_audit_sha256": "918882645ab4b1049eb90859f70f71c2073f5499b8fd53ce95829a7c55b96a28",
+  "source_config_sha256": {
+    "config/grid.json": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f",
+    "config/aoi.geojson": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+    "config/classes.csv": "61039c5bfb6c4d90f5ff720cde7c8f9d08d8a397b1ca3057dc22d585a1c567df"
+  },
+  "real_source_raster": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/final/v1/stack_2020.tif",
+  "implementation_sha256": {
+    "analysis/change/__init__.py": "43f18bb116d75f0de0b1749c0aa13ac6813d1c8eb6de7bc7b3fd4b780f440634",
+    "analysis/change/audit.py": "16605b7b13176a5c92577605143b15b8ac01206081bc686e2b663432a70d170a",
+    "analysis/change/coverage.py": "fade9fcbac2b63d95f0970c86bf8f6ed592c7b455bd37148a92686731c5a280c",
+    "analysis/change/grid.py": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395",
+    "analysis/change/validate.py": "29b0fd9e98531a05dcf38eb69559e535b5b8e9f8cf2c2dd5c6b24bdc861895ca"
+  },
+  "real_pilot_raster": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/pilot/v2/stack_2020.tif",
+  "evidence_kind": "real configuration, generated GeoPackage and reopened real TIFFs",
+  "teammate_access": "pending; checks use Dayal local environment",
+  "navya_mismatch_cells_by_year": {
+    "2005": 46,
+    "2010": 46,
+    "2015": 46,
+    "2020": 46,
+    "2025": 46
+  }
+}

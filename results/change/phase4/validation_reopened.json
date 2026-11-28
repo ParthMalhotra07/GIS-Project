@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "grid": {
+    "passed": true,
+    "cells": 3080,
+    "eligible_pixels": 1202707,
+    "overlap_area_m2": 0.0,
+    "exact_source_partition": true,
+    "source_block": 20,
+    "canonical_cell_size_m": 600
+  },
+  "annual_reopened": {
+    "999": true,
+    "4999": true
+  },
+  "synthesis_reopened": true
+}

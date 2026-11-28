@@ -1,0 +1,23 @@
+{
+  "reopened": true,
+  "passed": true,
+  "comparisons": [
+    {
+      "y0": 2015,
+      "y1": 2020,
+      "status": "ok",
+      "passed": true,
+      "count_total": true,
+      "start_marginals": true,
+      "end_marginals": true,
+      "gain_loss_identity": true,
+      "diagonal_offdiagonal": true,
+      "area_total": true,
+      "unchanged_n_pixels": 125062,
+      "mapped_change_n_pixels": 74938
+    }
+  ],
+  "common_footprint_n_pixels": 199997,
+  "common_denominators_identical": true,
+  "output_hashes_verified": true
+}

@@ -1,0 +1,6 @@
+year,cells,coverage_eligible,coverage_excluded,tested,inference_excluded_eligible,hot,tested_nonhot,hot_undefined,islands,components,B,seed,status
+2005,3080,3080,0,3080,0,256,2824,0,0,1,999,42,ok
+2010,3080,3080,0,3080,0,202,2878,0,0,1,999,42,ok
+2015,3080,3080,0,3080,0,378,2702,0,0,1,999,42,ok
+2020,3080,3080,0,3080,0,264,2816,0,0,1,999,42,ok
+2025,3080,3080,0,3080,0,408,2672,0,0,1,999,42,ok

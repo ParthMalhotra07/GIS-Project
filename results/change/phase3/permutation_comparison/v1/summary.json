@@ -1,0 +1,103 @@
+{
+  "primary": "/Users/dayalgupta/Desktop/GIS-Project/results/change/phase3/final/v1",
+  "sensitivity": "/Users/dayalgupta/Desktop/GIS-Project/results/change/phase3/sensitivity/b4999/v1",
+  "primary_run_sha256": "efaed1bad61af2ebe0843a595c35c39b3b655cc1b41da83449817818fe18792a",
+  "higher_B_run_sha256": "c33229b9441616cc9d28a4acf7ef451ee6bb4b63862542e62b28d0a12541cd46",
+  "weights_population_input_analytical_scores_unchanged": true,
+  "annual": [
+    {
+      "year": 2005,
+      "tested": 12211,
+      "primary_B": 999,
+      "higher_B": 4999,
+      "primary_hot": 1467,
+      "higher_B_hot": 1580,
+      "gained": 115,
+      "lost": 2,
+      "flags_changed": 117,
+      "primary_p_floor": 0.001,
+      "higher_B_p_floor": 0.0002,
+      "primary_floor_min_BH_rank": 245,
+      "higher_floor_min_BH_rank": 49,
+      "saved_sample_initial_permutations_identical": true
+    },
+    {
+      "year": 2010,
+      "tested": 12211,
+      "primary_B": 999,
+      "higher_B": 4999,
+      "primary_hot": 1507,
+      "higher_B_hot": 1883,
+      "gained": 380,
+      "lost": 4,
+      "flags_changed": 384,
+      "primary_p_floor": 0.001,
+      "higher_B_p_floor": 0.0002,
+      "primary_floor_min_BH_rank": 245,
+      "higher_floor_min_BH_rank": 49,
+      "saved_sample_initial_permutations_identical": true
+    },
+    {
+      "year": 2015,
+      "tested": 12211,
+      "primary_B": 999,
+      "higher_B": 4999,
+      "primary_hot": 1733,
+      "higher_B_hot": 1880,
+      "gained": 149,
+      "lost": 2,
+      "flags_changed": 151,
+      "primary_p_floor": 0.001,
+      "higher_B_p_floor": 0.0002,
+      "primary_floor_min_BH_rank": 245,
+      "higher_floor_min_BH_rank": 49,
+      "saved_sample_initial_permutations_identical": true
+    },
+    {
+      "year": 2020,
+      "tested": 12211,
+      "primary_B": 999,
+      "higher_B": 4999,
+      "primary_hot": 1555,
+      "higher_B_hot": 1809,
+      "gained": 254,
+      "lost": 0,
+      "flags_changed": 254,
+      "primary_p_floor": 0.001,
+      "higher_B_p_floor": 0.0002,
+      "primary_floor_min_BH_rank": 245,
+      "higher_floor_min_BH_rank": 49,
+      "saved_sample_initial_permutations_identical": true
+    },
+    {
+      "year": 2025,
+      "tested": 12211,
+      "primary_B": 999,
+      "higher_B": 4999,
+      "primary_hot": 1815,
+      "higher_B_hot": 1817,
+      "gained": 33,
+      "lost": 31,
+      "flags_changed": 64,
+      "primary_p_floor": 0.001,
+      "higher_B_p_floor": 0.0002,
+      "primary_floor_min_BH_rank": 245,
+      "higher_floor_min_BH_rank": 49,
+      "saved_sample_initial_permutations_identical": true
+    }
+  ],
+  "primary_persistence": {
+    "defined": 12211,
+    "persistent": 970,
+    "nonpersistent": 11241,
+    "undefined": 0
+  },
+  "higher_B_persistence": {
+    "defined": 12211,
+    "persistent": 1162,
+    "nonpersistent": 11049,
+    "undefined": 0
+  },
+  "persistence_flags_changed": 204,
+  "interpretation": "Resolution and Monte Carlo variability materially affect some annual labels/persistence; retain both runs, do not describe primary labels as permutation-stable or replace them selectively"
+}

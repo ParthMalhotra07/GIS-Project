@@ -1,0 +1,6 @@
+year,tested,primary_B,higher_B,primary_hot,higher_B_hot,gained,lost,flags_changed,primary_p_floor,higher_B_p_floor,primary_floor_min_BH_rank,higher_floor_min_BH_rank,saved_sample_initial_permutations_identical
+2005,12211,999,4999,1467,1580,115,2,117,0.001,0.0002,245,49,True
+2010,12211,999,4999,1507,1883,380,4,384,0.001,0.0002,245,49,True
+2015,12211,999,4999,1733,1880,149,2,151,0.001,0.0002,245,49,True
+2020,12211,999,4999,1555,1809,254,0,254,0.001,0.0002,245,49,True
+2025,12211,999,4999,1815,1817,33,31,64,0.001,0.0002,245,49,True

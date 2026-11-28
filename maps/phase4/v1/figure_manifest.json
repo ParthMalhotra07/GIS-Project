@@ -1,0 +1,218 @@
+{
+  "producing_code_commit": "57a27b2ae43614be10793078b2ab6835e8cefee3",
+  "builder_sha256": "ed7a64f5c98b5c7256417680d6f91ff179832df90d2267e538129260a95e9c11",
+  "layout_sha256": "d9cd1455869b1e08524bab9b50f5ea6350d04d557104fb1d5f85d5c2df40b366",
+  "dpi": 300,
+  "editable_sources": "SVG text + maps/layouts/phase4.json + analysis/change/build_phase4_figures.py; original verified rasters remain immutable",
+  "figures": [
+    {
+      "id": "01_study_grid",
+      "title": "Study area and exact source-aligned analysis grids",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | WGS84 AOI 77.55-77.85 E, 12.65-12.95 N; 30 m source origin (776640,1433340). Full squares define adjacency; eligible source centres define area. 300 m grid V1 and 600 m V1.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/01_study_grid.png",
+          "sha256": "ec089c802a39d8909fd3efc3ac7dd2fe3204e0fd5de8c0d892874c6d718ebc19"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/01_study_grid.svg",
+          "sha256": "1ec8e378ea2a7253a2903de80413e5827f43398746c2710f32c3c7f4ca96fe28"
+        }
+      },
+      "sources": {
+        "analysis/change/cells.gpkg": "0dc617fac21ef1edde4e134b77b6e8b53ed39df636d3b90262e6fc94e6afbf18",
+        "results/change/phase4/final/v1/scale600/cells.gpkg": "47472b0b30b369fa034dc89b17f6e390c513f6e72ca8bd8bfa19110be1d29565",
+        "config/aoi.geojson": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63"
+      }
+    },
+    {
+      "id": "02_land_cover",
+      "title": "Five target-year land-cover maps",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | Source: Parth final/aligned_v4. Year-specific valid classes; 0/masks excluded. Season/execution not embedded; original code uses Jan-Apr (owner confirmation pending). Class errors and weak water/agriculture support remain.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/02_land_cover.png",
+          "sha256": "306112cb8f34e091014d7a6ef6418891ab7153493b06ee2c3ec397515135a57a"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/02_land_cover.svg",
+          "sha256": "a0830233933d6f3fbad4f50b3c72209ecc9d82fcfd2a38777a438f34de1ec4d3"
+        }
+      },
+      "sources": {
+        "results/change/phase2/final/v1/run.json": "b50d565652b7206ff9f35cd8ac970df7e147bf3af5bd391b55870696d48f52cf",
+        "config/classes.csv": "61039c5bfb6c4d90f5ff720cde7c8f9d08d8a397b1ca3057dc22d585a1c567df"
+      }
+    },
+    {
+      "id": "03_class_area_trends",
+      "title": "Class areas on the all-years-common LULC footprint",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | 1,202,699 eligible valid-class source pixels = 1082.4291 km\u00b2 in every year. Parth aligned_v4; mapped changes inherit classification error. Target-year points are connected for display; no annual interpolation was analysed.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/03_class_area_trends.png",
+          "sha256": "49161be00903a29ab5502a078cdf51120c7db861503ff010592a9edf25f8a6cc"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/03_class_area_trends.svg",
+          "sha256": "23cc1cccf21fe1ff601c24c4d9695992bab5ba0d8bb089d7958d408afc8a765a"
+        }
+      },
+      "sources": {
+        "results/change/phase2/final/v1/class_area.csv": "ee8dd0d06be7ec5947c70e0f57af4cebebb3ee17aae480db5167cd1eadc59f16"
+      }
+    },
+    {
+      "id": "04_transition_matrices",
+      "title": "Mapped land-cover transition matrices",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | Parth aligned_v4; each matrix uses its own endpoint-valid footprint (areas reconcile to Phase 2). All 16 combinations included, rows=start / columns=end. Values rounded to 0.01 km\u00b2; underlying integer counts are exact. Source season provenance pending.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/04_transition_matrices.png",
+          "sha256": "4c973a4ba2307caea547bf79eb70f6df57b9585148f50405fddf037f1e7275a9"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/04_transition_matrices.svg",
+          "sha256": "d10ec39effe6f841d47c2375cda452b5dde6e87f7c64e51e4fe87842ba0f42b1"
+        }
+      },
+      "sources": {
+        "results/change/phase2/final/v1/transitions.csv": "1e1e00aa7bb670cb519773c9972517630180bc602c70782ecb6b7d8e089827c3"
+      }
+    },
+    {
+      "id": "05_builtup_change",
+      "title": "Mapped built-up change and elapsed-year rates",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | Parth aligned_v4; pairwise-valid footprints, not the all-years-common trend footprint. Large mapped losses require classification/source review and are not established real-world urban decline. AOI centre mask; source season provenance pending.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/05_builtup_change.png",
+          "sha256": "1448a49e37d88019f705910951f2be02ac5d2648acd7e4286131ed7a1292f4f6"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/05_builtup_change.svg",
+          "sha256": "a814423fddf8fb695acdac658c11b6a01c94dc7efac0b6eb3c3bfcd2ea7c003d"
+        }
+      },
+      "sources": {
+        "results/change/phase2/final/v1/builtup_change.csv": "de5c7d5ef11675d1cc91fa993ddd3a06213b5e6cf6c903c7fe8c3b8977d88aac"
+      }
+    },
+    {
+      "id": "06_surface_temperature",
+      "title": "Clear-sky daytime surface temperature: one common scale",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | Navya env final (EE thermal/final/v1), Jan-Apr composites; 2025 Landsat 9 only. Original named lst_c, \u00b0C; source masks/-9999/nonfinite excluded. No values clipped at 20\u201355\u00b0C. Gi* uses separately aggregated eligible cell means converted to Kelvin.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/06_surface_temperature.png",
+          "sha256": "0f3b7a65ad99572f9cff6fbbff153763ec8f8a11218a6f0a40c8c72694281494"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/06_surface_temperature.svg",
+          "sha256": "3648520239cab172bd17f006686b81b57ef3779096b0b75b0a719bc320a697e8"
+        }
+      },
+      "sources": {
+        "results/change/phase3/final/v1/run.json": "efaed1bad61af2ebe0843a595c35c39b3b655cc1b41da83449817818fe18792a",
+        "maps/layouts/phase4.json": "d9cd1455869b1e08524bab9b50f5ea6350d04d557104fb1d5f85d5c2df40b366"
+      }
+    },
+    {
+      "id": "07_annual_hotspots",
+      "title": "Annual 300 m heat hotspots: primary inference",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | Navya final LST; Jan-Apr. Binary Queen Gi*, Kelvin means, B999, seed42, analytical z>0 and annual BH q<=.05. All 12,211 cells tested each year; no cell exclusions. Source-pixel AOI coverage >=.5. Canonical squares retained; permutation sensitivity is material.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/07_annual_hotspots.png",
+          "sha256": "6d09fcd6270cb0143f74f3c8e80871cad38dd1e10497cc0e5c593710ea6cfdf8"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/07_annual_hotspots.svg",
+          "sha256": "2ebf17474fa525561ac24f95a347189b73ea281c2ab9358d090b6288f97f0bd5"
+        }
+      },
+      "sources": {
+        "results/change/phase3/final/v1/annual_cells.csv": "e76d329909ec3c4886dcfe8528fe83a43cda3e85b20ee129543d97958b83b11d"
+      }
+    },
+    {
+      "id": "08_persistence_scales",
+      "title": "Five-year persistent heat patterns at two spatial scales",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | 2005/2010/2015/2020/2025; B999, seed42, Navya final Jan-Apr LST. Require five eligible AND tested years before classification. Area counts in-AOI source centres, not whole square area. Both scales share 1082.4363 km\u00b2 of definitive thermal footprint; no undefined cells.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/08_persistence_scales.png",
+          "sha256": "86b7c4b35602b0e6f60b6953c22ff0fc117688a9bff1e9b549bdba9097685ff3"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/08_persistence_scales.svg",
+          "sha256": "1ed128cfcb61fa7718c3de67ec5da17e613e4ed8e7d8aa757b1971facd6773c2"
+        }
+      },
+      "sources": {
+        "results/change/phase3/final/v1/persistence.csv": "67f546f559f17864dcb635cbf2743c4efa0e90b503ab7351d35f878229f030f7",
+        "results/change/phase4/final/v1/scale600/b999/persistence.csv": "d188f7f2c88735bb4483d37b4e16eba989a5d60676790c0d6d77688fdf3568d2",
+        "results/change/phase4/final/v1/common_footprint_b999.json": "8fab06d89fea266cd7a95406c969656694732e4340755044a95bfb78f3be7472"
+      }
+    },
+    {
+      "id": "09_hotspot_transition_comparison",
+      "title": "2005\u20132025 transitions and definitive persistent heat cells",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | 300 m B999 persistence, Navya Jan-Apr LST; Parth aligned_v4 LULC season provenance pending. Top: transition/group-valid area (%). Lower left: inside transition/(inside+outside same transition) (%), NA for zero total. Endpoint nodata and undefined persistence excluded; no causal inference.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/09_hotspot_transition_comparison.png",
+          "sha256": "673c4b89e6e90260bde345f2cd320574a4dab5f5a41e76d38b679f8b110d6922"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/09_hotspot_transition_comparison.svg",
+          "sha256": "4d1af27f47724633c2d6a40bb9002e5725d4a42bb1a9a8882512a99bed7fc812"
+        }
+      },
+      "sources": {
+        "results/change/phase4/final/v1/synthesis/300m_b999/hotspot_transitions.csv": "53b50468d256af5de831cd4248d91e246326b12c6662f43db9f6b31b93b10821",
+        "results/change/phase4/final/v1/synthesis/300m_b999/builtup_by_persistence.csv": "7220afb72acde8c742ce505a5be206efbbd37a6b350dc667e3e47516cd9353a4"
+      }
+    },
+    {
+      "id": "10_scale_and_permutation_sensitivity",
+      "title": "Heat-pattern sensitivity: compare areas on a shared footprint",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | Eligible/tested area = 1082.4363 km\u00b2 at each scale and year; identical common definitive source-pixel footprint. Native-source temperatures recomputed for 600 m (20x20), same Kelvin/BH/seed definitions. B999 primary; B4999 separately predeclared. Results are sensitive to both choices.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/10_scale_and_permutation_sensitivity.png",
+          "sha256": "db7bdff580c4176710d55b96ca793947de5ec97a20432429aa38ca2099426a64"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/10_scale_and_permutation_sensitivity.svg",
+          "sha256": "20e5d8940b636f83e70d1d4071b9f3407e36a47bbc76c7fb97b4d9e93f5b2130"
+        }
+      },
+      "sources": {
+        "results/change/phase4/final/v1/scale_comparison_b999.csv": "a985129ee2976be159f850274b8bdfa4ee5eabb22a4435b972988b90240b876b",
+        "results/change/phase4/final/v1/scale_comparison_b4999.csv": "cfee545b1a74e150d15068914d6402be8706e8fd6634468bb0626d23d6d24c94",
+        "results/change/phase4/final/v1/common_footprint_b999.json": "8fab06d89fea266cd7a95406c969656694732e4340755044a95bfb78f3be7472",
+        "results/change/phase4/final/v1/common_footprint_b4999.json": "4e68b0728520d424f9c81b158dd36c4cb1107c4c3114d2aca9fbc74387e217c1"
+      }
+    },
+    {
+      "id": "11_coverage_and_exclusions",
+      "title": "Coverage and exclusions: pixels, cells and comparison footprint",
+      "caption": "EPSG:32643 | AOI dayal-bbox-v1 | AOI pixel centres, 900 m\u00b2 each; Navya final LST Jan-Apr, Parth aligned_v4 endpoints 2005/2025. Thermal cell threshold >=50% of eligible centres; small pixel gaps do not necessarily exclude a cell. Group comparisons exclude missing endpoints first, then incomplete/undefined persistence.",
+      "files": {
+        "png": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/11_coverage_and_exclusions.png",
+          "sha256": "a774fd4fcfa068d3659530e5509184ab3d4a3310f9e7d2dabede5dfc54649bd1"
+        },
+        "svg": {
+          "path": "/Users/dayalgupta/Desktop/GIS-Project/maps/phase4/v1/11_coverage_and_exclusions.svg",
+          "sha256": "602f8771de6d1f7cec1c201910ec79b514de0a635b64a1a99fc59fd6955c70f9"
+        }
+      },
+      "sources": {
+        "results/change/phase3/review/v1/coverage_summary.csv": "279aba384b8a451db662f3f4a2276e602890160a8173a5b71da91d0258fd74ed",
+        "results/change/phase4/final/v1/synthesis/300m_b999/footprint.csv": "884e7f72fb9ef8f770695197f5ee9c125727ea696ec847f4e694e1b5c2163bcd"
+      }
+    }
+  ]
+}

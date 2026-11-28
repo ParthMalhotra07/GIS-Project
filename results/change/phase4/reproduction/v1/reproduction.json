@@ -1,0 +1,333 @@
+{
+  "passed": true,
+  "isolated_commit": "57a27b2ae43614be10793078b2ab6835e8cefee3",
+  "source_checkout_clean_before": true,
+  "source_checkout_clean_after": true,
+  "work_directory": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o",
+  "checkout": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout",
+  "environment": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/env",
+  "dependency_file_sha256": "964aca37e3feba30d98c30317a41d431f89d53cb1d8e0289b8575b4ad003c03e",
+  "commands": [
+    {
+      "label": "clone",
+      "argv": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/Users/dayalgupta/Desktop/GIS-Project",
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout"
+      ],
+      "cwd": "/Users/dayalgupta/Desktop/GIS-Project",
+      "returncode": 0
+    },
+    {
+      "label": "checkout",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "57a27b2ae43614be10793078b2ab6835e8cefee3"
+      ],
+      "cwd": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout",
+      "returncode": 0
+    },
+    {
+      "label": "create_environment",
+      "argv": [
+        "/Users/dayalgupta/Desktop/GIS-Project/.venv/bin/python",
+        "-m",
+        "venv",
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/env"
+      ],
+      "cwd": "/Users/dayalgupta/Desktop/GIS-Project",
+      "returncode": 0
+    },
+    {
+      "label": "install",
+      "argv": [
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/env/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout/analysis/change/requirements-release.txt"
+      ],
+      "cwd": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout",
+      "returncode": 0
+    },
+    {
+      "label": "tests",
+      "argv": [
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/env/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "gee/thermal/tests",
+        "-q"
+      ],
+      "cwd": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout",
+      "returncode": 0
+    },
+    {
+      "label": "grid",
+      "argv": [
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/env/bin/python",
+        "-m",
+        "analysis.change.grid",
+        "--output",
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/outputs/cells.gpkg"
+      ],
+      "cwd": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout",
+      "returncode": 0
+    },
+    {
+      "label": "transitions",
+      "argv": [
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/env/bin/python",
+        "-m",
+        "analysis.change.transitions",
+        "run",
+        "--lulc-version",
+        "aligned_v4",
+        "--mode",
+        "pilot",
+        "--run-id",
+        "isolated-phase4-transition",
+        "--output",
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/outputs/transitions"
+      ],
+      "cwd": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout",
+      "returncode": 0
+    },
+    {
+      "label": "transition_independent",
+      "argv": [
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/env/bin/python",
+        "-m",
+        "analysis.change.check_transition_pilot",
+        "--output",
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/outputs/transitions"
+      ],
+      "cwd": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout",
+      "returncode": 0
+    },
+    {
+      "label": "hotspots",
+      "argv": [
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/env/bin/python",
+        "-m",
+        "analysis.change.hotspots",
+        "run",
+        "--env-version",
+        "final",
+        "--mode",
+        "pilot",
+        "--permutations",
+        "999",
+        "--seed",
+        "42",
+        "--run-id",
+        "isolated-phase4-hotspot",
+        "--output",
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/outputs/hotspots"
+      ],
+      "cwd": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout",
+      "returncode": 0
+    },
+    {
+      "label": "frozen_persistence_synthesis",
+      "argv": [
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/env/bin/python",
+        "-m",
+        "analysis.change.reproduce_phase4",
+        "frozen",
+        "--output",
+        "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/outputs/frozen"
+      ],
+      "cwd": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/checkout",
+      "returncode": 0
+    }
+  ],
+  "input_transfers": [
+    {
+      "relative_path": "consumers/pulkit/lulc/aligned_v4/lulc_2005.source.json",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2005.source.json",
+      "sha256": "40570a376e0a5d562e944ec81409df149defe744255b19b94d13f8635090ceb8"
+    },
+    {
+      "relative_path": "consumers/pulkit/lulc/aligned_v4/lulc_2005.tif",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2005.tif",
+      "sha256": "ce8fc7302dd2faebc318090fe95890dcb106d7e8192962727227ccf3120114e0"
+    },
+    {
+      "relative_path": "consumers/pulkit/lulc/aligned_v4/lulc_2010.source.json",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2010.source.json",
+      "sha256": "c154b9e4f3687dcdb7d9c8d04fca10c9b0ba5d0d2b88f64de8ecda245e12ef96"
+    },
+    {
+      "relative_path": "consumers/pulkit/lulc/aligned_v4/lulc_2010.tif",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2010.tif",
+      "sha256": "b038e178eee337c902a10fcb2511e75983330585865983a1e4e5245655fd765e"
+    },
+    {
+      "relative_path": "consumers/pulkit/lulc/aligned_v4/lulc_2015.source.json",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2015.source.json",
+      "sha256": "5d5529b0ac0a3cfe2d34b3a399ca55a2223824a51a92b4089735b9ba745ceb72"
+    },
+    {
+      "relative_path": "consumers/pulkit/lulc/aligned_v4/lulc_2015.tif",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2015.tif",
+      "sha256": "b64ce6dae582c4a0f1ddb6601efdbbe0858578826fb493fc406467b34b65a84a"
+    },
+    {
+      "relative_path": "consumers/pulkit/lulc/aligned_v4/lulc_2020.source.json",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2020.source.json",
+      "sha256": "c9423945b2f98e4d6808bc5ce2320f14e6cb9f6502b9868c52903d20d8903bb3"
+    },
+    {
+      "relative_path": "consumers/pulkit/lulc/aligned_v4/lulc_2020.tif",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2020.tif",
+      "sha256": "52956e4e8b7c9543dd246981ac2e67b038392b3c519da71cc7b3d5b877feee02"
+    },
+    {
+      "relative_path": "consumers/pulkit/lulc/aligned_v4/lulc_2025.source.json",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2025.source.json",
+      "sha256": "e45dd783104b3ffbff19f5753ba2f650f1cd5cf9cc485b591069ba0944786720"
+    },
+    {
+      "relative_path": "consumers/pulkit/lulc/aligned_v4/lulc_2025.tif",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2025.tif",
+      "sha256": "3ce8c37037376bb00e8089f117216c917adc53e54d2e5e98b2f0ed67de556c31"
+    },
+    {
+      "relative_path": "consumers/pulkit/thermal/final/env_2005_lst_c.source.json",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2005_lst_c.source.json",
+      "sha256": "90e57518bb179c32a3922878350827f632164c98ae27d58c64df95b246af11a5"
+    },
+    {
+      "relative_path": "consumers/pulkit/thermal/final/env_2005_lst_c.tif",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2005_lst_c.tif",
+      "sha256": "12a2aef4778dedd2fe91642b608d6b096b65b10e9182ee47b00c714d2d65c299"
+    },
+    {
+      "relative_path": "consumers/pulkit/thermal/final/env_2010_lst_c.source.json",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2010_lst_c.source.json",
+      "sha256": "8177bc11ec39d1afe76b68f1e17da80a5a0dadc78c026dc763ae7cee126ec01a"
+    },
+    {
+      "relative_path": "consumers/pulkit/thermal/final/env_2010_lst_c.tif",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2010_lst_c.tif",
+      "sha256": "21bd374214704a1620868e5ca9c62a6eb1f87a1e20017b400be1486b176104b2"
+    },
+    {
+      "relative_path": "consumers/pulkit/thermal/final/env_2015_lst_c.source.json",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2015_lst_c.source.json",
+      "sha256": "cf84939b56920332d72b5ad2a3ba0f11707d7aabe282bb93f1641cf08add1b05"
+    },
+    {
+      "relative_path": "consumers/pulkit/thermal/final/env_2015_lst_c.tif",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2015_lst_c.tif",
+      "sha256": "d7356dee7e3aedc54a6816c6f1e5603654fa5fc0d9758bd14c0eb6f09390eee8"
+    },
+    {
+      "relative_path": "consumers/pulkit/thermal/final/env_2020_lst_c.source.json",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2020_lst_c.source.json",
+      "sha256": "bc913f894c38931960524a42708b1bdbe5e1fc4014859587765c916e4295d2af"
+    },
+    {
+      "relative_path": "consumers/pulkit/thermal/final/env_2020_lst_c.tif",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2020_lst_c.tif",
+      "sha256": "b12e60ea87d91110b303d5765f22617c7e5140546c011c290b7bb7b74759a07d"
+    },
+    {
+      "relative_path": "consumers/pulkit/thermal/final/env_2025_lst_c.source.json",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2025_lst_c.source.json",
+      "sha256": "e0e590d2fc221d31c055e3ee568c7197ac7e262f69b6027547b1e3452eb7bd49"
+    },
+    {
+      "relative_path": "consumers/pulkit/thermal/final/env_2025_lst_c.tif",
+      "source_path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2025_lst_c.tif",
+      "sha256": "a32efccbccaad60ebb7de6e65ff94417a64212d2ff752cde7444f7a0dbae06ff"
+    }
+  ],
+  "input_resolution": "Exact manifest-bound real consumer TIFFs copied into an isolated GIS_DATA_DIR; no credentials copied or cloud exports rerun",
+  "grid": {
+    "cells": 12211,
+    "IDs_geometries_attributes_identical": true
+  },
+  "checks": {
+    "transitions": {
+      "rows": 16,
+      "keys_match": true,
+      "fields": [
+        "n_pixels",
+        "area_km2"
+      ],
+      "absolute_tolerance": 1e-12,
+      "passed": true
+    },
+    "class_areas": {
+      "rows": 28,
+      "keys_match": true,
+      "fields": [
+        "n_pixels",
+        "area_km2",
+        "footprint_n_pixels"
+      ],
+      "absolute_tolerance": 1e-12,
+      "passed": true
+    },
+    "hotspots": {
+      "rows": 2000,
+      "keys_match": true,
+      "fields": [
+        "eligible_pixel_count",
+        "valid_pixel_count",
+        "valid_fraction",
+        "mean_c",
+        "mean_k",
+        "z",
+        "p_upper",
+        "q_bh",
+        "hot"
+      ],
+      "absolute_tolerance": 1e-09,
+      "passed": true
+    },
+    "synthesis": {
+      "rows": 32,
+      "keys_match": true,
+      "fields": [
+        "n_pixels",
+        "area_km2",
+        "within_group_fraction",
+        "share_of_transition_across_definitive_groups"
+      ],
+      "absolute_tolerance": 1e-12,
+      "passed": true
+    }
+  },
+  "transition_window": {
+    "global_row": 100,
+    "global_col": 300,
+    "height": 500,
+    "width": 400,
+    "years": [
+      2015,
+      2020
+    ]
+  },
+  "hotspot_window": {
+    "global_row": 100,
+    "global_col": 300,
+    "height": 500,
+    "width": 400,
+    "year": 2020,
+    "B": 999,
+    "seed": 42
+  },
+  "frozen_step": "Five-year annual statistics reused from verified frozen commit, persistence and synthesis recomputed",
+  "full_annual_Gi_statistics_recomputed": false,
+  "runtime_seconds": 77.96260637498926
+}

@@ -1,0 +1,1 @@
+{"path": "/private/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/gis-phase4-reproduction-l8afjq7o/outputs/cells.gpkg", "grid_id": "DAYAL_32643_30M_BBOX_V1_300M_V1", "cells": 12211}

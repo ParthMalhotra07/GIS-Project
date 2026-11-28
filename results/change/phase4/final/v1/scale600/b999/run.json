@@ -1,0 +1,160 @@
+{
+  "run_id": "phase4-600m-b999-v1",
+  "created_at_utc": "2026-11-28T03:37:14.425455+00:00",
+  "implementer": "Dayal Gupta",
+  "workstream": "Pulkit Pandey original assignment",
+  "mode": "all",
+  "years": [
+    2005,
+    2010,
+    2015,
+    2020,
+    2025
+  ],
+  "env_version": "final",
+  "scope": "final_600m",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1_600M_V1",
+  "source_grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "aoi_version": "dayal-bbox-v1",
+  "crs": "EPSG:32643",
+  "source_grid_transform": [
+    30.0,
+    0.0,
+    776640.0,
+    0.0,
+    -30.0,
+    1433340.0
+  ],
+  "source_dimensions": [
+    1100,
+    1120
+  ],
+  "season": "Navya January 1 inclusive to May 1 exclusive; 2025 Landsat 9 only",
+  "units": {
+    "source": "Celsius (lst_c)",
+    "Gi_star": "Kelvin: retained mean_c+273.15; never convert nodata"
+  },
+  "coverage": "Valid finite unmasked LST pixels / eligible in-AOI source centres; retain >=0.5; no optical/joint mask",
+  "weights": {
+    "kind": "Queen",
+    "transform": "B",
+    "star": true,
+    "self_weight": 1,
+    "island_policy": "exclude before rebuilding annual weights",
+    "sort": "cell_id and sorted neighbours",
+    "disconnected_components": "one annual conditional-null population and BH family"
+  },
+  "significance": {
+    "B": 999,
+    "seed": 42,
+    "n_jobs": 1,
+    "alpha": 0.05,
+    "p_upper": "(1 + count(actual simulated Gi* >= observed Gs))/(B+1)",
+    "z": "library analytical G_Local.Zs, independently checked; not z_sim",
+    "bh": "separately each year over finite tested cells",
+    "hot": "z>0 AND q_bh<=0.05"
+  },
+  "persistence": "coverage eligible and valid test in all five target years, hot in >=3/5; otherwise NULL",
+  "persistence_counts": {
+    "defined": 3080,
+    "persistent": 137,
+    "nonpersistent": 2943,
+    "undefined": 0
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "rasterio": "1.5.2",
+    "fiona": "1.10.1",
+    "esda": "2.10.0",
+    "libpysal": "4.15.1",
+    "numba": "0.68.1",
+    "geopandas": "1.2.0",
+    "earthengine-api": "1.7.53"
+  },
+  "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "code": {
+    "producing_commit": "9b14b850fdb7280059915076da26ad773d054add",
+    "source_sha256": {
+      "analysis/change/thermal_inputs.py": "5cf5db11423c8e424cee26c31762c5a71e99e431efca8afcceb9431004f5f6e0",
+      "analysis/change/phase4.py": "5d79063db2c198bb7316a713b7dfa6e245c12e3e0a730cd008fb8b8b45be3882",
+      "analysis/change/grid.py": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395",
+      "analysis/change/scale_grid.py": "fb96db716e70c815ba0f718986589afdb3be64403ea936ae4d0a1af21a16970a",
+      "analysis/change/audit.py": "16605b7b13176a5c92577605143b15b8ac01206081bc686e2b663432a70d170a",
+      "analysis/change/check_lulc_transfer.py": "306d96757e2578a507578870090aaaac6a824ea0739420d1317a949f0d1ea1e1",
+      "analysis/change/__init__.py": "43f18bb116d75f0de0b1749c0aa13ac6813d1c8eb6de7bc7b3fd4b780f440634",
+      "analysis/change/coverage.py": "fade9fcbac2b63d95f0970c86bf8f6ed592c7b455bd37148a92686731c5a280c",
+      "analysis/change/lulc_inputs.py": "099a0ea348efe5af732b61a52acc552b593099190efcaa535acdbd546bf7bbb0",
+      "analysis/change/validate.py": "29b0fd9e98531a05dcf38eb69559e535b5b8e9f8cf2c2dd5c6b24bdc861895ca",
+      "analysis/change/hotspot_validation.py": "9f3eae887b126b2bc6b8d1233bc9f4fe6ba70ab66257353575acea0cff4e6f6d",
+      "analysis/change/transitions.py": "a92269083fdca9ec664f6115877468c6256f1a6744bfcda0b077f17342cd4f1a",
+      "analysis/change/check_transition_pilot.py": "c43d39516716c613f9ed50e012b17904c5ed7de029b438c3a6bf369786988955",
+      "analysis/change/phase3_review.py": "98772aea04fac14fd8b30fdd0b231f1ebacdc437eba572eaaa29a7eabb32d90b",
+      "analysis/change/hotspots.py": "276713fe4ad9767e24bb5057579a4a958fe1002614b7c0a597bc2cb1f5b0c206",
+      "analysis/change/compare_hotspot_permutations.py": "badbbac6849e6e5b03e115062856b61fd666ef011026655394e49ace5fa1be6c",
+      "analysis/change/synthesis.py": "697d627b162db51e51149a1b650783fe62d18f121dcf7849fecbf7754632754b"
+    }
+  },
+  "config_sha256": {
+    "config/grid.json": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f",
+    "config/aoi.geojson": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+    "analysis/change/phase4_config.json": "1bcebf4fbf03760f925ea8c06d95f544d47260fea02457c5caeaac88badf46fb",
+    "manifests/navya.csv": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1"
+  },
+  "input_references": {
+    "2005": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2005_lst_c.tif",
+      "sha256": "12a2aef4778dedd2fe91642b608d6b096b65b10e9182ee47b00c714d2d65c299"
+    },
+    "2010": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2010_lst_c.tif",
+      "sha256": "21bd374214704a1620868e5ca9c62a6eb1f87a1e20017b400be1486b176104b2"
+    },
+    "2015": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2015_lst_c.tif",
+      "sha256": "d7356dee7e3aedc54a6816c6f1e5603654fa5fc0d9758bd14c0eb6f09390eee8"
+    },
+    "2020": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2020_lst_c.tif",
+      "sha256": "b12e60ea87d91110b303d5765f22617c7e5140546c011c290b7bb7b74759a07d"
+    },
+    "2025": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2025_lst_c.tif",
+      "sha256": "a32efccbccaad60ebb7de6e65ff94417a64212d2ff752cde7444f7a0dbae06ff"
+    }
+  },
+  "command": [
+    "/Users/dayalgupta/Desktop/GIS-Project/.venv/bin/python",
+    "-m",
+    "analysis.change.phase4",
+    "run",
+    "--output",
+    "results/change/phase4/final/v1"
+  ],
+  "official_references": [
+    "https://pysal.org/esda/stable/generated/esda.G_Local.html",
+    "https://pysal.org/libpysal/stable/generated/libpysal.weights.Queen.html"
+  ],
+  "memory_policy": "one annual sim array <=512 MiB; reduce inclusive upper-tail counts in 128-cell chunks; retain one sample vector only",
+  "output_sha256": {
+    "excluded_cells.csv": "c0008496cd1d6f04f5e634923780016ac019e3aac6604f0af6cf0620f7441244",
+    "annual_summary.csv": "f4138885d9a01b29687b9d24d900fadc26ec5c2825420d154c8a14049ab5a42a",
+    "hotspot_cells.gpkg": "837b2c81b55594417ca0cf9f0a3a5a60438dec159f745455c8987053896c0e5b",
+    "persistence.gpkg": "e2f329ecf107e2a27c2f0647a59e681b9c06e2aa0463e343d9684901922d0365",
+    "persistence.csv": "d188f7f2c88735bb4483d37b4e16eba989a5d60676790c0d6d77688fdf3568d2",
+    "annual_cells.csv": "c11912a6630d0750beaaf012783c7965acadce4d5bd43183a528a6c546903085",
+    "input_audit.json": "fc6d44e110550eb8bde41146fd9b3b0204f539f36784e95f42acb88e06146dff",
+    "weights/2015.json": "02f92f8898bde9a9ccb764f06bc98531d0c95a1011dad39f671596da2e8d87a4",
+    "weights/2025.json": "40f2fc3a39009a4cfee32d252557028100560c3ea2e6ce4b6eb0e733b2a6ab60",
+    "weights/2005.json": "010ec07122189c1a2a1812591098afbf7d872e4c471f8acf99ecae70688463e9",
+    "weights/2010.json": "ba438997e95e9c29d93785c6dd6c2002ad4b829038a11208e1700a190eaad9d1",
+    "weights/2020.json": "d7e60723881306c3f2ae56f36f84137b9bf291b50a45f12568d8f016a51aa174",
+    "samples/2015.json": "513af264171b6e9ba7b607bd278b35de0b5261345bc4706201130887589054bf",
+    "samples/2025.json": "9cf012d583e9b09805a6ecdae778d051ac0fb260a10c03d8fcac4be7a320b608",
+    "samples/2005.json": "7c6081addda566101a1e0632df5f82caa655fc47e2965602c3cbfaaebb875542",
+    "samples/2010.json": "a58dea10d2a30ba37af4103875e87d5cf16f7d44c41d1caa5ec8e7e52d7ce608",
+    "samples/2020.json": "ded39ac7d8f0f312c4ff03f4b4dc27b18b05d52d4c0cb80ebbea69b432c32e02"
+  },
+  "scale_m": 600,
+  "source_pixel_block": 20
+}

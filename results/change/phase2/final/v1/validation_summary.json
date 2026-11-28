@@ -1,0 +1,79 @@
+{
+  "reopened": true,
+  "passed": true,
+  "comparisons": [
+    {
+      "y0": 2005,
+      "y1": 2010,
+      "status": "ok",
+      "passed": true,
+      "count_total": true,
+      "start_marginals": true,
+      "end_marginals": true,
+      "gain_loss_identity": true,
+      "diagonal_offdiagonal": true,
+      "area_total": true,
+      "unchanged_n_pixels": 863991,
+      "mapped_change_n_pixels": 338711
+    },
+    {
+      "y0": 2010,
+      "y1": 2015,
+      "status": "ok",
+      "passed": true,
+      "count_total": true,
+      "start_marginals": true,
+      "end_marginals": true,
+      "gain_loss_identity": true,
+      "diagonal_offdiagonal": true,
+      "area_total": true,
+      "unchanged_n_pixels": 821677,
+      "mapped_change_n_pixels": 381025
+    },
+    {
+      "y0": 2015,
+      "y1": 2020,
+      "status": "ok",
+      "passed": true,
+      "count_total": true,
+      "start_marginals": true,
+      "end_marginals": true,
+      "gain_loss_identity": true,
+      "diagonal_offdiagonal": true,
+      "area_total": true,
+      "unchanged_n_pixels": 805406,
+      "mapped_change_n_pixels": 397301
+    },
+    {
+      "y0": 2020,
+      "y1": 2025,
+      "status": "ok",
+      "passed": true,
+      "count_total": true,
+      "start_marginals": true,
+      "end_marginals": true,
+      "gain_loss_identity": true,
+      "diagonal_offdiagonal": true,
+      "area_total": true,
+      "unchanged_n_pixels": 637989,
+      "mapped_change_n_pixels": 564715
+    },
+    {
+      "y0": 2005,
+      "y1": 2025,
+      "status": "ok",
+      "passed": true,
+      "count_total": true,
+      "start_marginals": true,
+      "end_marginals": true,
+      "gain_loss_identity": true,
+      "diagonal_offdiagonal": true,
+      "area_total": true,
+      "unchanged_n_pixels": 531857,
+      "mapped_change_n_pixels": 670847
+    }
+  ],
+  "common_footprint_n_pixels": 1202699,
+  "common_denominators_identical": true,
+  "output_hashes_verified": true
+}
