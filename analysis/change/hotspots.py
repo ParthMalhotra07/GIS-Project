@@ -29,7 +29,7 @@ from threadpoolctl import threadpool_limits
 from .grid import ROOT, check_alignment, eligible_pixels, fingerprint, load_contract, select_window
 from .lulc_inputs import YEARS
 from .thermal_inputs import resolve_temperatures
-from .transitions import write_csv
+from .transitions import write_csv,code_provenance
 
 numba.set_num_threads(1)
 ALPHA=.05
@@ -296,6 +296,7 @@ def execute(args):
         sha={str(p.relative_to(args.root)):fingerprint(p) for p in source_paths}
         for path in sha:
             target=stage/'source_snapshot'/path; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(args.root/path,target)
+        provenance=code_provenance(args.root)
         run=dict(run_id=args.run_id,created_at_utc=datetime.now(timezone.utc).isoformat(),implementer='Dayal Gupta',workstream='Pulkit Pandey original assignment',
                  mode=args.mode,years=list(years),env_version=args.env_version,scope='pilot_global_cells' if args.mode=='pilot' else 'final',
                  grid_id=grid.grid_id,source_grid_id=grid.source_grid_id,aoi_version=grid.aoi_version,crs=grid.crs,
@@ -313,8 +314,8 @@ def execute(args):
                  persistence_counts=dict(defined=sum(r['persistent'] is not None for r in persisted),persistent=sum(r['persistent'] is True for r in persisted),
                                          nonpersistent=sum(r['persistent'] is False for r in persisted),undefined=sum(r['persistent'] is None for r in persisted)),
                  software={p:importlib.metadata.version(p) for p in ('numpy','scipy','rasterio','fiona','esda','libpysal','numba','geopandas','earthengine-api')},
-                 python=sys.version,code=dict(base_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=args.root,text=True).strip(),producing_commit=None,
-                                            state='uncommitted; exact source snapshots/hashes supplied',sha256=sha),
+                 python=sys.version,code=dict(base_commit=provenance['git_head_commit'],producing_commit=provenance['producing_code_commit'],
+                                            state=provenance['producing_code_state'],sha256=sha),
                  config_sha256={p:fingerprint(args.root/p) for p in ('config/grid.json','config/aoi.geojson','manifests/navya.csv','analysis/change/cells.gpkg')},
                  input_references={str(y):dict(path=str(sources[y].resolve()),sha256=fingerprint(sources[y])) for y in years},
                  command=[sys.executable,'-m','analysis.change.hotspots',*sys.argv[1:]],

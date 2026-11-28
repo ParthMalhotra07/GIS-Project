@@ -4,6 +4,7 @@ from collections import Counter
 from datetime import datetime,timezone
 import importlib.metadata
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -122,7 +123,7 @@ def run(root,output):
             if fingerprint(root/parent/path)!=sha: raise ValueError('Frozen Phase 3 artifact changed: '+path)
     features300=read_features(root/'analysis/change/cells.gpkg')
     features600=scale_cells(grid,eligible,20)
-    sources,audit=resolve_temperatures(root,root/'GIS_DATA_DIR',grid,'final',False)
+    sources,audit=resolve_temperatures(root,Path(os.getenv('GIS_DATA_DIR',root/'GIS_DATA_DIR')),grid,'final',False)
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.phase4-',dir=output.parent) as temporary:
         stage=Path(temporary)/'run'; stage.mkdir(); (stage/'scale600').mkdir()

@@ -243,10 +243,16 @@ def validate_outputs(directory):
 def code_provenance(root):
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
     files=[*sorted((Path(root)/'analysis/change').glob('*.py')),Path(root)/'gee/prep/final.py',Path(root)/'gee/prep/pilot.py']
+    import hashlib
+    hashes={str(p.relative_to(root)):fingerprint(p) for p in files}
+    committed=True
+    for path,sha in hashes.items():
+        result=subprocess.run(['git','show',f'HEAD:{path}'],cwd=root,capture_output=True)
+        if result.returncode or hashlib.sha256(result.stdout).hexdigest()!=sha: committed=False
     return dict(git_head_commit=commit,
-                producing_code_commit=None,
-                producing_code_state='local uncommitted implementation; exact source snapshots and SHA256 supplied, HEAD is baseline only',
-                source_sha256={str(p.relative_to(root)):fingerprint(p) for p in files})
+                producing_code_commit=commit if committed else None,
+                producing_code_state='source bytes verified against committed HEAD blobs' if committed else 'local code differs from HEAD; exact snapshots and SHA256 supplied',
+                source_sha256=hashes)
 
 
 def run_analysis(args):

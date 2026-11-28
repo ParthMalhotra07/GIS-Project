@@ -1,5 +1,6 @@
 """Endpoint LULC transitions inside/outside definitive persistent heat cells."""
 import json
+import os
 from pathlib import Path
 import tempfile
 
@@ -66,7 +67,11 @@ def run_synthesis(root,grid,features,eligible,persistence_path,output,scale,run_
     source_run=json.loads((Path(root)/'results/change/phase2/final/v1/run.json').read_text())
     if fingerprint(Path(root)/'results/change/phase2/final/v1/transitions.csv')!=source_run['output_sha256']['transitions.csv']:
         raise ValueError('Frozen Phase 2 transition reference changed')
-    refs={year:source_run['input_references'][str(year)] for year in (2005,2025)}
+    from .grid import load_contract
+    from .lulc_inputs import resolve_inputs
+    _,_,config=load_contract(root)
+    portable,_=resolve_inputs(root,Path(os.getenv('GIS_DATA_DIR',Path(root)/'GIS_DATA_DIR')),grid,config,'aligned_v4',False)
+    refs={year:dict(source_run['input_references'][str(year)],path=str(portable[year].resolve())) for year in (2005,2025)}
     for ref in refs.values():
         if fingerprint(ref['path'])!=ref['sha256']: raise ValueError('Frozen endpoint LULC bytes changed')
     persistence=read_csv(persistence_path)

@@ -1,0 +1,17 @@
+{
+  "title": "Electronic City-Anekal: mapped land cover and surface heat",
+  "figure_dpi": 300,
+  "font": "DejaVu Sans",
+  "svg_text_editable": true,
+  "temperature_vmin_c": 20,
+  "temperature_vmax_c": 55,
+  "hot_color": "#c73628",
+  "tested_nonhot_color": "#dedede",
+  "untested_color": "#525252",
+  "missing_color": "#eeeeee",
+  "aoi_outline": "#252525",
+  "map_crs": "EPSG:32643",
+  "scale_bar_metres": 5000,
+  "data_version": "Phase 2 final/v1; Phase 3 final/v1; Phase 4 final/v1",
+  "notice": "Values are mapped estimates. Surface temperature is not air temperature. Producer review and final independent review remain pending."
+}
