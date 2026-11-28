@@ -154,6 +154,72 @@ def audit_labels_and_metrics():
     return summary
 
 
+def audit_new_release_maps(ee):
+    """Add exact-AOI-center transition and disappearance checks for lulc_v5."""
+    grid = json.loads((ROOT / "config" / "grid.json").read_text(encoding="utf-8"))
+    aoi_doc = json.loads((ROOT / "config" / "aoi.geojson").read_text(encoding="utf-8"))
+    aoi = ee.Geometry(aoi_doc["features"][0]["geometry"], None, False)
+    reduction = dict(geometry=aoi, crs=grid["crs"], crsTransform=grid["transform"],
+                     maxPixels=10_000_000, tileScale=4)
+    image20 = ee.Image(f"projects/gis-landcover-bengaluru-515517/assets/final/{RELEASE_VERSION}/lulc_2020").select("class_id")
+    image25 = ee.Image(f"projects/gis-landcover-bengaluru-515517/assets/final/{RELEASE_VERSION}/lulc_2025_primary").select("class_id")
+    common = image20.gt(0).And(image25.gt(0))
+    transition_hist = image20.multiply(10).add(image25).updateMask(common).reduceRegion(
+        ee.Reducer.frequencyHistogram().unweighted(), **reduction
+    ).getInfo().get("class_id", {})
+    transitions = {str(key): int(value) for key, value in transition_hist.items()
+                   if str(key) not in ("null", "None")}
+    period_path = OUT / "period_comparison_2020_2025.json"
+    period = json.loads(period_path.read_text(encoding="utf-8"))
+    period["transition_pixel_counts_common_support"] = transitions
+    period["built_up_to_vegetation_pixels"] = transitions.get("12", 0)
+    period["vegetation_to_built_up_pixels"] = transitions.get("21", 0)
+    period_path.write_text(json.dumps(period, indent=2) + "\n", encoding="utf-8")
+
+    counts20 = period["class_pixel_counts_common_support"]["2020"]
+    counts25 = period["class_pixel_counts_common_support"]["2025"]
+    support = period["common_valid_pixel_count"]
+    flags = [
+        {"rule": "built_up_area_change_2020_2025", "observed_value": json.dumps(period["built_up_change"], sort_keys=True),
+         "denominator": support, "source_release_id": RELEASE_VERSION, "status": "unreviewed", "reference_status": "insufficient_reference"},
+        {"rule": "water_class_disappearance_2025", "observed_value": json.dumps({"class_id": 4, "pixels_2020": counts20["4"], "pixels_2025": counts25["4"]}, sort_keys=True),
+         "denominator": support, "source_release_id": RELEASE_VERSION, "status": "unreviewed", "reference_status": "insufficient_reference"},
+        {"rule": "built_up_vegetation_reversal_2020_2025", "observed_value": json.dumps({"built_up_to_vegetation_pixels": transitions.get("12", 0), "vegetation_to_built_up_pixels": transitions.get("21", 0)}, sort_keys=True),
+         "denominator": support, "source_release_id": RELEASE_VERSION, "status": "unreviewed", "reference_status": "insufficient_reference"},
+        {"rule": "agriculture_barren_class_appearance_2025", "observed_value": json.dumps({"class_id": 3, "pixels_2020": counts20["3"], "pixels_2025": counts25["3"]}, sort_keys=True),
+         "denominator": support, "source_release_id": RELEASE_VERSION, "status": "unreviewed", "reference_status": "insufficient_reference"},
+    ]
+    pd.DataFrame(flags).to_csv(OUT / "new_release_anomaly_flags.csv", index=False)
+    return {"transition_pixel_counts_common_support": transitions, "anomaly_flags": flags}
+
+
+def fill_reference_template_map_classes(ee):
+    """Fill map class only; independent interpretation fields remain blank."""
+    path = OUT / "reference_audit_template.csv"
+    template = pd.read_csv(path, keep_default_na=False)
+    labels = pd.read_csv(ROOT / "labels" / "labels.csv")
+    grid = json.loads((ROOT / "config" / "grid.json").read_text(encoding="utf-8"))
+    projection = ee.Projection(grid["crs"], grid["transform"])
+    mapped = {}
+    for year in YEARS:
+        subset = labels[labels.year == year]
+        points = ee.FeatureCollection([
+            ee.Feature(ee.Geometry.Point([row.lon, row.lat]), {"point_site_id": str(row.point_id)})
+            for row in subset.itertuples()
+        ])
+        suffix = "2025_primary" if year == 2025 else str(year)
+        image = ee.Image(f"projects/gis-landcover-bengaluru-515517/assets/final/{RELEASE_VERSION}/lulc_{suffix}").select("class_id")
+        samples = image.unmask(0, False).sampleRegions(
+            collection=points, properties=["point_site_id"], projection=projection, geometries=False
+        ).getInfo().get("features", [])
+        mapped.update({(str(item["properties"]["point_site_id"]), year): int(item["properties"]["class_id"])
+                       for item in samples})
+    template["map_class"] = [mapped.get((str(row.point_site_id), int(row.year)), "")
+                             for row in template.itertuples()]
+    template.to_csv(path, index=False)
+    return len(mapped)
+
+
 def audit_aligned_v4_maps(ee, shared):
     grid_doc = json.loads((ROOT / "config" / "grid.json").read_text(encoding="utf-8"))
     aoi_doc = json.loads((ROOT / "config" / "aoi.geojson").read_text(encoding="utf-8"))
@@ -283,10 +349,13 @@ def main():
             "python_api_initialized": True,
             "public_landsat_catalog_read": True,
             "existing_aligned_v4_lulc_assets_read": True,
-            "new_release_asset_write": "pending_actual_export_submission",
+            "new_release_asset_write": "completed_and_reopened_verified"
+            if (OUT / "verification.json").exists() else "pending_actual_export_submission",
         },
         "drive": {"folder": "GIS_LULC_ALIGNED_V4", "can_add_children": True,
-                  "verified_with_drive_api": True},
+                  "verified_with_drive_api": True,
+                  "new_release_exports": "completed_and_reopened_verified"
+                  if (OUT / "verification.json").exists() else "pending"},
     }
     (OUT / "access_preflight.json").write_text(
         json.dumps(access, indent=2) + "\n", encoding="utf-8"
@@ -300,7 +369,19 @@ def main():
                                 lineterminator="\n")
         writer.writeheader()
         writer.writerows(maps["flags"])
+    new_map_audit = audit_new_release_maps(ee)
+    mapped_reference_template_rows = fill_reference_template_map_classes(ee)
     accuracy = pd.read_csv(OUT / "accuracy_uncertainty.csv")
+    selection_text = (OUT / "model_selection.txt").read_text(encoding="utf-8")
+    selected_model = next((line.split(":", 1)[1].strip() for line in selection_text.splitlines()
+                           if line.startswith("Selected model family:")), "undefined")
+    metrics_path = OUT / "metrics.csv"
+    selected_metrics = pd.read_csv(metrics_path)
+    selected_metrics = selected_metrics[selected_metrics.model == selected_model].copy()
+    selected_metrics["accuracy_evidence"] = "development_only_spectral_labels_independent_accuracy_blocked"
+    selected_metrics.to_csv(OUT / "selected_accuracy_audit.csv", index=False)
+    selection = json.loads(next(line.split(":", 1)[1].strip() for line in selection_text.splitlines()
+                                if line.startswith("Mean training-fold CV OA per family:")))
     report = [
         f"# LULC quality and release audit — `{RELEASE_VERSION}`",
         "",
@@ -335,6 +416,51 @@ def main():
                 f"  - Class {item.class_id} {item.class_name}: reference n={int(item.reference_support)}, "
                 f"predicted n={int(item.predicted_support)}, PA={pa}, UA={ua}; gate `{item.gate}`."
             )
+    report += [
+        "",
+        f"## New release classifier evidence (`{RELEASE_VERSION}`)",
+        "",
+        f"The frozen model family is **{selected_model}**, selected with training-only GroupKFold by spatial block (mean CV OA {selection.get(selected_model, float('nan')):.3f}); annual held-out test data were not used for selection.",
+        "The released map pipeline uses Earth Engine libsvm with the fitted StandardScaler, RBF kernel, C=1, and the corresponding `gamma=scale` value. The held-out metrics below are the frozen scikit-learn pipeline development metrics; they are not independent ground-truth accuracy and are not a claim of exact implementation equivalence between libraries.",
+        "",
+        "### Held-out development metrics and class support",
+        "",
+    ]
+    for year in YEARS:
+        frame = selected_metrics[selected_metrics.year == year].sort_values("class_id")
+        if frame.empty:
+            continue
+        annual = frame.iloc[0]
+        n = int(frame.support.sum())
+        correct = int(round(float(annual.oa) * n))
+        report.append(
+            f"- **{year}:** {correct}/{n} correct; OA={annual.oa:.3f} "
+            f"(95% Wilson {annual.oa_ci_low:.3f}–{annual.oa_ci_high:.3f})."
+        )
+        for row in frame.itertuples():
+            pa = "undefined" if pd.isna(row.pa) else f"{row.pa:.3f} (95% CI {row.pa_ci_low:.3f}–{row.pa_ci_high:.3f})"
+            ua = "undefined" if pd.isna(row.ua) else f"{row.ua:.3f} (95% CI {row.ua_ci_low:.3f}–{row.ua_ci_high:.3f})"
+            report.append(
+                f"  - Class {row.class_id} {row.class_name}: test support={int(row.support)}, "
+                f"predicted support={int(row.predicted_support)}, producer accuracy={pa}, user accuracy={ua}."
+            )
+    report += [
+        "",
+        f"The reference audit template contains mapped classes for {mapped_reference_template_rows} site-year rows. Independent interpretation/source fields remain blank; independent accuracy is `blocked_not_evaluated`.",
+        "",
+        "### Map coverage by year",
+        "",
+    ]
+    release_manifest = pd.read_csv(OUT / "manifest.csv")
+    for _, row in release_manifest[release_manifest.variant == "primary"].sort_values("year").iterrows():
+        report.append(
+            f"- **{int(row.year)}:** {int(row.valid_pixel_count):,}/{int(row.eligible_aoi_pixel_centers):,} AOI pixel centers valid "
+            f"({float(row.valid_fraction):.4%}); classes {row.class_pixel_counts}."
+        )
+    report += [
+        "",
+        "Year/class sample support is limited and not geographically independent across years: the labels contain 40 anchor sites repeated over five years (200 site-year rows). Class support gaps leave some metrics undefined; no classifier is declared high accuracy from these labels.",
+    ]
     report += [
         "",
         "## Historic map change review",
@@ -372,6 +498,12 @@ def main():
             f"Built-up: {change['pixels_2020']:,} to {change['pixels_2025']:,} pixels; "
             f"change {change['pixel_delta']:+,} pixels / {change['area_delta_m2']:+,} m² "
             f"({change['percent_change_vs_2020']:+.2f}%). This is an anomaly flag awaiting independent review, not a correction.",
+            f"Transition review: built-up→vegetation {period.get('built_up_to_vegetation_pixels', 0):,} pixels; "
+            f"vegetation→built-up {period.get('vegetation_to_built_up_pixels', 0):,}. Water changes from "
+            f"{period['class_pixel_counts_common_support']['2020']['4']:,} to "
+            f"{period['class_pixel_counts_common_support']['2025']['4']:,} pixels, and agriculture/barren from "
+            f"{period['class_pixel_counts_common_support']['2020']['3']:,} to "
+            f"{period['class_pixel_counts_common_support']['2025']['3']:,}. These remain unreviewed flags, not map corrections.",
         ]
     if sensitivity_path.exists():
         sensitivity = json.loads(sensitivity_path.read_text(encoding="utf-8"))
