@@ -315,7 +315,7 @@ def main():
         writer.writerows(maps["flags"])
     accuracy = pd.read_csv(OUT / "accuracy_uncertainty.csv")
     report = [
-        "# LULC quality and release audit — `lulc_v2`",
+        f"# LULC quality and release audit — `{RELEASE_VERSION}`",
         "",
         f"Baseline label rows: {labels_summary['labels']['site_year_rows']}; unique anchor sites: {labels_summary['labels']['unique_anchor_sites']}.",
         "All baseline labels are spectral-derived development labels. Repeated year rows are not independent geographic references.",
@@ -364,13 +364,13 @@ def main():
     if verification_path.exists():
         verified = json.loads(verification_path.read_text(encoding="utf-8"))
         report.append(
-            f"The `lulc_v2` exports were validated: {verified['export_tasks']} tasks completed, "
+            f"The `{RELEASE_VERSION}` exports were validated: {verified['export_tasks']} tasks completed, "
             f"EE asset validation `{verified['asset_validation']}`, Drive GeoTIFF validation `{verified['drive_geotiff_validation']}`. "
             f"The independent accuracy gate remains `{verified['quality_gate']}`."
         )
     else:
         report.append(
-            "The `lulc_v2` release is pending exports and reopen validation for CRS, affine transform, dimensions, class band/codes, nodata, source properties, and sampled values."
+            f"The `{RELEASE_VERSION}` release is pending exports and reopen validation for CRS, affine transform, dimensions, class band/codes, nodata, source properties, and sampled values."
         )
     report.append("The 2025 L8+L9, L8-only, and L9-only comparison is recorded on common valid pixels.")
     if period_path.exists():

@@ -263,10 +263,9 @@ def main():
     }
     projection = ee.Projection(grid["crs"], grid["transform"])
     aoi = ee.Geometry(aoi_doc["features"][0]["geometry"], None, False)
-    region = ee.Geometry.Rectangle(
-        [grid["bounds"][0] + 1, grid["bounds"][1] + 1,
-         grid["bounds"][2] - 1, grid["bounds"][3] - 1], grid["crs"], False
-    )
+    # Export the complete affine grid footprint. Insetting this region by even
+    # one metre drops the outermost pixel row and column at 30 m resolution.
+    region = ee.Geometry.Rectangle(grid["bounds"], grid["crs"], False)
     inside_aoi = _aoi_center_mask(ee, aoi_doc, grid)
     eligible_pixels = _count_true(ee, inside_aoi, region, grid)
     labels = pd.read_csv(LABELS_CSV)

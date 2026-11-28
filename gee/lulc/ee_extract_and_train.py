@@ -32,7 +32,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from gee.lulc.contracts import (
-    BAND_NAMES, build_composite, load_shared_contract, validate_feature_frame,
+    BAND_NAMES, RELEASE_VERSION, build_composite, load_shared_contract, validate_feature_frame,
     wilson_interval,
 )
 
@@ -40,7 +40,7 @@ PROJECT_ID = "gis-landcover-bengaluru-515517"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LABELS_CSV = REPO_ROOT / "labels" / "labels.csv"
 SPLIT_CSV = REPO_ROOT / "labels" / "split.csv"
-RESULTS_DIR = REPO_ROOT / "results" / "lulc" / "release" / "lulc_v2"
+RESULTS_DIR = REPO_ROOT / "results" / "lulc" / "release" / RELEASE_VERSION
 MANIFESTS_DIR = REPO_ROOT / "manifests"
 
 VALID_CLASSES = [1, 2, 3, 4]

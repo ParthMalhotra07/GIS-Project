@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Poll, reopen, and verify every EE Asset and Drive export for lulc_v2."""
+"""Poll, reopen, and verify every EE Asset and Drive export for the current LULC release."""
 
 from __future__ import annotations
 
@@ -187,7 +187,7 @@ def _validate_drive(ee, service, folder_id, task, grid, expected_samples):
     record = {"file_id": drive_file["id"], "name": file_name,
               "size_bytes": int(drive_file["size"]), "mime_type": drive_file.get("mimeType"),
               "status": "completed_and_present"}
-    with tempfile.TemporaryDirectory(prefix="lulc_v2_drive_") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"{RELEASE_VERSION}_drive_") as temp_dir:
         import io
 
         request = service.files().get_media(fileId=drive_file["id"])
