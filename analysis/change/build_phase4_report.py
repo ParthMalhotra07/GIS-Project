@@ -20,7 +20,7 @@ from reportlab.lib.pagesizes import A4,A3,landscape
 from reportlab.lib.styles import ParagraphStyle,getSampleStyleSheet
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import BaseDocTemplate,Frame,PageTemplate,Paragraph,Spacer,Table,TableStyle,PageBreak,NextPageTemplate,Image,KeepTogether
+from reportlab.platypus import BaseDocTemplate,Frame,PageTemplate,Paragraph,Spacer,Table,TableStyle,PageBreak,NextPageTemplate,Image
 
 from .grid import ROOT,load_contract,eligible_pixels,fingerprint
 from .thermal_inputs import resolve_temperatures
@@ -213,7 +213,7 @@ def pdf_report(markdown,pdf_path):
     for name,file in [('Body','DejaVuSans.ttf'),('Body-Bold','DejaVuSans-Bold.ttf'),('Body-Oblique','DejaVuSans-Oblique.ttf'),('Mono','DejaVuSansMono.ttf')]: pdfmetrics.registerFont(TTFont(name,str(fonts/file)))
     pdfmetrics.registerFontFamily('Body',normal='Body',bold='Body-Bold',italic='Body-Oblique',boldItalic='Body-Bold')
     styles={
-        'body':ParagraphStyle('body',fontName='Body',fontSize=9.2,leading=13.4,spaceAfter=7,splitLongWords=True),
+        'body':ParagraphStyle('body',fontName='Body',fontSize=9.2,leading=13.4,spaceAfter=7,splitLongWords=True,allowWidows=False,allowOrphans=False),
         'h1':ParagraphStyle('h1',fontName='Body-Bold',fontSize=20,leading=25,spaceAfter=16,spaceBefore=8,keepWithNext=True),
         'h2':ParagraphStyle('h2',fontName='Body-Bold',fontSize=13.5,leading=17,spaceAfter=8,spaceBefore=13,keepWithNext=True),
         'h3':ParagraphStyle('h3',fontName='Body-Bold',fontSize=11,leading=14,spaceAfter=6,spaceBefore=9,keepWithNext=True),
@@ -255,7 +255,7 @@ def pdf_report(markdown,pdf_path):
                 index+=1
             widths=[(normal[0]-96)/len(table[0])]*len(table[0])
             values=[[Paragraph(('<b>'+inline(c)+'</b>') if n==0 else inline(c),styles['cell']) for c in row] for n,row in enumerate(table)]
-            t=Table(values,colWidths=widths,repeatRows=1,hAlign='LEFT'); t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dfe9ef')),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),.25,colors.HexColor('#c5c5c5')),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)])); story.extend([KeepTogether([t]),Spacer(1,9)]); continue
+            t=Table(values,colWidths=widths,repeatRows=1,hAlign='LEFT',splitByRow=0); t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dfe9ef')),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),.25,colors.HexColor('#c5c5c5')),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)])); story.extend([t,Spacer(1,9)]); continue
         if line.startswith('#'):
             count=len(line)-len(line.lstrip('#')); story.append(Paragraph(inline(line.lstrip('#').strip()),styles['h1' if count==1 else 'h2' if count==2 else 'h3'])); index+=1; continue
         if line.startswith('- '):
