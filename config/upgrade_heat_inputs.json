@@ -1,0 +1,72 @@
+{
+  "release_id": "upgrade-heat-five-epoch-v1",
+  "scope": "final",
+  "is_fixture": false,
+  "sources": {
+    "2005": {
+      "lst_c": {
+        "path": "../GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2005_lst_c.tif",
+        "is_fixture": false,
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "version": "final",
+        "source_id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2005",
+        "sha256": "12a2aef4778dedd2fe91642b608d6b096b65b10e9182ee47b00c714d2d65c299",
+        "units": "degC",
+        "observation_window": "2005-01-01 to 2005-05-01 exclusive per published workflow; execution metadata unverified"
+      }
+    },
+    "2010": {
+      "lst_c": {
+        "path": "../GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2010_lst_c.tif",
+        "is_fixture": false,
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "version": "final",
+        "source_id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2010",
+        "sha256": "21bd374214704a1620868e5ca9c62a6eb1f87a1e20017b400be1486b176104b2",
+        "units": "degC",
+        "observation_window": "2010-01-01 to 2010-05-01 exclusive per published workflow; execution metadata unverified"
+      }
+    },
+    "2015": {
+      "lst_c": {
+        "path": "../GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2015_lst_c.tif",
+        "is_fixture": false,
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "version": "final",
+        "source_id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2015",
+        "sha256": "d7356dee7e3aedc54a6816c6f1e5603654fa5fc0d9758bd14c0eb6f09390eee8",
+        "units": "degC",
+        "observation_window": "2015-01-01 to 2015-05-01 exclusive per published workflow; execution metadata unverified"
+      }
+    },
+    "2020": {
+      "lst_c": {
+        "path": "../GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2020_lst_c.tif",
+        "is_fixture": false,
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "version": "final",
+        "source_id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2020",
+        "sha256": "b12e60ea87d91110b303d5765f22617c7e5140546c011c290b7bb7b74759a07d",
+        "units": "degC",
+        "observation_window": "2020-01-01 to 2020-05-01 exclusive per published workflow; execution metadata unverified"
+      }
+    },
+    "2025": {
+      "lst_c": {
+        "path": "../GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2025_lst_c.tif",
+        "is_fixture": false,
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "version": "final",
+        "source_id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2025",
+        "sha256": "a32efccbccaad60ebb7de6e65ff94417a64212d2ff752cde7444f7a0dbae06ff",
+        "units": "degC",
+        "observation_window": "2025-01-01 to 2025-05-01 exclusive per published workflow; execution metadata unverified"
+      }
+    }
+  },
+  "hotspots": {
+    "path": "../results/change/phase3/final/v1/annual_cells.csv",
+    "run_path": "../results/change/phase3/final/v1/run.json",
+    "run_sha256": "efaed1bad61af2ebe0843a595c35c39b3b655cc1b41da83449817818fe18792a"
+  }
+}
