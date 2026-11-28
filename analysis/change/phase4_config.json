@@ -1,0 +1,23 @@
+{
+  "study": "Electronic City-Anekal",
+  "source_grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "aoi_version": "dayal-bbox-v1",
+  "primary_scale_m": 300,
+  "sensitivity_scale_m": 600,
+  "source_pixels_per_600m_side": 20,
+  "seed": 42,
+  "primary_permutations": 999,
+  "supplementary_permutations": 4999,
+  "coverage_fraction_minimum": 0.5,
+  "BH_alpha": 0.05,
+  "persistence_hot_years_minimum": 3,
+  "persistence_required_eligible_and_tested_years": 5,
+  "endpoint_years": [2005, 2025],
+  "LULC_version": "aligned_v4",
+  "Navya_manifest_version": "final",
+  "season": "Navya January 1 inclusive through May 1 exclusive; 2025 Landsat 9 only",
+  "comparison_area": "Eligible source-pixel centres, 900 m2 each; definitive persistence only for inside/outside",
+  "primary_300m_run": "results/change/phase3/final/v1",
+  "higher_B_300m_run": "results/change/phase3/sensitivity/b4999/v1",
+  "decision": "600m recomputes native source temperatures, eligibility, Queen weights, Gi*, annual BH and persistence at both predeclared B values; no parameter tuning"
+}
