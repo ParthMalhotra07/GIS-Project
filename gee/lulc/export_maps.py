@@ -543,7 +543,7 @@ def main():
               "label_rows", "valid_training_rows", "training_class_support", "valid_pixel_count",
               "class_pixel_counts", "class_fractions_valid_support", "class_area_m2",
               "class_pixel_counts_common", "class_fractions_common_support",
-              "eligible_aoi_pixel_centers", "valid_fraction", "common_valid_pixel_count", "asset_uri",
+              "eligible_aoi_pixel_centers", "valid_fraction", "common_valid_pixel_count", "quality_gate", "asset_uri",
               "drive_uri", "asset_task_id", "drive_task_id", "status", "commit"]
     rows = []
     for year, variant, description, asset_id, tagged, provenance, *_ in plans:
@@ -582,6 +582,7 @@ def main():
             "eligible_aoi_pixel_centers": eligible_pixels,
             "valid_fraction": provenance["valid_pixel_count"] / eligible_pixels if eligible_pixels else "",
             "common_valid_pixel_count": provenance.get("common_valid_pixel_count", ""),
+            "quality_gate": "pending_export_reopen_and_independent_reference",
             "asset_uri": asset_id, "drive_uri": "", "asset_task_id": "",
             "drive_task_id": "", "status": "planned", "commit": "",
         }
