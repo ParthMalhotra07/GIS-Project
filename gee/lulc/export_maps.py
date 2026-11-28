@@ -11,7 +11,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import ee
+import numpy as np
 import pandas as pd
+from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -57,12 +59,37 @@ def _sample_training(ee, image, labels, projection):
 
 def _classify(ee, image, labels, projection):
     samples, frame = _sample_training(ee, image, labels, projection)
-    classifier = ee.Classifier.smileRandomForest(numberOfTrees=100, seed=42).train(
-        features=samples, classProperty="class_id", inputProperties=list(BAND_NAMES)
-    )
+    # Match the frozen scikit-learn pipeline (StandardScaler + RBF SVC,
+    # C=1, gamma="scale"). Earth Engine's libsvm accepts a numeric gamma,
+    # so compute the same value from the standardized final training matrix.
+    scaler = StandardScaler().fit(frame[list(BAND_NAMES)].to_numpy(dtype=float))
+    x_scaled = scaler.transform(frame[list(BAND_NAMES)].to_numpy(dtype=float))
+    variance = float(np.var(x_scaled))
+    gamma = 1.0 / (len(BAND_NAMES) * variance) if variance > 0 else 1.0
+    scaled_rows = []
+    for values, class_id in zip(x_scaled, frame["class_id"].astype(int)):
+        props = {name: float(value) for name, value in zip(BAND_NAMES, values)}
+        props["class_id"] = int(class_id)
+        scaled_rows.append(ee.Feature(None, props))
+    scaled_samples = ee.FeatureCollection(scaled_rows)
+    classifier = ee.Classifier.libsvm(
+        decisionProcedure="Voting", svmType="C_SVC", kernelType="RBF",
+        gamma=gamma, cost=1.0,
+    ).train(features=scaled_samples, classProperty="class_id", inputProperties=list(BAND_NAMES))
+    mean_image = ee.Image.constant(scaler.mean_).rename(list(BAND_NAMES))
+    scale_image = ee.Image.constant(scaler.scale_).rename(list(BAND_NAMES))
+    scaled_image = image.subtract(mean_image).divide(scale_image).rename(list(BAND_NAMES))
     valid = image.mask().reduce(ee.Reducer.min())
-    classified = image.classify(classifier).rename("class_id").updateMask(valid)
-    return classified, valid, frame
+    classified = scaled_image.classify(classifier).rename("class_id").updateMask(valid)
+    model = {
+        "implementation": "Earth Engine libsvm C_SVC RBF",
+        "training_pipeline": "scikit-learn StandardScaler + SVC(kernel=rbf,C=1,gamma=scale)",
+        "decision_procedure": "Voting", "cost": 1.0, "gamma": gamma,
+        "scaler_mean": dict(zip(BAND_NAMES, map(float, scaler.mean_))),
+        "scaler_scale": dict(zip(BAND_NAMES, map(float, scaler.scale_))),
+        "valid_training_rows": int(len(frame)),
+    }
+    return classified, valid, frame, model
 
 
 def _pixel_counts(ee, image, valid, grid):
@@ -253,9 +280,9 @@ def main():
     selected_model = next((line.split(":", 1)[1].strip()
                            for line in selection_path.read_text(encoding="utf-8").splitlines()
                            if line.startswith("Selected model family:")), None)
-    if selected_model != "RF":
+    if selected_model != "SVM":
         raise RuntimeError(
-            f"Frozen model selection is {selected_model!r}; this export path currently implements RF only, so no maps were submitted"
+            f"Frozen model selection is {selected_model!r}; this versioned exporter implements the frozen SVM selection only"
         )
 
     # The new output folder is unique. Never overwrite an existing asset.
@@ -275,9 +302,10 @@ def main():
             raise ValueError(f"zero training support for year {year}")
         for variant, sensors in variants:
             image, provenance = build_composite(ee, aoi, year, sensors=sensors, grid=grid)
-            classified, valid, samples = _classify(ee, image, year_labels, projection)
+            classified, valid, samples, model_provenance = _classify(ee, image, year_labels, projection)
             valid_pixels, class_pixels = _pixel_counts(ee, classified, valid, grid)
             provenance.update({
+                "model_provenance": model_provenance,
                 "shared_grid_release_id": shared["source_manifest_release_ids"].get(str(year), {}),
                 "shared_grid_id": shared["grid_id"],
                 "label_rows": int(len(year_labels)),
@@ -303,6 +331,7 @@ def main():
                     raise
             tagged = classified.byte().set({
                 "release_id": RELEASE_VERSION, "year": year, "model_family": selected_model,
+                "model_parameters_json": json.dumps(model_provenance, sort_keys=True),
                 "variant": variant, "sensors_json": json.dumps(sensors),
                 "start_inclusive": provenance["start_inclusive"],
                 "end_exclusive": provenance["end_exclusive"],
@@ -511,6 +540,7 @@ def main():
               "start_inclusive", "end_exclusive", "processing_level", "band_mapping",
               "qa_pixel_excluded_bits", "qa_radsat_used_bits", "scale", "offset", "mask_rule",
               "qa_radsat_invalid_flag_bits",
+              "model_parameters",
               "source_release_id", "shared_grid_release_id", "grid_id", "crs", "transform", "width", "height", "nodata",
               "label_rows", "valid_training_rows", "training_class_support", "valid_pixel_count",
               "class_pixel_counts", "class_fractions_valid_support", "class_area_m2",
@@ -536,6 +566,7 @@ def main():
             "qa_radsat_invalid_flag_bits": json.dumps(provenance["qa_radsat_invalid_flag_bits"], sort_keys=True),
             "scale": provenance["scale"], "offset": provenance["offset"],
             "mask_rule": MASK_RULE,
+            "model_parameters": json.dumps(provenance["model_provenance"], sort_keys=True),
             "source_release_id": provenance["source_release_id"],
             "shared_grid_release_id": json.dumps(provenance["shared_grid_release_id"], sort_keys=True),
             "grid_id": grid["grid_id"], "crs": grid["crs"],
