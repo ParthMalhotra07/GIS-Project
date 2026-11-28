@@ -63,23 +63,12 @@ def _poll(ee, tasks, interval):
 def _projection_and_aoi(shared, ee):
     grid_doc = json.loads((ROOT / "config" / "grid.json").read_text(encoding="utf-8"))
     aoi_doc = json.loads((ROOT / "config" / "aoi.geojson").read_text(encoding="utf-8"))
-    ring = aoi_doc["features"][0]["geometry"]["coordinates"][0]
-    west, south = min(p[0] for p in ring), min(p[1] for p in ring)
-    east, north = max(p[0] for p in ring), max(p[1] for p in ring)
     projection = ee.Projection(grid_doc["crs"], grid_doc["transform"])
-    lonlat = ee.Image.pixelLonLat().reproject(projection)
-    inside = (lonlat.select("longitude").gte(west).And(lonlat.select("longitude").lte(east))
-              .And(lonlat.select("latitude").gte(south))
-              .And(lonlat.select("latitude").lte(north)))
-    bounds = grid_doc["bounds"]
-    region = ee.Geometry.Rectangle(
-        [bounds[0] + 1, bounds[1] + 1, bounds[2] - 1, bounds[3] - 1],
-        grid_doc["crs"], False,
-    )
-    return grid_doc, aoi_doc, projection, inside, region
+    aoi = ee.Geometry(aoi_doc["features"][0]["geometry"], None, False)
+    return grid_doc, aoi_doc, projection, aoi
 
 
-def _validate_asset(ee, row, expected_samples, grid, projection, inside, region):
+def _validate_asset(ee, row, expected_samples, grid, projection, aoi):
     asset_id = row["asset_uri"]
     info = ee.Image(asset_id).getInfo()
     if len(info.get("bands", [])) != 1:
@@ -127,14 +116,14 @@ def _validate_asset(ee, row, expected_samples, grid, projection, inside, region)
         raise ValueError(f"{asset_id}: class band is not integer typed")
 
     image = ee.Image(asset_id).select("class_id")
-    valid = image.gt(0).And(inside)
-    reduce = dict(geometry=region, crs=grid["crs"], crsTransform=grid["transform"],
+    valid = image.gt(0)
+    reduce = dict(geometry=aoi, crs=grid["crs"], crsTransform=grid["transform"],
                   maxPixels=10_000_000, tileScale=4)
     support = int(valid.unmask(0).reduceRegion(
         ee.Reducer.sum().unweighted(), **reduce
     ).getInfo().get("class_id", 0))
     histogram = image.updateMask(valid).reduceRegion(
-        ee.Reducer.frequencyHistogram(), **reduce
+        ee.Reducer.frequencyHistogram().unweighted(), **reduce
     ).getInfo().get("class_id", {})
     class_counts = {str(code): int(histogram.get(str(code), histogram.get(code, 0)))
                     for code in sorted(CLASS_CODES)}
@@ -142,7 +131,8 @@ def _validate_asset(ee, row, expected_samples, grid, projection, inside, region)
         raise ValueError(f"{asset_id}: valid pixel support differs from the pre-export result")
     if class_counts != json.loads(row["class_pixel_counts"]):
         raise ValueError(f"{asset_id}: per-class pixel counts differ from pre-export result")
-    if set(map(int, histogram.keys())) - CLASS_CODES:
+    unexpected = {str(key) for key in histogram if str(key) not in {str(c) for c in CLASS_CODES} | {"null"}}
+    if unexpected:
         raise ValueError(f"{asset_id}: unexpected class codes in reopened asset: {histogram}")
     if sum(class_counts.values()) != support:
         raise ValueError(f"{asset_id}: masked/valid support does not reconcile to class histogram")
@@ -259,7 +249,7 @@ def _validate_drive(ee, service, folder_id, task, grid, expected_samples):
 def main(poll_interval=30):
     ee.Initialize(project=PROJECT_ID)
     shared = load_shared_contract(ROOT)
-    grid, aoi_doc, projection, inside, region = _projection_and_aoi(shared, ee)
+    grid, aoi_doc, projection, aoi = _projection_and_aoi(shared, ee)
     manifest_path = OUTPUT_DIR / "manifest.csv"
     tasks_path = OUTPUT_DIR / "tasks.json"
     fields, manifest = _read_csv(manifest_path)
@@ -271,7 +261,7 @@ def main(poll_interval=30):
     drive = build("drive", "v3", credentials=ee.data.get_persistent_credentials(), cache_discovery=False)
     assets, drives = [], []
     for row, task in zip(manifest, tasks):
-        assets.append(_validate_asset(ee, row, expected_samples, grid, projection, inside, region))
+        assets.append(_validate_asset(ee, row, expected_samples, grid, projection, aoi))
         drives.append(_validate_drive(ee, drive, destination["folder_id"], task, grid, expected_samples))
         status_by_id = {task_id: states[task_id].get("state")
                         for task_id in (task.get("asset_task_id"), task.get("drive_task_id")) if task_id}

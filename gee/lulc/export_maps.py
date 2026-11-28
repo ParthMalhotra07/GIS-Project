@@ -92,57 +92,54 @@ def _classify(ee, image, labels, projection):
     return classified, valid, frame, model
 
 
-def _pixel_counts(ee, image, valid, grid):
-    west, south, east, north = grid["bounds"]
-    region = ee.Geometry.Rectangle([west + 1, south + 1, east - 1, north - 1], grid["crs"], False)
+def _pixel_counts(ee, image, valid, aoi, grid):
     kwargs = dict(
-        geometry=region, crs=grid["crs"], crsTransform=grid["transform"],
+        geometry=aoi, crs=grid["crs"], crsTransform=grid["transform"],
         maxPixels=10_000_000, tileScale=4,
     )
-    valid_count = valid.unmask(0).reduceRegion(
+    valid_count = valid.gt(0).unmask(0).reduceRegion(
         reducer=ee.Reducer.sum().unweighted(), **kwargs
     ).getInfo()
     histogram = image.reduceRegion(
-        reducer=ee.Reducer.frequencyHistogram(), **kwargs
+        reducer=ee.Reducer.frequencyHistogram().unweighted(), **kwargs
     ).getInfo().get("class_id", {})
     counts = {str(code): int(histogram.get(str(code), histogram.get(code, 0))) for code in CLASS_CODES}
-    return int(valid_count.get("blue", valid_count.get("constant", 0)) or 0), counts
+    support = int(next(iter(valid_count.values()), 0) or 0)
+    if support <= 0:
+        raise ValueError("zero valid pixel support in classification output")
+    if sum(counts.values()) != support:
+        raise ValueError(f"classification support does not reconcile: support={support}, class_counts={counts}")
+    return support, counts
 
 
-def _matched_counts(ee, image, valid, region, grid):
+def _matched_counts(ee, image, valid, aoi, grid):
     kwargs = dict(
-        geometry=region, crs=grid["crs"], crsTransform=grid["transform"],
+        geometry=aoi, crs=grid["crs"], crsTransform=grid["transform"],
         maxPixels=10_000_000, tileScale=4,
     )
-    support = valid.unmask(0).reduceRegion(
+    valid_centers = valid.gt(0).unmask(0)
+    support = valid_centers.reduceRegion(
         ee.Reducer.sum().unweighted(), **kwargs
     ).getInfo()
     histogram = image.updateMask(valid).reduceRegion(
-        ee.Reducer.frequencyHistogram(), **kwargs
+        ee.Reducer.frequencyHistogram().unweighted(), **kwargs
     ).getInfo().get("class_id", {})
-    return int(support.get("blue", support.get("constant", 0)) or 0), {
+    count = int(next(iter(support.values()), 0) or 0)
+    if count <= 0:
+        raise ValueError("zero common valid pixel support")
+    return count, {
         str(code): int(histogram.get(str(code), histogram.get(code, 0)))
         for code in CLASS_CODES
     }
 
 
-def _count_true(ee, image, region, grid):
+def _count_true(ee, image, aoi, grid):
     result = image.unmask(0).reduceRegion(
-        reducer=ee.Reducer.sum().unweighted(), geometry=region,
+        reducer=ee.Reducer.sum().unweighted(), geometry=aoi,
         crs=grid["crs"], crsTransform=grid["transform"],
         maxPixels=10_000_000, tileScale=4,
     ).getInfo()
     return int(next(iter(result.values())) or 0)
-
-
-def _aoi_center_mask(ee, aoi_doc, grid):
-    ring = aoi_doc["features"][0]["geometry"]["coordinates"][0]
-    west, south = min(p[0] for p in ring), min(p[1] for p in ring)
-    east, north = max(p[0] for p in ring), max(p[1] for p in ring)
-    lonlat = ee.Image.pixelLonLat().reproject(ee.Projection(grid["crs"], grid["transform"]))
-    return (lonlat.select("longitude").gte(west).And(lonlat.select("longitude").lte(east))
-            .And(lonlat.select("latitude").gte(south))
-            .And(lonlat.select("latitude").lte(north)))
 
 
 def _verify_drive_destination(ee):
@@ -266,8 +263,8 @@ def main():
     # Export the complete affine grid footprint. Insetting this region by even
     # one metre drops the outermost pixel row and column at 30 m resolution.
     region = ee.Geometry.Rectangle(grid["bounds"], grid["crs"], False)
-    inside_aoi = _aoi_center_mask(ee, aoi_doc, grid)
-    eligible_pixels = _count_true(ee, inside_aoi, region, grid)
+    full_grid = ee.Image.constant(1).rename("inside").reproject(projection)
+    eligible_pixels = _count_true(ee, full_grid, aoi, grid)
     labels = pd.read_csv(LABELS_CSV)
     if set(labels["year"].unique()) != {2005, 2010, 2015, 2020, 2025}:
         raise ValueError("labels do not contain exactly the five agreed target years")
@@ -302,7 +299,7 @@ def main():
         for variant, sensors in variants:
             image, provenance = build_composite(ee, aoi, year, sensors=sensors, grid=grid)
             classified, valid, samples, model_provenance = _classify(ee, image, year_labels, projection)
-            valid_pixels, class_pixels = _pixel_counts(ee, classified, valid, grid)
+            valid_pixels, class_pixels = _pixel_counts(ee, classified, valid, aoi, grid)
             provenance.update({
                 "model_provenance": model_provenance,
                 "shared_grid_release_id": shared["source_manifest_release_ids"].get(str(year), {}),
@@ -376,7 +373,7 @@ def main():
     )
     common_support, matched_class_counts = {}, {}
     for variant, (classified, _) in classifications.items():
-        count, hist = _matched_counts(ee, classified, common, region, grid)
+        count, hist = _matched_counts(ee, classified, common, aoi, grid)
         common_support[variant] = count
         matched_class_counts[variant] = hist
         stored = next(plan[5] for plan in plans if plan[0] == 2025 and plan[1] == variant)
@@ -401,7 +398,7 @@ def main():
     disagreement = {}
     for left, right in (("primary", "l8_only"), ("primary", "l9_only"), ("l8_only", "l9_only")):
         different = classifications[left][0].neq(classifications[right][0]).updateMask(common)
-        disagreement[f"{left}_vs_{right}"] = _count_true(ee, different, region, grid)
+        disagreement[f"{left}_vs_{right}"] = _count_true(ee, different, aoi, grid)
     sensitivity_report = {
         "year": 2025, "primary_sensors": ["LC08", "LC09"],
         "sensitivity_sensors": {"l8_only": ["LC08"], "l9_only": ["LC09"]},
@@ -482,11 +479,11 @@ def main():
 
     # Endpoint area change uses the same valid pixels in 2020 and 2025.
     endpoint = {plan[0]: plan for plan in plans if plan[1] == "primary" and plan[0] in (2020, 2025)}
-    common_2020_2025 = endpoint[2020][7].And(endpoint[2025][7]).And(inside_aoi)
+    common_2020_2025 = endpoint[2020][7].And(endpoint[2025][7])
     common_period_support, endpoint_classes = {}, {}
     for year in (2020, 2025):
         classified = endpoint[year][6]
-        count, counts = _matched_counts(ee, classified, common_2020_2025, region, grid)
+        count, counts = _matched_counts(ee, classified, common_2020_2025, aoi, grid)
         common_period_support[str(year)] = count
         endpoint_classes[str(year)] = counts
         endpoint[year][5]["common_period_valid_pixel_count"] = count

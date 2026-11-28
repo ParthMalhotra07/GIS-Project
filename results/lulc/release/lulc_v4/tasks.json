@@ -1,0 +1,79 @@
+[
+  {
+    "year": 2005,
+    "variant": "primary",
+    "asset_task_id": "4NMS6X2MHEFHDB3I4NGOYKE3",
+    "drive_task_id": "ZQCAUZKBC4F7E6CM2G5FFBVU",
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v4/lulc_2005",
+    "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v4_lulc_2005.tif",
+    "status": "completed_unverified_counts",
+    "commit": "f19b018b908a59493dc4f8726612730d071fd64d",
+    "validation_error": "support count was recorded as zero due incorrect reducer key and histogram used fractional boundary weights"
+  },
+  {
+    "year": 2010,
+    "variant": "primary",
+    "asset_task_id": "Q4AIKNDRCZOHZEAZ25APMUNH",
+    "drive_task_id": "SYM6TQ4MSAJTSETDGQYJ3MUD",
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v4/lulc_2010",
+    "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v4_lulc_2010.tif",
+    "status": "completed_unverified_counts",
+    "commit": "f19b018b908a59493dc4f8726612730d071fd64d",
+    "validation_error": "support count was recorded as zero due incorrect reducer key and histogram used fractional boundary weights"
+  },
+  {
+    "year": 2015,
+    "variant": "primary",
+    "asset_task_id": "XWZ3V2QLVVKCEH4NZVID2HZP",
+    "drive_task_id": "37H37L2U5OOOGETXKGN7DACH",
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v4/lulc_2015",
+    "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v4_lulc_2015.tif",
+    "status": "completed_unverified_counts",
+    "commit": "f19b018b908a59493dc4f8726612730d071fd64d",
+    "validation_error": "support count was recorded as zero due incorrect reducer key and histogram used fractional boundary weights"
+  },
+  {
+    "year": 2020,
+    "variant": "primary",
+    "asset_task_id": "CRDK2NRNZGNOIRELOA7SIJQY",
+    "drive_task_id": "VT5ZCGJRN3AKRIUKVP3B25PB",
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v4/lulc_2020",
+    "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v4_lulc_2020.tif",
+    "status": "completed_unverified_counts",
+    "commit": "f19b018b908a59493dc4f8726612730d071fd64d",
+    "validation_error": "support count was recorded as zero due incorrect reducer key and histogram used fractional boundary weights"
+  },
+  {
+    "year": 2025,
+    "variant": "primary",
+    "asset_task_id": "DKYTNJ7HQL55B45R6TUAQSFP",
+    "drive_task_id": "AU3IXDHTB2KKKIJQS5HHP4MO",
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v4/lulc_2025_primary",
+    "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v4_lulc_2025_primary.tif",
+    "status": "completed_unverified_counts",
+    "commit": "f19b018b908a59493dc4f8726612730d071fd64d",
+    "validation_error": "support count was recorded as zero due incorrect reducer key and histogram used fractional boundary weights"
+  },
+  {
+    "year": 2025,
+    "variant": "l8_only",
+    "asset_task_id": "MXMVJGX35FTBSPKM3KLNHCAM",
+    "drive_task_id": "QUOQQCGITRV6V23D25XV5MAH",
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v4/lulc_2025_l8_only",
+    "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v4_lulc_2025_l8_only.tif",
+    "status": "completed_unverified_counts",
+    "commit": "f19b018b908a59493dc4f8726612730d071fd64d",
+    "validation_error": "support count was recorded as zero due incorrect reducer key and histogram used fractional boundary weights"
+  },
+  {
+    "year": 2025,
+    "variant": "l9_only",
+    "asset_task_id": "MYEAHZPA3SNKKYHQOXOIKSSZ",
+    "drive_task_id": "QGCPBZCB7FPBE73FE6PR45W3",
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v4/lulc_2025_l9_only",
+    "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v4_lulc_2025_l9_only.tif",
+    "status": "completed_unverified_counts",
+    "commit": "f19b018b908a59493dc4f8726612730d071fd64d",
+    "validation_error": "support count was recorded as zero due incorrect reducer key and histogram used fractional boundary weights"
+  }
+]

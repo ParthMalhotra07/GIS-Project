@@ -158,26 +158,13 @@ def audit_aligned_v4_maps(ee, shared):
     grid_doc = json.loads((ROOT / "config" / "grid.json").read_text(encoding="utf-8"))
     aoi_doc = json.loads((ROOT / "config" / "aoi.geojson").read_text(encoding="utf-8"))
     geometry = aoi_doc["features"][0]["geometry"]
-    ring = geometry["coordinates"][0]
-    west, south = min(p[0] for p in ring), min(p[1] for p in ring)
-    east, north = max(p[0] for p in ring), max(p[1] for p in ring)
     projection = ee.Projection(grid_doc["crs"], grid_doc["transform"])
-    lonlat = ee.Image.pixelLonLat().reproject(projection)
-    inside = (lonlat.select("longitude").gte(west).And(lonlat.select("longitude").lte(east))
-              .And(lonlat.select("latitude").gte(south))
-              .And(lonlat.select("latitude").lte(north)))
-    xy = grid_doc["transform"]
-    bounds = [xy[2], xy[5] + xy[4] * grid_doc["height"],
-              xy[2] + xy[0] * grid_doc["width"], xy[5]]
-    region = ee.Geometry.Rectangle(
-        [bounds[0] + 1, bounds[1] + 1, bounds[2] - 1, bounds[3] - 1],
-        grid_doc["crs"], False,
-    )
-    reduce_kwargs = dict(geometry=region, crs=grid_doc["crs"],
+    aoi = ee.Geometry(geometry, None, False)
+    reduce_kwargs = dict(geometry=aoi, crs=grid_doc["crs"],
                          crsTransform=grid_doc["transform"], maxPixels=10_000_000, tileScale=4)
-    eligible = int(inside.unmask(0).reduceRegion(
+    eligible = int(ee.Image.constant(1).rename("eligible").reproject(projection).reduceRegion(
         ee.Reducer.sum().unweighted(), **reduce_kwargs
-    ).getInfo().get("longitude", 0))
+    ).getInfo().get("eligible", 0))
     assets, images, valid = {}, {}, {}
     for year in (2020, 2025):
         asset_id = f"projects/gis-landcover-bengaluru-515517/assets/final/{PREVIOUS_RELEASE_VERSION}/lulc_{year}"
@@ -192,9 +179,9 @@ def audit_aligned_v4_maps(ee, shared):
         if metadata["transform"] != grid_doc["transform"] or metadata["dimensions"] != [1100, 1120]:
             raise ValueError(f"aligned_v4 grid mismatch for {year}: {metadata}")
         image = ee.Image(asset_id).select("class_id")
-        mask = image.gt(0).And(inside)
+        mask = image.gt(0)
         histogram = image.updateMask(mask).reduceRegion(
-            ee.Reducer.frequencyHistogram(), **reduce_kwargs
+            ee.Reducer.frequencyHistogram().unweighted(), **reduce_kwargs
         ).getInfo().get("class_id", {})
         counts = {str(cls): int(histogram.get(str(cls), histogram.get(cls, 0))) for cls in CLASSES}
         support = int(mask.unmask(0).reduceRegion(
@@ -215,7 +202,7 @@ def audit_aligned_v4_maps(ee, shared):
     common_hist = {}
     for year in (2020, 2025):
         hist = images[year].updateMask(common).reduceRegion(
-            ee.Reducer.frequencyHistogram(), **reduce_kwargs
+            ee.Reducer.frequencyHistogram().unweighted(), **reduce_kwargs
         ).getInfo().get("class_id", {})
         common_hist[str(year)] = {str(cls): int(hist.get(str(cls), hist.get(cls, 0))) for cls in CLASSES}
     base_built = common_hist["2020"]["1"]
@@ -224,7 +211,7 @@ def audit_aligned_v4_maps(ee, shared):
     eligible_fraction = common_support / eligible if eligible else None
     transition_image = images[2020].multiply(10).add(images[2025]).updateMask(common)
     transitions_raw = transition_image.reduceRegion(
-        ee.Reducer.frequencyHistogram(), **reduce_kwargs
+        ee.Reducer.frequencyHistogram().unweighted(), **reduce_kwargs
     ).getInfo().get("class_id", {})
     transitions = {str(k): int(v) for k, v in transitions_raw.items()}
     period = {
