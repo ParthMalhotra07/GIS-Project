@@ -1,0 +1,16 @@
+grid_id,release_id,is_fixture,year,band,minimum,maximum,outside_unit_range,operand_diagnosis,asset_id,review_status
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2005,ndvi,-0.4594346880912781,0.8226771950721741,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2005,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2005,ndbi,-0.8592721223831177,0.5297106504440308,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2005,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2005,ndwi,-0.7587020397186279,0.5250899195671082,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2005,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2010,ndvi,-0.42470455169677734,0.8493235111236572,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2010,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2010,ndbi,-0.8367246389389038,0.6156129837036133,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2010,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2010,ndwi,-0.7902735471725464,0.4931887090206146,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2010,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2015,ndvi,-0.5454971790313721,0.9030567705631256,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2015,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2015,ndbi,-0.8918703198432922,0.3616653084754944,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2015,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2015,ndwi,-0.8205469250679016,0.6446359753608704,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2015,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2020,ndvi,-0.5788739323616028,0.8999674469232559,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2020,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2020,ndbi,-0.7780168652534485,0.3828640580177307,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2020,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2020,ndwi,-0.8294945955276489,0.6849716901779175,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2020,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2025,ndvi,-0.6304967403411865,1.2848788499832153,True,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2025,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2025,ndbi,-0.7939907312393188,0.47023501992225647,False,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2025,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,2025,ndwi,-1.171002745628357,0.7012969255447388,True,not_evaluated,projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2025,unreviewed

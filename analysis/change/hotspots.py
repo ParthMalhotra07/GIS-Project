@@ -18,17 +18,14 @@ import time
 
 import esda
 from esda import G_Local
-import fiona
 from libpysal.weights import Queen, W
 import numba
 import numpy as np
-import rasterio
 from shapely.geometry import shape
 from threadpoolctl import threadpool_limits
 
 from .grid import ROOT, check_alignment, eligible_pixels, fingerprint, load_contract, select_window
-from .lulc_inputs import YEARS
-from .thermal_inputs import resolve_temperatures
+from .validity import YEARS
 from .transitions import write_csv,code_provenance
 
 numba.set_num_threads(1)
@@ -45,12 +42,20 @@ def celsius_to_kelvin(value):
 
 def aggregate_year(year,path,grid,features,eligible):
     """Only LST validity enters coverage; optical/joint masks are not used."""
+    import rasterio
     with rasterio.open(path) as source:
         check_alignment(source,grid)
         if source.descriptions.count('lst_c')!=1: raise ValueError('Unambiguous named lst_c required')
         band=source.descriptions.index('lst_c')+1
         values=source.read(band)
         valid=(source.read_masks(band)>0)&(values!=-9999)&np.isfinite(values)
+    return aggregate_array(year, values, valid, features, eligible)
+
+
+def aggregate_array(year, values, valid, features, eligible):
+    """Reuse historical 50% LST threshold with an explicit input validity mask."""
+    if values.shape != eligible.shape or valid.shape != eligible.shape or valid.dtype != bool:
+        raise ValueError('Hotspot arrays must match the eligible source grid')
     rows=[]
     for feature in sorted(features,key=lambda f:f['properties']['cell_id']):
         p=feature['properties']
@@ -244,6 +249,7 @@ def annual_summary(year,rows,audit):
 
 
 def write_gpkg(path,layer,rows,features,crs):
+    import fiona
     geometry={f['properties']['cell_id']:f['geometry'] for f in features}
     fields={}
     for key in rows[0]:
@@ -258,6 +264,7 @@ def write_gpkg(path,layer,rows,features,crs):
 
 
 def execute(args):
+    from .thermal_inputs import resolve_temperatures
     from .validate import validate as validate_grid
     from .hotspot_validation import validate_run
     output=Path(args.output)
