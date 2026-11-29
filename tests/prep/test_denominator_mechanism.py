@@ -43,7 +43,9 @@ def test_real_cause_decomposition_and_one_factor_controls():
     assert case('legacy_tol_001')['values'] == legacy  # Tightening default intersection error alone fails.
     assert case('legacy_planar')['differing_from_canonical'] == 21
     assert case('planar_tol_001')['differing_from_canonical'] == 7
-    assert case('legacy_scale')['values'] != legacy  # scale=30 cannot replace the exact affine.
+    assert case('legacy_scale')['values'] != legacy  # Vector reduction changes under nominal projection specification.
+    assert case('binary_scale')['values'] == corrected  # No change to exact centre membership.
+    assert case('constant_full_scale')['values'] == case('constant_full')['values']
     specs = d.specifications()
     for name, spec in specs.items():
         if spec['parent']:

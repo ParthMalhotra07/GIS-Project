@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import math
+import subprocess
 from pathlib import Path
 
 from gee.prep import eligibility, shared_contract as c
@@ -36,6 +37,8 @@ def specifications():
         ('legacy_sum', 'legacy', {'reducer': 'sum'}),
         ('constant_full', 'legacy_constant', {'intersection': False}),
         ('default_point_predicate', 'binary_full', {'geometry': 'default_geodesic_predicate'}),
+        ('constant_full_scale', 'constant_full', {'scale_only': True}),
+        ('binary_scale', 'binary_full', {'scale_only': True}),
     ]
     result = {}
     for name, parent, delta in changes:
@@ -187,6 +190,8 @@ def summarize(output):
           before_absolute_cell_difference=230, after_absolute_cell_difference=0,
           archived_table_rewritten=False) for year, values in historical.items()])
     save(output / 'root_cause.json', dict(status='demonstrated', is_fixture=False,
+         producing_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=c.ROOT, text=True).strip(),
+         input_sha256={name: c.sha256(c.ROOT / name) for name in ('config/grid.json', 'config/aoi.geojson')},
          canonical_total=sum(canonical.values()), historical_total=sum(legacy.values()),
          geodesic_direct_cells=sum(direct[k] != canonical[k] for k in canonical),
          geodesic_net=sum(direct[k]-canonical[k] for k in canonical),
