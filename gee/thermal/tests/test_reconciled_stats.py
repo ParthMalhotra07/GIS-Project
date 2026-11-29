@@ -82,3 +82,9 @@ def test_band_coverage_uses_band_specific_counts_and_joint_support():
     assert rows.loc["ndvi", "valid_pixels"] == 8
     assert rows.loc["joint_all_environment_bands", "valid_pixels"] == 7
     assert rows.loc["joint_all_environment_bands", "valid_fraction_of_eligible"] == 0.7
+
+
+def test_out_of_range_indices_are_flagged_for_review_without_clipping():
+    assert release._index_status(0, 0) == "no_out_of_range_values_detected"
+    assert release._index_status(2, 0) == "unreviewed_out_of_range"
+    assert release._index_status(0, 1) == "unreviewed_out_of_range"

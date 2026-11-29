@@ -149,6 +149,52 @@ def _coverage_from_cells(cells: pd.DataFrame, year: int) -> list[dict]:
     return rows
 
 
+def _index_status(below_minus_one: int, above_plus_one: int) -> str:
+    return "unreviewed_out_of_range" if below_minus_one or above_plus_one else "no_out_of_range_values_detected"
+
+
+def _index_range_audit(ee_api, stack, env, grid: dict, geometry: dict, year: int,
+                       band_valid_counts: dict[str, int]) -> list[dict]:
+    eligible = shared_contract.ee_eligible(ee_api, grid, geometry)
+    indices = ("ndvi", "ndbi", "ndwi")
+    minmax = env.select(list(indices)).updateMask(eligible).reduceRegion(
+        reducer=ee_api.Reducer.minMax(), geometry=region_for_grid(grid), crs=grid["crs"],
+        crsTransform=grid["transform"], maxPixels=2e9, tileScale=4).getInfo()
+    flags = []
+    denominators = []
+    operands = {
+        "ndvi": ("nir", "red"), "ndbi": ("swir1", "nir"), "ndwi": ("green", "nir")
+    }
+    for name, (upper, lower) in operands.items():
+        index = env.select(name)
+        flags.append(index.lt(-1).rename(f"{name}_below").unmask(0, False))
+        flags.append(index.gt(1).rename(f"{name}_above").unmask(0, False))
+        den = stack.select(upper).add(stack.select(lower))
+        valid_den = stack.select(upper).mask().gt(0).And(stack.select(lower).mask().gt(0)).And(den.neq(0))
+        denominators.append(den.abs().updateMask(valid_den.And(eligible)).rename(f"{name}_abs_den"))
+    outside = ee_api.Image.cat(flags).reduceRegion(
+        reducer=ee_api.Reducer.sum().unweighted(), geometry=region_for_grid(grid), crs=grid["crs"],
+        crsTransform=grid["transform"], maxPixels=2e9, tileScale=4).getInfo()
+    minimum_denominator = ee_api.Image.cat(denominators).reduceRegion(
+        reducer=ee_api.Reducer.min(), geometry=region_for_grid(grid), crs=grid["crs"],
+        crsTransform=grid["transform"], maxPixels=2e9, tileScale=4).getInfo()
+    rows = []
+    for name in indices:
+        below_count = int(outside.get(f"{name}_below", 0) or 0)
+        above_count = int(outside.get(f"{name}_above", 0) or 0)
+        rows.append({
+            "year": year, "source_release_id": "shared_contract_v2", "band": name,
+            "valid_pixels": int(band_valid_counts[name]),
+            "minimum_raw_value": minmax.get(f"{name}_min"),
+            "maximum_raw_value": minmax.get(f"{name}_max"),
+            "below_minus_one_pixels": below_count, "above_plus_one_pixels": above_count,
+            "minimum_nonzero_absolute_reflectance_sum": minimum_denominator.get(f"{name}_abs_den_min"),
+            "status": _index_status(below_count, above_count),
+            "action": "preserve raw values; review if outside [-1,1]; do not clip automatically",
+        })
+    return rows
+
+
 def validate_release_tables(out_dir: Path, canonical_path: Path = CANONICAL_CELLS) -> dict:
     cell_summaries = {}
     for year in YEARS:
@@ -219,7 +265,7 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
         out_dir.mkdir(parents=True, exist_ok=False)
         (out_dir / "inputs.csv").write_bytes(inputs_path.read_bytes())
     source_scenes, source_scene_coverage = _write_scene_evidence(out_dir, inputs)
-    cell_frames, regression_rows, corr_frames, class_rows, contrasts, coverage = [], [], [], [], [], []
+    cell_frames, regression_rows, corr_frames, class_rows, contrasts, coverage, range_audit = [], [], [], [], [], [], []
     input_records = {int(row["year"]): row for row in inputs.to_dict("records")}
     for year in YEARS:
         row = input_records[year]
@@ -233,6 +279,10 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
         cells.to_csv(out_dir / f"cell_stats_{year}.csv", index=False)
         cell_frames.append(cells)
         coverage.extend(_coverage_from_cells(cells, year))
+        range_audit.extend(_index_range_audit(
+            ee, stack, env, grid, geometry, year,
+            {name: int(cells[f"{name}_valid_pixels"].sum()) for name in ("ndvi", "ndbi", "ndwi")},
+        ))
 
         diagnostics, corr, predictor_corr, residual = stats.fit_relationships(cells)
         joint = cells[cells["retained"]].dropna(subset=[f"{band}_mean" for band in OUTPUT_BANDS])
@@ -259,6 +309,7 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
     pd.DataFrame(class_rows).to_csv(out_dir / "class_stats.csv", index=False)
     pd.DataFrame(contrasts).to_csv(out_dir / "contrast.csv", index=False)
     pd.DataFrame(coverage).to_csv(out_dir / "coverage_by_band.csv", index=False)
+    pd.DataFrame(range_audit).to_csv(out_dir / "index_range_audit.csv", index=False)
     stats.make_plots({year: cells for year, cells in zip(YEARS, cell_frames)}, out_dir)
     output_validation = validate_release_tables(out_dir)
 
@@ -318,7 +369,9 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
         "A 30 m output grid does not imply independent 30 m thermal detail. LULC independent reference accuracy "
         "remains not evaluated; class-dependent results inherit the LULC release's reference limitations.", "",
         "## Yearly coverage", "",
-        "See `coverage_by_band.csv` for per-year valid support by band and the common joint support.", "",
+        "See `coverage_by_band.csv` for per-year valid support by band and the common joint support. "
+        "`index_range_audit.csv` preserves the raw NDVI/NDBI/NDWI extrema, counts out-of-range values, and "
+        "records the smallest nonzero reflectance sum; flagged values are requests for review and are never clipped.", "",
         "## Retained cells and model fit", "",
         "| Year | Retained cells | Total cells | R² | Moran's I |", "|---:|---:|---:|---:|---:|",
     ]
@@ -362,6 +415,8 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
         "46 differing cells, net +4 and absolute difference 230 per year.\n"
         "- The historic 50% joint-validity rule is retained for cell regression. Per-band and joint valid counts "
         "are in `coverage_by_band.csv`.\n"
+        "- `index_range_audit.csv` records raw normalized-index extrema, out-of-range sample counts, and the minimum "
+        "nonzero reflectance sum. It flags values for review and never clips them.\n"
         "- Class-temperature summaries use canonical eligible centres intersected with valid LST and valid class "
         "codes. Empty class support is NA.\n"
         "- Primary scene IDs/dates and monthly coverage are in `source_scenes.csv` and `source_scene_coverage.csv`. "
