@@ -95,6 +95,16 @@ def _write_scene_evidence(out_dir: Path, inputs: pd.DataFrame) -> tuple[pd.DataF
     observed_counts = scenes.groupby("year").size().astype(int).to_dict()
     if observed_counts != expected_counts:
         raise RuntimeError(f"primary scene inventory count mismatch: {observed_counts} != {expected_counts}")
+    sensor_names = {"LANDSAT_5": "LT05", "LANDSAT_8": "LC08", "LANDSAT_9": "LC09"}
+    expected_sensors = {int(row.year): set(str(row.sensors).split("+")) for row in inputs.itertuples()}
+    observed_sensors = {
+        int(year): {sensor_names.get(value, value) for value in group["SPACECRAFT_ID"].dropna().unique()}
+        for year, group in scenes.groupby("year")
+    }
+    if observed_sensors != expected_sensors:
+        raise RuntimeError(f"primary scene sensors mismatch: {observed_sensors} != {expected_sensors}")
+    if scenes["LANDSAT_PRODUCT_ID"].isna().any() or scenes["LANDSAT_PRODUCT_ID"].duplicated().any():
+        raise RuntimeError("source scene product IDs must be present and unique")
     if summary.set_index("year")["scene_count"].astype(int).to_dict() != expected_counts:
         raise RuntimeError("primary scene summary counts disagree with the pinned input manifest")
     dates = pd.to_datetime(scenes["acquisition_utc"], utc=True)
@@ -171,6 +181,13 @@ def validate_release_tables(out_dir: Path, canonical_path: Path = CANONICAL_CELL
         raise RuntimeError("class sample counts cannot be negative")
     if (classes.loc[classes["n_valid"].eq(0), ["mean_c", "median_c", "sd_c"]].notna()).any().any():
         raise RuntimeError("zero-support class statistics must be undefined, not zero")
+    for year in YEARS:
+        year_classes = classes[classes["year"].astype(int) == year]
+        if year_classes["class_id"].duplicated().any() or int(year_classes["n_valid"].sum()) > 1_202_707:
+            raise RuntimeError(f"invalid or overlapping class support for {year}")
+        expected_area = year_classes["n_valid"] * 900 / 1_000_000
+        if not np.allclose(year_classes["area_km2"], expected_area, rtol=0, atol=1e-12):
+            raise RuntimeError(f"class area does not match valid pixel support for {year}")
     return {"status": "passed", "cell_support_by_year": cell_summaries,
             "class_rows": int(len(classes)), "years": list(YEARS),
             "class_ids": [1, 2, 3, 4]}
@@ -259,6 +276,8 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
         "class_temperature_support": "canonical eligible centres AND valid LST AND valid LULC class code 1..4",
         "thermal_independence_note": "30 m output sampling grid does not imply independent 30 m thermal detail",
         "independent_reference_status": "not_evaluated; LULC v8 spectral-label accuracy is development-only",
+        "replaces_archived_outputs": "results/thermal/cell_stats_YYYY.csv, class_stats.csv, regression.csv and related v1 tables remain unchanged",
+        "comparison_caveat": "Differences from archived tables reflect shared_contract_v2 environmental inputs, lulc_v8 class inputs, and corrected pixel support; they are not attributable to the denominator change alone.",
         "source_scene_inventory": "source_scenes.csv",
         "source_scene_coverage": "source_scene_coverage.csv",
         "inputs": [{key: row[key] for key in row} for row in inputs.to_dict("records")],
@@ -280,6 +299,10 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
         "The common-support regression means use pixels valid in all four environmental bands. Cells are retained "
         "at the historic 50% joint-validity threshold relative to each cell's actual eligible-centre count. "
         "Class temperature denominators use each class's valid LST and LULC support within the canonical AOI.", "",
+        "Compared with the preserved archived outputs, this rerun uses Dayal's `shared_contract_v2` environmental "
+        "stacks and Parth's `lulc_v8` maps. In 2025 the primary environmental composite includes Landsat 8 and 9. "
+        "Therefore differences from the archive reflect changed inputs as well as corrected support; they must not "
+        "be attributed to the denominator correction alone.", "",
         f"Denominator verification compared all {denominator_check['cells']:,} cells against Dayal's corrected table: "
         f"{denominator_check['eligible_pixel_total']:,} eligible centres, {denominator_check['cell_mismatches']} mismatches.", "",
         "A 30 m output grid does not imply independent 30 m thermal detail. LULC independent reference accuracy "
@@ -295,7 +318,8 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
     lines += ["", "## Class-temperature statistics", "",
               "See `class_stats.csv` and `contrast.csv`; missing class support is represented as NA, never zero.", ""]
     lines += [f"- {int(row['year'])}: {row['class_name']} ({int(row['class_id'])}), "
-              f"{int(row['n_valid'])} valid pixels, {row['area_km2']:.4f} km², mean {row['mean_c']} °C"
+              f"{int(row['n_valid'])} valid pixels, {row['area_km2']:.4f} km², mean "
+              f"{'NA' if pd.isna(row['mean_c']) else f'{row['mean_c']:.3f}'} °C"
               for row in class_frame.to_dict("records")]
     (out_dir / "README.md").write_text("\n".join(lines), encoding="utf-8")
 

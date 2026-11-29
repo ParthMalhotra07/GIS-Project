@@ -31,6 +31,15 @@ def test_scene_inventory_records_actual_dates_and_missing_april_2010(tmp_path):
     scenes, summary = release._write_scene_evidence(tmp_path, inputs)
     assert len(scenes) == 57
     assert scenes.groupby("year").size().to_dict() == {2005: 10, 2010: 7, 2015: 8, 2020: 8, 2025: 24}
+    sensor_map = {2005: {"LT05"}, 2010: {"LT05"}, 2015: {"LC08"},
+                  2020: {"LC08"}, 2025: {"LC08", "LC09"}}
+    grouped_sensors = {year: set() for year in sensor_map}
+    for year, group in scenes.groupby("year"):
+        grouped_sensors[int(year)] = {
+            {"LANDSAT_5": "LT05", "LANDSAT_8": "LC08", "LANDSAT_9": "LC09"}[sensor]
+            for sensor in group["SPACECRAFT_ID"].dropna().unique()
+        }
+    assert grouped_sensors == sensor_map
     row_2010 = summary.set_index("year").loc[2010]
     assert row_2010["april_scenes"] == 0
     assert int(row_2010["missing_months"]) == 4
