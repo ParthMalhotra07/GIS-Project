@@ -1,0 +1,93 @@
+{
+  "audit_id": "parth_lulc_v7_source_reconciliation_v1",
+  "checked_at_utc": "2026-11-29T12:52:36.115706+00:00",
+  "lulc_branch_commit": "1afc26e8fb5d3f25ef3a6c143915694103ce34a5",
+  "producer_branch": "fix/dayal-shared-data-contract",
+  "producer_commit": "735e4999aa0f91c87c61232025111f011112a321",
+  "producer_contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+  "producer_manifest_sha256": "bb22a1fcacdd3ef32b4bca13d0407a354c22cf1923018c652af7141313155cbf",
+  "comparisons": [
+    {
+      "year": 2005,
+      "variant": "primary",
+      "dayal_scene_count": 10,
+      "lulc_v7_scene_count": 10,
+      "exact_ids_dates_processing_level_match": true,
+      "dayal_inventory_sha256": "7725701c42de556e387790d018c6a9088f374cd0eaa548766e5da8b3073aabbd",
+      "lulc_inventory_sha256": "7725701c42de556e387790d018c6a9088f374cd0eaa548766e5da8b3073aabbd",
+      "start_inclusive": "2005-01-01",
+      "end_exclusive": "2005-05-01"
+    },
+    {
+      "year": 2010,
+      "variant": "primary",
+      "dayal_scene_count": 7,
+      "lulc_v7_scene_count": 7,
+      "exact_ids_dates_processing_level_match": true,
+      "dayal_inventory_sha256": "c27f08ef5f6245873b28d2c64b46d83c29ca2a8298f954f727ae35e0c50a222d",
+      "lulc_inventory_sha256": "c27f08ef5f6245873b28d2c64b46d83c29ca2a8298f954f727ae35e0c50a222d",
+      "start_inclusive": "2010-01-01",
+      "end_exclusive": "2010-05-01"
+    },
+    {
+      "year": 2015,
+      "variant": "primary",
+      "dayal_scene_count": 8,
+      "lulc_v7_scene_count": 8,
+      "exact_ids_dates_processing_level_match": true,
+      "dayal_inventory_sha256": "3118e1be2bb5e39d62fc0767f40a841bfbabca2a13d37bb6daf639ae3a1ae811",
+      "lulc_inventory_sha256": "3118e1be2bb5e39d62fc0767f40a841bfbabca2a13d37bb6daf639ae3a1ae811",
+      "start_inclusive": "2015-01-01",
+      "end_exclusive": "2015-05-01"
+    },
+    {
+      "year": 2020,
+      "variant": "primary",
+      "dayal_scene_count": 8,
+      "lulc_v7_scene_count": 8,
+      "exact_ids_dates_processing_level_match": true,
+      "dayal_inventory_sha256": "6314242d14e713f7bdfb0269649503240abc6ba9e99180aeedb75826b5ff7b93",
+      "lulc_inventory_sha256": "6314242d14e713f7bdfb0269649503240abc6ba9e99180aeedb75826b5ff7b93",
+      "start_inclusive": "2020-01-01",
+      "end_exclusive": "2020-05-01"
+    },
+    {
+      "year": 2025,
+      "variant": "primary",
+      "dayal_scene_count": 24,
+      "lulc_v7_scene_count": 24,
+      "exact_ids_dates_processing_level_match": true,
+      "dayal_inventory_sha256": "6885171724629dd5d7f704f5b6290c22a8f5e9abf7c49baf11a5866733eb7cde",
+      "lulc_inventory_sha256": "6885171724629dd5d7f704f5b6290c22a8f5e9abf7c49baf11a5866733eb7cde",
+      "start_inclusive": "2025-01-01",
+      "end_exclusive": "2025-05-01"
+    },
+    {
+      "year": 2025,
+      "variant": "l8_only",
+      "dayal_scene_count": 12,
+      "lulc_v7_scene_count": 12,
+      "exact_ids_dates_processing_level_match": true,
+      "dayal_inventory_sha256": "8ef113a20647900b8806585039fb1ab23a9013a6d8f002fdf4218480c03df75f",
+      "lulc_inventory_sha256": "8ef113a20647900b8806585039fb1ab23a9013a6d8f002fdf4218480c03df75f",
+      "start_inclusive": "2025-01-01",
+      "end_exclusive": "2025-05-01"
+    },
+    {
+      "year": 2025,
+      "variant": "l9_only",
+      "dayal_scene_count": 12,
+      "lulc_v7_scene_count": 12,
+      "exact_ids_dates_processing_level_match": true,
+      "dayal_inventory_sha256": "c9a962c6ec0d95bd4dfcc94d96d6d4742a0d1f78c0a61f865c084385cdc1a1e6",
+      "lulc_inventory_sha256": "c9a962c6ec0d95bd4dfcc94d96d6d4742a0d1f78c0a61f865c084385cdc1a1e6",
+      "start_inclusive": "2025-01-01",
+      "end_exclusive": "2025-05-01"
+    }
+  ],
+  "all_seven_scene_inventories_match": true,
+  "v7_source_interpretation": "lulc_v7 was composited directly from Landsat Collection 2 Level 2 scenes; its shared_grid_release_id fields refer to legacy v1 stack assets. Exact scene/date/processing-level parity with the Dayal v2 inventory is confirmed for seven variants, but v7 optical masking is not equivalent to the v2 producer mask.",
+  "mask_difference": "lulc_v7 independently applied per-band saturation validity and did not require all six source reflectance DNs > 0 jointly. Dayal shared_contract_v2 uses a joint six-band optical observation mask, shared QA flags, and positive source DN in all optical bands.",
+  "resolution": "The v7 assets are preserved without rewriting or rebinding. The code correction creates lulc_v8 with the shared joint optical mask and fails closed on source scene inventory mismatch. No pixelwise equivalence is claimed; actual v8 exports and reopen validation remain pending.",
+  "denominator_scope": "This audit covers LULC scene and optical-mask provenance. It does not resolve Dayal/Navya 46-cell eligibility denominator cause."
+}

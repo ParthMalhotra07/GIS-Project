@@ -7,7 +7,10 @@ available producer release IDs while applying the agreed LULC season locally.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
+import os
+from collections import Counter
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -55,13 +58,18 @@ QA_RADSAT_USED_BITS = {
     "LC08": (1, 2, 3, 4, 5, 6),
     "LC09": (1, 2, 3, 4, 5, 6),
 }
+QA_RADSAT_OPTICAL_JOINT_MASK = {
+    sensor: sum(1 << bit for bit in bits)
+    for sensor, bits in QA_RADSAT_USED_BITS.items()
+}
 # Landsat 1–7 bit 9 is a dropped pixel; Landsat 8–9 bit 11 is terrain
 # occlusion. These are not band saturation bits, but both mark unusable pixels.
 QA_RADSAT_INVALID_FLAG_BITS = {"LT05": (9,), "LC08": (11,), "LC09": (11,)}
 SR_SCALE = 0.0000275
 SR_OFFSET = -0.2
-RELEASE_VERSION = "lulc_v7"
+RELEASE_VERSION = "lulc_v8"
 PREVIOUS_RELEASE_VERSION = "aligned_v4"
+SUPERSEDES_LULC_RELEASE = "lulc_v7"
 
 
 def wilson_interval(successes: int, support: int, z: float = 1.959963984540054):
@@ -115,6 +123,14 @@ def mask_used_band_saturation_numpy(sensor: str, qa_radsat):
                      for bit in QA_RADSAT_USED_BITS[sensor]], axis=-1)
 
 
+def mask_joint_optical_saturation_numpy(sensor: str, qa_radsat):
+    """Match the producer's six-band joint optical saturation rule."""
+    if sensor not in QA_RADSAT_OPTICAL_JOINT_MASK:
+        raise ValueError(f"unsupported Landsat sensor: {sensor}")
+    qa_radsat = np.asarray(qa_radsat)
+    return (qa_radsat & QA_RADSAT_OPTICAL_JOINT_MASK[sensor]) == 0
+
+
 def validate_scene_count(count: int, sensor: str, start: str, end: str):
     if int(count) <= 0:
         raise ValueError(f"empty composite: {sensor} has no L2SP scenes in [{start}, {end})")
@@ -129,7 +145,7 @@ def validate_band_names(present):
 
 
 def ee_prepare_observation(ee, image, sensor: str):
-    """Scale selected Collection 2 SR bands once and apply sensor-aware masks."""
+    """Scale SR once after the shared joint six-band optical observation mask."""
     if sensor not in BAND_MAPS:
         raise ValueError(f"unsupported Landsat sensor: {sensor}")
     mapping = BAND_MAPS[sensor]
@@ -140,16 +156,19 @@ def ee_prepare_observation(ee, image, sensor: str):
     sensor_clear = saturation.bitwiseAnd(sum(
         1 << bit for bit in QA_RADSAT_INVALID_FLAG_BITS[sensor]
     )).eq(0)
+    source_stack = image.select(list(mapping))
+    joint_source_valid = source_stack.mask().reduce(ee.Reducer.min())
+    joint_dn_valid = source_stack.gt(0).reduce(ee.Reducer.min())
+    joint_saturation_clear = saturation.bitwiseAnd(
+        QA_RADSAT_OPTICAL_JOINT_MASK[sensor]
+    ).eq(0)
+    optical_valid = (qa_clear.And(sensor_clear).And(joint_source_valid)
+                     .And(joint_dn_valid).And(joint_saturation_clear))
     scaled = []
-    for source_band, output_band, bit in zip(
-        mapping, mapping.values(), QA_RADSAT_USED_BITS[sensor]
-    ):
+    for source_band, output_band in mapping.items():
         source = image.select(source_band)
-        valid = qa_clear.And(sensor_clear).And(source.mask()).And(
-            saturation.bitwiseAnd(1 << bit).eq(0)
-        )
         scaled.append(source.multiply(SR_SCALE).add(SR_OFFSET)
-                      .rename(output_band).updateMask(valid))
+                      .rename(output_band).updateMask(optical_valid))
     result = ee.Image.cat(scaled)
     return result.copyProperties(image, [
         "system:index", "system:time_start", "LANDSAT_PRODUCT_ID",
@@ -229,6 +248,36 @@ def build_composite(ee, aoi, year: int, sensors=None, grid=None):
     return composite, metadata
 
 
+def validate_shared_scene_inventory(provenance: dict, shared: dict, year: int, sensors):
+    """Require exact scene/date parity with Dayal v2 when that contract exists."""
+    if shared.get("shared_contract_status") != "validated_shared_contract_v2_metadata":
+        return {"status": "not_checked_shared_contract_v2_unavailable"}
+    sensors = tuple(sensors)
+    variant = "primary"
+    if int(year) == 2025 and sensors == ("LC08",):
+        variant = "l8_only"
+    elif int(year) == 2025 and sensors == ("LC09",):
+        variant = "l9_only"
+    key = str(year) if variant == "primary" else f"{year}_{variant}"
+    expected = shared.get("producer_scene_inventory", {}).get(key)
+    if expected is None:
+        raise ValueError(f"shared scene inventory missing for {year}/{variant}")
+    actual_pairs = sorted((scene["id"], scene["date"]) for scene in provenance.get("scenes", []))
+    expected_pairs = sorted((scene["id"], scene["date"]) for scene in expected)
+    if actual_pairs != expected_pairs:
+        missing_from_lulc = sorted(set(expected_pairs) - set(actual_pairs))
+        extra_in_lulc = sorted(set(actual_pairs) - set(expected_pairs))
+        raise ValueError(
+            f"LULC source scenes differ from shared_contract_v2 for {year}/{variant}; "
+            f"missing={missing_from_lulc}, extra={extra_in_lulc}"
+        )
+    return {
+        "status": "scene_ids_and_dates_match",
+        "shared_contract_version": "shared_contract_v2",
+        "year": int(year), "variant": variant, "scene_count": len(actual_pairs),
+    }
+
+
 def validate_feature_frame(frame, expected_rows: int, require_support=False):
     """Reject absent bands, empty/invalid samples, and zero-support training input."""
     missing = [band for band in BAND_NAMES if band not in frame.columns]
@@ -256,12 +305,150 @@ def validate_release_identity(version: str, old_version: str = PREVIOUS_RELEASE_
     return version
 
 
-def load_shared_contract(repo_root: Path):
-    """Validate the frozen shared grid/AOI and capture available Dayal release IDs.
+def _validate_shared_v2(repo_root: Path, grid: dict):
+    """Load and validate Dayal's versioned producer contract when present.
 
-    Older producer manifests do not carry scene dates or season metadata. The
-    LULC adapter therefore reports those fields as absent and always applies
-    its explicit Jan 1 inclusive–May 1 exclusive agreement.
+    LULC imagery is built from the Landsat catalog, so these records are used
+    to bind the LULC source scenes and grid to the shared producer release.
+    They are not treated as proof that two independently masked composites
+    are pixel-identical.
+    """
+    contract_path = repo_root / "results/prep/shared_contract_v2/contract.json"
+    manifest_path = repo_root / "manifests/dayal_shared_contract_v2.csv"
+    if not contract_path.exists() and not manifest_path.exists():
+        return None
+    if not contract_path.exists() or not manifest_path.exists():
+        raise ValueError("incomplete shared_contract_v2: contract and manifest are both required")
+
+    contract = json.loads(contract_path.read_text(encoding="utf-8"))
+    contract_sha256 = hashlib.sha256(contract_path.read_bytes()).hexdigest()
+    producer_grid = contract
+    expected_transform = [30, 0, 776640, 0, -30, 1433340]
+    if (contract.get("contract_version") != "shared_contract_v2"
+            or producer_grid.get("grid_id") != grid.get("grid_id")
+            or producer_grid.get("crs") != "EPSG:32643"
+            or producer_grid.get("transform") != expected_transform
+            or producer_grid.get("width") != 1100
+            or producer_grid.get("height") != 1120):
+        raise ValueError("shared_contract_v2 grid/release does not match the confirmed LULC grid")
+
+    season = producer_grid.get("season", {})
+    if (season.get("annual_start_month_day") != "01-01"
+            or season.get("annual_end_month_day_exclusive") != "05-01"):
+        raise ValueError("shared_contract_v2 does not declare the agreed January-April window")
+    source = contract.get("source_contract", {})
+    if source.get("processing_level") != "L2SP":
+        raise ValueError("shared_contract_v2 processing level is not L2SP")
+    declared_sensors = source.get("sensor_by_year", {})
+    expected_sensors_by_year = {str(year): list(SENSORS_BY_YEAR[year]) for year in YEARS}
+    if declared_sensors != expected_sensors_by_year:
+        raise ValueError("shared_contract_v2 sensor-by-year rule differs from the agreed LULC rule")
+
+    required = {
+        (year, "primary") for year in YEARS
+    } | {(2025, "l8_only"), (2025, "l9_only")}
+    rows = {}
+    with manifest_path.open(newline="", encoding="utf-8-sig") as stream:
+        for row in csv.DictReader(stream):
+            if row.get("scope") != "final" or row.get("product") != "stack":
+                continue
+            key = (int(row["year"]), row.get("variant", "primary"))
+            if key in rows:
+                raise ValueError(f"duplicate shared stack manifest entry: {key}")
+            rows[key] = row
+    missing = sorted(required - set(rows))
+    if missing:
+        raise ValueError(f"shared_contract_v2 manifest is missing stack entries: {missing}")
+
+    release_ids = {}
+    for year, variant in sorted(required):
+        row = rows[(year, variant)]
+        expected_start, expected_end = window_for_year(year)
+        if (row.get("version") != "shared_contract_v2"
+                or row.get("status") != "producer_verified"
+                or row.get("grid_id") != grid.get("grid_id")
+                or row.get("crs") != "EPSG:32643"
+                or row.get("band_order") != "blue,green,red,nir,swir1,swir2,lst_k"
+                or row.get("start_inclusive") != expected_start
+                or row.get("end_exclusive") != expected_end
+                or row.get("asset_uri") != (
+                    f"projects/gis-landcover-bengaluru-515517/assets/final/"
+                    f"shared_contract_v2/{variant}/stack_{year}"
+                )):
+            raise ValueError(f"shared_contract_v2 stack metadata mismatch for {(year, variant)}")
+        try:
+            count = int(row["scene_count"])
+        except (KeyError, TypeError, ValueError):
+            count = 0
+        if count <= 0:
+            raise ValueError(f"shared_contract_v2 has no scenes for {(year, variant)}")
+        key = str(year) if variant == "primary" else f"{year}_{variant}"
+        release_ids[key] = {
+            "version": row["version"], "asset_uri": row["asset_uri"],
+            "commit": row.get("commit"), "producer_dates": row["start_inclusive"],
+            "start_inclusive": row["start_inclusive"],
+            "end_exclusive": row["end_exclusive"],
+            "scene_count": count, "variant": variant,
+            "source_manifest_release_id": contract.get("export_contract", {}).get("release"),
+        }
+
+    scenes_root = repo_root / "results/prep/shared_contract_v2"
+    inventories = {}
+    producer_sensor_name = {"LT05": "LANDSAT_5", "LC08": "LANDSAT_8", "LC09": "LANDSAT_9"}
+    for year, variant in sorted(required):
+        path_variant = "primary" if variant == "primary" else variant
+        path = scenes_root / path_variant / str(year) / "scenes.json"
+        if not path.exists():
+            raise ValueError(f"shared_contract_v2 scene inventory is missing: {path.relative_to(repo_root)}")
+        inventory = json.loads(path.read_text(encoding="utf-8"))
+        if (not isinstance(inventory, list)
+                or len(inventory) != int(rows[(year, variant)]["scene_count"])):
+            raise ValueError(f"shared_contract_v2 scene inventory count mismatch for {(year, variant)}")
+        scenes = []
+        for scene in inventory:
+            product_id = scene.get("LANDSAT_PRODUCT_ID")
+            if not product_id or scene.get("PROCESSING_LEVEL") != "L2SP":
+                raise ValueError(f"invalid shared scene record for {(year, variant)}: {scene}")
+            date = str(scene.get("acquisition_utc", ""))[:10]
+            start, end = window_for_year(year)
+            if not (start <= date < end):
+                raise ValueError(f"shared scene date outside agreed window: {product_id} ({date})")
+            scenes.append({"id": product_id, "date": date,
+                           "processing_level": scene["PROCESSING_LEVEL"]})
+        expected_sensors = (SENSORS_BY_YEAR[year] if variant == "primary" else
+                            ("LC08",) if variant == "l8_only" else ("LC09",))
+        actual_sensor_counts = Counter(scene["id"][:4] for scene in scenes)
+        if set(actual_sensor_counts) != set(expected_sensors):
+            raise ValueError(f"shared_contract_v2 sensor composition mismatch for {(year, variant)}")
+        reported_counts = json.loads(rows[(year, variant)].get("sensor_scene_counts_json") or "{}")
+        normalized_counts = {
+            sensor: int(reported_counts.get(producer_sensor_name[sensor], 0))
+            for sensor in expected_sensors
+        }
+        if dict(actual_sensor_counts) != normalized_counts:
+            raise ValueError(f"shared_contract_v2 scene sensor counts mismatch for {(year, variant)}")
+        inventories[str(year) if variant == "primary" else f"{year}_{variant}"] = scenes
+    for release in release_ids.values():
+        release["contract_sha256"] = contract_sha256
+        release["contract_version"] = "shared_contract_v2"
+        release["grid_id"] = producer_grid["grid_id"]
+    return {
+        "status": "validated_shared_contract_v2_metadata",
+        "contract_version": "shared_contract_v2",
+        "contract_sha256": contract_sha256,
+        "source_manifest_release_ids": release_ids,
+        "producer_scene_inventory": inventories,
+        "producer_season_metadata_available": True,
+        "producer_window_conflicts": [],
+    }
+
+
+def load_shared_contract(repo_root: Path):
+    """Validate the frozen grid and prefer Dayal's complete v2 source contract.
+
+    A legacy-only checkout remains usable under the fixed LULC window, but is
+    explicitly marked unverified. When v2 is available, its grid, dates,
+    sensors, manifest rows, and seven scene inventories must pass validation.
     """
     repo_root = Path(repo_root)
     grid = json.loads((repo_root / "config/grid.json").read_text(encoding="utf-8"))
@@ -269,11 +456,13 @@ def load_shared_contract(repo_root: Path):
     if (grid.get("crs") != "EPSG:32643" or grid.get("transform") != expected_transform
             or grid.get("width") != 1100 or grid.get("height") != 1120):
         raise ValueError("shared grid does not match the confirmed LULC grid")
+    contract_root = Path(os.environ.get("GIS_LULC_SHARED_CONTRACT_ROOT", repo_root))
+    shared_v2 = _validate_shared_v2(contract_root, grid)
     release_ids = {}
     producer_window_conflicts = []
     producer_window_metadata_available = False
     manifest = repo_root / "manifests/dayal.csv"
-    if manifest.exists():
+    if shared_v2 is None and manifest.exists():
         with manifest.open(newline="", encoding="utf-8-sig") as stream:
             for row in csv.DictReader(stream):
                 if row.get("product") == "stack" and row.get("scope") == "final" and row.get("status") == "ready":
@@ -294,7 +483,7 @@ def load_shared_contract(repo_root: Path):
                             "commit": row.get("commit"),
                             "producer_dates": row.get("start_inclusive"),
                         }
-    return {
+    result = {
         "grid_id": grid.get("grid_id"), "crs": grid["crs"],
         "transform": grid["transform"], "width": grid["width"], "height": grid["height"],
         "aoi_version": grid.get("aoi_version"),
@@ -306,5 +495,17 @@ def load_shared_contract(repo_root: Path):
         "producer_season_metadata_available": producer_window_metadata_available,
         "expected_shared_schema": ["release_id", "year", "sensors", "scene_ids", "scene_dates",
                                     "start_inclusive", "end_exclusive", "processing_level", "grid_id", "crs", "transform", "width", "height"],
-        "producer_contract_note": "Current manifest lacks scene dates/sensor/season metadata and config/grid.json carries a conflicting old window; apply the LULC fixed window and record actual catalog scenes without changing shared config.",
+        "shared_contract_status": "legacy_manifest_only" if shared_v2 is None else shared_v2["status"],
+        "contract_version": None if shared_v2 is None else shared_v2["contract_version"],
+        "producer_scene_inventory": {} if shared_v2 is None else shared_v2["producer_scene_inventory"],
+        "producer_contract_note": (
+            "Shared contract v2 is present and its grid, season, stack manifest, and scene inventories passed schema validation. This metadata match does not prove pixelwise equality of independently masked composites."
+            if shared_v2 is not None else
+            "Shared contract v2 is not present in this checkout. The adapter applies the fixed LULC window and records legacy producer provenance only; v1/v2 equivalence remains unverified."
+        ),
     }
+    if shared_v2 is not None:
+        result.update(shared_v2)
+        result["source_manifest_release_ids"] = shared_v2["source_manifest_release_ids"]
+        result["producer_window_metadata_available"] = True
+    return result

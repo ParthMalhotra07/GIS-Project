@@ -20,8 +20,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from gee.lulc.contracts import (
-    BAND_NAMES, RELEASE_VERSION, build_composite, load_shared_contract,
+    BAND_NAMES, RELEASE_VERSION, SUPERSEDES_LULC_RELEASE, build_composite, load_shared_contract,
     sensor_for_year, validate_feature_frame, validate_release_identity,
+    validate_shared_scene_inventory,
 )
 
 PROJECT_ID = "gis-landcover-bengaluru-515517"
@@ -31,8 +32,9 @@ GRID_PATH = ROOT / "config" / "grid.json"
 AOI_PATH = ROOT / "config" / "aoi.geojson"
 DRIVE_FOLDER = "GIS_LULC_ALIGNED_V4"
 CLASS_CODES = (1, 2, 3, 4)
-MASK_RULE = ("QA_PIXEL fill/dilated/cirrus where defined/cloud/shadow/snow plus per-used-band QA_RADSAT, "
-             "L5 dropped-pixel and L8/9 terrain-occlusion flags; preserve QA water flag")
+MASK_RULE = ("QA_PIXEL fill/dilated/cirrus where defined/cloud/shadow/snow plus shared six-band joint "
+             "optical QA_RADSAT, source masks and positive SR DN; L5 dropped-pixel and L8/9 "
+             "terrain-occlusion flags; preserve QA water flag")
 
 
 def _sample_training(ee, image, labels, projection):
@@ -189,9 +191,11 @@ def _update_parth_manifest(rows, eligible_pixels):
         existing = list(reader)
     extra_fields = [
         "release_id", "variant", "model_family", "sensors", "scene_ids", "scene_dates",
+        "supersedes_release_id",
         "scene_count_by_sensor", "scene_inventory",
         "start_inclusive", "end_exclusive", "processing_level", "band_mapping",
-        "mask_rule", "source_release_id", "shared_grid_release_id", "valid_pixel_count",
+        "mask_rule", "source_release_id", "shared_grid_release_id", "shared_source_reconciliation",
+        "valid_pixel_count",
         "class_pixel_counts", "class_fractions_valid_support", "class_area_m2",
         "common_valid_pixel_count", "quality_gate",
     ]
@@ -211,6 +215,7 @@ def _update_parth_manifest(rows, eligible_pixels):
             "relative_path": "", "commit": row["commit"],
             "drive_task_id": row["drive_task_id"], "asset_task_id": row["asset_task_id"],
             "status": row["status"], "release_id": RELEASE_VERSION,
+            "supersedes_release_id": SUPERSEDES_LULC_RELEASE,
             "variant": row["variant"], "model_family": row["model_family"], "sensors": row["sensors"],
             "scene_ids": row["scene_ids"], "scene_dates": row["scene_dates"],
             "scene_count_by_sensor": row["scene_count_by_sensor"],
@@ -219,6 +224,7 @@ def _update_parth_manifest(rows, eligible_pixels):
             "processing_level": row["processing_level"], "band_mapping": row["band_mapping"],
             "mask_rule": row["mask_rule"], "source_release_id": row["source_release_id"],
             "shared_grid_release_id": row["shared_grid_release_id"],
+            "shared_source_reconciliation": row.get("shared_source_reconciliation", "{}"),
             "valid_pixel_count": row["valid_pixel_count"],
             "class_pixel_counts": row["class_pixel_counts"],
             "class_fractions_valid_support": row["class_fractions_valid_support"],
@@ -317,11 +323,16 @@ def main():
             raise ValueError(f"zero training support for year {year}")
         for variant, sensors in variants:
             image, provenance = build_composite(ee, aoi, year, sensors=sensors, grid=grid)
+            provenance["shared_source_reconciliation"] = validate_shared_scene_inventory(
+                provenance, shared, year, sensors
+            )
             classified, valid, samples, model_provenance = _classify(ee, image, year_labels, projection)
             valid_pixels, class_pixels = _pixel_counts(ee, classified, valid, inside_aoi, region, grid)
             provenance.update({
                 "model_provenance": model_provenance,
-                "shared_grid_release_id": shared["source_manifest_release_ids"].get(str(year), {}),
+                "shared_grid_release_id": shared["source_manifest_release_ids"].get(
+                    str(year) if variant == "primary" else f"{year}_{variant}", {}
+                ),
                 "shared_grid_id": shared["grid_id"],
                 "label_rows": int(len(year_labels)),
                 "valid_training_rows": int(len(samples)),
@@ -348,6 +359,7 @@ def main():
             # otherwise EE infers a raster one pixel shorter on clipped edges.
             tagged = classified.byte().unmask(0, False).set({
                 "release_id": RELEASE_VERSION, "year": year, "model_family": selected_model,
+                "supersedes_release_id": SUPERSEDES_LULC_RELEASE,
                 "model_parameters_json": json.dumps(model_provenance, sort_keys=True),
                 "variant": variant, "sensors_json": json.dumps(sensors),
                 "start_inclusive": provenance["start_inclusive"],
@@ -355,6 +367,9 @@ def main():
                 "processing_level": "L2SP", "scene_count": provenance["scene_count"],
                 "scene_count_by_sensor_json": json.dumps(provenance["scene_count_by_sensor"], sort_keys=True),
                 "scene_inventory_json": json.dumps(provenance["scenes"], sort_keys=True),
+                "shared_source_reconciliation_json": json.dumps(
+                    provenance["shared_source_reconciliation"], sort_keys=True
+                ),
                 "band_mapping_json": json.dumps(provenance["band_mapping"], sort_keys=True),
                 "mask_rule": MASK_RULE,
                 "scene_ids_json": json.dumps(provenance["scene_ids"]),
@@ -552,8 +567,9 @@ def main():
 
     # Record every planned result before submission so a partial start can be resumed safely.
     manifest_path = OUTPUT_DIR / "manifest.csv"
-    fields = ["release_id", "year", "variant", "model_family", "sensors", "scene_count", "scene_count_by_sensor",
+    fields = ["release_id", "supersedes_release_id", "year", "variant", "model_family", "sensors", "scene_count", "scene_count_by_sensor",
               "scene_inventory", "scene_ids", "scene_dates",
+              "shared_source_reconciliation",
               "start_inclusive", "end_exclusive", "processing_level", "band_mapping",
               "qa_pixel_excluded_bits", "qa_radsat_used_bits", "scale", "offset", "mask_rule",
               "qa_radsat_invalid_flag_bits",
@@ -568,10 +584,14 @@ def main():
     for year, variant, description, asset_id, tagged, provenance, *_ in plans:
         row = {
             "release_id": RELEASE_VERSION, "year": year, "variant": variant, "model_family": selected_model,
+            "supersedes_release_id": SUPERSEDES_LULC_RELEASE,
             "sensors": json.dumps(provenance["sensors"]),
             "scene_count": provenance["scene_count"],
             "scene_count_by_sensor": json.dumps(provenance["scene_count_by_sensor"], sort_keys=True),
             "scene_inventory": json.dumps(provenance["scenes"], sort_keys=True),
+            "shared_source_reconciliation": json.dumps(
+                provenance["shared_source_reconciliation"], sort_keys=True
+            ),
             "scene_ids": json.dumps(provenance["scene_ids"]),
             "scene_dates": json.dumps(provenance["scene_dates"]),
             "start_inclusive": provenance["start_inclusive"],

@@ -4,8 +4,10 @@ import numpy as np
 import pandas as pd
 import pytest
 import json
+import csv
 
 from gee.lulc.contracts import (
+    YEARS,
     QA_PIXEL_EXCLUDED_BITS,
     QA_RADSAT_USED_BITS,
     QA_RADSAT_INVALID_FLAG_BITS,
@@ -14,6 +16,7 @@ from gee.lulc.contracts import (
     SR_OFFSET,
     mask_qa_numpy,
     mask_used_band_saturation_numpy,
+    mask_joint_optical_saturation_numpy,
     sensor_for_year,
     validate_band_names,
     validate_feature_frame,
@@ -22,6 +25,7 @@ from gee.lulc.contracts import (
     validate_scene_count,
     window_for_year,
     wilson_interval,
+    validate_shared_scene_inventory,
 )
 
 
@@ -61,6 +65,12 @@ def test_partial_band_saturation_preserves_validity_for_other_bands():
     masks = mask_used_band_saturation_numpy("LC08", np.array([1 << 3], dtype=np.uint16))
     assert masks.shape == (1, 6)
     assert masks.tolist() == [[True, True, False, True, True, True]]
+
+
+def test_shared_joint_optical_mask_rejects_observation_if_any_used_band_saturates():
+    for sensor, bits in QA_RADSAT_USED_BITS.items():
+        values = np.array([0, 1 << bits[0]], dtype=np.uint16)
+        assert mask_joint_optical_saturation_numpy(sensor, values).tolist() == [True, False]
 
 
 def test_years_use_fixed_sensor_and_january_through_april_window():
@@ -139,3 +149,96 @@ def test_shared_adapter_keeps_fixed_lulc_window_and_records_producer_release(tmp
     (tmp_path / "config/grid.json").write_text(json.dumps(grid), encoding="utf-8")
     with pytest.raises(ValueError, match="shared grid"):
         load_shared_contract(tmp_path)
+
+
+def _write_shared_v2_fixture(root):
+    (root / "config").mkdir(parents=True, exist_ok=True)
+    (root / "manifests").mkdir(parents=True, exist_ok=True)
+    contract_dir = root / "results/prep/shared_contract_v2"
+    contract_dir.mkdir(parents=True)
+    grid = {
+        "grid_id": "DAYAL_32643_30M_BBOX_V1", "crs": "EPSG:32643",
+        "transform": [30, 0, 776640, 0, -30, 1433340],
+        "width": 1100, "height": 1120, "aoi_version": "confirmed",
+        "season": {"annual_start_month_day": "01-01", "annual_end_month_day_exclusive": "05-01"},
+    }
+    (root / "config/grid.json").write_text(json.dumps(grid), encoding="utf-8")
+    contract = {
+        **grid, "contract_version": "shared_contract_v2",
+        "source_contract": {
+            "processing_level": "L2SP",
+            "sensor_by_year": {"2005": ["LT05"], "2010": ["LT05"],
+                               "2015": ["LC08"], "2020": ["LC08"],
+                               "2025": ["LC08", "LC09"]},
+        },
+        "export_contract": {"release": "shared_contract_v2"},
+    }
+    (contract_dir / "contract.json").write_text(json.dumps(contract), encoding="utf-8")
+    manifest_rows = []
+    expected_keys = [(year, "primary") for year in YEARS] + [(2025, "l8_only"), (2025, "l9_only")]
+    for year, variant in expected_keys:
+        start, end = window_for_year(year)
+        asset = f"projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/{variant}/stack_{year}"
+        sensors = (("LT05",) if year in (2005, 2010) else
+                   ("LC08", "LC09") if year == 2025 and variant == "primary" else
+                   ("LC08",) if variant == "l8_only" or year in (2015, 2020) else ("LC09",))
+        producer_sensors = {"LT05": "LANDSAT_5", "LC08": "LANDSAT_8", "LC09": "LANDSAT_9"}
+        sensor_counts = {producer_sensors[sensor]: 1 for sensor in sensors}
+        scene_count = len(sensors)
+        manifest_rows.append({
+            "product": "stack", "year": str(year), "scope": "final", "variant": variant,
+            "version": "shared_contract_v2", "grid_id": grid["grid_id"], "crs": grid["crs"],
+            "band_order": "blue,green,red,nir,swir1,swir2,lst_k",
+            "asset_uri": asset, "commit": "dayal-commit", "scene_count": str(scene_count),
+            "sensor_scene_counts_json": json.dumps(sensor_counts),
+            "start_inclusive": start, "end_exclusive": end, "status": "producer_verified",
+        })
+        folder = "primary" if variant == "primary" else variant
+        scene_dir = contract_dir / folder / str(year)
+        scene_dir.mkdir(parents=True, exist_ok=True)
+        scenes = []
+        for sensor_prefix in sensors:
+            day = f"{year}-01-08"
+            scenes.append({
+                "LANDSAT_PRODUCT_ID": f"{sensor_prefix}_L2SP_144051_{year}0108_20250121_02_T1",
+                "PROCESSING_LEVEL": "L2SP", "acquisition_utc": f"{day}T05:10:00+00:00",
+            })
+        (scene_dir / "scenes.json").write_text(json.dumps(scenes), encoding="utf-8")
+    columns = list(manifest_rows[0])
+    with (root / "manifests/dayal_shared_contract_v2.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer.writeheader()
+        writer.writerows(manifest_rows)
+
+
+def test_shared_adapter_prefers_and_validates_shared_contract_v2(tmp_path):
+    _write_shared_v2_fixture(tmp_path)
+    shared = load_shared_contract(tmp_path)
+    assert shared["shared_contract_status"] == "validated_shared_contract_v2_metadata"
+    assert shared["contract_version"] == "shared_contract_v2"
+    assert shared["source_manifest_release_ids"]["2025"]["version"] == "shared_contract_v2"
+    assert shared["source_manifest_release_ids"]["2025_l8_only"]["asset_uri"].endswith("l8_only/stack_2025")
+    assert shared["producer_season_metadata_available"] is True
+    assert len(shared["producer_scene_inventory"]["2025"]) == 2
+
+
+def test_shared_adapter_can_read_versioned_contract_snapshot_outside_checkout(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    producer = tmp_path / "producer_snapshot"
+    _write_shared_v2_fixture(producer)
+    (repo / "config").mkdir(parents=True)
+    (repo / "config/grid.json").write_bytes((producer / "config/grid.json").read_bytes())
+    monkeypatch.setenv("GIS_LULC_SHARED_CONTRACT_ROOT", str(producer))
+    shared = load_shared_contract(repo)
+    assert shared["shared_contract_status"] == "validated_shared_contract_v2_metadata"
+    assert shared["source_manifest_release_ids"]["2005"]["contract_version"] == "shared_contract_v2"
+
+
+def test_shared_scene_inventory_mismatch_fails_closed():
+    shared = {
+        "shared_contract_status": "validated_shared_contract_v2_metadata",
+        "producer_scene_inventory": {"2025": [{"id": "LC08_scene", "date": "2025-01-08"}]},
+    }
+    provenance = {"scenes": [{"id": "LC08_other", "date": "2025-01-08"}]}
+    with pytest.raises(ValueError, match="source scenes differ"):
+        validate_shared_scene_inventory(provenance, shared, 2025, ("LC08", "LC09"))

@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from gee.lulc.contracts import (
-    BAND_NAMES, PREVIOUS_RELEASE_VERSION, RELEASE_VERSION,
+    BAND_NAMES, PREVIOUS_RELEASE_VERSION, RELEASE_VERSION, SUPERSEDES_LULC_RELEASE,
     load_shared_contract, validate_release_identity,
 )
 
@@ -357,6 +357,17 @@ def main():
     validate_release_identity(RELEASE_VERSION)
     OUT.mkdir(parents=True, exist_ok=True)
     shared = load_shared_contract(ROOT)
+    (OUT / "supersedes.json").write_text(json.dumps({
+        "release_id": RELEASE_VERSION,
+        "supersedes_release_id": SUPERSEDES_LULC_RELEASE,
+        "reason": (
+            "Rebuild with the shared six-band joint optical observation mask, "
+            "source mask/positive-DN checks, and validated shared_contract_v2 scene provenance."
+        ),
+        "old_release_preserved": True,
+        "shared_scene_parity_required": True,
+        "independent_accuracy": "blocked_not_evaluated_without_independent_dated_reference",
+    }, indent=2) + "\n", encoding="utf-8")
     labels_summary = audit_labels_and_metrics()
     (OUT / "shared_input_contract.json").write_text(
         json.dumps(shared, indent=2) + "\n", encoding="utf-8"
