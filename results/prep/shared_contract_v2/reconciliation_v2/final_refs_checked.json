@@ -1,0 +1,13 @@
+{
+  "refs": {
+    "origin/main": "16dd54977880d576654f112d8592a29b45c08882",
+    "origin/fix/pulkit-integration-qa": "cd8f26b5ab851341c00fb3563a18d4cff6d6c7b3",
+    "origin/parth/lulc-v2-audit": "f37ebccf68d6bf8f18f3678709f7fd384875a6be",
+    "origin/feat/navya-five-year-stats": "7bb924879a360ca40c6ddf93f7a3f1a9ef2ba1c4",
+    "origin/fix/dayal-shared-data-contract": "735e4999aa0f91c87c61232025111f011112a321"
+  },
+  "changed_since_initial_audit": {
+    "origin/parth/lulc-v2-audit": "9383290 -> f37ebcc; inspected diff adds only results/lulc/release/lulc_v8/HANDOFF_TO_PULKIT.md; denominator/source/grid files unchanged"
+  },
+  "main_merged_or_pushed": false
+}

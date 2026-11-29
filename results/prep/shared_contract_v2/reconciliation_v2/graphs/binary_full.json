@@ -1,0 +1,505 @@
+{
+  "result": "0",
+  "values": {
+    "3": {
+      "functionInvocationValue": {
+        "functionName": "Number.add",
+        "arguments": {
+          "left": {
+            "constantValue": 776640
+          },
+          "right": {
+            "functionInvocationValue": {
+              "functionName": "Number.multiply",
+              "arguments": {
+                "left": {
+                  "argumentReference": "_MAPPING_VAR_0_0"
+                },
+                "right": {
+                  "constantValue": 300
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "functionInvocationValue": {
+        "functionName": "Number.subtract",
+        "arguments": {
+          "left": {
+            "constantValue": 1433340
+          },
+          "right": {
+            "functionInvocationValue": {
+              "functionName": "Number.multiply",
+              "arguments": {
+                "left": {
+                  "argumentReference": "_MAPPING_VAR_1_0"
+                },
+                "right": {
+                  "constantValue": 300
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "functionInvocationValue": {
+        "functionName": "Projection",
+        "arguments": {
+          "crs": {
+            "constantValue": "EPSG:32643"
+          }
+        }
+      }
+    },
+    "6": {
+      "constantValue": "%03d"
+    },
+    "2": {
+      "functionInvocationValue": {
+        "functionName": "Feature",
+        "arguments": {
+          "geometry": {
+            "functionInvocationValue": {
+              "functionName": "GeometryConstructors.Rectangle",
+              "arguments": {
+                "coordinates": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "valueReference": "3"
+                      },
+                      {
+                        "functionInvocationValue": {
+                          "functionName": "Number.subtract",
+                          "arguments": {
+                            "left": {
+                              "valueReference": "4"
+                            },
+                            "right": {
+                              "constantValue": 300
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "functionInvocationValue": {
+                          "functionName": "Number.add",
+                          "arguments": {
+                            "left": {
+                              "valueReference": "3"
+                            },
+                            "right": {
+                              "constantValue": 300
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "valueReference": "4"
+                      }
+                    ]
+                  }
+                },
+                "crs": {
+                  "valueReference": "5"
+                },
+                "geodesic": {
+                  "constantValue": false
+                }
+              }
+            }
+          },
+          "metadata": {
+            "dictionaryValue": {
+              "values": {
+                "cell_col": {
+                  "argumentReference": "_MAPPING_VAR_0_0"
+                },
+                "cell_id": {
+                  "functionInvocationValue": {
+                    "functionName": "String.cat",
+                    "arguments": {
+                      "string1": {
+                        "functionInvocationValue": {
+                          "functionName": "String.cat",
+                          "arguments": {
+                            "string1": {
+                              "functionInvocationValue": {
+                                "functionName": "String.cat",
+                                "arguments": {
+                                  "string1": {
+                                    "constantValue": "r"
+                                  },
+                                  "string2": {
+                                    "functionInvocationValue": {
+                                      "functionName": "Number.format",
+                                      "arguments": {
+                                        "number": {
+                                          "argumentReference": "_MAPPING_VAR_1_0"
+                                        },
+                                        "pattern": {
+                                          "valueReference": "6"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "string2": {
+                              "constantValue": "_c"
+                            }
+                          }
+                        }
+                      },
+                      "string2": {
+                        "functionInvocationValue": {
+                          "functionName": "Number.format",
+                          "arguments": {
+                            "number": {
+                              "argumentReference": "_MAPPING_VAR_0_0"
+                            },
+                            "pattern": {
+                              "valueReference": "6"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "cell_row": {
+                  "argumentReference": "_MAPPING_VAR_1_0"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "1": {
+      "functionInvocationValue": {
+        "functionName": "List.map",
+        "arguments": {
+          "baseAlgorithm": {
+            "functionDefinitionValue": {
+              "argumentNames": [
+                "_MAPPING_VAR_0_0"
+              ],
+              "body": "2"
+            }
+          },
+          "dropNulls": {
+            "constantValue": false
+          },
+          "list": {
+            "functionInvocationValue": {
+              "functionName": "List.sequence",
+              "arguments": {
+                "end": {
+                  "constantValue": 109
+                },
+                "start": {
+                  "constantValue": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "constantValue": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ]
+    },
+    "10": {
+      "functionInvocationValue": {
+        "functionName": "Image.reproject",
+        "arguments": {
+          "crs": {
+            "valueReference": "5"
+          },
+          "crsTransform": {
+            "valueReference": "7"
+          },
+          "image": {
+            "functionInvocationValue": {
+              "functionName": "Image.pixelLonLat",
+              "arguments": {}
+            }
+          }
+        }
+      }
+    },
+    "9": {
+      "functionInvocationValue": {
+        "functionName": "Image.select",
+        "arguments": {
+          "bandSelectors": {
+            "constantValue": [
+              "longitude"
+            ]
+          },
+          "input": {
+            "valueReference": "10"
+          }
+        }
+      }
+    },
+    "11": {
+      "functionInvocationValue": {
+        "functionName": "Image.select",
+        "arguments": {
+          "bandSelectors": {
+            "constantValue": [
+              "latitude"
+            ]
+          },
+          "input": {
+            "valueReference": "10"
+          }
+        }
+      }
+    },
+    "8": {
+      "functionInvocationValue": {
+        "functionName": "Image.rename",
+        "arguments": {
+          "input": {
+            "functionInvocationValue": {
+              "functionName": "Image.and",
+              "arguments": {
+                "image1": {
+                  "functionInvocationValue": {
+                    "functionName": "Image.and",
+                    "arguments": {
+                      "image1": {
+                        "functionInvocationValue": {
+                          "functionName": "Image.and",
+                          "arguments": {
+                            "image1": {
+                              "functionInvocationValue": {
+                                "functionName": "Image.gte",
+                                "arguments": {
+                                  "image1": {
+                                    "valueReference": "9"
+                                  },
+                                  "image2": {
+                                    "functionInvocationValue": {
+                                      "functionName": "Image.constant",
+                                      "arguments": {
+                                        "value": {
+                                          "constantValue": 77.55
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "image2": {
+                              "functionInvocationValue": {
+                                "functionName": "Image.lte",
+                                "arguments": {
+                                  "image1": {
+                                    "valueReference": "9"
+                                  },
+                                  "image2": {
+                                    "functionInvocationValue": {
+                                      "functionName": "Image.constant",
+                                      "arguments": {
+                                        "value": {
+                                          "constantValue": 77.85
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "image2": {
+                        "functionInvocationValue": {
+                          "functionName": "Image.gte",
+                          "arguments": {
+                            "image1": {
+                              "valueReference": "11"
+                            },
+                            "image2": {
+                              "functionInvocationValue": {
+                                "functionName": "Image.constant",
+                                "arguments": {
+                                  "value": {
+                                    "constantValue": 12.65
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "image2": {
+                  "functionInvocationValue": {
+                    "functionName": "Image.lte",
+                    "arguments": {
+                      "image1": {
+                        "valueReference": "11"
+                      },
+                      "image2": {
+                        "functionInvocationValue": {
+                          "functionName": "Image.constant",
+                          "arguments": {
+                            "value": {
+                              "constantValue": 12.95
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "names": {
+            "constantValue": [
+              "eligible"
+            ]
+          }
+        }
+      }
+    },
+    "0": {
+      "functionInvocationValue": {
+        "functionName": "Image.reduceRegions",
+        "arguments": {
+          "collection": {
+            "functionInvocationValue": {
+              "functionName": "Collection",
+              "arguments": {
+                "features": {
+                  "functionInvocationValue": {
+                    "functionName": "List.flatten",
+                    "arguments": {
+                      "list": {
+                        "functionInvocationValue": {
+                          "functionName": "List.map",
+                          "arguments": {
+                            "baseAlgorithm": {
+                              "functionDefinitionValue": {
+                                "argumentNames": [
+                                  "_MAPPING_VAR_1_0"
+                                ],
+                                "body": "1"
+                              }
+                            },
+                            "dropNulls": {
+                              "constantValue": false
+                            },
+                            "list": {
+                              "functionInvocationValue": {
+                                "functionName": "List.sequence",
+                                "arguments": {
+                                  "end": {
+                                    "constantValue": 111
+                                  },
+                                  "start": {
+                                    "constantValue": 0
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "crs": {
+            "valueReference": "5"
+          },
+          "crsTransform": {
+            "valueReference": "7"
+          },
+          "image": {
+            "functionInvocationValue": {
+              "functionName": "Image.addBands",
+              "arguments": {
+                "dstImg": {
+                  "valueReference": "8"
+                },
+                "srcImg": {
+                  "functionInvocationValue": {
+                    "functionName": "Image.rename",
+                    "arguments": {
+                      "input": {
+                        "valueReference": "8"
+                      },
+                      "names": {
+                        "constantValue": [
+                          "diagnostic_duplicate"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "reducer": {
+            "functionInvocationValue": {
+              "functionName": "Reducer.unweighted",
+              "arguments": {
+                "reducer": {
+                  "functionInvocationValue": {
+                    "functionName": "Reducer.combine",
+                    "arguments": {
+                      "reducer1": {
+                        "functionInvocationValue": {
+                          "functionName": "Reducer.mean",
+                          "arguments": {}
+                        }
+                      },
+                      "reducer2": {
+                        "functionInvocationValue": {
+                          "functionName": "Reducer.sum",
+                          "arguments": {}
+                        }
+                      },
+                      "sharedInputs": {
+                        "constantValue": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "tileScale": {
+            "constantValue": 4
+          }
+        }
+      }
+    }
+  }
+}

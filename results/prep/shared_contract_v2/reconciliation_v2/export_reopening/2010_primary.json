@@ -1,0 +1,415 @@
+{
+  "year": 2010,
+  "variant": "primary",
+  "asset_metadata": {
+    "stack": {
+      "type": "Image",
+      "bands": [
+        {
+          "id": "blue",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "green",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "red",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "nir",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "swir1",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "swir2",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "lst_k",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        }
+      ],
+      "version": 1795948561489670.0,
+      "id": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2010",
+      "properties": {
+        "scene_count": 7,
+        "aoi_version": "dayal-bbox-v1",
+        "aoi_sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+        "year": 2010,
+        "producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+        "band_order_json": "[\"blue\", \"green\", \"red\", \"nir\", \"swir1\", \"swir2\", \"lst_k\"]",
+        "band_units_json": "[\"reflectance\", \"reflectance\", \"reflectance\", \"reflectance\", \"reflectance\", \"reflectance\", \"kelvin\"]",
+        "version": "shared_contract_v2",
+        "start_inclusive": "2010-01-01",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "sensor_counts_json": "{\"LANDSAT_5\": 7}",
+        "system:footprint": {
+          "type": "LinearRing",
+          "coordinates": [
+            [
+              77.5496856198041,
+              12.953125612656063
+            ],
+            [
+              77.54967652305059,
+              12.953081384188827
+            ],
+            [
+              77.54662906960219,
+              12.649792173364029
+            ],
+            [
+              77.54674033283148,
+              12.649666744736765
+            ],
+            [
+              77.54683453911257,
+              12.64952873297147
+            ],
+            [
+              77.5468798490695,
+              12.649519866465154
+            ],
+            [
+              77.85017709189606,
+              12.64644597443282
+            ],
+            [
+              77.85030576103242,
+              12.646554291099692
+            ],
+            [
+              77.85044734052441,
+              12.64664607773746
+            ],
+            [
+              77.85045650000464,
+              12.64669038438463
+            ],
+            [
+              77.8538663031956,
+              12.949903357733284
+            ],
+            [
+              77.85375517157694,
+              12.950028930041452
+            ],
+            [
+              77.8536610498117,
+              12.950167121897877
+            ],
+            [
+              77.85361560266533,
+              12.950176029065442
+            ],
+            [
+              77.54995607295031,
+              12.953326056308397
+            ],
+            [
+              77.54982723167092,
+              12.953217608563323
+            ],
+            [
+              77.5496856198041,
+              12.953125612656063
+            ]
+          ]
+        },
+        "scope": "final",
+        "variant": "primary",
+        "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+        "system:asset_size": 31761626,
+        "end_exclusive": "2010-05-01"
+      }
+    },
+    "qa": {
+      "type": "Image",
+      "bands": [
+        {
+          "id": "n_opt",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "int",
+            "min": 0,
+            "max": 65535
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "n_temp",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "int",
+            "min": 0,
+            "max": 65535
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "eligible",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "int",
+            "min": 0,
+            "max": 65535
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        }
+      ],
+      "version": 1795948574155296,
+      "id": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/qa_2010",
+      "properties": {
+        "scene_count": 7,
+        "aoi_version": "dayal-bbox-v1",
+        "aoi_sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+        "year": 2010,
+        "producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+        "band_order_json": "[\"n_opt\", \"n_temp\", \"eligible\"]",
+        "band_units_json": "[\"observations\", \"observations\", \"boolean\"]",
+        "version": "shared_contract_v2",
+        "start_inclusive": "2010-01-01",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "sensor_counts_json": "{\"LANDSAT_5\": 7}",
+        "system:footprint": {
+          "type": "LinearRing",
+          "coordinates": [
+            [
+              77.5496856198041,
+              12.953125612656063
+            ],
+            [
+              77.54967652305059,
+              12.953081384188827
+            ],
+            [
+              77.54662906960219,
+              12.649792173364029
+            ],
+            [
+              77.54674033283148,
+              12.649666744736765
+            ],
+            [
+              77.54683453911257,
+              12.64952873297147
+            ],
+            [
+              77.5468798490695,
+              12.649519866465154
+            ],
+            [
+              77.85017709189606,
+              12.64644597443282
+            ],
+            [
+              77.85030576103242,
+              12.646554291099692
+            ],
+            [
+              77.85044734052441,
+              12.64664607773746
+            ],
+            [
+              77.85045650000464,
+              12.64669038438463
+            ],
+            [
+              77.8538663031956,
+              12.949903357733284
+            ],
+            [
+              77.85375517157694,
+              12.950028930041452
+            ],
+            [
+              77.8536610498117,
+              12.950167121897877
+            ],
+            [
+              77.85361560266533,
+              12.950176029065442
+            ],
+            [
+              77.54995607295031,
+              12.953326056308397
+            ],
+            [
+              77.54982723167092,
+              12.953217608563323
+            ],
+            [
+              77.5496856198041,
+              12.953125612656063
+            ]
+          ]
+        },
+        "scope": "final",
+        "variant": "primary",
+        "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+        "system:asset_size": 119786,
+        "end_exclusive": "2010-05-01"
+      }
+    }
+  },
+  "source_producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+  "full_qa_pixel_equality": true,
+  "exact_aoi_mask": true,
+  "all_cell_counts_equal": true,
+  "stack_mask_matches_qa": true,
+  "sampled_discrepant_cell_pixels": 4600,
+  "maximum_ee_pyproj_coordinate_error_degrees": 2.077626959362533e-11
+}

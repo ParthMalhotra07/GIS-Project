@@ -1,0 +1,26 @@
+{
+  "status": "demonstrated",
+  "is_fixture": false,
+  "producing_commit": "7b14feb983ff7c158ff9e2800988f769e821a2df",
+  "input_sha256": {
+    "config/grid.json": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+    "config/aoi.geojson": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63"
+  },
+  "canonical_total": 1202707,
+  "historical_total": 1202711,
+  "geodesic_direct_cells": 40,
+  "geodesic_net": 4,
+  "geodesic_absolute": 224,
+  "vector_region_rasterization_cells": 8,
+  "vector_region_rasterization_net": 0,
+  "vector_region_rasterization_absolute": 8,
+  "combined_differing_cells": 46,
+  "combined_absolute_difference": 230,
+  "one_factor_experiments": 22,
+  "all_12320_corrected_cells_match": true,
+  "corrected_method": "binary inverse-WGS84 30 m centre predicate; unweighted sums on full 300 m integer-offset cells",
+  "root_cause": "Default geodesic AOI edge semantics plus vector-region intersection/reprojection/rasterization inclusion, replacing the accepted constant-latitude point predicate.",
+  "precision_limit": "The measured eight-cell rasterization residual is attributed at the EE operation level; no undocumented backend rounding/quantization algorithm is claimed.",
+  "archived_tables_corrected": false,
+  "consumer_adoption": "Latest merged Pulkit grid already matches canonical; archived Navya statistics require owner rerun."
+}

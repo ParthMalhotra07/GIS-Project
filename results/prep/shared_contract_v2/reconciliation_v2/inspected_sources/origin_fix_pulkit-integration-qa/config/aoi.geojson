@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "aoi_version": "dayal-bbox-v1",
+        "source": "User-specified study bounds; 2026-11-26",
+        "approval": "User instructed these bounds; no teammate review recorded"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.55,
+              12.65
+            ],
+            [
+              77.85,
+              12.65
+            ],
+            [
+              77.85,
+              12.95
+            ],
+            [
+              77.55,
+              12.95
+            ],
+            [
+              77.55,
+              12.65
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+variant,band,common_valid_pixels,mean_difference,median_difference,rmse,evidence
+l8_only,blue,1202707,-0.0004684950420766316,-9.625032544136047e-05,0.0027846137754181793,real_reopened_assets; sensitivity minus combined primary
+l8_only,green,1202707,-0.000794389237423768,-0.00023375451564788818,0.003080886523214171,real_reopened_assets; sensitivity minus combined primary
+l8_only,red,1202707,-0.000638563369495829,0.0,0.004165019976965451,real_reopened_assets; sensitivity minus combined primary
+l8_only,nir,1202707,-0.0023468206897762855,-0.0017324984073638916,0.007514615407878131,real_reopened_assets; sensitivity minus combined primary
+l8_only,swir1,1202707,-0.002363543051152432,-0.0010175108909606934,0.008478469723213238,real_reopened_assets; sensitivity minus combined primary
+l8_only,swir2,1202707,-0.0012261311640500605,0.0,0.007558799241523333,real_reopened_assets; sensitivity minus combined primary
+l8_only,lst_k,1202707,-0.07527609508119301,-0.08544921875,0.9314699741860941,real_reopened_assets; sensitivity minus combined primary
+l9_only,blue,1202692,0.0008159767633563328,0.0003300011157989502,0.005028935184836232,real_reopened_assets; sensitivity minus combined primary
+l9_only,green,1202692,0.0016760350022160767,0.0010450035333633423,0.005922018766193558,real_reopened_assets; sensitivity minus combined primary
+l9_only,red,1202692,0.0012516185811402031,8.250027894973755e-05,0.007229518931626243,real_reopened_assets; sensitivity minus combined primary
+l9_only,nir,1202692,0.006739259902793439,0.005788758397102356,0.01508180618138002,real_reopened_assets; sensitivity minus combined primary
+l9_only,swir1,1202692,0.004286343520621807,0.0021449923515319824,0.014165303783926685,real_reopened_assets; sensitivity minus combined primary
+l9_only,swir2,1202692,0.002437094518870457,0.00041250884532928467,0.012265456624053492,real_reopened_assets; sensitivity minus combined primary
+l9_only,lst_k,1202700,0.40061916966326094,0.05810546875,1.1890922921062979,real_reopened_assets; sensitivity minus combined primary

@@ -1,0 +1,30 @@
+{
+  "exact_source_projection": {
+    "type": "Projection",
+    "crs": "EPSG:32643",
+    "transform": [
+      30,
+      0,
+      776640,
+      0,
+      -30,
+      1433340
+    ]
+  },
+  "nominal_30m_projection": {
+    "type": "Projection",
+    "crs": "EPSG:32643",
+    "transform": [
+      30,
+      0,
+      0,
+      0,
+      30,
+      0
+    ]
+  },
+  "origin_offset_columns": 25888.0,
+  "origin_offset_rows": -47778.0,
+  "infinite_pixel_centre_lattice_aligned": true,
+  "interpretation": "The nominal projection has an origin differing by integer source pixels. A vector-reduction result difference does not demonstrate an actual pixel-lattice shift."
+}

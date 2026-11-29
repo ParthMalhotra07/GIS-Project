@@ -1,0 +1,6 @@
+year,canonical_total,navya_total,navya_minus_canonical,differing_cells,absolute_cell_count_difference,canonical_nonempty_cells,navya_nonempty_cells,navya_lattice_rows,matches_prior_difference_table
+2005,1202707,1202711,4,46,230,12211,12211,12320,True
+2010,1202707,1202711,4,46,230,12211,12211,12320,True
+2015,1202707,1202711,4,46,230,12211,12211,12320,True
+2020,1202707,1202711,4,46,230,12211,12211,12320,True
+2025,1202707,1202711,4,46,230,12211,12211,12320,True

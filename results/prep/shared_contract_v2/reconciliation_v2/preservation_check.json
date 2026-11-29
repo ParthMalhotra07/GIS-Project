@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "comparison_ref": "735e499",
+  "historical_tracked_artifacts_unchanged": 484,
+  "preexisting_private_tiffs_unchanged": 24,
+  "v2_private_tiffs_unchanged": 14,
+  "all_original_source_manifest_fields_unchanged": true,
+  "all_preexisting_v2_evidence_unchanged_except_explicit_live_indexes_and_handoff": true,
+  "grid_aoi_classes_byte_identical": true,
+  "parth_and_pulkit_owned_files_modified": false,
+  "private_rasters_committed": false,
+  "all_manifest_evidence_paths_exist": true,
+  "all_local_report_links_exist": true,
+  "root_cause_demonstrated": true,
+  "one_factor_experiments": 22,
+  "corrected_total": 1202707,
+  "corrected_cell_disagreements": 0,
+  "full_tests": 153,
+  "isolated_tests": 23,
+  "ee_export_reopening": "passed"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "producer_verified",
+  "products": 14,
+  "validated_utc": "2026-11-29T10:45:06.882900+00:00",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "eligible_pixels": 1202707,
+  "cells": 12211,
+  "partial_cells": 399,
+  "downstream_reanalysis": "required on updated source release by respective owners",
+  "consumer_access": "not_evaluated under teammate accounts",
+  "independent_reference_validation": "not_evaluated",
+  "navya_denominator_cause_status": "demonstrated",
+  "navya_denominator_requirement_complete": true,
+  "navya_denominator_reconciliation_path": "reconciliation_v2/root_cause.json",
+  "historical_navya_statistics_rerun": false,
+  "remaining_blocker": "Owner adoption/regeneration of archived thermal statistics and harmonized class/environment products; denominator root cause and producer-side correction are verified."
+}

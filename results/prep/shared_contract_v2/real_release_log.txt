@@ -1,0 +1,21 @@
+Export states: {'READY': 4, 'COMPLETED': 4, 'RUNNING': 6}
+Export states: {'RUNNING': 5, 'READY': 2, 'COMPLETED': 7}
+Export states: {'RUNNING': 4, 'COMPLETED': 10}
+Export states: {'RUNNING': 3, 'COMPLETED': 11}
+Export states: {'RUNNING': 2, 'COMPLETED': 12}
+Export states: {'COMPLETED': 14}
+2025 l8_only ['COMPLETED', 'COMPLETED']
+2025 l9_only ['COMPLETED', 'COMPLETED']
+2005 primary ['COMPLETED', 'COMPLETED']
+2010 primary ['COMPLETED', 'COMPLETED']
+2015 primary ['COMPLETED', 'COMPLETED']
+2020 primary ['COMPLETED', 'COMPLETED']
+2025 primary ['COMPLETED', 'COMPLETED']
+verified 2025 l8_only [('optical', 1.0), ('thermal', 1.0), ('optical_thermal_joint', 1.0)]
+verified 2025 l9_only [('optical', 0.999988), ('thermal', 0.999994), ('optical_thermal_joint', 0.999988)]
+verified 2005 primary [('optical', 0.999968), ('thermal', 1.0), ('optical_thermal_joint', 0.999968)]
+verified 2010 primary [('optical', 0.999972), ('thermal', 0.999994), ('optical_thermal_joint', 0.999972)]
+verified 2015 primary [('optical', 1.0), ('thermal', 1.0), ('optical_thermal_joint', 1.0)]
+verified 2020 primary [('optical', 1.0), ('thermal', 1.0), ('optical_thermal_joint', 1.0)]
+verified 2025 primary [('optical', 1.0), ('thermal', 1.0), ('optical_thermal_joint', 1.0)]
+All 14 real source products exported, reopened, and verified without rasterio.

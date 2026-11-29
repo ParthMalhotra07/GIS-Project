@@ -1,0 +1,1569 @@
+{
+  "baseline_commit": "68c989accdcc0de7fe2db10d9cc478ba6ae59079",
+  "baseline_main": "68c989accdcc0de7fe2db10d9cc478ba6ae59079",
+  "status_before": "",
+  "grid_before": {
+    "grid_id": "DAYAL_32643_30M_BBOX_V1",
+    "crs": "EPSG:32643",
+    "transform_order": [
+      "xScale",
+      "xShear",
+      "xOrigin",
+      "yShear",
+      "yScale",
+      "yOrigin"
+    ],
+    "transform": [
+      30,
+      0,
+      776640,
+      0,
+      -30,
+      1433340
+    ],
+    "bounds_order": [
+      "west",
+      "south",
+      "east",
+      "north"
+    ],
+    "bounds": [
+      776640,
+      1399740,
+      809640,
+      1433340
+    ],
+    "width": 1100,
+    "height": 1120,
+    "aoi_version": "dayal-bbox-v1",
+    "aoi_path": "config/aoi.geojson",
+    "season": {
+      "start_inclusive": "2020-01-01",
+      "end_exclusive": "2020-04-01",
+      "parth_end_exclusive": "2020-04-30",
+      "team_agreement": "unresolved; use Dayal plan for pilot"
+    },
+    "full_grid": {
+      "scope": "final",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "bounds": [
+        776640,
+        1399740,
+        809640,
+        1433340
+      ],
+      "width": 1100,
+      "height": 1120
+    },
+    "pilot_grid": {
+      "grid_id": "DAYAL_32643_30M_BBOX_V1_PILOT_C300_R100_400X500",
+      "scope": "pilot",
+      "col_offset": 300,
+      "row_offset": 100,
+      "width": 400,
+      "height": 500,
+      "transform": [
+        30,
+        0,
+        785640,
+        0,
+        -30,
+        1430340
+      ],
+      "bounds": [
+        785640,
+        1415340,
+        797640,
+        1430340
+      ]
+    },
+    "pixel_inclusion": "pixel center inside WGS84 AOI and selected grid window",
+    "parth_alignment": "all five aligned_v4 EE assets reopened: EPSG:32643, transform [30,0,776640,0,-30,1433340], 1100x1120; Drive tasks completed; local TIFF metadata not reopened",
+    "grid_status": "exact provisional contract; no teammate approval",
+    "construction": "Densified WGS84 bbox transformed to UTM43N; outward snapped to 30m; width/height padded to multiples of 10 for 300m cells"
+  },
+  "historical_year_runs": {
+    "2005": {
+      "year": 2005,
+      "scope": "final",
+      "version": "v1",
+      "project": "gis-landcover-bengaluru-515517",
+      "dates": [
+        "2005-01-01",
+        "2005-04-01"
+      ],
+      "producing_commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "aoi_version": "dayal-bbox-v1",
+      "scene_count": 8,
+      "sensors": {
+        "LANDSAT_5": 8
+      },
+      "asset_ids": {
+        "stack": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2005",
+        "qa": "projects/gis-landcover-bengaluru-515517/assets/final/v1/qa_2005"
+      },
+      "tasks": {
+        "stack": "PFCV2RAHRD4RTWW7F7RRJQCK",
+        "qa": "QFIGODIAJLLXMWB6NGJWUNN2"
+      },
+      "eligible_pixels": 1202707
+    },
+    "2010": {
+      "year": 2010,
+      "scope": "final",
+      "version": "v1",
+      "project": "gis-landcover-bengaluru-515517",
+      "dates": [
+        "2010-01-01",
+        "2010-04-01"
+      ],
+      "producing_commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "aoi_version": "dayal-bbox-v1",
+      "scene_count": 7,
+      "sensors": {
+        "LANDSAT_5": 7
+      },
+      "asset_ids": {
+        "stack": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2010",
+        "qa": "projects/gis-landcover-bengaluru-515517/assets/final/v1/qa_2010"
+      },
+      "tasks": {
+        "stack": "Y3R2JEEUP6O7DUO3KMTDE5EI",
+        "qa": "777O3NQRTAVMEQ4AU2H6D6CK"
+      },
+      "eligible_pixels": 1202707
+    },
+    "2015": {
+      "year": 2015,
+      "scope": "final",
+      "version": "v1",
+      "project": "gis-landcover-bengaluru-515517",
+      "dates": [
+        "2015-01-01",
+        "2015-04-01"
+      ],
+      "producing_commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "aoi_version": "dayal-bbox-v1",
+      "scene_count": 4,
+      "sensors": {
+        "LANDSAT_8": 4
+      },
+      "asset_ids": {
+        "stack": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2015",
+        "qa": "projects/gis-landcover-bengaluru-515517/assets/final/v1/qa_2015"
+      },
+      "tasks": {
+        "stack": "ILDBHKIEUYGQSOJMHPVN3GL7",
+        "qa": "YLFCNYOKQNRYXN3QQ4NDW4NJ"
+      },
+      "eligible_pixels": 1202707
+    },
+    "2020": {
+      "year": 2020,
+      "scope": "final",
+      "version": "v1",
+      "project": "gis-landcover-bengaluru-515517",
+      "dates": [
+        "2020-01-01",
+        "2020-04-01"
+      ],
+      "producing_commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "aoi_version": "dayal-bbox-v1",
+      "scene_count": 6,
+      "sensors": {
+        "LANDSAT_8": 6
+      },
+      "asset_ids": {
+        "stack": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2020",
+        "qa": "projects/gis-landcover-bengaluru-515517/assets/final/v1/qa_2020"
+      },
+      "tasks": {
+        "stack": "MHMU57VPVEMERQCEP4W7WJCK",
+        "qa": "6672HWEV7VI4WVH5INSUK2SV"
+      },
+      "eligible_pixels": 1202707
+    },
+    "2025": {
+      "year": 2025,
+      "scope": "final",
+      "version": "v1",
+      "project": "gis-landcover-bengaluru-515517",
+      "dates": [
+        "2025-01-01",
+        "2025-04-01"
+      ],
+      "producing_commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1",
+      "aoi_version": "dayal-bbox-v1",
+      "scene_count": 18,
+      "sensors": {
+        "LANDSAT_8": 9,
+        "LANDSAT_9": 9
+      },
+      "asset_ids": {
+        "stack": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2025",
+        "qa": "projects/gis-landcover-bengaluru-515517/assets/final/v1/qa_2025"
+      },
+      "tasks": {
+        "stack": "4V3GOAI52QHTMIO45CCZUSWW",
+        "qa": "WZ6I7CE6EZIZLLAM2XQPP7CR"
+      },
+      "eligible_pixels": 1202707
+    }
+  },
+  "preserved_tracked_sha256": {
+    "config/aoi.geojson": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+    "config/classes.csv": "61039c5bfb6c4d90f5ff720cde7c8f9d08d8a397b1ca3057dc22d585a1c567df",
+    "manifests/dayal.csv": "ca1cc907508efabb2ffed6b0ce0f8ca34da018273c10e2bba54abd8a89affc8b",
+    "manifests/navya.csv": "dac868cdc0583597f00cf157f314aa1f744b5cf6fdeaef812b96de5cf9fe14c1",
+    "manifests/parth.csv": "efa794820bd75019df538b4190a28498c25e5022529f01124bd5c947cd3519fc",
+    "maps/layouts/phase4.json": "d9cd1455869b1e08524bab9b50f5ea6350d04d557104fb1d5f85d5c2df40b366",
+    "maps/phase4/v1/01_study_grid.png": "ec089c802a39d8909fd3efc3ac7dd2fe3204e0fd5de8c0d892874c6d718ebc19",
+    "maps/phase4/v1/01_study_grid.svg": "1ec8e378ea2a7253a2903de80413e5827f43398746c2710f32c3c7f4ca96fe28",
+    "maps/phase4/v1/02_land_cover.png": "306112cb8f34e091014d7a6ef6418891ab7153493b06ee2c3ec397515135a57a",
+    "maps/phase4/v1/02_land_cover.svg": "a0830233933d6f3fbad4f50b3c72209ecc9d82fcfd2a38777a438f34de1ec4d3",
+    "maps/phase4/v1/03_class_area_trends.png": "49161be00903a29ab5502a078cdf51120c7db861503ff010592a9edf25f8a6cc",
+    "maps/phase4/v1/03_class_area_trends.svg": "23cc1cccf21fe1ff601c24c4d9695992bab5ba0d8bb089d7958d408afc8a765a",
+    "maps/phase4/v1/04_transition_matrices.png": "4c973a4ba2307caea547bf79eb70f6df57b9585148f50405fddf037f1e7275a9",
+    "maps/phase4/v1/04_transition_matrices.svg": "d10ec39effe6f841d47c2375cda452b5dde6e87f7c64e51e4fe87842ba0f42b1",
+    "maps/phase4/v1/05_builtup_change.png": "1448a49e37d88019f705910951f2be02ac5d2648acd7e4286131ed7a1292f4f6",
+    "maps/phase4/v1/05_builtup_change.svg": "a814423fddf8fb695acdac658c11b6a01c94dc7efac0b6eb3c3bfcd2ea7c003d",
+    "maps/phase4/v1/06_surface_temperature.png": "0f3b7a65ad99572f9cff6fbbff153763ec8f8a11218a6f0a40c8c72694281494",
+    "maps/phase4/v1/06_surface_temperature.svg": "3648520239cab172bd17f006686b81b57ef3779096b0b75b0a719bc320a697e8",
+    "maps/phase4/v1/07_annual_hotspots.png": "6d09fcd6270cb0143f74f3c8e80871cad38dd1e10497cc0e5c593710ea6cfdf8",
+    "maps/phase4/v1/07_annual_hotspots.svg": "2ebf17474fa525561ac24f95a347189b73ea281c2ab9358d090b6288f97f0bd5",
+    "maps/phase4/v1/08_persistence_scales.png": "86b7c4b35602b0e6f60b6953c22ff0fc117688a9bff1e9b549bdba9097685ff3",
+    "maps/phase4/v1/08_persistence_scales.svg": "1ed128cfcb61fa7718c3de67ec5da17e613e4ed8e7d8aa757b1971facd6773c2",
+    "maps/phase4/v1/09_hotspot_transition_comparison.png": "673c4b89e6e90260bde345f2cd320574a4dab5f5a41e76d38b679f8b110d6922",
+    "maps/phase4/v1/09_hotspot_transition_comparison.svg": "4d1af27f47724633c2d6a40bb9002e5725d4a42bb1a9a8882512a99bed7fc812",
+    "maps/phase4/v1/10_scale_and_permutation_sensitivity.png": "db7bdff580c4176710d55b96ca793947de5ec97a20432429aa38ca2099426a64",
+    "maps/phase4/v1/10_scale_and_permutation_sensitivity.svg": "20e5d8940b636f83e70d1d4071b9f3407e36a47bbc76c7fb97b4d9e93f5b2130",
+    "maps/phase4/v1/11_coverage_and_exclusions.png": "a774fd4fcfa068d3659530e5509184ab3d4a3310f9e7d2dabede5dfc54649bd1",
+    "maps/phase4/v1/11_coverage_and_exclusions.svg": "602f8771de6d1f7cec1c201910ec79b514de0a635b64a1a99fc59fd6955c70f9",
+    "maps/phase4/v1/figure_manifest.json": "16ca76651da781658d5caaa5d6d42c20b1d610754c27947bdea8f0c91a51938c",
+    "report/integrated/v1/integrated_report.md": "ae8dc7c2ff6f47c9d28f66644914396cf991de49298e4fc579a2a2d3150c2579",
+    "report/integrated/v1/integrated_report.pdf": "f151aecd9c980635f74fa3e0d9fe3f4e9678246d1d9dc1f86122d03d3a2e3e3c",
+    "report/integrated/v1/report_manifest.json": "b74722c662aa1fd4ec885151bb7748c3f604c974a79b00bf3f61c6f2d93468bb",
+    "report/integrated/v1/verified_temperature_summary.csv": "240cff014b0d10744fe9d3457cbc0168bd117f2512d9b853624ca50de7c3b867",
+    "report/sections/dayal.md": "6a118c455dd4db6f8afaa85a361f18e756abac6823d83d1105d3a9e65f6dfe77",
+    "report/sections/navya.md": "67edeb72da771c89fc33693d1e333d46119bed4e68ec84f2e5407c6cece180ab",
+    "report/sections/parth.md": "7179f4362464d908c640bb2f9c7c7dca41deed869c717733b6689097e1947cb5",
+    "report/sections/pulkit.md": "830f86fbfcec04bb9eeccac4700a356fd2f88ce987b57b0a92c5baad71172f1e",
+    "report/sections/pulkit_phase4.md": "b4448aabe82106c87564bc6ae1cb23b03ce9abde58f10787166bbed7f25fe30e",
+    "results/change/phase1/environment.json": "41113b6bf69f27c265dd255d038b2df8935a31efb98a6f094ac3e6c0acae1eeb",
+    "results/change/phase1/grid_preview.png": "500d1b6dc797c15b80a9ad9c7e30f6c23290c87500d7a024e9b1ab029d779e5a",
+    "results/change/phase1/input_audit.csv": "c78eba827cebddeca2d0855673a8504fb372ea741b21ed872b542d633afefe8f",
+    "results/change/phase1/input_audit.json": "918882645ab4b1049eb90859f70f71c2073f5499b8fd53ce95829a7c55b96a28",
+    "results/change/phase1/navya_denominator_differences.csv": "13a370091fcf92482be1a3fcdba630b9183062fbd3806db74c130815368e77f1",
+    "results/change/phase1/reproduction.json": "bf75fbee6d2c6d88a3167bbcd442fc0002813d309f1db6175fb2668edfff52c0",
+    "results/change/phase1/tests_javascript.txt": "23909cc5520fb64bb3411c121bfac436786557defef8a7bf8226c5df3e2966f6",
+    "results/change/phase1/tests_python.txt": "907d11b1eca7727d71e42f9e1fb73f53ed96c7c313df1298c7984d2ce9af387d",
+    "results/change/phase1/validation.md": "de84df84abebaa9e33e5186ecfa36ce5c58265e5b868f9ae8c220994c54bb422",
+    "results/change/phase1/validation_command_output.json": "e37937958cc082086a983a31dbded4073c9c26abfa83983963791ceab28e3aa1",
+    "results/change/phase1/validation_real.json": "e37937958cc082086a983a31dbded4073c9c26abfa83983963791ceab28e3aa1",
+    "results/change/phase2/completion.json": "81a9a90dc192a3b5863bbea641a457c3edd8991bfc82c3c4e72b567789174cb2",
+    "results/change/phase2/final/v1/builtup_change.csv": "de5c7d5ef11675d1cc91fa993ddd3a06213b5e6cf6c903c7fe8c3b8977d88aac",
+    "results/change/phase2/final/v1/class_area.csv": "ee8dd0d06be7ec5947c70e0f57af4cebebb3ee17aae480db5167cd1eadc59f16",
+    "results/change/phase2/final/v1/comparison_coverage.csv": "1f8f64c7ecd54ef1ff4e8268f4356f8f154f7600810bf00a9dc389f765c2e14e",
+    "results/change/phase2/final/v1/input_audit.json": "8ebf66d3a56ec3dd46e16cf8356a956562c266d71f8159255928d6a6109aecb7",
+    "results/change/phase2/final/v1/run.json": "b50d565652b7206ff9f35cd8ac970df7e147bf3af5bd391b55870696d48f52cf",
+    "results/change/phase2/final/v1/source_snapshot/analysis/change/__init__.py": "43f18bb116d75f0de0b1749c0aa13ac6813d1c8eb6de7bc7b3fd4b780f440634",
+    "results/change/phase2/final/v1/source_snapshot/analysis/change/audit.py": "16605b7b13176a5c92577605143b15b8ac01206081bc686e2b663432a70d170a",
+    "results/change/phase2/final/v1/source_snapshot/analysis/change/check_transition_pilot.py": "c43d39516716c613f9ed50e012b17904c5ed7de029b438c3a6bf369786988955",
+    "results/change/phase2/final/v1/source_snapshot/analysis/change/coverage.py": "fade9fcbac2b63d95f0970c86bf8f6ed592c7b455bd37148a92686731c5a280c",
+    "results/change/phase2/final/v1/source_snapshot/analysis/change/grid.py": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395",
+    "results/change/phase2/final/v1/source_snapshot/analysis/change/lulc_inputs.py": "099a0ea348efe5af732b61a52acc552b593099190efcaa535acdbd546bf7bbb0",
+    "results/change/phase2/final/v1/source_snapshot/analysis/change/transitions.py": "a92269083fdca9ec664f6115877468c6256f1a6744bfcda0b077f17342cd4f1a",
+    "results/change/phase2/final/v1/source_snapshot/analysis/change/validate.py": "29b0fd9e98531a05dcf38eb69559e535b5b8e9f8cf2c2dd5c6b24bdc861895ca",
+    "results/change/phase2/final/v1/source_snapshot/gee/prep/final.py": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18",
+    "results/change/phase2/final/v1/source_snapshot/gee/prep/pilot.py": "cbcacdd02f66a15845b8d6b19e5c6839f9cb3e065a8a30be02fb9634a3513549",
+    "results/change/phase2/final/v1/transitions.csv": "1e1e00aa7bb670cb519773c9972517630180bc602c70782ecb6b7d8e089827c3",
+    "results/change/phase2/final/v1/validation.csv": "56f3c3d118ffcbf5076ff58d868974dc3988c3a67e2e09b8f9fb7ddc088c805e",
+    "results/change/phase2/final/v1/validation_summary.json": "02e6f74a8e6aece2bfa2b7857ee8b4000926043f61cd67a08275db2c2d7e56ef",
+    "results/change/phase2/final_checks.json": "6a296fc288dd95c38b90bb92f97f1ba07b5aae0b710a3a499b2cc015dee7a367",
+    "results/change/phase2/pilot/v1/builtup_change.csv": "3394ea565711dffedf6a12568a9eb05d61b1029fdee48c5aeb56c902bbf3eca2",
+    "results/change/phase2/pilot/v1/class_area.csv": "3a7c838b398e46d3b79570844ea631e4e32bd4e80c4b715d0b9ac09471052988",
+    "results/change/phase2/pilot/v1/comparison_coverage.csv": "acd17270ef561e25d16cdf90d00b883a7ad39a39d18cc461eb0f484e7c81f998",
+    "results/change/phase2/pilot/v1/input_audit.json": "8ebf66d3a56ec3dd46e16cf8356a956562c266d71f8159255928d6a6109aecb7",
+    "results/change/phase2/pilot/v1/pilot_independent_check.json": "80c6566b3d549bebc5fbca7a83e57ec31f3014326b3f98d3092e084b47751506",
+    "results/change/phase2/pilot/v1/run.json": "3019a2971b4dc73b11f83fa0de8423bccb9edd92a7f1d77ac571bdeb6a7b31bc",
+    "results/change/phase2/pilot/v1/source_snapshot/analysis/change/__init__.py": "43f18bb116d75f0de0b1749c0aa13ac6813d1c8eb6de7bc7b3fd4b780f440634",
+    "results/change/phase2/pilot/v1/source_snapshot/analysis/change/audit.py": "16605b7b13176a5c92577605143b15b8ac01206081bc686e2b663432a70d170a",
+    "results/change/phase2/pilot/v1/source_snapshot/analysis/change/check_transition_pilot.py": "c43d39516716c613f9ed50e012b17904c5ed7de029b438c3a6bf369786988955",
+    "results/change/phase2/pilot/v1/source_snapshot/analysis/change/coverage.py": "fade9fcbac2b63d95f0970c86bf8f6ed592c7b455bd37148a92686731c5a280c",
+    "results/change/phase2/pilot/v1/source_snapshot/analysis/change/grid.py": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395",
+    "results/change/phase2/pilot/v1/source_snapshot/analysis/change/lulc_inputs.py": "099a0ea348efe5af732b61a52acc552b593099190efcaa535acdbd546bf7bbb0",
+    "results/change/phase2/pilot/v1/source_snapshot/analysis/change/transitions.py": "a92269083fdca9ec664f6115877468c6256f1a6744bfcda0b077f17342cd4f1a",
+    "results/change/phase2/pilot/v1/source_snapshot/analysis/change/validate.py": "29b0fd9e98531a05dcf38eb69559e535b5b8e9f8cf2c2dd5c6b24bdc861895ca",
+    "results/change/phase2/pilot/v1/source_snapshot/gee/prep/final.py": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18",
+    "results/change/phase2/pilot/v1/source_snapshot/gee/prep/pilot.py": "cbcacdd02f66a15845b8d6b19e5c6839f9cb3e065a8a30be02fb9634a3513549",
+    "results/change/phase2/pilot/v1/transitions.csv": "f309261163cec51f7a8b419f71066b5c7d3f6a2db6d8fac54ff899b73c3246a1",
+    "results/change/phase2/pilot/v1/validation.csv": "7c70a0c64797256f789a5ec945d628d61251b46fc3cde485d192f666849f90c3",
+    "results/change/phase2/pilot/v1/validation_summary.json": "30a700f010b504b10ea6f84b83377fa00994216dc684eb9e893032366c755b90",
+    "results/change/phase2/preflight.json": "5d6f739289d68cd4577225b349e0814bf4c1a36b3875d5e889abe34045c4e995",
+    "results/change/phase2/source_transfer_validation.json": "7e1f8c42078caa178001a4d2de0244928586ff901b6a4c1ec1007dab9f9847ea",
+    "results/change/phase2/tests_javascript.txt": "23909cc5520fb64bb3411c121bfac436786557defef8a7bf8226c5df3e2966f6",
+    "results/change/phase2/tests_python.txt": "6fc2ac7aa602cf198c9d223e29e396e0f4462e06b09cbc8ae926b5d1303930ef",
+    "results/change/phase2/validation.md": "6335b33ff2aaf917864cc336111f1eb5b21613ac79e1b60e5d156a6e2c87dc93",
+    "results/change/phase3/completion.json": "340a6dd26c74d8aec1bea1ae06ef3270a04a6201f2d2f7742bebcc942090a838",
+    "results/change/phase3/final/v1/annual_cells.csv": "e76d329909ec3c4886dcfe8528fe83a43cda3e85b20ee129543d97958b83b11d",
+    "results/change/phase3/final/v1/annual_summary.csv": "4d1cdfe508c768948e3cbe4492b7d611457343fad6e28fd7652c1ca5e8732793",
+    "results/change/phase3/final/v1/excluded_cells.csv": "2ae0772fd2a4b2a3edfaa85a503dda936a25a1763b54ff7170bc936fd8b3e643",
+    "results/change/phase3/final/v1/hotspot_cells.gpkg": "d569b37cd12d97f696802924f173cdc06a3364fd0180f05dc77d015ba2e1ba33",
+    "results/change/phase3/final/v1/input_audit.json": "fc6d44e110550eb8bde41146fd9b3b0204f539f36784e95f42acb88e06146dff",
+    "results/change/phase3/final/v1/persistence.csv": "67f546f559f17864dcb635cbf2743c4efa0e90b503ab7351d35f878229f030f7",
+    "results/change/phase3/final/v1/persistence.gpkg": "b744539e4e45646d55527ba227d0342ceb14a764515cbf43b164e4808bdeb4e8",
+    "results/change/phase3/final/v1/run.json": "efaed1bad61af2ebe0843a595c35c39b3b655cc1b41da83449817818fe18792a",
+    "results/change/phase3/final/v1/samples/2005.json": "ffd5f3a6a5002d4dd1182362efcc44f00837df9ed35f7c6a6484af6278fee8b1",
+    "results/change/phase3/final/v1/samples/2010.json": "458a7b76468badc3c7f1e8cafc24eb9ecebe67d35baff3b5c74a48639109090a",
+    "results/change/phase3/final/v1/samples/2015.json": "c01e7e5d6ceef3c21e377d1a2eae1866ee2b2a9e99a02122521bf9d9a3536f58",
+    "results/change/phase3/final/v1/samples/2020.json": "cfb81c99a097b054b472b2185a0dcb8741a52db3b99892ef217829e13cbc3606",
+    "results/change/phase3/final/v1/samples/2025.json": "ce94b2b53610d82c245994e69fc9e493869cbf92702e5fa4fa48a4698a307923",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/__init__.py": "43f18bb116d75f0de0b1749c0aa13ac6813d1c8eb6de7bc7b3fd4b780f440634",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/audit.py": "16605b7b13176a5c92577605143b15b8ac01206081bc686e2b663432a70d170a",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/check_lulc_transfer.py": "306d96757e2578a507578870090aaaac6a824ea0739420d1317a949f0d1ea1e1",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/check_transition_pilot.py": "c43d39516716c613f9ed50e012b17904c5ed7de029b438c3a6bf369786988955",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/coverage.py": "fade9fcbac2b63d95f0970c86bf8f6ed592c7b455bd37148a92686731c5a280c",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/grid.py": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/hotspot_validation.py": "9f3eae887b126b2bc6b8d1233bc9f4fe6ba70ab66257353575acea0cff4e6f6d",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/hotspots.py": "276713fe4ad9767e24bb5057579a4a958fe1002614b7c0a597bc2cb1f5b0c206",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/lulc_inputs.py": "099a0ea348efe5af732b61a52acc552b593099190efcaa535acdbd546bf7bbb0",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/thermal_inputs.py": "5cf5db11423c8e424cee26c31762c5a71e99e431efca8afcceb9431004f5f6e0",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/transitions.py": "a92269083fdca9ec664f6115877468c6256f1a6744bfcda0b077f17342cd4f1a",
+    "results/change/phase3/final/v1/source_snapshot/analysis/change/validate.py": "29b0fd9e98531a05dcf38eb69559e535b5b8e9f8cf2c2dd5c6b24bdc861895ca",
+    "results/change/phase3/final/v1/source_snapshot/gee/prep/final.py": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18",
+    "results/change/phase3/final/v1/source_snapshot/gee/prep/pilot.py": "cbcacdd02f66a15845b8d6b19e5c6839f9cb3e065a8a30be02fb9634a3513549",
+    "results/change/phase3/final/v1/validation_summary.json": "b6a750ae765d34c44b3267b4fde56e169e38455b9ac9b34ac51f677ec7a1ac21",
+    "results/change/phase3/final/v1/weights/2005.json": "595b2b646a3bcecfa803b1ea0f3f8391349f58546e49e2e5786087c874151601",
+    "results/change/phase3/final/v1/weights/2010.json": "7760301fb31130fa4d50cd53beb623e0e879ac73cee77a163b2e21932aa9bee5",
+    "results/change/phase3/final/v1/weights/2015.json": "a8b6e6bc136ac18e9ddf0340cde933ba8c9aba9ae293de1a6bcf645c743e56a9",
+    "results/change/phase3/final/v1/weights/2020.json": "d28c55c45993ba1bd406bedffac3029d63f3d20d7c4d77be538ea91ee1171e70",
+    "results/change/phase3/final/v1/weights/2025.json": "3705fca77d035c6e583c4fc1c22dc1696cc238838fb23b6ba2ff3cd313f33d6c",
+    "results/change/phase3/input_audit.json": "fc6d44e110550eb8bde41146fd9b3b0204f539f36784e95f42acb88e06146dff",
+    "results/change/phase3/library_api_check.json": "50f9d2cc7e3647411d52585eb8396e2512afd7cce0788cfd083b445687a782b3",
+    "results/change/phase3/library_source/ESDA_LICENSE.txt": "b5f17b86e14ff6648be9c7ce217ae9934f6f17ddf60fa5315f4998ab83297d6b",
+    "results/change/phase3/library_source/crand.py": "36069e4fd06737caf0bc6ff14b6bcfaf22eb4b5787b73e7e7faab352ca316fac",
+    "results/change/phase3/library_source/getisord.py": "e1ab9c57edb32e19f4608386e47ac8f7e839906f01ecd9223fcd00747d227345",
+    "results/change/phase3/permutation_comparison/v1/annual_comparison.csv": "948c06d1b2e34f7834cf54c97cc76dd8f8fbe17d878c5a3e103b0720c3b73dcc",
+    "results/change/phase3/permutation_comparison/v1/changed_annual_flags.csv": "ec8948c3ddcb4ec8b4f82a6131dde4486161262dbf84b9bf06831907be7d747a",
+    "results/change/phase3/permutation_comparison/v1/changed_persistence.csv": "196b533f8b447648e476b5e388964dd56562e6cd8c33088b93bce4f6f6fd4682",
+    "results/change/phase3/permutation_comparison/v1/summary.json": "b6c9b0cd35f0d2288a646022d06b4e56d307b56d35ba586901e48b15a26e0c2f",
+    "results/change/phase3/permutation_plan.json": "20915d262d8a923b66aff44686e68dfc5fe379d672fd37ba3393fe980cf60811",
+    "results/change/phase3/pilot/v1/annual_cells.csv": "2bd647ecb5f46c2b8cb339e9d51a6f13fb6a81b51db16a173025bce833ad4166",
+    "results/change/phase3/pilot/v1/annual_summary.csv": "dd7542854afeecc6cbf2f35b2502ec55be8e5fb6ec410b290418d90eedc424b2",
+    "results/change/phase3/pilot/v1/excluded_cells.csv": "2ae0772fd2a4b2a3edfaa85a503dda936a25a1763b54ff7170bc936fd8b3e643",
+    "results/change/phase3/pilot/v1/hotspot_cells.gpkg": "ee9c8dab09cec025e455b6fa33bf898790cd2e1a8c3680c3e4613327d30c5750",
+    "results/change/phase3/pilot/v1/input_audit.json": "fc6d44e110550eb8bde41146fd9b3b0204f539f36784e95f42acb88e06146dff",
+    "results/change/phase3/pilot/v1/persistence.csv": "045dfbdb3a8229dde04ef700db46c0bfe31e6d053fd73f8ec4523766cb8f853f",
+    "results/change/phase3/pilot/v1/persistence.gpkg": "aeb02094d4f23f9fc3b71cdc314cc756d97d55e0222fbccbe6aa337d2b1dd880",
+    "results/change/phase3/pilot/v1/run.json": "d52ecddb96ed6c25ecdc38b2c5b64f7a31a7dd5281314628d8fbd08c82a55143",
+    "results/change/phase3/pilot/v1/samples/2020.json": "4379af55f1f6eea9685ad6c726ffa43e916d28248d50040be079ea6cab020ef4",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/__init__.py": "43f18bb116d75f0de0b1749c0aa13ac6813d1c8eb6de7bc7b3fd4b780f440634",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/audit.py": "16605b7b13176a5c92577605143b15b8ac01206081bc686e2b663432a70d170a",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/check_lulc_transfer.py": "306d96757e2578a507578870090aaaac6a824ea0739420d1317a949f0d1ea1e1",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/check_transition_pilot.py": "c43d39516716c613f9ed50e012b17904c5ed7de029b438c3a6bf369786988955",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/coverage.py": "fade9fcbac2b63d95f0970c86bf8f6ed592c7b455bd37148a92686731c5a280c",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/grid.py": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/hotspot_validation.py": "9f3eae887b126b2bc6b8d1233bc9f4fe6ba70ab66257353575acea0cff4e6f6d",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/hotspots.py": "276713fe4ad9767e24bb5057579a4a958fe1002614b7c0a597bc2cb1f5b0c206",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/lulc_inputs.py": "099a0ea348efe5af732b61a52acc552b593099190efcaa535acdbd546bf7bbb0",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/thermal_inputs.py": "5cf5db11423c8e424cee26c31762c5a71e99e431efca8afcceb9431004f5f6e0",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/transitions.py": "a92269083fdca9ec664f6115877468c6256f1a6744bfcda0b077f17342cd4f1a",
+    "results/change/phase3/pilot/v1/source_snapshot/analysis/change/validate.py": "29b0fd9e98531a05dcf38eb69559e535b5b8e9f8cf2c2dd5c6b24bdc861895ca",
+    "results/change/phase3/pilot/v1/source_snapshot/gee/prep/final.py": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18",
+    "results/change/phase3/pilot/v1/source_snapshot/gee/prep/pilot.py": "cbcacdd02f66a15845b8d6b19e5c6839f9cb3e065a8a30be02fb9634a3513549",
+    "results/change/phase3/pilot/v1/validation_summary.json": "6794c4d8f74cc8f46268be1d72d2c8c1571aba3ba8572ce5f0c0559d3a69f712",
+    "results/change/phase3/pilot/v1/weights/2020.json": "e5a851c11e5a9f7945ef9700f2f9b039a8368f3b4044d7798aad8609e67e5ef0",
+    "results/change/phase3/preflight.json": "278018fb8a886e96570d0d803cb519cc6f9bcbdf74f4bd8cfe6cc7c14c9cd907",
+    "results/change/phase3/review/v1/coverage_summary.csv": "279aba384b8a451db662f3f4a2276e602890160a8173a5b71da91d0258fd74ed",
+    "results/change/phase3/review/v1/review.json": "0104e606b835e54de1abfc80393956c52a096838dab78a03deedfe3a05a5c744",
+    "results/change/phase3/sensitivity/b4999/v1/annual_cells.csv": "23eb72057f4a22305a5d67e7e3254322aa859d3d9f39720905b8b5f767a3b2f4",
+    "results/change/phase3/sensitivity/b4999/v1/annual_summary.csv": "1f00591a3282ca48b5e745ee5124de04b7b52ac3da7633290db4a38dc987aae5",
+    "results/change/phase3/sensitivity/b4999/v1/excluded_cells.csv": "2ae0772fd2a4b2a3edfaa85a503dda936a25a1763b54ff7170bc936fd8b3e643",
+    "results/change/phase3/sensitivity/b4999/v1/hotspot_cells.gpkg": "14fdacb1a9a2323b586915af5163a74e8455f1f90f30a8ca389385cd3eedf467",
+    "results/change/phase3/sensitivity/b4999/v1/input_audit.json": "fc6d44e110550eb8bde41146fd9b3b0204f539f36784e95f42acb88e06146dff",
+    "results/change/phase3/sensitivity/b4999/v1/persistence.csv": "17878e0a9f3fe1ad700b6ebbccf9363b74a8fc71df4ebf6c72b30e97a10c81fb",
+    "results/change/phase3/sensitivity/b4999/v1/persistence.gpkg": "df8172c1608776abae016c3b94cde63781e73517395641ef2f5c50d56e921ab7",
+    "results/change/phase3/sensitivity/b4999/v1/run.json": "c33229b9441616cc9d28a4acf7ef451ee6bb4b63862542e62b28d0a12541cd46",
+    "results/change/phase3/sensitivity/b4999/v1/samples/2005.json": "88753c4555b8a0792d470a9f3f1db2f8b4ddd9d3ab6f65f63a5ac50dc104df54",
+    "results/change/phase3/sensitivity/b4999/v1/samples/2010.json": "451df834c19ae821510129b436f44b88137532b226f29889991a66a77958773e",
+    "results/change/phase3/sensitivity/b4999/v1/samples/2015.json": "479fc11b8791c0633810d357a67884bde71a8087723d2f352d51d05dd0758d15",
+    "results/change/phase3/sensitivity/b4999/v1/samples/2020.json": "7fa9dba42f1886674838674b7a5e3c99dc7dbfb9ed80757ec9dd8515b0023855",
+    "results/change/phase3/sensitivity/b4999/v1/samples/2025.json": "8ed1fba48cd615eb4940d0119e1e56cab629774286a2ff5f46ad727676e42022",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/__init__.py": "43f18bb116d75f0de0b1749c0aa13ac6813d1c8eb6de7bc7b3fd4b780f440634",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/audit.py": "16605b7b13176a5c92577605143b15b8ac01206081bc686e2b663432a70d170a",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/check_lulc_transfer.py": "306d96757e2578a507578870090aaaac6a824ea0739420d1317a949f0d1ea1e1",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/check_transition_pilot.py": "c43d39516716c613f9ed50e012b17904c5ed7de029b438c3a6bf369786988955",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/coverage.py": "fade9fcbac2b63d95f0970c86bf8f6ed592c7b455bd37148a92686731c5a280c",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/grid.py": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/hotspot_validation.py": "9f3eae887b126b2bc6b8d1233bc9f4fe6ba70ab66257353575acea0cff4e6f6d",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/hotspots.py": "276713fe4ad9767e24bb5057579a4a958fe1002614b7c0a597bc2cb1f5b0c206",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/lulc_inputs.py": "099a0ea348efe5af732b61a52acc552b593099190efcaa535acdbd546bf7bbb0",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/thermal_inputs.py": "5cf5db11423c8e424cee26c31762c5a71e99e431efca8afcceb9431004f5f6e0",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/transitions.py": "a92269083fdca9ec664f6115877468c6256f1a6744bfcda0b077f17342cd4f1a",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/analysis/change/validate.py": "29b0fd9e98531a05dcf38eb69559e535b5b8e9f8cf2c2dd5c6b24bdc861895ca",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/gee/prep/final.py": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18",
+    "results/change/phase3/sensitivity/b4999/v1/source_snapshot/gee/prep/pilot.py": "cbcacdd02f66a15845b8d6b19e5c6839f9cb3e065a8a30be02fb9634a3513549",
+    "results/change/phase3/sensitivity/b4999/v1/validation_summary.json": "ee817d08ac30212b0a8d8da64677907504bfb7de77bf86eed476655a148b44dd",
+    "results/change/phase3/sensitivity/b4999/v1/weights/2005.json": "7b81c8992ddfa2c7daad91b79a7d9ca6b707c1428bff947e0c92dad526180a6b",
+    "results/change/phase3/sensitivity/b4999/v1/weights/2010.json": "66cced60bcb36f349952b2da277eeb5a76a1cd6d1d4e9050d5e76da13a9a9d39",
+    "results/change/phase3/sensitivity/b4999/v1/weights/2015.json": "283bed879f82e25962c098d71daf9443ac32006cc49efdfb79a74c6693bb5588",
+    "results/change/phase3/sensitivity/b4999/v1/weights/2020.json": "ceea131c8707cd92562575e62576215cadf29c33c9bf698712965e178e0dcbec",
+    "results/change/phase3/sensitivity/b4999/v1/weights/2025.json": "9333b57babc3acadf9c6b17bf618fca03b5c0b2bdfee432a966ac70bf431fd10",
+    "results/change/phase3/sensitivity_selection.json": "714410db1dcad82c425d5f710980de64b6ec5a0aadde02ea559ec39d1a3d049f",
+    "results/change/phase3/tests_focused.txt": "b9618b6857b1223d8f7ae0eb58b918593586f329a1819498cd0fe7539c10b619",
+    "results/change/phase3/tests_javascript.txt": "23909cc5520fb64bb3411c121bfac436786557defef8a7bf8226c5df3e2966f6",
+    "results/change/phase3/tests_python.txt": "f1ed66e91868317051cae0a73b267d6b5b4f2937edd9a27209baa6186d8105df",
+    "results/change/phase3/validation.md": "d24879977e6d581a0f84cf1e27c547f04aee0eeb33e6ae75ce8ff322bb74f7e2",
+    "results/change/phase4/final/v1/common_footprint_b4999.json": "4e68b0728520d424f9c81b158dd36c4cb1107c4c3114d2aca9fbc74387e217c1",
+    "results/change/phase4/final/v1/common_footprint_b999.json": "8fab06d89fea266cd7a95406c969656694732e4340755044a95bfb78f3be7472",
+    "results/change/phase4/final/v1/common_footprint_synthesis/300m_b4999/builtup_by_persistence.csv": "df4c8ca12cb9e6bfd83d707b840e0e2171a011ba6c926179d1121ab0dd76eecb",
+    "results/change/phase4/final/v1/common_footprint_synthesis/300m_b4999/footprint.csv": "d8870494fa821272e3631894ae91ea28cc0addcf1a18fe3738974991ad9f9a34",
+    "results/change/phase4/final/v1/common_footprint_synthesis/300m_b4999/hotspot_transitions.csv": "3483d799330c2287b1dc7e025a3ae73edb70cc9cc49027049ad6e554dbfcb2dc",
+    "results/change/phase4/final/v1/common_footprint_synthesis/300m_b4999/run.json": "616ae66859bf01181920035fb8ef629fc54af687ff0dda683c6966432e1c630c",
+    "results/change/phase4/final/v1/common_footprint_synthesis/300m_b4999/validation.json": "75440f2d798449e38a8ca3bb43163f203b3688bb968440934658869af228c367",
+    "results/change/phase4/final/v1/common_footprint_synthesis/300m_b999/builtup_by_persistence.csv": "96c3ff69b8e85f853565fe28ef8b5437ae258144e0f0e1a4eceb8334e13f1ff0",
+    "results/change/phase4/final/v1/common_footprint_synthesis/300m_b999/footprint.csv": "884e7f72fb9ef8f770695197f5ee9c125727ea696ec847f4e694e1b5c2163bcd",
+    "results/change/phase4/final/v1/common_footprint_synthesis/300m_b999/hotspot_transitions.csv": "e1e68c2f58720ed8f91a952c346cdf915fbbee6f2d6018d3c49faf54a264d231",
+    "results/change/phase4/final/v1/common_footprint_synthesis/300m_b999/run.json": "fcbce6b0031bf2d39c5d3a14451d9bf8af667397d3dc68a55bbc2e090af54397",
+    "results/change/phase4/final/v1/common_footprint_synthesis/300m_b999/validation.json": "8339e24823bcedf3ea30ed74f177fcb831cb35bbf8fd880bf0aecb0e55571f45",
+    "results/change/phase4/final/v1/common_footprint_synthesis/600m_b4999/builtup_by_persistence.csv": "fbf60ff2b8ffd65557fc5991b6288c4ea61251abe5fffd49e990a29678838909",
+    "results/change/phase4/final/v1/common_footprint_synthesis/600m_b4999/footprint.csv": "037cd4bcce92d5457c4989c91d77c603a80dac3188193a3bec8ed98063663a8a",
+    "results/change/phase4/final/v1/common_footprint_synthesis/600m_b4999/hotspot_transitions.csv": "ed23d26280a8c6c82355c9a5c09eac0ccd2375ced2238dd3212f6685bd0dc6f7",
+    "results/change/phase4/final/v1/common_footprint_synthesis/600m_b4999/run.json": "10e124ee8c8a1d87dbb8d1aeaa7f4ba23d7cc52c88e0574cfea649dfc6c44877",
+    "results/change/phase4/final/v1/common_footprint_synthesis/600m_b4999/validation.json": "d98c8d856a539db9b47750e8887f98cd2876a4b196e071690c7fbef1837ea9e3",
+    "results/change/phase4/final/v1/common_footprint_synthesis/600m_b999/builtup_by_persistence.csv": "2b3d1e39fb555c7aa55e00ca70dfbd422d9de0dcdb3a522b5080c95035ab1e0d",
+    "results/change/phase4/final/v1/common_footprint_synthesis/600m_b999/footprint.csv": "ec0ec6ec454dd5d33a4fcdda677bf33f6d10d424218b0cca58b270aadf590526",
+    "results/change/phase4/final/v1/common_footprint_synthesis/600m_b999/hotspot_transitions.csv": "a9003c392a02c264ccd8132fcddb747781dcc1b2d4752c745a0d4babc0a5626c",
+    "results/change/phase4/final/v1/common_footprint_synthesis/600m_b999/run.json": "d47627fcc20f39720c10aa788e28c4736099e9f8b1692ffa205d393313162307",
+    "results/change/phase4/final/v1/common_footprint_synthesis/600m_b999/validation.json": "9fd038eccb6c05c144f6fb33029a28fc3197af226c80afecfac50298f4948432",
+    "results/change/phase4/final/v1/run.json": "96972a6a12cf90e5874b8e6f7ddaf1a6d66107f8ede2436d351e8dd8b865e1b9",
+    "results/change/phase4/final/v1/scale600/b4999/annual_cells.csv": "af76a978399aee5e62e6591c392062e2c27acdced0517ea4d7ec8f9078adab90",
+    "results/change/phase4/final/v1/scale600/b4999/annual_summary.csv": "92c7b56e83e51c4d26c803edfea1247a6771c8f6b98efca032e4074edae0cbd9",
+    "results/change/phase4/final/v1/scale600/b4999/excluded_cells.csv": "c0008496cd1d6f04f5e634923780016ac019e3aac6604f0af6cf0620f7441244",
+    "results/change/phase4/final/v1/scale600/b4999/hotspot_cells.gpkg": "655513a0b149719f6828e29984b5b105ef3b60b025a0a9d425bf1bc7bdb4b3d3",
+    "results/change/phase4/final/v1/scale600/b4999/input_audit.json": "fc6d44e110550eb8bde41146fd9b3b0204f539f36784e95f42acb88e06146dff",
+    "results/change/phase4/final/v1/scale600/b4999/persistence.csv": "d8e41bca9d0bd65a77d47913c30f9dc50628f75d00bd1c575092bca9b7260f5f",
+    "results/change/phase4/final/v1/scale600/b4999/persistence.gpkg": "a0800481938475e627f453c71ec8957205f7009f26fe2a4910683d356b3f236f",
+    "results/change/phase4/final/v1/scale600/b4999/run.json": "5c4b9e082262d27ac24e9ffccbb6d2e29e71db1c51fdf0cab0f31f0de2f0bca2",
+    "results/change/phase4/final/v1/scale600/b4999/samples/2005.json": "c9ab59e33baa2944a6b692ac09f884581e39ab641a8affd58bc3fb947d716dea",
+    "results/change/phase4/final/v1/scale600/b4999/samples/2010.json": "608a40290103486c8c611593c6b74464b74f65a2467cefd08b7e39d352ee28f2",
+    "results/change/phase4/final/v1/scale600/b4999/samples/2015.json": "b137d0cf3196c230247e771e05b91775e49b37ca486013689111fe38ac68b28f",
+    "results/change/phase4/final/v1/scale600/b4999/samples/2020.json": "5b16804390c817e488902b8ad080088091fcb8f78636d0f3a176d71fbaf5b3aa",
+    "results/change/phase4/final/v1/scale600/b4999/samples/2025.json": "7fe77081966e93149afd748502be5f9f71087e1c106de93a8202fefc0760b559",
+    "results/change/phase4/final/v1/scale600/b4999/validation_summary.json": "41d96128b054582af8380c3837b772ff4f384f05f88704e295f243ada19a1e49",
+    "results/change/phase4/final/v1/scale600/b4999/weights/2005.json": "8f10c16704f70a9770337ac358dd57131b2d323e99190651cafdc02d9b18821e",
+    "results/change/phase4/final/v1/scale600/b4999/weights/2010.json": "06bb9dd121220b5b5d8bbe54084605cf6ffdb2a32a139f63908168e868401d50",
+    "results/change/phase4/final/v1/scale600/b4999/weights/2015.json": "95bcdf085b959bcd40d7fc1cf326fb5840717f515f455a8fd9338dad77b34bdc",
+    "results/change/phase4/final/v1/scale600/b4999/weights/2020.json": "b56be7f79ec6eb06d8d94c7610dccd6373a47fbfc5a2f2cdd3cc50efcde316ea",
+    "results/change/phase4/final/v1/scale600/b4999/weights/2025.json": "bce11f1c9410a2260b84ab312c920ff13eeb7510b107d396416d2e84848045cc",
+    "results/change/phase4/final/v1/scale600/b999/annual_cells.csv": "c11912a6630d0750beaaf012783c7965acadce4d5bd43183a528a6c546903085",
+    "results/change/phase4/final/v1/scale600/b999/annual_summary.csv": "f4138885d9a01b29687b9d24d900fadc26ec5c2825420d154c8a14049ab5a42a",
+    "results/change/phase4/final/v1/scale600/b999/excluded_cells.csv": "c0008496cd1d6f04f5e634923780016ac019e3aac6604f0af6cf0620f7441244",
+    "results/change/phase4/final/v1/scale600/b999/hotspot_cells.gpkg": "837b2c81b55594417ca0cf9f0a3a5a60438dec159f745455c8987053896c0e5b",
+    "results/change/phase4/final/v1/scale600/b999/input_audit.json": "fc6d44e110550eb8bde41146fd9b3b0204f539f36784e95f42acb88e06146dff",
+    "results/change/phase4/final/v1/scale600/b999/persistence.csv": "d188f7f2c88735bb4483d37b4e16eba989a5d60676790c0d6d77688fdf3568d2",
+    "results/change/phase4/final/v1/scale600/b999/persistence.gpkg": "e2f329ecf107e2a27c2f0647a59e681b9c06e2aa0463e343d9684901922d0365",
+    "results/change/phase4/final/v1/scale600/b999/run.json": "9d3bc32d8ffbf20e0e287adaca6749bd892b9e1c1720edc6f0ebe4d414fc4c3b",
+    "results/change/phase4/final/v1/scale600/b999/samples/2005.json": "7c6081addda566101a1e0632df5f82caa655fc47e2965602c3cbfaaebb875542",
+    "results/change/phase4/final/v1/scale600/b999/samples/2010.json": "a58dea10d2a30ba37af4103875e87d5cf16f7d44c41d1caa5ec8e7e52d7ce608",
+    "results/change/phase4/final/v1/scale600/b999/samples/2015.json": "513af264171b6e9ba7b607bd278b35de0b5261345bc4706201130887589054bf",
+    "results/change/phase4/final/v1/scale600/b999/samples/2020.json": "ded39ac7d8f0f312c4ff03f4b4dc27b18b05d52d4c0cb80ebbea69b432c32e02",
+    "results/change/phase4/final/v1/scale600/b999/samples/2025.json": "9cf012d583e9b09805a6ecdae778d051ac0fb260a10c03d8fcac4be7a320b608",
+    "results/change/phase4/final/v1/scale600/b999/validation_summary.json": "5939eb0a2e6157b294b6d334283a6c087ab13818fc0b3f32a0005f33fd62fc15",
+    "results/change/phase4/final/v1/scale600/b999/weights/2005.json": "010ec07122189c1a2a1812591098afbf7d872e4c471f8acf99ecae70688463e9",
+    "results/change/phase4/final/v1/scale600/b999/weights/2010.json": "ba438997e95e9c29d93785c6dd6c2002ad4b829038a11208e1700a190eaad9d1",
+    "results/change/phase4/final/v1/scale600/b999/weights/2015.json": "02f92f8898bde9a9ccb764f06bc98531d0c95a1011dad39f671596da2e8d87a4",
+    "results/change/phase4/final/v1/scale600/b999/weights/2020.json": "d7e60723881306c3f2ae56f36f84137b9bf291b50a45f12568d8f016a51aa174",
+    "results/change/phase4/final/v1/scale600/b999/weights/2025.json": "40f2fc3a39009a4cfee32d252557028100560c3ea2e6ce4b6eb0e733b2a6ab60",
+    "results/change/phase4/final/v1/scale600/cells.gpkg": "47472b0b30b369fa034dc89b17f6e390c513f6e72ca8bd8bfa19110be1d29565",
+    "results/change/phase4/final/v1/scale600/grid_validation.json": "05d129f3b0c9b355133ab3ba2d0d155cea78388d51b32013221dd760991e7e24",
+    "results/change/phase4/final/v1/scale_comparison_b4999.csv": "cfee545b1a74e150d15068914d6402be8706e8fd6634468bb0626d23d6d24c94",
+    "results/change/phase4/final/v1/scale_comparison_b999.csv": "a985129ee2976be159f850274b8bdfa4ee5eabb22a4435b972988b90240b876b",
+    "results/change/phase4/final/v1/synthesis/300m_b4999/builtup_by_persistence.csv": "7e9e2c85e5bb1f47d6402aa952f80ee51a82138e8879830e30d31721915970fb",
+    "results/change/phase4/final/v1/synthesis/300m_b4999/footprint.csv": "d8870494fa821272e3631894ae91ea28cc0addcf1a18fe3738974991ad9f9a34",
+    "results/change/phase4/final/v1/synthesis/300m_b4999/hotspot_transitions.csv": "69caad24b8a5bbd2fb08d4e407991c26402ba075e5496f3d2353b18848bce7cd",
+    "results/change/phase4/final/v1/synthesis/300m_b4999/run.json": "01d2a74ce798a165b216ab39c25a40ab5eedf9be7f66412af53ac40b0d034d0b",
+    "results/change/phase4/final/v1/synthesis/300m_b4999/validation.json": "06e9a95633368a09e55aa1cee22fd40590f7d0ebbb120de403ce7ee59a7c40ce",
+    "results/change/phase4/final/v1/synthesis/300m_b999/builtup_by_persistence.csv": "7220afb72acde8c742ce505a5be206efbbd37a6b350dc667e3e47516cd9353a4",
+    "results/change/phase4/final/v1/synthesis/300m_b999/footprint.csv": "884e7f72fb9ef8f770695197f5ee9c125727ea696ec847f4e694e1b5c2163bcd",
+    "results/change/phase4/final/v1/synthesis/300m_b999/hotspot_transitions.csv": "53b50468d256af5de831cd4248d91e246326b12c6662f43db9f6b31b93b10821",
+    "results/change/phase4/final/v1/synthesis/300m_b999/run.json": "924531ab628d03117960c4886f7f74adc269790d848cd25d9f46df01445bd968",
+    "results/change/phase4/final/v1/synthesis/300m_b999/validation.json": "8bea219f8012d87ee0a37ea96d123e4871c962072c8eac46809908954180027f",
+    "results/change/phase4/final/v1/synthesis/600m_b4999/builtup_by_persistence.csv": "b268b8c9f5fbd067defcd22d3a93fa5512ddcb115522e1df322b7e3e91028544",
+    "results/change/phase4/final/v1/synthesis/600m_b4999/footprint.csv": "037cd4bcce92d5457c4989c91d77c603a80dac3188193a3bec8ed98063663a8a",
+    "results/change/phase4/final/v1/synthesis/600m_b4999/hotspot_transitions.csv": "99cd6e38aaadb868afa8d725ef0ccefd3141a3370e633e342841667f2acb794f",
+    "results/change/phase4/final/v1/synthesis/600m_b4999/run.json": "53f18ffa061da64b9b413750f28154a11a107b9e5eed5321f6d81e9224892e5e",
+    "results/change/phase4/final/v1/synthesis/600m_b4999/validation.json": "d5ee577533b6abb207b80a861ff57f8979c6d768fd1eebdc51ea91238f8ee39a",
+    "results/change/phase4/final/v1/synthesis/600m_b999/builtup_by_persistence.csv": "623d0e46035040b1acaa271e97badf394d9f57813fac258df4f8333a8aa92901",
+    "results/change/phase4/final/v1/synthesis/600m_b999/footprint.csv": "ec0ec6ec454dd5d33a4fcdda677bf33f6d10d424218b0cca58b270aadf590526",
+    "results/change/phase4/final/v1/synthesis/600m_b999/hotspot_transitions.csv": "03d16915458d2f906f35f20b714e6ce541a4e35555fdf488f06892391107a0af",
+    "results/change/phase4/final/v1/synthesis/600m_b999/run.json": "0e660e9ce9dbfcb2a7502669dc26307ebcf2e5831c2c4aab1b2170da6b0efb91",
+    "results/change/phase4/final/v1/synthesis/600m_b999/validation.json": "893c29d5b3aef34f22d0600a9e82e8a36a44a13006e7feaf774dd65cfcfb96d0",
+    "results/change/phase4/prerequisites.json": "51c957fc2dd586000c950a9f514b015014413a75783f5f7253cfc42ff5975090",
+    "results/change/phase4/qa/report-contact-0.png": "6da9a9c13050b3efdcba223f69fb7b8f08aeab5062db28285bf8ce147858bf2c",
+    "results/change/phase4/qa/report-contact-1.png": "b2c8279f4c3beab5462db70bedc1c83c507482f16dc74a152dea1aaff458edf6",
+    "results/change/phase4/qa/report-contact-2.png": "f08936b3b1ca736dd7b849f831110cef863349a619d661be0299415247624724",
+    "results/change/phase4/release_inventory.json": "ea7392512b78d38c05536195cb3e15cea708abd7d2b5785c5cb6fb94572fcc64",
+    "results/change/phase4/reproduction/v1/frozen_validation.json": "0e84755821bc9928bba51dd62f30430413acc36d9beb9ae43023ac1124641d9e",
+    "results/change/phase4/reproduction/v1/hotspot_run.json": "dd2a5657b72b8a9bc17f9f3e54b91080cb03081d94758614bfe17b5214c4adff",
+    "results/change/phase4/reproduction/v1/hotspot_validation.json": "6794c4d8f74cc8f46268be1d72d2c8c1571aba3ba8572ce5f0c0559d3a69f712",
+    "results/change/phase4/reproduction/v1/logs/checkout.txt": "ccd7369b6a08fdaf86a59ef3f582bfbdf200070af10d73327878b03a8d3978de",
+    "results/change/phase4/reproduction/v1/logs/clone.txt": "59465d58ceaa5ea526d3241b20d15baaef0b5734c564b634f51f0b94b1356e6a",
+    "results/change/phase4/reproduction/v1/logs/create_environment.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/change/phase4/reproduction/v1/logs/frozen_persistence_synthesis.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/change/phase4/reproduction/v1/logs/grid.txt": "f09fbd83302ea215da33bbee6a1f0f9d70682f135899170bf691eb3f9089ed33",
+    "results/change/phase4/reproduction/v1/logs/hotspots.txt": "9c208e1e64bd6353b65bc002785439da058f506c9eed7154001330f93afafddf",
+    "results/change/phase4/reproduction/v1/logs/install.txt": "c3a76079e9e37031ef1c6f75cd2bd795d1e65985e53d04a7f3afef03366e5409",
+    "results/change/phase4/reproduction/v1/logs/tests.txt": "9224f9cf06b87fc4c76f9a47281610c1ad6904606ca2d43bc97be8ca957e0f7c",
+    "results/change/phase4/reproduction/v1/logs/transition_independent.txt": "d99fc7fe5e74c7cb5e86595d41336fc85ce9c2cd51bbc2b4ebb950443b94678c",
+    "results/change/phase4/reproduction/v1/logs/transitions.txt": "6ae88cc9da029d06a30f575fed15c26124c910a05bc072b1198b597a69dcaea0",
+    "results/change/phase4/reproduction/v1/reproduction.json": "378229c88bd7b09d76bfe5bc6b3ab75b9a5a27ff368ec88f768f3f95199df90b",
+    "results/change/phase4/reproduction/v1/transition_independent.json": "9c718d496d0f38cfc6e3866ecaa0a965934578fc108b340bb0ff24b5459e815c",
+    "results/change/phase4/reproduction/v1/transition_run.json": "67ca2c09e24a7cb54860f45b205136f0aba741e6ae755e2d13f854fddc41d882",
+    "results/change/phase4/tests_javascript.txt": "23909cc5520fb64bb3411c121bfac436786557defef8a7bf8226c5df3e2966f6",
+    "results/change/phase4/tests_python.txt": "01810ce9b676752e16ec2522beeaf6f971d84392275410722f671f3187f2b973",
+    "results/change/phase4/validation.md": "33625889cd7cf2b3d77129a446129b72576276093cfd4919e92d5df2ae6aaae7",
+    "results/change/phase4/validation_reopened.json": "ac2f2569cee292fe5403204f80b7957dd0545782292d5ce1c8447d0fe4b4bb77",
+    "results/change/phase4/visual_qa.json": "2860183b72025840c4dd602d0724c6998c9678087ab7bf490d57240a7c100520",
+    "results/lulc/.gitignore": "5def9db77e792a3bc6df4d269bbb9bd91d4e7d7f34018cd216b91710f3acf38f",
+    "results/lulc/.gitkeep": "96c6a8f5925bd5163dec5aaf71596d272a90cc42e3a894a34c7e01c11d07c34d",
+    "results/lulc/README.md": "debfde2fbc657445414ccc3266099305f4563cac5fe08b1ea875a59a8cfac401",
+    "results/lulc/confusion_CART_2005.csv": "3c44787753db658af0837406949238803e999b7c0076922662c385b9177e2d55",
+    "results/lulc/confusion_CART_2010.csv": "d8759caad83475907d11fdb04af95d665bfd1bfc84489d05f8fdbd0af244d916",
+    "results/lulc/confusion_CART_2015.csv": "5b17813aebbe07eb66c7e81598e6cdaec7a73219cfd21ace0888834d34bfff40",
+    "results/lulc/confusion_CART_2020.csv": "96cbe82bb4dc5701807dd14e4cdb6767012559fd9d1f3d1787507aaf7d418688",
+    "results/lulc/confusion_CART_2025.csv": "e339250028d44ba4352c4cdf7761a572774b368c0d47f3f30cfbd7ec3631b9bc",
+    "results/lulc/confusion_RF_2005.csv": "c633941c6a451c9e5d54015afd2bedcc5ddb06341dfcb4654bcdddcd31086597",
+    "results/lulc/confusion_RF_2010.csv": "5375432949cc1d21ba1cd36c0057c7378f50084bfde8fbd2dc31338eb3881ac2",
+    "results/lulc/confusion_RF_2015.csv": "5b17813aebbe07eb66c7e81598e6cdaec7a73219cfd21ace0888834d34bfff40",
+    "results/lulc/confusion_RF_2020.csv": "96cbe82bb4dc5701807dd14e4cdb6767012559fd9d1f3d1787507aaf7d418688",
+    "results/lulc/confusion_RF_2025.csv": "362d988861db0ca23136d9a9c0cef9dda7040a1afd5498f9974033df6a46c6a2",
+    "results/lulc/confusion_SVM_2005.csv": "0edb576213fb495e76443354c9238fff42789d3f30d7033da7db89df2f40a5fe",
+    "results/lulc/confusion_SVM_2010.csv": "54d27426142393ce5dd29a562cec7b118eddd42c68c9650e66f4449e4b4d257e",
+    "results/lulc/confusion_SVM_2015.csv": "8c4aa92ecc85929d8ecee5c6d77af098562fc14c5caef4657afb0046b5a3e035",
+    "results/lulc/confusion_SVM_2020.csv": "52ad8e2b66ddab6a763033455f96300a1fccdbd894725901a807f5a5b9199523",
+    "results/lulc/confusion_SVM_2025.csv": "2f8f94ef0b7ee1c99bd4db30943e7fc02803d99bcbe7511af793f1237e613143",
+    "results/lulc/metrics.csv": "293291ca5cb9193ae58609a7ec093b7699899ad64454dc76fcff87f77df7a94c",
+    "results/lulc/model_selection.txt": "26ea4ec14ebe34865394a2b324539db84a61efa5f7fcddfbc4fa9aaa5fe79158",
+    "results/lulc/model_settings.json": "e0f62717bd505e05f2bd842156265464c3f77e3c76720ff9a65248e41cc58da3",
+    "results/prep/access.json": "b4437374f45739ba53758e178366ef15bc5bb38ab37c2ade4464b8e36a5ed129",
+    "results/prep/checksums.json": "6394da4199cb79d7f1912d31cb8fbe5d1bf140a4caac525ead59e013dfdf280a",
+    "results/prep/coverage.csv": "ca0fce46a04447e2ce94ece74a4c8cdcc1d3965df3ccf6b4807494d260ed0ee8",
+    "results/prep/environment.txt": "509ea705f3620b0b26d92ed04a11487079065e3dd967b21e27ab0dba323c6b4e",
+    "results/prep/export_attempts.json": "6fa66e03c7907a70940c8c130bd047d66a8ac36fd968330ac13f7bf0aeb1bdcd",
+    "results/prep/mask_diagnostics.json": "59d6e713957a2273bd711a95d8a96606f9dad6b8b52c52e97a69b16b1a128f2a",
+    "results/prep/parth_drive_probe.json": "6ac91cab38eae269a4e6457275b3b956f615a7df03de4b1ce88f44b8110efc30",
+    "results/prep/permissions_probe.json": "4c26013ceb88c1d99034b92dec9cf7483fb00fe53d6b8bf755940c343c0e97c4",
+    "results/prep/phase2/2015/access.json": "c4f23a1ba2f3a418ddc5f0c56c1aaf8eab3da01c00b56eb6dbbe6d1c461ebe09",
+    "results/prep/phase2/2015/checksums.json": "570e91c925a621c7ebe2d51119ac6ab40634a1f70f43493ffa9c5a618b12f844",
+    "results/prep/phase2/2015/consumer_access.json": "5a21d45e65f295b39b9eede05569eb4bd0c761c52ef6b9d9ea7db8539fc5a83b",
+    "results/prep/phase2/2015/consumer_smoke.json": "9e42a5b85685edced76d0849a3a8ffa6bbf11eebdb366c8840f111c923fff0e8",
+    "results/prep/phase2/2015/coverage.csv": "ec9acd9c874c175447371bbfa719f31fc5a739e915cf5c71d936766e3bb15025",
+    "results/prep/phase2/2015/pilot_2015_preview.png": "f133fe67b8e709f38de8052a1ae5ac52346475acd8593e060f5c16b7b3eaff07",
+    "results/prep/phase2/2015/run.json": "bb604ba0f4e282dedfb3670e98829eaccf247bb0870f0d710c600a66c349a10e",
+    "results/prep/phase2/2015/samples.csv": "ca843047593d525f1037c6b380aceec7542f2b71e41b631e20f4fccd7a4ca946",
+    "results/prep/phase2/2015/scenes.csv": "46333c3d48afa04d1f7879d2e07051d6826b1be16a07471bd25cb5d0e21b0a33",
+    "results/prep/phase2/2015/source_sample.json": "c0ca7cc7750a6b61a034d20409a5491508ebf89ba18a215d61e637fe0bd526f3",
+    "results/prep/phase2/2015/tasks.json": "a9a581a051dbdbff29065edb49ecf7a4f8ff8be8dd9549b6df65441e642860b7",
+    "results/prep/phase2/2015/validation_real.json": "c7bf88cff7ad552bf6862a8fd2760a2fa0a90fce21f496ff4d1f4f02dfe7ae93",
+    "results/prep/phase2/2020/checksums.json": "b3253ce30be16e524b11f34025191c97c3834029078ea8d7f3b3c60ad07c5b34",
+    "results/prep/phase2/2020/consumer_access.json": "20412333760a89f360f56f5c477e30affd534bd3e50f3cd66cb284228bcbaed1",
+    "results/prep/phase2/2020/consumer_smoke.json": "c401f7c701207ec9a5c2dd56cb0b02355fa468f25a3c0c740057207c17797a7f",
+    "results/prep/phase2/2020/coverage.csv": "ec9acd9c874c175447371bbfa719f31fc5a739e915cf5c71d936766e3bb15025",
+    "results/prep/phase2/2020/run.json": "81e504b5c5b7f2f9528a1658132c241844ea029c3f915eb2e02f17fdccd99df5",
+    "results/prep/phase2/2020/samples.csv": "ab6d87f9e2f9e7a005b4d95e2cafc6c16d413285cca6d7e1b1530fdcc70fb978",
+    "results/prep/phase2/2020/scenes.csv": "91ee5e7e6598e885292aea192e1a7999e35daf35dcd3a057f2384bf9d907beaf",
+    "results/prep/phase2/2020/source_sample.json": "27b2ad19ecd9e07256e2bcd3d6c547ad5ef29e1fe4844e13a5289db2bf0ece06",
+    "results/prep/phase2/2020/tasks.json": "7767f31d57c7358dec0a860368188293db65a860fe4108bd25d7ecce48048d7e",
+    "results/prep/phase2/2020/validation_real.json": "0f4e92dbcbbd7cf443b8c62a750f7054b0375d2af1a5855d07ce1c9541d46b55",
+    "results/prep/phase2/band_distributions.csv": "02355c6e7e93e6f6c6f0448ac8f4c96300e91b00cbac89d1affbadac71b7bc99",
+    "results/prep/phase2/code_provenance.json": "3b28762e75df85fe0c2e6b88ba4d728128954981367fd40fe8a250aac67637a8",
+    "results/prep/phase2/collection_audit.json": "e116c3880c70095019c32484cc742606b8bdd1226506088848d3775b00b0342d",
+    "results/prep/phase2/comparison.json": "2baf2184866e088914c2b0e85a6910c6ca78b15f38ef3710f0e9261b5fc344e2",
+    "results/prep/phase2/consumer_access.json": "902ce5613765c117d9786b80c5e60e0b9c3f0c5448e32dec0736bff4f9cf78a7",
+    "results/prep/phase2/final_audit.json": "cb3915b8f98cf50600ceb6d6688d3300372e3aba849c2fde19afe27f40283076",
+    "results/prep/phase2/implementation.md": "284b8c1cb5ce9af961e500d7580704da17585e6ca290bfc477661e30b1ae4408",
+    "results/prep/phase2/initial_inventory.json": "8f1a31c8c4d5e65ac1aabc6d35d64ee5c04553f508c5a26c0c118d205e33d1fd",
+    "results/prep/phase2/paired_coverage.csv": "f67128223dbcc7bc6d3e390119da3de4a3451fad75b284eb03fd6ad1bff698af",
+    "results/prep/phase2/parth_aligned_asset_metadata.json": "828949feffc3bbb7e49f785b5624235aa60642cb9a0012548ff2ecf58c94e5da",
+    "results/prep/phase2/parth_alignment.json": "cd2f162a02e58f074d529a7853c76602251504c4d2645420bccaa18eeade9e02",
+    "results/prep/phase2/parth_asset_metadata.json": "cd70eabf7a9a59f2994196b12e148ad83e5fadffb85f3431c389355f58264472",
+    "results/prep/phase2/qa_histograms.json": "2f6e0c8ae5b6b037e77c9738d24d0e39aa1c5a594020f94f68af11851534d4b6",
+    "results/prep/phase2/quality_flags.json": "6c6412d66209bdbaed58990e709b34ecf3773d5d4f7b2c51737cf51ac0f9803f",
+    "results/prep/phase2/tests.txt": "bcfeaebd49ae4c6076701a35ce1be5672a1d857360f0419533857e2b4d4a1266",
+    "results/prep/phase2/tests_initial.txt": "4d441db7cc4a59e935e13686bce4650a5d00160e00a344c441f3081064059542",
+    "results/prep/phase2/validation.md": "b387e5364de822cfa29a29f49aa302959effdab3f625695e1577d98b03d14aa0",
+    "results/prep/phase3/comparison.json": "df7acbfc436d2816a2db9396d8f6eaa2b1c2874c7dbb7c7e6b69a41cd992d655",
+    "results/prep/phase3/landsat5_swir1_tail.json": "3293c7eff8e7a29a85eedb686501646cbdd59424a0e7384800e061a17b612d22",
+    "results/prep/phase3/prerequisites_and_alignment.json": "98b3d66ff540170bd2afea1b4c1cf0be6d1f2fb999b7444445a5c1911e643754",
+    "results/prep/phase3/raw_sensor_probes.json": "bcc43c2422b33845462a0a9c64e74af69deba5e517d64dd13773caad57f58ce2",
+    "results/prep/phase3/tests.txt": "0da68bc80b5bc3c50eb785276e1cb06428f5bd7ac15c5f17f1444df815f9b36c",
+    "results/prep/phase3/v1/2005/run.json": "eb7cf3666f7510b23891f9ba59715418d2857e6e0f0689ca348cf1ad0ea71d89",
+    "results/prep/phase3/v1/2005/scenes.json": "81abb179537f8ab0f7a6dd71c5ac481ef58caa5576943ca60a9c8b97ffeb68ea",
+    "results/prep/phase3/v1/2005/tasks.json": "9c3234f5febc5c1a1d307647bfd72e0790619b760a3c53e6c5bec1442969815c",
+    "results/prep/phase3/v1/2005/validation_real.json": "690843c8a92948360bd4223adfb4cacc9bbfeffed2eff3a30668bfb7b4b4d880",
+    "results/prep/phase3/v1/2010/run.json": "c9596fe71b94c7e14e581553fcf911a009a8cd780dfb63957fa423b2438faf45",
+    "results/prep/phase3/v1/2010/scenes.json": "86063c1754312a45e639b6fbf9cd99acf06d3169e9a33acf17103959a5c052c6",
+    "results/prep/phase3/v1/2010/tasks.json": "db8f1d0e489e33383fccbb41639db0d7a5d1717dc9b11ca9bb525d1eb74f549a",
+    "results/prep/phase3/v1/2010/validation_real.json": "47fb51756a5fadff8b94b9aa8a896c5e164447c8aebb5866d95313e3215f2f11",
+    "results/prep/phase3/v1/2015/run.json": "843a67aaf844e61c7d475d1d160af8f8f46312e8e1e1c385fd691c0125430008",
+    "results/prep/phase3/v1/2015/scenes.json": "39c00b1c1bbcbd1929c7b6968ed744dd369ba3943fa3684625d782cfe7604571",
+    "results/prep/phase3/v1/2015/tasks.json": "a036694481737b5222cac71f215df05c1213f75aa775acb88af3d7335b4fb259",
+    "results/prep/phase3/v1/2015/validation_real.json": "13b7bb578861354b52e18842872374cfae4f53c433acaaf6eee697287d5fc313",
+    "results/prep/phase3/v1/2020/run.json": "ad5f32e5bbc142b9e1f2145f5f93e35a3445244763a78b58f2b9e137f9657773",
+    "results/prep/phase3/v1/2020/scenes.json": "8b8079c19dd739b5fbfec2a93a392a7c104417869d99dc57ba99f174551eacc2",
+    "results/prep/phase3/v1/2020/tasks.json": "b37b1665d1437e9dff72dfb61179fc46516206f291d00995bbc0a5e474122ac5",
+    "results/prep/phase3/v1/2020/validation_real.json": "7a487d8ef2579ca6c3a186121e0167d213da514c9d0f2852a73b54630e747df7",
+    "results/prep/phase3/v1/2025/run.json": "b31a909d8d891b7f91ded4f224fe96d3b8d055edf9f524414ea14d8a2e27ad07",
+    "results/prep/phase3/v1/2025/scenes.json": "722379be480d678b70db9d484ec5d3a3fcb13d19677ca0ac299afa43bf271300",
+    "results/prep/phase3/v1/2025/tasks.json": "f4b095bd7f573fcf0979b4bbcc1e08ab298ed31e0bb0c94fc062d64c78ab675f",
+    "results/prep/phase3/v1/2025/validation_real.json": "dd733c7680bfecba1e48a621872a45a55d94301a7038b2809eb9673315ac112d",
+    "results/prep/phase3/v1/inventory.json": "451f2bed27e8dca71641a425fe87372ef152a681812c06adbda2673bbc50e1d0",
+    "results/prep/phase3/validation.md": "b72a3c97427006195f5a55ea136fa1ed0e7c84f9f90a00e88e4b0ec62cd31d73",
+    "results/prep/phase4/cell_interface.json": "0d6397028851bcd8f11448be53eb9c83dc7077d000420f255fadff4a63344cae",
+    "results/prep/phase4/delivery_audit.csv": "ead5a20fd69aa4dfae0aa5a708465e72aa6817c77188a9894b6950aeccd8dc1c",
+    "results/prep/phase4/delivery_audit.json": "88899d23bbb0a5abcbde7e8a4f2a169e7fe65dc2569b8384d4959ecc2c8c1f38",
+    "results/prep/phase4/pilot_comparison.json": "922751cf8c0c426727efad525cfb0697efb7e49933ca87d768e700f359aaf6be",
+    "results/prep/phase4/pilot_inventory.json": "abb38285ecceb469c9baabe3720a230cc9e5fc8ae665fd5f09dcb2cabde82c66",
+    "results/prep/phase4/pilot_reproduction/checksums.json": "b3253ce30be16e524b11f34025191c97c3834029078ea8d7f3b3c60ad07c5b34",
+    "results/prep/phase4/pilot_reproduction/consumer_access.json": "20412333760a89f360f56f5c477e30affd534bd3e50f3cd66cb284228bcbaed1",
+    "results/prep/phase4/pilot_reproduction/coverage.csv": "ec9acd9c874c175447371bbfa719f31fc5a739e915cf5c71d936766e3bb15025",
+    "results/prep/phase4/pilot_reproduction/environment.txt": "b5c05cae147fe8f747af89519b7d8eeab2dee646df13976d9b56efdf617e452c",
+    "results/prep/phase4/pilot_reproduction/run.json": "670a084a1103f836e40a7ab31d5f71dbc2a8464d45d9721cfb946416becb5c98",
+    "results/prep/phase4/pilot_reproduction/samples.csv": "ab6d87f9e2f9e7a005b4d95e2cafc6c16d413285cca6d7e1b1530fdcc70fb978",
+    "results/prep/phase4/pilot_reproduction/scenes.csv": "91ee5e7e6598e885292aea192e1a7999e35daf35dcd3a057f2384bf9d907beaf",
+    "results/prep/phase4/pilot_reproduction/tasks.json": "8f35f57722f4f7c6a9d5e250a2714729a187c74f4107bae62a4229b1395a8f1c",
+    "results/prep/phase4/pilot_reproduction/tests.txt": "9f3df1ed42c013d156562c14bfd98d5f7de0ede64659e9e508ddb2552aebac05",
+    "results/prep/phase4/pilot_reproduction/validation_real.json": "02b2e4a4db3730ec8817f356d843827ff0c6883a2a52aa5c1a37047320ca13d1",
+    "results/prep/phase4/validation.md": "ad60620444b2c0f1e81ea82c4dabe8cee40158b2c45b2294e7f44bc32be5f7cb",
+    "results/prep/pilot_2020_preview.png": "e0b868a6cbafdb09e3c8d4cc585efd113bd60b89aa2fe5af07239c28a3674b82",
+    "results/prep/project_iam_probe.json": "e3c503da139a093789c967b5248c665092a73681cd120deaafc81a79e6bf0afe",
+    "results/prep/provenance.json": "6ac405e7156c99199a5657dc729f9f78ba819e6fdafcd63face457d39ed34ef1",
+    "results/prep/raster_statistics.json": "889dcc6e5f4e217eff46c4928f634c6900d02b28d843e86316bffa46e7d40eb0",
+    "results/prep/references.json": "4d6e794cab14ba1e460b49db8efeeefbc54f5bd05760dc7a106d7623175bb2fb",
+    "results/prep/rejected/v1/qa_metadata.json": "836739d1bf7a3cdefdcfb835f490449a4ba381ad390b65b66ce924f2f8848c2c",
+    "results/prep/rejected/v1/run.json": "f1ea6204a00bff00d62737f1de3320e3f34df54b34500e50109cb3688cc99410",
+    "results/prep/rejected/v1/stack_metadata.json": "34385f5ce5d11d428e83ed546d29a6561b09916878baa1b4211a2907dc375a76",
+    "results/prep/rejected/v1/tasks.json": "65c25c97a62c51dfad73f647a3732eb8c9023542703977376cfc0a6ca1eb8923",
+    "results/prep/rejected/v1/validation_failure.json": "940459250eb26056938cb1e1b8af8cf447beb8333eda2a62be1b7ef7817127e8",
+    "results/prep/run.json": "81e504b5c5b7f2f9528a1658132c241844ea029c3f915eb2e02f17fdccd99df5",
+    "results/prep/samples.csv": "7b016400a06ed4f20a975edbeb275cb34fe00bbf61281533bc93cc1a18c91fa0",
+    "results/prep/scenes.csv": "1ca54ef12a80eecc32d62ae60c52d1da1d9605e6b206c0b607618d94f2ed62a4",
+    "results/prep/source_sample.json": "27b2ad19ecd9e07256e2bcd3d6c547ad5ef29e1fe4844e13a5289db2bf0ece06",
+    "results/prep/tasks.json": "7767f31d57c7358dec0a860368188293db65a860fe4108bd25d7ecce48048d7e",
+    "results/prep/tests.txt": "e7d4cbf459ec3fcee752ba7946cd2e05dfb6a37fa729f8139492edc99cfe3bd0",
+    "results/prep/validation.md": "ea568f99f57ce38e0df6cf86f83f9a3a4da099a97316e3b73cde1609db0152be",
+    "results/prep/validation_real.json": "dd6fb2103dda9b44146decb4d107d0e602da87ec13b80a70c6d137fdcfae9305",
+    "results/thermal/cell_stats_2005.csv": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af",
+    "results/thermal/cell_stats_2010.csv": "8a0cab23f155a4d112d9fe2ad2d2b173dc1435123dad3a277030531b40207ced",
+    "results/thermal/cell_stats_2015.csv": "170569225717fc59ccee9a4806251b0de694029100a11e2b427b0eafbb5a23c9",
+    "results/thermal/cell_stats_2020.csv": "2999a0dfdc516a4c695dcec1516af35ba9327cb2a4f766ae5447afd9ff18e13a",
+    "results/thermal/cell_stats_2025.csv": "cc666bbe3bcce63730b46021250ab0c36793eaaa0e5b02ab24d550d7083fdf53",
+    "results/thermal/class_stats.csv": "af800784048b196968492957672afab172504eba0e3c67802028b6b1cc66d694",
+    "results/thermal/comparison_lst_c.png": "a4fba5bf0edef9f4e91c33349127d5b9a799c4e94db926dd5e880884776947bc",
+    "results/thermal/comparison_ndbi.png": "e561bf455c00ad04da37cc48a897c8b8db0091f8e44667c25ace0b6dbcc968f7",
+    "results/thermal/comparison_ndvi.png": "de698eb7580cf2578d511075dd000bd60254c7270d17fc8a6765879d7508f69a",
+    "results/thermal/comparison_ndwi.png": "698354eb834e185c8b0d096b37f8cd96729d85e97077ebb90717c939eb09821b",
+    "results/thermal/contrast.csv": "c05cd9f60f6d6e92e39f72716625e4ba596e89bd079f1d51cf94b2b1b831ef8e",
+    "results/thermal/correlations.csv": "c2fda5258bf017c5797cb9ffc8145f3415380c9d95dc4642d74a81f346c89d22",
+    "results/thermal/coverage.csv": "bbb717ddfbb5080028e7b9f73feaa52b2e0ef65dd7a71c07e23563fdb138e378",
+    "results/thermal/dayal_2020_pilot_check.json": "6948683d464b18995f3d2a8fbcbe6cbec0c1e646b502d534fe8efa87241982f6",
+    "results/thermal/dayal_pilot_checks.json": "9a30dbdf78fe1b8d4b1f6dd75f6857b53d6639c002a0d8ead4eb05a1f8ed1a5b",
+    "results/thermal/fixture/cell_stats_fixture.csv": "17d30090e4a777d8d1e812a6065a95e20b448a46fa41dd9b433c5814780867e9",
+    "results/thermal/fixture/class_stats_fixture.csv": "8a3a4e9500f8dfc24700040fac77081e9fd637d0beb344f21cbf444b868ee752",
+    "results/thermal/fixture/comparison_lst_c.png": "aa086006f3936bd00b897d2e6d844092ed75e4d986ae66350e014a7e183f86be",
+    "results/thermal/fixture/comparison_ndbi.png": "0ca468ed536cda9c6c37420fec9a7b59a7ee0e334174641c0f47b06ca60197f9",
+    "results/thermal/fixture/comparison_ndvi.png": "b053744040d988b366a83d324cdcb91b5f102a85b4a1cbf0842e65a6a6df82ec",
+    "results/thermal/fixture/comparison_ndwi.png": "0aa92fc1a55766b951bc5b49a4857c07af06ae1b916fee3753368e15474dae0e",
+    "results/thermal/fixture/contrast_fixture.csv": "b38c684be97856d6a2477f7543aae9f4487bae5a95c737774ac2d07a93c422ff",
+    "results/thermal/fixture/correlations_fixture.csv": "6e7b594ca62057611b9de844c5fbc39d19abc6851538a3ed1c5807187ba64d40",
+    "results/thermal/fixture/predictor_correlations_fixture.csv": "d6e377bd64042059b4adc8e1fc2a6a09b7828044aabb6830ecff6bfe52befbbb",
+    "results/thermal/fixture/regression_fixture.json": "fd2958a3d204814f8e742a40f30a2192a51050eb119d2c82d17bba370c13b539",
+    "results/thermal/fixture/scatter_2020.png": "e4ca0a7715002f82d2655794431fec5676e5441474b9939b2615b0234dc340ba",
+    "results/thermal/predictor_correlations_2005.csv": "5cc9b681fa4daaa79566de7f97923c486b542d58411d9ea79020b721a8ec4ec6",
+    "results/thermal/predictor_correlations_2010.csv": "bea77babf2fdb580dc7c52181725be7ecb2302ba1ee4c92381491d12b7f913e1",
+    "results/thermal/predictor_correlations_2015.csv": "c90719a356f05f7f4d71d52d0bb3df595db800afd4d2693da89ba04e58208ace",
+    "results/thermal/predictor_correlations_2020.csv": "0ff3b17190172763d8fe644f4c3e75c46933c3b7556e170099b46dd7392560e6",
+    "results/thermal/predictor_correlations_2025.csv": "cb6b0d8865d3898791688baaa4e81389bc24fb470852487a57c9b944d0f226fc",
+    "results/thermal/regression.csv": "21b34c432aa46a7577784fada638d9fec2962a1024c9c5f5a55b72c0711730c4",
+    "results/thermal/scatter_2005.png": "5158701dc4013bdb1a5e887e5f6da92ba2c2060441e97ce22c62bc81a5354337",
+    "results/thermal/scatter_2010.png": "fb7f2923f8217ef6542bad0c8e18608f26edc093722c2f44c6c4925672cc93d8",
+    "results/thermal/scatter_2015.png": "a64146f162e12f55bba6f474cb9c2200727eace65be0ec631e55a9db87211301",
+    "results/thermal/scatter_2020.png": "a296e6b6b218f572ca743a9e0da98d70993450ff52ab8ba089e3e0b1b7feeb24",
+    "results/thermal/scatter_2025.png": "615d4e7c35a23df6905184c4735b5d74056395d818eb4202cbdba25b98cd21e5",
+    "results/thermal/tasks.json": "c926c179d2adcb19671fd7e5ed4f3381c14b3e733ed91aa9d8d09b0a778d0fa7",
+    "results/thermal/validation_final.json": "f4823bc1f197c3e00bb60234909008d5f17743e6118bf9b10b04e373b1f53b37",
+    "results/thermal/validation_pilot.json": "5115e6f9cbd6c3007f8b8214d9d62ba52b2af092529726a423d98ba1f8b21046",
+    "results/thermal/validation_pilot2.json": "f900b5c71422a453850fa9e65285868d6438ece1a6786c4e96dd5e8095834ea7"
+  },
+  "local_tiffs": [
+    {
+      "path": "GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2005.tif",
+      "sha256": "ce8fc7302dd2faebc318090fe95890dcb106d7e8192962727227ccf3120114e0",
+      "shape": [
+        1120,
+        1100
+      ],
+      "dtype": "uint8",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "0"
+    },
+    {
+      "path": "GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2010.tif",
+      "sha256": "b038e178eee337c902a10fcb2511e75983330585865983a1e4e5245655fd765e",
+      "shape": [
+        1120,
+        1100
+      ],
+      "dtype": "uint8",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "0"
+    },
+    {
+      "path": "GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2015.tif",
+      "sha256": "b64ce6dae582c4a0f1ddb6601efdbbe0858578826fb493fc406467b34b65a84a",
+      "shape": [
+        1120,
+        1100
+      ],
+      "dtype": "uint8",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "0"
+    },
+    {
+      "path": "GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2020.tif",
+      "sha256": "52956e4e8b7c9543dd246981ac2e67b038392b3c519da71cc7b3d5b877feee02",
+      "shape": [
+        1120,
+        1100
+      ],
+      "dtype": "uint8",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "0"
+    },
+    {
+      "path": "GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2025.tif",
+      "sha256": "3ce8c37037376bb00e8089f117216c917adc53e54d2e5e98b2f0ed67de556c31",
+      "shape": [
+        1120,
+        1100
+      ],
+      "dtype": "uint8",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "0"
+    },
+    {
+      "path": "GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2005_lst_c.tif",
+      "sha256": "12a2aef4778dedd2fe91642b608d6b096b65b10e9182ee47b00c714d2d65c299",
+      "shape": [
+        1120,
+        1100
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2010_lst_c.tif",
+      "sha256": "21bd374214704a1620868e5ca9c62a6eb1f87a1e20017b400be1486b176104b2",
+      "shape": [
+        1120,
+        1100
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2015_lst_c.tif",
+      "sha256": "d7356dee7e3aedc54a6816c6f1e5603654fa5fc0d9758bd14c0eb6f09390eee8",
+      "shape": [
+        1120,
+        1100
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2020_lst_c.tif",
+      "sha256": "b12e60ea87d91110b303d5765f22617c7e5140546c011c290b7bb7b74759a07d",
+      "shape": [
+        1120,
+        1100
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2025_lst_c.tif",
+      "sha256": "a32efccbccaad60ebb7de6e65ff94417a64212d2ff752cde7444f7a0dbae06ff",
+      "shape": [
+        1120,
+        1100
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/final/v1/qa_2005.tif",
+      "sha256": "e11019dc843e6291ea1f5bd62fb99b681721965f3f1a904569f4041ca44f7cc9",
+      "shape": [
+        1120,
+        1100,
+        2
+      ],
+      "dtype": "uint16",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": null
+    },
+    {
+      "path": "GIS_DATA_DIR/final/v1/qa_2010.tif",
+      "sha256": "980318b215456d320cb920e9514afaf700bd3a8ae523b7d54b5cccece30bebaf",
+      "shape": [
+        1120,
+        1100,
+        2
+      ],
+      "dtype": "uint16",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": null
+    },
+    {
+      "path": "GIS_DATA_DIR/final/v1/qa_2015.tif",
+      "sha256": "a4f03be625aabd5e8d612a6465eba72f1af057ff851f6a89d3aaeb60bf702fec",
+      "shape": [
+        1120,
+        1100,
+        2
+      ],
+      "dtype": "uint16",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": null
+    },
+    {
+      "path": "GIS_DATA_DIR/final/v1/qa_2020.tif",
+      "sha256": "3f5241ca980868a6b4a3161f7afca2863ecaddcd5a75611e484f884db83c220a",
+      "shape": [
+        1120,
+        1100,
+        2
+      ],
+      "dtype": "uint16",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": null
+    },
+    {
+      "path": "GIS_DATA_DIR/final/v1/qa_2025.tif",
+      "sha256": "ce250849a62b85ebb7aa8665997a13641aee36f3ea4375585cde9d48f7799ca2",
+      "shape": [
+        1120,
+        1100,
+        2
+      ],
+      "dtype": "uint16",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": null
+    },
+    {
+      "path": "GIS_DATA_DIR/final/v1/stack_2005.tif",
+      "sha256": "eff423f55e80c00b19205ae23da37f192c2fdd56f77415fec10a5c6f4489034f",
+      "shape": [
+        1120,
+        1100,
+        7
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/final/v1/stack_2010.tif",
+      "sha256": "5d45dd48303d94f8cb34dc855316ef1e1c670d3502384a4839918c1d64ed9728",
+      "shape": [
+        1120,
+        1100,
+        7
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/final/v1/stack_2015.tif",
+      "sha256": "1f9b37d1d6cdc31fb0cd6649a70046f6aaac72131648b2fe8a3b299c0ddda412",
+      "shape": [
+        1120,
+        1100,
+        7
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/final/v1/stack_2020.tif",
+      "sha256": "16c0b27f8bb20dc7650947b99da517f6679684ff46693296fff37b637048e011",
+      "shape": [
+        1120,
+        1100,
+        7
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/final/v1/stack_2025.tif",
+      "sha256": "398eb5d1c603f5a7910c322d1ca1e9e4844febca87fc4e396345cc59200aab65",
+      "shape": [
+        1120,
+        1100,
+        7
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          776640.0,
+          1433340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/pilot/v2/qa_2015.tif",
+      "sha256": "f9bc6aaa27f22227bff4c135f68a41604c1db04ab29ff8e9208facafc205ccec",
+      "shape": [
+        500,
+        400,
+        2
+      ],
+      "dtype": "uint16",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          785640.0,
+          1430340.0,
+          0.0
+        ]
+      },
+      "nodata": null
+    },
+    {
+      "path": "GIS_DATA_DIR/pilot/v2/qa_2020.tif",
+      "sha256": "7c1046f632b99e27f952020db8b910e21c54213e2e770bfaa78b70446563e031",
+      "shape": [
+        500,
+        400,
+        2
+      ],
+      "dtype": "uint16",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          785640.0,
+          1430340.0,
+          0.0
+        ]
+      },
+      "nodata": null
+    },
+    {
+      "path": "GIS_DATA_DIR/pilot/v2/stack_2015.tif",
+      "sha256": "7360f1b5f609f3cdbb548a24b5ff568c3c985f0d1ddb0d28d3b7966312fc7108",
+      "shape": [
+        500,
+        400,
+        7
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          785640.0,
+          1430340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    },
+    {
+      "path": "GIS_DATA_DIR/pilot/v2/stack_2020.tif",
+      "sha256": "bc10d1cd5fa513b614cb32feae272bb41092f982bc3e08de955d6908af2b1218",
+      "shape": [
+        500,
+        400,
+        7
+      ],
+      "dtype": "float32",
+      "geotiff_metadata": {
+        "KeyDirectoryVersion": 1,
+        "KeyRevision": 1,
+        "KeyRevisionMinor": 0,
+        "GTModelTypeGeoKey": 1,
+        "GTRasterTypeGeoKey": 1,
+        "GTCitationGeoKey": "WGS 84 / UTM zone 43N",
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "ProjectedCSTypeGeoKey": 32643,
+        "ProjLinearUnitsGeoKey": 9001,
+        "ModelPixelScale": [
+          30.0,
+          30.0,
+          0.0
+        ],
+        "ModelTiepoint": [
+          0.0,
+          0.0,
+          0.0,
+          785640.0,
+          1430340.0,
+          0.0
+        ]
+      },
+      "nodata": "-9999"
+    }
+  ],
+  "real_data_access": "Earth Engine initialized and actual 2020 source collection read; local TIFF headers reopened with tifffile; no rasterio used",
+  "ownership": "Only Dayal-owned prep, contract, manifests, prep tests, and new results/prep/shared_contract_v2 files may change"
+}
