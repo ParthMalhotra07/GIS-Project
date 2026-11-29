@@ -2,6 +2,9 @@
 
 This version supersedes the incomplete causal conclusion in `reconciliation_v1`.
 It preserves that historical investigation and all source/thermal exports.
+Raw records from the initial, incomplete three-case probe are retained under
+[`preliminary`](preliminary/README.md); their old status fields are superseded
+by the current [demonstrated result](root_cause.json).
 
 ## Finding
 
