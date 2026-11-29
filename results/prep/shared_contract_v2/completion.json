@@ -9,7 +9,9 @@
   "downstream_reanalysis": "required on updated source release by respective owners",
   "consumer_access": "not_evaluated under teammate accounts",
   "independent_reference_validation": "not_evaluated",
-  "navya_denominator_cause_status": "unresolved",
-  "navya_denominator_requirement_complete": false,
-  "navya_denominator_reconciliation_path": "reconciliation_v1/navya_denominator_reconciliation.json"
+  "navya_denominator_cause_status": "demonstrated",
+  "navya_denominator_requirement_complete": true,
+  "navya_denominator_reconciliation_path": "reconciliation_v2/root_cause.json",
+  "historical_navya_statistics_rerun": false,
+  "remaining_blocker": "Owner adoption/regeneration of archived thermal statistics and harmonized class/environment products; denominator root cause and producer-side correction are verified."
 }

@@ -1,0 +1,5 @@
+{
+  "authoritative": "cases/*.json are full-lattice single-factor experiments with saved EE graphs; point membership controls are independently evaluated",
+  "scratch_preserved_outside_checkout": "/var/folders/zy/rzkfdndn22j11q9z5qr5l9tw0000gn/T/dayal-denominator-exploratory-_0gxv2ey",
+  "excluded_reason": "Subset experiments and undocumented quantization hypotheses are not causal evidence; only controlled full-lattice cases support the finding"
+}

@@ -26,8 +26,10 @@ cells; 399 cells have fewer than 100 eligible centres (minimum: 3). These counts
 match **`analysis/change/cells.gpkg`, layer `cells`**, exactly. This comparison
 does not reconcile Navya's `results/thermal/cell_stats_*.csv` tables. Each of
 those five tables totals **1,202,711**, with **46 differing cells per year**.
-The specific denominator-cause requirement remains **open/unresolved**; see
-the [direct comparison and read-only reproduction](reconciliation_v1/README.md).
+The denominator-cause requirement is now **demonstrated and corrected at the
+shared-contract layer**; see the [controlled investigation](reconciliation_v2/README.md).
+The earlier [direct comparison](reconciliation_v1/README.md) is preserved as
+historical evidence. Its incomplete causal conclusion is superseded by v2.
 
 A polygon made from four projected corners totals 1,202,708 and disagrees at
 277 pixels with the accepted mask; it is an approximation of curved geographic edges.
@@ -74,6 +76,40 @@ pass in an isolated environment where rasterio is absent. Console logs are
 The denominator/evidence follow-up passes [148 full-suite tests](reconciliation_v1/tests_full.txt)
 with the same five historical warnings and [18 isolated tests](reconciliation_v1/tests_isolated.txt).
 The original source-release logs above remain preserved.
+
+## Completed denominator investigation
+
+The full-lattice legacy EE reduction reproduces every count in all five
+Navya tables. Exact default-geodesic centre membership accounts for 40 cells
+(net +4; absolute 224); vector-region intersection/reprojection/rasterization
+adds eight one-pixel cell differences (net 0). Their overlap yields the
+observed 46 cells and absolute difference 230. Direct containment controls
+at all 4,600 discrepant-cell centres separate the two effects. Twenty-two
+one-factor experiments cover geometry, tolerance, projection, mask, reducer,
+nominal scale and full-cell aggregation. No four pixels were arbitrarily
+dropped, and the producer's canonical method was not changed.
+
+The corrected `gee.prep.eligibility` helper uses the accepted binary mask
+and full aligned cells. Its EE result matches all 12,320 canonical counts:
+**1,202,707 before/after producer; 1,202,711 → 1,202,707 legacy path**, with
+46 → 0 cell discrepancies. See [all cell evidence](reconciliation_v2/cell_diagnostic.csv),
+[controlled results](reconciliation_v2/experiment_summary.csv), and the
+[precise Pulkit/Navya proposal](reconciliation_v2/PULKIT_HANDOFF.md).
+
+Latest inspected main is `16dd549`, consumer branch `cd8f26b`, and Parth
+branch initially `9383290` and finally `f37ebcc` (handoff-only update);
+[exact refs/hashes](reconciliation_v2/branch_audit.json)
+are recorded. The latest merged Pulkit lattice already matches canonical
+pixel-for-pixel. No Pulkit or Parth owned modules were edited. The old Navya
+statistics still require an owner rerun on corrected numerator and denominator
+support; they have not been relabelled or rewritten. This adoption work is
+separate from the now demonstrated root cause and corrected shared helper.
+
+Canonical-helper/investigation source commit: `8c1e09a` (plus later metadata
+linking/CLI updates); the 14 imagery products retain their original producing
+commit `af31de4`. Current tests and export reopening evidence are under
+[`reconciliation_v2`](reconciliation_v2/README.md), with full producing and
+verification hashes in its provenance and reopening records.
 
 All **14 real source products** are exported and producer-verified: stack/QA
 pairs for five primary years and the two 2025 sensor sensitivities. Every EE
@@ -125,3 +161,12 @@ No credentials or private rasters belong in Git. New private TIFFs go under
 ignored `GIS_DATA_DIR/final/shared_contract_v2/`; evidence goes in this directory,
 and a separate `manifests/dayal_shared_contract_v2.csv` records validated exports.
 See `gee/prep/README.md` for Python API commands and the Windows environment.
+
+The completed follow-up passes **153 full-suite tests** and **23 isolated
+checks** without rasterio. All **14 assets/GeoTIFFs** were reopened: every QA
+pixel and all cell counts match, with **32,200 remotely sampled stack
+locations** checked in the 46 discrepant cells. [Evidence](reconciliation_v2/export_reopening.json).
+
+Final controlled-investigation/table/test producing commit: `7b14feb983ff7c158ff9e2800988f769e821a2df`.
+The imagery producing commit stays unchanged. Native Windows execution was
+not observed; isolated checks ran on macOS with rasterio absent.
