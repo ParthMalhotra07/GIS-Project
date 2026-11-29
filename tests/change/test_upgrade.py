@@ -827,9 +827,9 @@ def test_scenarios_cli_heldout_and_supported_exports(tmp_path):
     identity = {"is_fixture": True, "release_id": "fixture-scenario-v1", "grid_id": "fixture-scenario_300M_V1"}
     records = [{**identity, "cell_id": f"r000_c{i:03d}", "elevation_m": e, "eligible_agri_barren_frac": a}
                for i, (e, a) in enumerate(ancillary)]
-    rows = tmp_path / "aux.csv"
+    rows = tmp_path / "scenario_ancillary.csv"
     write_csv(rows, records, list(records[0]))
-    aux = tmp_path / "aux.json"
+    aux = tmp_path / "scenario_ancillary.json"
     aux.write_text(json.dumps({**identity, "path": rows.name, "sha256": fingerprint(rows), "source_id": "fixture",
                 "version": "fixture-v1", "input_manifest_sha256": fingerprint(release / "release_manifest.json")}))
     cfg = json.loads((ROOT / "config/upgrade_cooling_scenarios.json").read_text())
