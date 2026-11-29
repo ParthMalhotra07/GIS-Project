@@ -1,0 +1,114 @@
+{
+  "review_status": "cross_source_review_complete_anomalies_not_resolved",
+  "generated_at_utc": "2026-11-29T16:56:16.049644+00:00",
+  "purpose": "Cross-source check of mapped built-up collapse and water disappearance; not independent ground-truth accuracy.",
+  "grid": {
+    "crs": "EPSG:32643",
+    "transform": [
+      30,
+      0,
+      776640,
+      0,
+      -30,
+      1433340
+    ],
+    "width": 1100,
+    "height": 1120,
+    "eligible_aoi_pixel_centers": 1202707
+  },
+  "class_mapping": {
+    "1": "built-up",
+    "2": "vegetation",
+    "3": "agriculture/barren",
+    "4": "water",
+    "esa_excluded": {
+      "90": "herbaceous wetland",
+      "other": "not mapped"
+    },
+    "dynamic_world_excluded": {
+      "8": "snow/ice",
+      "other": "not mapped"
+    }
+  },
+  "method": "Products were nearest-neighbour reprojected to the confirmed 30 m grid; counts use eligible AOI pixel centres and the same exact affine transform.",
+  "raw_class_counts": {
+    "lulc_v8_2020": {
+      "1": 1031066,
+      "2": 162665,
+      "4": 8976
+    },
+    "lulc_v8_2025": {
+      "1": 90396,
+      "2": 1096007,
+      "3": 16304
+    },
+    "esa_worldcover_2020": {
+      "1": 267620,
+      "2": 399438,
+      "3": 528054,
+      "4": 7137
+    },
+    "esa_worldcover_2021": {
+      "1": 280380,
+      "2": 509779,
+      "3": 403189,
+      "4": 8912
+    },
+    "dynamic_world_2020_jan_apr_mode": {
+      "1": 525026,
+      "2": 478103,
+      "3": 186592,
+      "4": 12981
+    },
+    "dynamic_world_2025_jan_apr_mode": {
+      "1": 614564,
+      "2": 386590,
+      "3": 181086,
+      "4": 20458
+    }
+  },
+  "four_class_transition_codes": "10*start_class+end_class; class codes follow the project legend",
+  "transition_counts": {
+    "lulc_v8_2020_to_2025": {
+      "11": 87084,
+      "12": 935084,
+      "13": 8898,
+      "21": 3223,
+      "22": 158145,
+      "23": 1297,
+      "41": 89,
+      "42": 2778,
+      "43": 6109
+    },
+    "dynamic_world_2020_to_2025": {
+      "11": 499730,
+      "12": 14511,
+      "13": 9860,
+      "14": 923,
+      "21": 70222,
+      "22": 335220,
+      "23": 64747,
+      "24": 7909,
+      "31": 43811,
+      "32": 34803,
+      "33": 105838,
+      "34": 2138,
+      "41": 796,
+      "42": 2056,
+      "43": 641,
+      "44": 9488
+    }
+  },
+  "interpretation": [
+    "ESA WorldCover is an independent 10 m land-cover product for 2020 and 2021, not a 2025 reference map.",
+    "Dynamic World labels are derived from Sentinel-2 and provide an independent-sensor cross-check for Jan 1 inclusive to May 1 exclusive in 2020 and 2025; the seasonal mode is not a human-interpreted reference set.",
+    "Large disagreement means the LULC changes are not corroborated by these independent products. It does not establish which product is correct or validate the LULC map.",
+    "No LULC class was changed. The anomalies remain unresolved pending dated, higher-resolution human interpretation and a probability-sample accuracy assessment."
+  ],
+  "sources": {
+    "lulc_v8": "Parth release assets; producing commit 4c0674800e4419725ca8f819c0e81505954f8ff3",
+    "esa_worldcover_2020": "ESA/WorldCover/v100, Map band",
+    "esa_worldcover_2021": "ESA/WorldCover/v200, Map band",
+    "dynamic_world": "GOOGLE/DYNAMICWORLD/V1, label band; Jan-Apr mode per target year"
+  }
+}

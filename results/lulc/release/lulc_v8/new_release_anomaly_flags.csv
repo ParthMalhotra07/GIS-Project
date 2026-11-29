@@ -1,5 +1,5 @@
 rule,observed_value,denominator,source_release_id,status,reference_status
-built_up_area_change_2020_2025,"{""area_delta_m2"": -846603000, ""denominator_area_m2"": 1082436300, ""denominator_pixel_count"": 1202707, ""percent_change_vs_2020"": -91.23276298510474, ""pixel_delta"": -940670, ""pixels_2020"": 1031066, ""pixels_2025"": 90396}",1202707,lulc_v8,unreviewed,insufficient_reference
-water_class_disappearance_2025,"{""class_id"": 4, ""pixels_2020"": 8976, ""pixels_2025"": 0}",1202707,lulc_v8,unreviewed,insufficient_reference
-built_up_vegetation_reversal_2020_2025,"{""built_up_to_vegetation_pixels"": 935084, ""vegetation_to_built_up_pixels"": 3223}",1202707,lulc_v8,unreviewed,insufficient_reference
-agriculture_barren_class_appearance_2025,"{""class_id"": 3, ""pixels_2020"": 0, ""pixels_2025"": 16304}",1202707,lulc_v8,unreviewed,insufficient_reference
+built_up_area_change_2020_2025,"{""area_delta_m2"": -846603000, ""denominator_area_m2"": 1082436300, ""denominator_pixel_count"": 1202707, ""percent_change_vs_2020"": -91.23276298510474, ""pixel_delta"": -940670, ""pixels_2020"": 1031066, ""pixels_2025"": 90396}",1202707,lulc_v8,cross_source_reviewed_unresolved,independent_products_contradict_mapped_change
+water_class_disappearance_2025,"{""class_id"": 4, ""pixels_2020"": 8976, ""pixels_2025"": 0}",1202707,lulc_v8,cross_source_reviewed_unresolved,independent_products_show_water_2025
+built_up_vegetation_reversal_2020_2025,"{""built_up_to_vegetation_pixels"": 935084, ""vegetation_to_built_up_pixels"": 3223}",1202707,lulc_v8,cross_source_reviewed_unresolved,independent_products_do_not_reproduce_reversal
+agriculture_barren_class_appearance_2025,"{""class_id"": 3, ""pixels_2020"": 0, ""pixels_2025"": 16304}",1202707,lulc_v8,cross_source_reviewed_unresolved,not_independently_adjudicated
