@@ -1,0 +1,440 @@
+{
+  "release_id": "lulc_v7",
+  "producing_commit": "2e916bda7a8ec4eb30985be345c07ecae5546068",
+  "export_tasks": 14,
+  "all_tasks_completed": true,
+  "assets": [
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v7/lulc_2005",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202669,
+      "class_pixel_counts": {
+        "1": 672141,
+        "2": 525804,
+        "3": 0,
+        "4": 4724
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v7/lulc_2010",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202673,
+      "class_pixel_counts": {
+        "1": 598501,
+        "2": 601040,
+        "3": 0,
+        "4": 3132
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v7/lulc_2015",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202707,
+      "class_pixel_counts": {
+        "1": 433855,
+        "2": 768852,
+        "3": 0,
+        "4": 0
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v7/lulc_2020",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202707,
+      "class_pixel_counts": {
+        "1": 1031063,
+        "2": 162668,
+        "3": 0,
+        "4": 8976
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v7/lulc_2025_primary",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202707,
+      "class_pixel_counts": {
+        "1": 90389,
+        "2": 1096013,
+        "3": 16305,
+        "4": 0
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v7/lulc_2025_l8_only",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202707,
+      "class_pixel_counts": {
+        "1": 121837,
+        "2": 1064368,
+        "3": 16502,
+        "4": 0
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v7/lulc_2025_l9_only",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202692,
+      "class_pixel_counts": {
+        "1": 57766,
+        "2": 1128120,
+        "3": 16806,
+        "4": 0
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    }
+  ],
+  "drive_files": [
+    {
+      "file_id": "19lA2_lUmLkMVnze9YOi66bvPIzwuwJPo",
+      "name": "lulc_v7_lulc_2005.tif",
+      "size_bytes": 121225,
+      "mime_type": "image/tiff",
+      "status": "completed_and_present",
+      "crs": "EPSG:32643",
+      "transform": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "nodata": 0,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "raster_reopened": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "file_id": "1nAplLf0Nn6901Y2OgrmOj7U-UW1q-gAX",
+      "name": "lulc_v7_lulc_2010.tif",
+      "size_bytes": 124951,
+      "mime_type": "image/tiff",
+      "status": "completed_and_present",
+      "crs": "EPSG:32643",
+      "transform": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "nodata": 0,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "raster_reopened": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "file_id": "1v-NnHjcUMKnUI77D_UO_VZGM6zNbwfBT",
+      "name": "lulc_v7_lulc_2015.tif",
+      "size_bytes": 132635,
+      "mime_type": "image/tiff",
+      "status": "completed_and_present",
+      "crs": "EPSG:32643",
+      "transform": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "nodata": 0,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "raster_reopened": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "file_id": "1Hu7rdBk4Fi4ArHVdwzNW8L2Ea0B1kKZ2",
+      "name": "lulc_v7_lulc_2020.tif",
+      "size_bytes": 95606,
+      "mime_type": "image/tiff",
+      "status": "completed_and_present",
+      "crs": "EPSG:32643",
+      "transform": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "nodata": 0,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "raster_reopened": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "file_id": "16YFVCqv32KTn9E8Li0212NNCOlz_QPbW",
+      "name": "lulc_v7_lulc_2025_primary.tif",
+      "size_bytes": 77541,
+      "mime_type": "image/tiff",
+      "status": "completed_and_present",
+      "crs": "EPSG:32643",
+      "transform": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "nodata": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "raster_reopened": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "file_id": "1M-bwj5ROVAgKELjRGdwytoREn1UuAEQ8",
+      "name": "lulc_v7_lulc_2025_l8_only.tif",
+      "size_bytes": 89770,
+      "mime_type": "image/tiff",
+      "status": "completed_and_present",
+      "crs": "EPSG:32643",
+      "transform": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "nodata": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "raster_reopened": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    },
+    {
+      "file_id": "1GqUXwPs01mHuSntJTUz2VOiOJF7SW9lA",
+      "name": "lulc_v7_lulc_2025_l9_only.tif",
+      "size_bytes": 62714,
+      "mime_type": "image/tiff",
+      "status": "completed_and_present",
+      "crs": "EPSG:32643",
+      "transform": [
+        30.0,
+        0.0,
+        776640.0,
+        0.0,
+        -30.0,
+        1433340.0
+      ],
+      "nodata": 0,
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "raster_reopened": true,
+      "sample_count": 8,
+      "sample_values_match": true
+    }
+  ],
+  "asset_validation": "passed",
+  "drive_geotiff_validation": "passed",
+  "independent_accuracy": "blocked_not_evaluated_spectral_labels_only",
+  "quality_gate": "export_validated_accuracy_gate_blocked"
+}

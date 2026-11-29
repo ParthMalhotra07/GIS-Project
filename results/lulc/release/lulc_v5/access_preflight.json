@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-11-28T19:39:50.878172+00:00",
+  "github": {
+    "authenticated": true,
+    "account": "ParthMalhotra07",
+    "push_scope": true
+  },
+  "earth_engine": {
+    "project_id": "gis-landcover-bengaluru-515517",
+    "python_api_initialized": true,
+    "public_landsat_catalog_read": true,
+    "existing_aligned_v4_lulc_assets_read": true,
+    "new_release_asset_write": "completed_and_reopened_verified"
+  },
+  "drive": {
+    "folder": "GIS_LULC_ALIGNED_V4",
+    "can_add_children": true,
+    "verified_with_drive_api": true,
+    "new_release_exports": "completed_and_reopened_verified"
+  }
+}

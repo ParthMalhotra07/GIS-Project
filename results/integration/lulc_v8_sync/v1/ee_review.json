@@ -1,0 +1,288 @@
+{
+  "status": "passed",
+  "is_fixture": false,
+  "reviewed_lulc_tip": "f37ebccf68d6bf8f18f3678709f7fd384875a6be",
+  "sync_main": "40d1eb94aa1ccfec93dcee13e85c81278ab0468c",
+  "review_code_commit": "d693e023e7f0edf05fc40e3b22a4bca1cd328437",
+  "source_producing_commit": "4c0674800e4419725ca8f819c0e81505954f8ff3",
+  "assets_reopened": 7,
+  "all_shared_optical_masks_match": true,
+  "independent_accuracy": "blocked_not_evaluated_spectral_labels_only",
+  "scientific_anomalies_corrected": false,
+  "drive_copies": "Not reopened by this review; original release verification is preserved separately",
+  "assets": [
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2005",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202669,
+      "class_pixel_counts": {
+        "1": 672127,
+        "2": 525818,
+        "3": 0,
+        "4": 4724
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true,
+      "year": 2005,
+      "variant": "primary",
+      "shared_qa_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/qa_2005",
+      "shared_optical_mask_disagreements": 0
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2010",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202673,
+      "class_pixel_counts": {
+        "1": 598508,
+        "2": 601034,
+        "3": 0,
+        "4": 3131
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true,
+      "year": 2010,
+      "variant": "primary",
+      "shared_qa_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/qa_2010",
+      "shared_optical_mask_disagreements": 0
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2015",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202707,
+      "class_pixel_counts": {
+        "1": 433866,
+        "2": 768841,
+        "3": 0,
+        "4": 0
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true,
+      "year": 2015,
+      "variant": "primary",
+      "shared_qa_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/qa_2015",
+      "shared_optical_mask_disagreements": 0
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2020",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202707,
+      "class_pixel_counts": {
+        "1": 1031066,
+        "2": 162665,
+        "3": 0,
+        "4": 8976
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true,
+      "year": 2020,
+      "variant": "primary",
+      "shared_qa_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/qa_2020",
+      "shared_optical_mask_disagreements": 0
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_l8_only",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202707,
+      "class_pixel_counts": {
+        "1": 121842,
+        "2": 1064363,
+        "3": 16502,
+        "4": 0
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true,
+      "year": 2025,
+      "variant": "l8_only",
+      "shared_qa_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/l8_only/qa_2025",
+      "shared_optical_mask_disagreements": 0
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_l9_only",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202692,
+      "class_pixel_counts": {
+        "1": 57766,
+        "2": 1128120,
+        "3": 16806,
+        "4": 0
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true,
+      "year": 2025,
+      "variant": "l9_only",
+      "shared_qa_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/l9_only/qa_2025",
+      "shared_optical_mask_disagreements": 0
+    },
+    {
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_primary",
+      "band": "class_id",
+      "crs": "EPSG:32643",
+      "transform": [
+        30,
+        0,
+        776640,
+        0,
+        -30,
+        1433340
+      ],
+      "dimensions": [
+        1100,
+        1120
+      ],
+      "data_type": {
+        "type": "PixelType",
+        "precision": "int",
+        "min": 0,
+        "max": 255
+      },
+      "nodata": 0,
+      "masked_nodata_support_reconciled": true,
+      "valid_pixel_count": 1202707,
+      "class_pixel_counts": {
+        "1": 90396,
+        "2": 1096007,
+        "3": 16304,
+        "4": 0
+      },
+      "source_properties_verified": true,
+      "sample_count": 8,
+      "sample_values_match": true,
+      "year": 2025,
+      "variant": "primary",
+      "shared_qa_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/qa_2025",
+      "shared_optical_mask_disagreements": 0
+    }
+  ]
+}

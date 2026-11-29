@@ -1,0 +1,73 @@
+{
+  "grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "crs": "EPSG:32643",
+  "transform": [
+    30,
+    0,
+    776640,
+    0,
+    -30,
+    1433340
+  ],
+  "width": 1100,
+  "height": 1120,
+  "aoi_version": "dayal-bbox-v1",
+  "window_rule": "January 1 inclusive to May 1 exclusive",
+  "repository_configured_window": {
+    "start_inclusive": "2020-01-01",
+    "end_exclusive": "2020-04-01",
+    "parth_end_exclusive": "2020-04-30",
+    "team_agreement": "unresolved; use Dayal plan for pilot"
+  },
+  "repository_window_conflict": true,
+  "producer_window_conflicts": [],
+  "source_manifest_release_ids": {
+    "2005": {
+      "version": "v1",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2005",
+      "commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+      "producer_dates": null
+    },
+    "2010": {
+      "version": "v1",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2010",
+      "commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+      "producer_dates": null
+    },
+    "2015": {
+      "version": "v1",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2015",
+      "commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+      "producer_dates": null
+    },
+    "2020": {
+      "version": "v1",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2020",
+      "commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+      "producer_dates": null
+    },
+    "2025": {
+      "version": "v1",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2025",
+      "commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+      "producer_dates": null
+    }
+  },
+  "producer_season_metadata_available": false,
+  "expected_shared_schema": [
+    "release_id",
+    "year",
+    "sensors",
+    "scene_ids",
+    "scene_dates",
+    "start_inclusive",
+    "end_exclusive",
+    "processing_level",
+    "grid_id",
+    "crs",
+    "transform",
+    "width",
+    "height"
+  ],
+  "producer_contract_note": "Current manifest lacks scene dates/sensor/season metadata and config/grid.json carries a conflicting old window; apply the LULC fixed window and record actual catalog scenes without changing shared config."
+}

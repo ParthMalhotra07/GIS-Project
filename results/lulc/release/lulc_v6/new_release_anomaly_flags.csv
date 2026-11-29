@@ -1,0 +1,5 @@
+rule,observed_value,denominator,source_release_id,status,reference_status
+built_up_area_change_2020_2025,"{""area_delta_m2"": -846606600, ""denominator_area_m2"": 1082436300, ""denominator_pixel_count"": 1202707, ""percent_change_vs_2020"": -91.23341638677753, ""pixel_delta"": -940674, ""pixels_2020"": 1031063, ""pixels_2025"": 90389}",1202707,lulc_v6,unreviewed,insufficient_reference
+water_class_disappearance_2025,"{""class_id"": 4, ""pixels_2020"": 8976, ""pixels_2025"": 0}",1202707,lulc_v6,unreviewed,insufficient_reference
+built_up_vegetation_reversal_2020_2025,"{""built_up_to_vegetation_pixels"": 935088, ""vegetation_to_built_up_pixels"": 3223}",1202707,lulc_v6,unreviewed,insufficient_reference
+agriculture_barren_class_appearance_2025,"{""class_id"": 3, ""pixels_2020"": 0, ""pixels_2025"": 16305}",1202707,lulc_v6,unreviewed,insufficient_reference

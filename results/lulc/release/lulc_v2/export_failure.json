@@ -1,0 +1,93 @@
+{
+  "release_id": "lulc_v2",
+  "status": "invalid_grid_dimensions",
+  "observed_dimensions": [
+    1099,
+    1119
+  ],
+  "required_dimensions": [
+    1100,
+    1120
+  ],
+  "cause": "export region inset by one metre removed the outermost raster row and column",
+  "tasks": [
+    {
+      "year": 2005,
+      "variant": "primary",
+      "asset_task_id": "H7OD3QE6SA4VVNGA76DAI3XH",
+      "drive_task_id": "DOLY65HCC5SKFBVXNWOM4O3P",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v2/lulc_2005",
+      "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v2_lulc_2005.tif",
+      "status": "completed_invalid_dimensions",
+      "commit": "250b3e6fd7190e2911e93304e2d8e06f0c3d9a1f",
+      "validation_error": "EE assets reopened as 1099x1119; required 1100x1120"
+    },
+    {
+      "year": 2010,
+      "variant": "primary",
+      "asset_task_id": "SFBK53MBKUIZ7PW2OWJUJ6MU",
+      "drive_task_id": "X32RFZGOZIHD3EUDVSPD2I3M",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v2/lulc_2010",
+      "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v2_lulc_2010.tif",
+      "status": "completed_invalid_dimensions",
+      "commit": "250b3e6fd7190e2911e93304e2d8e06f0c3d9a1f",
+      "validation_error": "EE assets reopened as 1099x1119; required 1100x1120"
+    },
+    {
+      "year": 2015,
+      "variant": "primary",
+      "asset_task_id": "LMX7JPINLOIFZUOAY57CR4CU",
+      "drive_task_id": "RXG2VX6F53DPWKWIVJHH352H",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v2/lulc_2015",
+      "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v2_lulc_2015.tif",
+      "status": "completed_invalid_dimensions",
+      "commit": "250b3e6fd7190e2911e93304e2d8e06f0c3d9a1f",
+      "validation_error": "EE assets reopened as 1099x1119; required 1100x1120"
+    },
+    {
+      "year": 2020,
+      "variant": "primary",
+      "asset_task_id": "5IJPWCC6IX46VQAFQTA6A2AD",
+      "drive_task_id": "NUUJ6XF7FDNE7UDDRBZF544Q",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v2/lulc_2020",
+      "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v2_lulc_2020.tif",
+      "status": "completed_invalid_dimensions",
+      "commit": "250b3e6fd7190e2911e93304e2d8e06f0c3d9a1f",
+      "validation_error": "EE assets reopened as 1099x1119; required 1100x1120"
+    },
+    {
+      "year": 2025,
+      "variant": "primary",
+      "asset_task_id": "QSRCWICXGEM4KU5O7J4VVJ3O",
+      "drive_task_id": "G6UGSH4LO7WVFTMSGI47VJGD",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v2/lulc_2025_primary",
+      "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v2_lulc_2025_primary.tif",
+      "status": "completed_invalid_dimensions",
+      "commit": "250b3e6fd7190e2911e93304e2d8e06f0c3d9a1f",
+      "validation_error": "EE assets reopened as 1099x1119; required 1100x1120"
+    },
+    {
+      "year": 2025,
+      "variant": "l8_only",
+      "asset_task_id": "RERZUAY2BMRG2ULJUZTMFXN6",
+      "drive_task_id": "LK4MA6F2Z5V7QYESDXUXQUKR",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v2/lulc_2025_l8_only",
+      "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v2_lulc_2025_l8_only.tif",
+      "status": "completed_invalid_dimensions",
+      "commit": "250b3e6fd7190e2911e93304e2d8e06f0c3d9a1f",
+      "validation_error": "EE assets reopened as 1099x1119; required 1100x1120"
+    },
+    {
+      "year": 2025,
+      "variant": "l9_only",
+      "asset_task_id": "QJPE73LM776MAC3LFR2UH26F",
+      "drive_task_id": "MFNXIO2I4722TEVLSLUIJN7E",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v2/lulc_2025_l9_only",
+      "drive_uri": "drive://GIS_LULC_ALIGNED_V4/lulc_v2_lulc_2025_l9_only.tif",
+      "status": "completed_invalid_dimensions",
+      "commit": "250b3e6fd7190e2911e93304e2d8e06f0c3d9a1f",
+      "validation_error": "EE assets reopened as 1099x1119; required 1100x1120"
+    }
+  ],
+  "replacement_release_id": "lulc_v3"
+}

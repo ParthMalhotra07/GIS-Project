@@ -1,0 +1,39 @@
+{
+  "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2005",
+  "band": "class_id",
+  "crs": "EPSG:32643",
+  "transform": [
+    30,
+    0,
+    776640,
+    0,
+    -30,
+    1433340
+  ],
+  "dimensions": [
+    1100,
+    1120
+  ],
+  "data_type": {
+    "type": "PixelType",
+    "precision": "int",
+    "min": 0,
+    "max": 255
+  },
+  "nodata": 0,
+  "masked_nodata_support_reconciled": true,
+  "valid_pixel_count": 1202669,
+  "class_pixel_counts": {
+    "1": 672127,
+    "2": 525818,
+    "3": 0,
+    "4": 4724
+  },
+  "source_properties_verified": true,
+  "sample_count": 8,
+  "sample_values_match": true,
+  "year": 2005,
+  "variant": "primary",
+  "shared_qa_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/qa_2005",
+  "shared_optical_mask_disagreements": 0
+}

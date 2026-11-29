@@ -1,0 +1,124 @@
+{
+  "year": 2010,
+  "sensors": [
+    "LT05"
+  ],
+  "scene_ids": [
+    "LT05_L2SP_144051_20100115_20200825_02_T1",
+    "LT05_L2SP_143051_20100124_20200825_02_T1",
+    "LT05_L2SP_144051_20100131_20200825_02_T1",
+    "LT05_L2SP_143051_20100209_20200824_02_T1",
+    "LT05_L2SP_144051_20100216_20200824_02_T1",
+    "LT05_L2SP_143051_20100225_20200824_02_T1",
+    "LT05_L2SP_143051_20100329_20200824_02_T1"
+  ],
+  "source_release_id": "LANDSAT_C2_T1_L2_2010_LT05",
+  "scenes": [
+    {
+      "id": "LT05_L2SP_144051_20100115_20200825_02_T1",
+      "date": "2010-01-15",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_143051_20100124_20200825_02_T1",
+      "date": "2010-01-24",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_144051_20100131_20200825_02_T1",
+      "date": "2010-01-31",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_143051_20100209_20200824_02_T1",
+      "date": "2010-02-09",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_144051_20100216_20200824_02_T1",
+      "date": "2010-02-16",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_143051_20100225_20200824_02_T1",
+      "date": "2010-02-25",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_143051_20100329_20200824_02_T1",
+      "date": "2010-03-29",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    }
+  ],
+  "scene_dates": [
+    "2010-01-15",
+    "2010-01-24",
+    "2010-01-31",
+    "2010-02-09",
+    "2010-02-16",
+    "2010-02-25",
+    "2010-03-29"
+  ],
+  "scene_count": 7,
+  "scene_count_by_sensor": {
+    "LT05": 7
+  },
+  "start_inclusive": "2010-01-01",
+  "end_exclusive": "2010-05-01",
+  "processing_level": "L2SP",
+  "band_mapping": {
+    "LT05": {
+      "SR_B1": "blue",
+      "SR_B2": "green",
+      "SR_B3": "red",
+      "SR_B4": "nir",
+      "SR_B5": "swir1",
+      "SR_B7": "swir2"
+    }
+  },
+  "scale": 2.75e-05,
+  "offset": -0.2,
+  "qa_pixel_excluded_bits": {
+    "LT05": 59
+  },
+  "qa_radsat_used_bits": {
+    "LT05": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  "qa_radsat_invalid_flag_bits": {
+    "LT05": [
+      9
+    ]
+  },
+  "shared_grid_release_id": {
+    "version": "v1",
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/v1/stack_2010",
+    "commit": "a48154617422ed3832383608d9cc4c753b3574e9",
+    "producer_dates": null
+  },
+  "producing_commit": "c3d29e2d1a86e7c0bf9acf21d37acf2e5aac849b",
+  "label_rows": 40,
+  "valid_sample_rows": 40,
+  "valid_sample_fraction": 1.0,
+  "valid_sample_counts_by_band": {
+    "blue": 40,
+    "green": 40,
+    "red": 40,
+    "nir": 40,
+    "swir1": 40,
+    "swir2": 40
+  }
+}
