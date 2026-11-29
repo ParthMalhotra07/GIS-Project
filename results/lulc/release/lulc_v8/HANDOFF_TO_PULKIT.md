@@ -1,8 +1,11 @@
 # LULC v8 handoff
 
-Release: `lulc_v8`  
-Supersedes: `lulc_v7` (the v7 release and assets remain preserved)  
-Producing code commit: `4c0674800e4419725ca8f819c0e81505954f8ff3`  
+Release: `lulc_v8`
+
+Supersedes: `lulc_v7` (the v7 release and assets remain preserved)
+
+Producing code commit: `4c0674800e4419725ca8f819c0e81505954f8ff3`
+
 Shared producer: `shared_contract_v2`, Dayal commit `af31de4c27a9d521ec47ca04b4d5f7f16469209e`
 
 ## Assets
