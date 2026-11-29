@@ -1,0 +1,11 @@
+{
+  "version": "screening-knapsack-v1",
+  "heat_year": 2020,
+  "minimum_suitability_coverage": 0.8,
+  "budgets": [10, 25, 50],
+  "random_seed": 42,
+  "weights": {
+    "primary": {"exposure": 0.4444444444444444, "persistence": 0.2777777777777778, "vegetation_deficit": 0.2777777777777778},
+    "vegetation_sensitivity": {"exposure": 0.35, "persistence": 0.25, "vegetation_deficit": 0.4}
+  }
+}

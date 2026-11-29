@@ -1,0 +1,4 @@
+-r ../change/requirements.txt
+shapely>=2.1
+affine>=3
+pyarrow>=16

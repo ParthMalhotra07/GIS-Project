@@ -1,0 +1,73 @@
+name: Decision-support QA
+on:
+  push:
+    branches: [feat/gis-decision-support-upgrade]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'analysis/upgrade/**'
+      - 'dashboard/**'
+      - 'tests/**'
+      - '.github/workflows/decision-support.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONIOENCODING: utf-8
+  MPLBACKEND: Agg
+  PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+jobs:
+  standalone:
+    name: Decision-support tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            tests: tests gee/thermal/tests
+          - os: windows-2022
+            tests: tests/change/test_upgrade.py tests/change/test_heat_backtest.py tests/change/test_growth_backtest.py
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.4.1'
+      - run: >-
+          python -m pip install --only-binary=:all: -r analysis/change/requirements-release.txt pyarrow==26.0.1
+      - run: |
+          python -VV
+          python -m pip freeze
+          node --version
+      - run: python -m pytest -q ${{ matrix.tests }}
+      - run: node --test tests/prep/test_build_stack.cjs
+      - name: Check dashboard script syntax
+        run: python -c "import pathlib, subprocess, tempfile; s=pathlib.Path('dashboard/index.html').read_text(encoding='utf-8').split('<script>',1)[1].split('</script>',1)[0]; p=pathlib.Path(tempfile.gettempdir())/'gis-dashboard-check.js'; p.write_text(s,encoding='utf-8'); subprocess.run(['node','--check',str(p)],check=True)"
+  compatibility:
+    name: Integration with pinned PR 5 state (Linux)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Combine with PR 5 in the runner only
+        run: |
+          git fetch --no-tags origin cd8f26b5ab851341c00fb3563a18d4cff6d6c7b3
+          git -c user.name='GIS CI' -c user.email='gis-ci@example.invalid' merge --no-ff --no-commit FETCH_HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.4.1'
+      - run: >-
+          python -m pip install --only-binary=:all: -r analysis/change/requirements-release.txt pyarrow==26.0.1
+      - run: |
+          python -VV
+          python -m pip freeze
+          node --version
+      - run: python -m pytest -q tests gee/thermal/tests
+      - run: node --test tests/prep/test_build_stack.cjs

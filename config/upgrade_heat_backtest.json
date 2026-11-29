@@ -1,0 +1,14 @@
+{
+  "version": "emerging-heat-2020-2025-v1",
+  "seed": 42,
+  "minimum_thermal_coverage": 0.8,
+  "minimum_index_coverage": 0.8,
+  "neighbour_radius_m": 900,
+  "block_size_m": 3600,
+  "validation_buffer_m": 1800,
+  "holdout_every": 5,
+  "cv_folds": 3,
+  "minimum_class_per_fold": 2,
+  "minimum_test_spatial_blocks": 5,
+  "bootstrap_replicates": 399
+}

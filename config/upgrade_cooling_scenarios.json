@@ -1,0 +1,14 @@
+{
+  "period": [2015, 2020],
+  "seed": 42,
+  "block_size_m": 3600,
+  "holdout_every": 5,
+  "minimum_fit_cells": 30,
+  "minimum_validation_cells": 10,
+  "minimum_validation_blocks": 3,
+  "minimum_support": 0.8,
+  "min_baseline_mae_improvement": 0.05,
+  "max_standardized_neighbor_distance": 1.5,
+  "ridge_alpha": 1,
+  "scenarios": {"vegetation_plus_10pp": {"from": "agri_barren", "to": "veg", "fraction": 0.1}}
+}
