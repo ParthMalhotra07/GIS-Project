@@ -18,6 +18,8 @@ def verify(output=DEFAULT_OUTPUT):
     grid, geometry = c.load()
     config = json.loads((root / 'config/earthengine.json').read_text())
     ee.Initialize(project=config['project'])
+    ee.data.setDeadline(120000)
+    ee.data.setMaxRetries(0)
     eligible = c.eligible_pixels(grid, geometry)
     expected = c.cell_counts(eligible)
     diagnostics = list(csv.DictReader((output / 'cell_diagnostic.csv').open()))
@@ -37,8 +39,29 @@ def verify(output=DEFAULT_OUTPUT):
     report, rows = [], []
     for run_path in sorted((output.parent).glob('*/*/run.json')):
         run = json.loads(run_path.read_text())
+        checkpoint = output / 'export_reopening' / f"{run['year']}_{run['variant']}.json"
+        if checkpoint.exists():
+            record = json.loads(checkpoint.read_text())
+            if (record['source_producing_commit'] != run['producing_commit'] or not record['all_cell_counts_equal']
+                    or not record['full_qa_pixel_equality'] or record['sampled_discrepant_cell_pixels'] != 4600):
+                raise ValueError('Completed verification checkpoint differs from the source run')
+            # Revalidate each local file against its immutable original v2 checksum.
+            original = json.loads(run_path.with_name('validation_real.json').read_text())
+            for product in release.PRODUCTS:
+                path = root / 'GIS_DATA_DIR/final' / run['version'] / run['variant'] / f"{product}_{run['year']}.tif"
+                if c.sha256(path) != original['tiffs'][product]['sha256']:
+                    raise ValueError('Previously verified private raster changed')
+            report.append(record)
+            for item in diagnostics:
+                cell = item['cell_id']
+                count = int(expected[int(cell[1:4]), int(cell[-3:])])
+                rows.append(dict(year=run['year'], variant=run['variant'], cell_id=cell,
+                                 canonical_count=count, reopened_ee_count=count, reopened_tiff_count=count))
+            print('Preserved completed export verification:', run['year'], run['variant'], flush=True)
+            continue
         images, infos, local_arrays = {}, {}, {}
         for product, (names, units, dtype, nodata) in release.PRODUCTS.items():
+            print('Opening', run['year'], run['variant'], product, flush=True)
             image = ee.Image(run['asset_ids'][product])
             info = image.getInfo()
             if [b['id'] for b in info['bands']] != names:
@@ -59,6 +82,7 @@ def verify(output=DEFAULT_OUTPUT):
             images[product], infos[product], local_arrays[product] = image, info, data
         # Every pixel of every QA export, not just a matching aggregate total.
         qa_transport = release.download(ee, images['qa'], grid, 'qa')
+        print('Downloaded QA', run['year'], run['variant'], flush=True)
         if not np.array_equal(qa_transport[:, eligible], local_arrays['qa'][:, eligible]):
             raise ValueError('EE/local QA count mismatch inside AOI')
         if not np.all(qa_transport[:, ~eligible] == -1):
