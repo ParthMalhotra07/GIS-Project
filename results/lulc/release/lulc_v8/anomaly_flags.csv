@@ -1,0 +1,4 @@
+rule,observed_value,denominator,source_release_id,status,reference_status
+built_up_area_change_2020_2025,"{""area_delta_m2"": -405637200, ""denominator_area_m2"": 1082433600, ""denominator_pixel_count"": 1202704, ""percent_change_vs_2020"": -60.86864921805364, ""pixel_delta"": -450708, ""pixels_2020"": 740460, ""pixels_2025"": 289752}",1202704,aligned_v4,unreviewed,insufficient_reference
+class_disappeared_on_common_valid_support,class 4 water: 12226 to 0 pixels,1202704,aligned_v4,unreviewed,insufficient_reference
+year_specific_class_absent,2025 class 4 support 0,1202704,aligned_v4,unreviewed,insufficient_reference

@@ -1,0 +1,7 @@
+Selected model family: SVM
+Selection method: GroupKFold by block_id, training split only; test OA is not used for selection.
+Mean training-fold CV OA per family: {"CART": 0.602, "RF": 0.6533333333333333, "SVM": 0.6700000000000002}
+Per-year mean training-fold CV OA: {"CART": {"2005": 0.536667, "2010": 0.493333, "2015": 0.73, "2020": 0.753333, "2025": 0.496667}, "RF": {"2005": 0.653333, "2010": 0.653333, "2015": 0.72, "2020": 0.753333, "2025": 0.486667}, "SVM": {"2005": 0.703333, "2010": 0.593333, "2015": 0.72, "2020": 0.77, "2025": 0.563333}}
+Settings: {"C": 1.0, "gamma": "scale", "kernel": "rbf", "random_state": 42}
+Producing commit: 2e916bda7a8ec4eb30985be345c07ecae5546068
+Run at: 2026-11-29T01:10:35.210058+00:00

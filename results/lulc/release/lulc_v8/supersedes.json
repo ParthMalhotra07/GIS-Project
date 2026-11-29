@@ -1,0 +1,8 @@
+{
+  "release_id": "lulc_v8",
+  "supersedes_release_id": "lulc_v7",
+  "reason": "Rebuild with the shared six-band joint optical observation mask, source mask/positive-DN checks, and validated shared_contract_v2 scene provenance.",
+  "old_release_preserved": true,
+  "shared_scene_parity_required": true,
+  "independent_accuracy": "blocked_not_evaluated_without_independent_dated_reference"
+}

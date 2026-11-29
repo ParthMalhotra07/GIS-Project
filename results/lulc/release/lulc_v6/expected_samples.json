@@ -1,0 +1,380 @@
+{
+  "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v6/lulc_2005": {
+    "year": 2005,
+    "variant": "primary",
+    "samples": [
+      {
+        "point_id": "AC002",
+        "lon": 77.668,
+        "lat": 12.838,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC003",
+        "lon": 77.654,
+        "lat": 12.86,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC001",
+        "lon": 77.66,
+        "lat": 12.8449,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC023",
+        "lon": 77.64108,
+        "lat": 12.92246,
+        "class_id": 4
+      },
+      {
+        "point_id": "AC004",
+        "lon": 77.675,
+        "lat": 12.852,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC005",
+        "lon": 77.696,
+        "lat": 12.711,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC006",
+        "lon": 77.684,
+        "lat": 12.784,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC007",
+        "lon": 77.695,
+        "lat": 12.813,
+        "class_id": 1
+      }
+    ]
+  },
+  "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v6/lulc_2010": {
+    "year": 2010,
+    "variant": "primary",
+    "samples": [
+      {
+        "point_id": "AC001",
+        "lon": 77.66,
+        "lat": 12.8449,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC008",
+        "lon": 77.722,
+        "lat": 12.865,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC023",
+        "lon": 77.64108,
+        "lat": 12.92246,
+        "class_id": 4
+      },
+      {
+        "point_id": "AC002",
+        "lon": 77.668,
+        "lat": 12.838,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC003",
+        "lon": 77.654,
+        "lat": 12.86,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC004",
+        "lon": 77.675,
+        "lat": 12.852,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC005",
+        "lon": 77.696,
+        "lat": 12.711,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC006",
+        "lon": 77.684,
+        "lat": 12.784,
+        "class_id": 1
+      }
+    ]
+  },
+  "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v6/lulc_2015": {
+    "year": 2015,
+    "variant": "primary",
+    "samples": [
+      {
+        "point_id": "AC004",
+        "lon": 77.675,
+        "lat": 12.852,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC002",
+        "lon": 77.668,
+        "lat": 12.838,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC001",
+        "lon": 77.66,
+        "lat": 12.8449,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC003",
+        "lon": 77.654,
+        "lat": 12.86,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC005",
+        "lon": 77.696,
+        "lat": 12.711,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC006",
+        "lon": 77.684,
+        "lat": 12.784,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC007",
+        "lon": 77.695,
+        "lat": 12.813,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC008",
+        "lon": 77.722,
+        "lat": 12.865,
+        "class_id": 1
+      }
+    ]
+  },
+  "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v6/lulc_2020": {
+    "year": 2020,
+    "variant": "primary",
+    "samples": [
+      {
+        "point_id": "AC002",
+        "lon": 77.668,
+        "lat": 12.838,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC007",
+        "lon": 77.695,
+        "lat": 12.813,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC001",
+        "lon": 77.66,
+        "lat": 12.8449,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC023",
+        "lon": 77.64108,
+        "lat": 12.92246,
+        "class_id": 4
+      },
+      {
+        "point_id": "AC003",
+        "lon": 77.654,
+        "lat": 12.86,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC004",
+        "lon": 77.675,
+        "lat": 12.852,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC005",
+        "lon": 77.696,
+        "lat": 12.711,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC006",
+        "lon": 77.684,
+        "lat": 12.784,
+        "class_id": 1
+      }
+    ]
+  },
+  "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v6/lulc_2025_primary": {
+    "year": 2025,
+    "variant": "primary",
+    "samples": [
+      {
+        "point_id": "AC005",
+        "lon": 77.696,
+        "lat": 12.711,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC001",
+        "lon": 77.66,
+        "lat": 12.8449,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC003",
+        "lon": 77.654,
+        "lat": 12.86,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC002",
+        "lon": 77.668,
+        "lat": 12.838,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC004",
+        "lon": 77.675,
+        "lat": 12.852,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC006",
+        "lon": 77.684,
+        "lat": 12.784,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC007",
+        "lon": 77.695,
+        "lat": 12.813,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC008",
+        "lon": 77.722,
+        "lat": 12.865,
+        "class_id": 2
+      }
+    ]
+  },
+  "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v6/lulc_2025_l8_only": {
+    "year": 2025,
+    "variant": "l8_only",
+    "samples": [
+      {
+        "point_id": "AC005",
+        "lon": 77.696,
+        "lat": 12.711,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC001",
+        "lon": 77.66,
+        "lat": 12.8449,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC003",
+        "lon": 77.654,
+        "lat": 12.86,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC002",
+        "lon": 77.668,
+        "lat": 12.838,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC004",
+        "lon": 77.675,
+        "lat": 12.852,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC006",
+        "lon": 77.684,
+        "lat": 12.784,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC007",
+        "lon": 77.695,
+        "lat": 12.813,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC008",
+        "lon": 77.722,
+        "lat": 12.865,
+        "class_id": 2
+      }
+    ]
+  },
+  "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v6/lulc_2025_l9_only": {
+    "year": 2025,
+    "variant": "l9_only",
+    "samples": [
+      {
+        "point_id": "AC005",
+        "lon": 77.696,
+        "lat": 12.711,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC001",
+        "lon": 77.66,
+        "lat": 12.8449,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC003",
+        "lon": 77.654,
+        "lat": 12.86,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC002",
+        "lon": 77.668,
+        "lat": 12.838,
+        "class_id": 1
+      },
+      {
+        "point_id": "AC004",
+        "lon": 77.675,
+        "lat": 12.852,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC006",
+        "lon": 77.684,
+        "lat": 12.784,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC007",
+        "lon": 77.695,
+        "lat": 12.813,
+        "class_id": 2
+      },
+      {
+        "point_id": "AC008",
+        "lon": 77.722,
+        "lat": 12.865,
+        "class_id": 2
+      }
+    ]
+  }
+}
