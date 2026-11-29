@@ -1,0 +1,34 @@
+[
+  {
+    "state": "COMPLETED",
+    "description": "dayal_shared_contract_v2_primary_stack_2005",
+    "priority": 100,
+    "creation_timestamp_ms": 1795948508952,
+    "update_timestamp_ms": 1795948559290,
+    "start_timestamp_ms": 1795948511208,
+    "task_type": "EXPORT_IMAGE",
+    "destination_uris": [
+      "https://code.earthengine.google.com/?asset=projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2005"
+    ],
+    "attempt": 1,
+    "batch_eecu_usage_seconds": 111.72901153564453,
+    "id": "SEJ2FTGGSCOEMLNXTVXWS44K",
+    "name": "projects/gis-landcover-bengaluru-515517/operations/SEJ2FTGGSCOEMLNXTVXWS44K"
+  },
+  {
+    "state": "COMPLETED",
+    "description": "dayal_shared_contract_v2_primary_qa_2005",
+    "priority": 100,
+    "creation_timestamp_ms": 1795948510470,
+    "update_timestamp_ms": 1795948573716,
+    "start_timestamp_ms": 1795948515246,
+    "task_type": "EXPORT_IMAGE",
+    "destination_uris": [
+      "https://code.earthengine.google.com/?asset=projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/qa_2005"
+    ],
+    "attempt": 1,
+    "batch_eecu_usage_seconds": 35.744773864746094,
+    "id": "BRMWRGMPL7KO3RC6LO7ZOPRQ",
+    "name": "projects/gis-landcover-bengaluru-515517/operations/BRMWRGMPL7KO3RC6LO7ZOPRQ"
+  }
+]

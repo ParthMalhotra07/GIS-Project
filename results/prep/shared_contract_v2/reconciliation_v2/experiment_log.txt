@@ -1,0 +1,18 @@
+Preserved existing case legacy
+Preserved existing case legacy_planar
+Preserved existing case legacy_tol_001
+Preserved existing case planar_tol_001
+Preserved existing case legacy_utm
+Preserved existing case planar_utm
+Preserved existing case legacy_wgs84
+Preserved existing case planar_wgs84
+Preserved existing case legacy_constant
+Preserved existing case planar_constant
+Preserved existing case legacy_binary
+Preserved existing case planar_binary
+Preserved existing case legacy_full
+Preserved existing case planar_full
+{'case': 'binary_full', 'parent': 'legacy_binary', 'changed_factor': 'intersection', 'total': 1202707, 'differing_from_canonical': 0, 'differing_from_navya': 46, 'absolute_difference_from_canonical': 0, 'max_fractional_count': 0, 'output_property': 'eligible_sum', 'evaluated_cells': 12320, 'null_empty_outputs': 0}
+{'case': 'legacy_weighted', 'parent': 'legacy', 'changed_factor': 'weighted', 'total': 1202453, 'differing_from_canonical': 387, 'differing_from_navya': 386, 'absolute_difference_from_canonical': 1022, 'max_fractional_count': 0, 'output_property': 'eligible_sum', 'evaluated_cells': 12320, 'null_empty_outputs': 0}
+{'case': 'legacy_scale', 'parent': 'legacy', 'changed_factor': 'scale_only', 'total': 1202714, 'differing_from_canonical': 42, 'differing_from_navya': 13, 'absolute_difference_from_canonical': 227, 'max_fractional_count': 0, 'output_property': 'eligible_sum', 'evaluated_cells': 12320, 'null_empty_outputs': 0}
+{'case': 'legacy_sum', 'parent': 'legacy', 'changed_factor': 'reducer', 'total': 1202711, 'differing_from_canonical': 46, 'differing_from_navya': 0, 'absolute_difference_from_canonical': 230, 'max_fractional_count': 0, 'output_property': 'eligible', 'evaluated_cells': 12320, 'null_empty_outputs': 0}

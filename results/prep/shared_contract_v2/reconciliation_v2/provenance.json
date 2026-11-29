@@ -1,0 +1,55 @@
+{
+  "source_commit": "7b14feb983ff7c158ff9e2800988f769e821a2df",
+  "investigation_baseline_commit": "735e4999aa0f91c87c61232025111f011112a321",
+  "input_sha256": {
+    "gee/prep/eligibility.py": "6415d7946f4cefc127b23b3c98930e5d4bcb53cfdfded1cf20c25bbed26d5955",
+    "gee/prep/denominator_investigation.py": "c46ebecf88fb016a7a8efb1b75b1d53469f12892b63b3429d5fac4635beb846f",
+    "gee/prep/denominator_points.py": "e4eb5838eec7ca852643b1ee063dae72b67ab32bd567870537608237ef42bf1f",
+    "gee/prep/denominator_exports.py": "fdac72f0f3ba04574af37caaefd02ede55a1d924bb3d6a30a71c019a60b7d934",
+    "gee/prep/shared_contract.py": "caff872a800afcc3c939d43d665aeb1c9b787214ea713c31e2ede349a6db14c5",
+    "config/grid.json": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+    "config/aoi.geojson": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+    "gee/thermal/stats.py": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea"
+  },
+  "is_fixture": false,
+  "dependencies": {
+    "earthengine-api": "1.7.53",
+    "numpy": "2.5.5",
+    "pyproj": "3.8.0",
+    "tifffile": "2026.11.26",
+    "shapely": "2.2.0",
+    "pytest": "9.2.0"
+  },
+  "exports_changed": false,
+  "source_release_producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+  "commands": [
+    "git fetch origin --prune",
+    "PYTHONIOENCODING=utf-8 python -m gee.prep.denominator_investigation",
+    "PYTHONIOENCODING=utf-8 python -m gee.prep.denominator_points",
+    "PYTHONIOENCODING=utf-8 python -m gee.prep.denominator_investigation --summarize",
+    "PYTHONIOENCODING=utf-8 python -m gee.prep.denominator_exports",
+    "PYTHONIOENCODING=utf-8 python -m pytest tests gee/thermal/tests -q",
+    "PYTHONIOENCODING=utf-8 python -m pytest tests/prep/test_shared_contract.py tests/prep/test_navya_reconciliation.py tests/prep/test_denominator_mechanism.py -q"
+  ],
+  "console_environment": ".venv/bin/python for full regressions; /tmp/dayal-shared-v2.uIOA5Z/bin/python for isolated checks/EE reopening (rasterio absent); SSL_CERT_FILE from python -m certifi; credentials never recorded",
+  "metadata_cli_support_commit": "b5bca4eada5877123b99c6a29276a8f4227fbce8",
+  "current_code_sha256": {
+    "gee/prep/eligibility.py": "6415d7946f4cefc127b23b3c98930e5d4bcb53cfdfded1cf20c25bbed26d5955",
+    "gee/prep/denominator_investigation.py": "ab4076a7374e2d08d45055e1da86f3df6384cb7943de9d768d4c63bf69ebfb96",
+    "gee/prep/denominator_points.py": "6488f7a2a41a33fd86474bac13c6b11b70886d8f8614a817f74749fe488d2ecc",
+    "gee/prep/denominator_exports.py": "54f307dfc5297fd28acf8e535f8fa2b7f2372949b3e561e0965d39d29e66ea01",
+    "gee/prep/shared_contract.py": "caff872a800afcc3c939d43d665aeb1c9b787214ea713c31e2ede349a6db14c5",
+    "config/grid.json": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+    "config/aoi.geojson": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+    "gee/thermal/stats.py": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea"
+  },
+  "export_verification_support_commit": "325b73bf36e8eab79e912748dd255ffc928e506e",
+  "actual_execution_notes": [
+    "Twenty-two full-lattice EE cases were evaluated and their graphs/results saved; replay preserves records unless a new output directory is provided.",
+    "The point and export checks ran in an isolated environment without rasterio.",
+    "One read stalled after four export pairs; it was terminated without mutation. Completed checkpoints were retained and remaining requests retried with a 120-second deadline and zero automatic EE retries."
+  ],
+  "canonical_helper_introduced_commit": "8c1e09aa3c696e2a58344dc70c0e2eae80da47c5",
+  "test_commit": "7b14feb983ff7c158ff9e2800988f769e821a2df",
+  "native_windows_test": "not_run; actual verification used isolated Python on macOS with rasterio absent"
+}

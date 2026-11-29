@@ -1,0 +1,370 @@
+{
+  "starting_feature_commit": "735e4999aa0f91c87c61232025111f011112a321",
+  "working_tree_before": "clean",
+  "refs": [
+    {
+      "ref": "origin/Dayal_branch",
+      "commit": "5a1831032ae76755fbc1d93684723e05cf001591",
+      "inspected_files": {
+        "config/grid.json": {
+          "sha256": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f"
+        },
+        "config/aoi.geojson": {
+          "sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63"
+        },
+        "gee/prep/shared_contract.py": {
+          "status": "absent"
+        },
+        "gee/prep/final.py": {
+          "sha256": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18"
+        },
+        "gee/thermal/stats.py": {
+          "sha256": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea"
+        },
+        "gee/thermal/export_env.py": {
+          "sha256": "8af5b12b487099b1568014d347dd24a27f6ccbfc0697e7f970b64f76445b064d"
+        },
+        "analysis/change/grid.py": {
+          "status": "absent"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "status": "absent"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "sha256": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af"
+        }
+      }
+    },
+    {
+      "ref": "origin",
+      "commit": "16dd54977880d576654f112d8592a29b45c08882",
+      "inspected_files": {
+        "config/grid.json": {
+          "sha256": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f"
+        },
+        "config/aoi.geojson": {
+          "sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63"
+        },
+        "gee/prep/shared_contract.py": {
+          "status": "absent"
+        },
+        "gee/prep/final.py": {
+          "sha256": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18"
+        },
+        "gee/thermal/stats.py": {
+          "sha256": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea"
+        },
+        "gee/thermal/export_env.py": {
+          "sha256": "8af5b12b487099b1568014d347dd24a27f6ccbfc0697e7f970b64f76445b064d"
+        },
+        "analysis/change/grid.py": {
+          "sha256": "006db6eb53bba08cc18de4b23b23991464b414c1bdfad1b49070829841e73689"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "sha256": "5cf5db11423c8e424cee26c31762c5a71e99e431efca8afcceb9431004f5f6e0"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "sha256": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af"
+        }
+      }
+    },
+    {
+      "ref": "origin/feat/gis-decision-support-upgrade",
+      "commit": "fefb5a4a2fbffa31b3fab3469605074cb16448f0",
+      "inspected_files": {
+        "config/grid.json": {
+          "sha256": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f"
+        },
+        "config/aoi.geojson": {
+          "sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63"
+        },
+        "gee/prep/shared_contract.py": {
+          "status": "absent"
+        },
+        "gee/prep/final.py": {
+          "sha256": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18"
+        },
+        "gee/thermal/stats.py": {
+          "sha256": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea"
+        },
+        "gee/thermal/export_env.py": {
+          "sha256": "8af5b12b487099b1568014d347dd24a27f6ccbfc0697e7f970b64f76445b064d"
+        },
+        "analysis/change/grid.py": {
+          "sha256": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "sha256": "5cf5db11423c8e424cee26c31762c5a71e99e431efca8afcceb9431004f5f6e0"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "sha256": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af"
+        }
+      }
+    },
+    {
+      "ref": "origin/feat/navya-five-year-stats",
+      "commit": "7bb924879a360ca40c6ddf93f7a3f1a9ef2ba1c4",
+      "inspected_files": {
+        "config/grid.json": {
+          "sha256": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f"
+        },
+        "config/aoi.geojson": {
+          "sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63"
+        },
+        "gee/prep/shared_contract.py": {
+          "status": "absent"
+        },
+        "gee/prep/final.py": {
+          "status": "absent"
+        },
+        "gee/thermal/stats.py": {
+          "sha256": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea"
+        },
+        "gee/thermal/export_env.py": {
+          "sha256": "8af5b12b487099b1568014d347dd24a27f6ccbfc0697e7f970b64f76445b064d"
+        },
+        "analysis/change/grid.py": {
+          "status": "absent"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "status": "absent"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "sha256": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af"
+        }
+      }
+    },
+    {
+      "ref": "origin/feat/parth-labels",
+      "commit": "1942a152bb46cc250cb286ba5d7afab0c0f2ee2b",
+      "inspected_files": {
+        "config/grid.json": {
+          "status": "absent"
+        },
+        "config/aoi.geojson": {
+          "status": "absent"
+        },
+        "gee/prep/shared_contract.py": {
+          "status": "absent"
+        },
+        "gee/prep/final.py": {
+          "status": "absent"
+        },
+        "gee/thermal/stats.py": {
+          "status": "absent"
+        },
+        "gee/thermal/export_env.py": {
+          "status": "absent"
+        },
+        "analysis/change/grid.py": {
+          "status": "absent"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "status": "absent"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "status": "absent"
+        }
+      }
+    },
+    {
+      "ref": "origin/feat/parth-lulc-release",
+      "commit": "e64ff829452d62863ba204772d964fc5caa383f5",
+      "inspected_files": {
+        "config/grid.json": {
+          "status": "absent"
+        },
+        "config/aoi.geojson": {
+          "status": "absent"
+        },
+        "gee/prep/shared_contract.py": {
+          "status": "absent"
+        },
+        "gee/prep/final.py": {
+          "status": "absent"
+        },
+        "gee/thermal/stats.py": {
+          "status": "absent"
+        },
+        "gee/thermal/export_env.py": {
+          "status": "absent"
+        },
+        "analysis/change/grid.py": {
+          "status": "absent"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "status": "absent"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "status": "absent"
+        }
+      }
+    },
+    {
+      "ref": "origin/feat/parth-model-pilot",
+      "commit": "34ad20b480707b6cc1cfbbb53a47e2d21293ec68",
+      "inspected_files": {
+        "config/grid.json": {
+          "status": "absent"
+        },
+        "config/aoi.geojson": {
+          "status": "absent"
+        },
+        "gee/prep/shared_contract.py": {
+          "status": "absent"
+        },
+        "gee/prep/final.py": {
+          "status": "absent"
+        },
+        "gee/thermal/stats.py": {
+          "status": "absent"
+        },
+        "gee/thermal/export_env.py": {
+          "status": "absent"
+        },
+        "analysis/change/grid.py": {
+          "status": "absent"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "status": "absent"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "status": "absent"
+        }
+      }
+    },
+    {
+      "ref": "origin/fix/dayal-shared-data-contract",
+      "commit": "735e4999aa0f91c87c61232025111f011112a321",
+      "inspected_files": {
+        "config/grid.json": {
+          "sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee"
+        },
+        "config/aoi.geojson": {
+          "sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63"
+        },
+        "gee/prep/shared_contract.py": {
+          "sha256": "caff872a800afcc3c939d43d665aeb1c9b787214ea713c31e2ede349a6db14c5"
+        },
+        "gee/prep/final.py": {
+          "sha256": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18"
+        },
+        "gee/thermal/stats.py": {
+          "sha256": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea"
+        },
+        "gee/thermal/export_env.py": {
+          "sha256": "8af5b12b487099b1568014d347dd24a27f6ccbfc0697e7f970b64f76445b064d"
+        },
+        "analysis/change/grid.py": {
+          "sha256": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "sha256": "5cf5db11423c8e424cee26c31762c5a71e99e431efca8afcceb9431004f5f6e0"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "sha256": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af"
+        }
+      }
+    },
+    {
+      "ref": "origin/fix/pulkit-integration-qa",
+      "commit": "cd8f26b5ab851341c00fb3563a18d4cff6d6c7b3",
+      "inspected_files": {
+        "config/grid.json": {
+          "sha256": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f"
+        },
+        "config/aoi.geojson": {
+          "sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63"
+        },
+        "gee/prep/shared_contract.py": {
+          "status": "absent"
+        },
+        "gee/prep/final.py": {
+          "sha256": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18"
+        },
+        "gee/thermal/stats.py": {
+          "sha256": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea"
+        },
+        "gee/thermal/export_env.py": {
+          "sha256": "8af5b12b487099b1568014d347dd24a27f6ccbfc0697e7f970b64f76445b064d"
+        },
+        "analysis/change/grid.py": {
+          "sha256": "006db6eb53bba08cc18de4b23b23991464b414c1bdfad1b49070829841e73689"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "sha256": "5cf5db11423c8e424cee26c31762c5a71e99e431efca8afcceb9431004f5f6e0"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "sha256": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af"
+        }
+      }
+    },
+    {
+      "ref": "origin/main",
+      "commit": "16dd54977880d576654f112d8592a29b45c08882",
+      "inspected_files": {
+        "config/grid.json": {
+          "sha256": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f"
+        },
+        "config/aoi.geojson": {
+          "sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63"
+        },
+        "gee/prep/shared_contract.py": {
+          "status": "absent"
+        },
+        "gee/prep/final.py": {
+          "sha256": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18"
+        },
+        "gee/thermal/stats.py": {
+          "sha256": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea"
+        },
+        "gee/thermal/export_env.py": {
+          "sha256": "8af5b12b487099b1568014d347dd24a27f6ccbfc0697e7f970b64f76445b064d"
+        },
+        "analysis/change/grid.py": {
+          "sha256": "006db6eb53bba08cc18de4b23b23991464b414c1bdfad1b49070829841e73689"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "sha256": "5cf5db11423c8e424cee26c31762c5a71e99e431efca8afcceb9431004f5f6e0"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "sha256": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af"
+        }
+      }
+    },
+    {
+      "ref": "origin/parth/lulc-v2-audit",
+      "commit": "93832904e66cdcf01f5949981c98c07e2ac32273",
+      "inspected_files": {
+        "config/grid.json": {
+          "sha256": "7c44fa8df2807ef47b2e42b57519e28c02c02ca8199c730c867281cef36f652f"
+        },
+        "config/aoi.geojson": {
+          "sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63"
+        },
+        "gee/prep/shared_contract.py": {
+          "status": "absent"
+        },
+        "gee/prep/final.py": {
+          "sha256": "c5e6720aa8490b4712e8156917e93db48a1f468a392adfd910ee1fb12dffef18"
+        },
+        "gee/thermal/stats.py": {
+          "sha256": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea"
+        },
+        "gee/thermal/export_env.py": {
+          "sha256": "8af5b12b487099b1568014d347dd24a27f6ccbfc0697e7f970b64f76445b064d"
+        },
+        "analysis/change/grid.py": {
+          "sha256": "c4bf3957ad9212b6ce1206196871bd834cb7ded8e2339291655ca92c02f2d395"
+        },
+        "analysis/change/thermal_inputs.py": {
+          "sha256": "5cf5db11423c8e424cee26c31762c5a71e99e431efca8afcceb9431004f5f6e0"
+        },
+        "results/thermal/cell_stats_2005.csv": {
+          "sha256": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af"
+        }
+      }
+    }
+  ],
+  "local_main_unchanged": "68c989accdcc0de7fe2db10d9cc478ba6ae59079"
+}

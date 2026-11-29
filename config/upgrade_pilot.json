@@ -1,0 +1,51 @@
+{
+  "release_id": "upgrade-pilot-v1",
+  "is_fixture": false,
+  "scope": "pilot",
+  "sources": {
+    "2015": {
+      "class_id": {
+        "path": "../GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2015.tif",
+        "is_fixture": false,
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "version": "aligned_v4",
+        "source_id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2015",
+        "sha256": "b64ce6dae582c4a0f1ddb6601efdbbe0858578826fb493fc406467b34b65a84a",
+        "units": "class code",
+        "observation_window": "Exact execution dates unverified; published workflow 2015-01-01 to 2015-04-30 exclusive"
+      },
+      "lst_c": {
+        "path": "../GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2015_lst_c.tif",
+        "is_fixture": false,
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "version": "final",
+        "source_id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2015",
+        "sha256": "d7356dee7e3aedc54a6816c6f1e5603654fa5fc0d9758bd14c0eb6f09390eee8",
+        "units": "degC",
+        "observation_window": "2015-01-01 to 2015-05-01 exclusive per published workflow; execution metadata unverified"
+      }
+    },
+    "2020": {
+      "class_id": {
+        "path": "../GIS_DATA_DIR/consumers/pulkit/lulc/aligned_v4/lulc_2020.tif",
+        "is_fixture": false,
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "version": "aligned_v4",
+        "source_id": "projects/gis-landcover-bengaluru-515517/assets/final/aligned_v4/lulc_2020",
+        "sha256": "52956e4e8b7c9543dd246981ac2e67b038392b3c519da71cc7b3d5b877feee02",
+        "units": "class code",
+        "observation_window": "Exact execution dates unverified; published workflow 2020-01-01 to 2020-04-30 exclusive"
+      },
+      "lst_c": {
+        "path": "../GIS_DATA_DIR/consumers/pulkit/thermal/final/env_2020_lst_c.tif",
+        "is_fixture": false,
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "version": "final",
+        "source_id": "projects/gis-landcover-bengaluru-515517/assets/thermal/final/v1/env_2020",
+        "sha256": "b12e60ea87d91110b303d5765f22617c7e5140546c011c290b7bb7b74759a07d",
+        "units": "degC",
+        "observation_window": "2020-01-01 to 2020-05-01 exclusive per published workflow; execution metadata unverified"
+      }
+    }
+  }
+}

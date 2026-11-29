@@ -1,0 +1,12 @@
+{
+  "version": "cooling-distance-v1",
+  "heat_year": 2020,
+  "seed": 42,
+  "minimum_independent_groups": 5,
+  "bootstrap_replicates": 399,
+  "spatial_block_m": 3000,
+  "scenarios": {
+    "primary": {"bands_m": [0, 300, 600, 900, 1200], "minimum_site_area_m2": 10000, "minimum_thermal_coverage": 0.8},
+    "strict_support": {"bands_m": [0, 400, 800, 1200], "minimum_site_area_m2": 20000, "minimum_thermal_coverage": 0.9}
+  }
+}

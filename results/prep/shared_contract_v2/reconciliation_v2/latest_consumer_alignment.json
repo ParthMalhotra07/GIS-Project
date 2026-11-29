@@ -1,0 +1,10 @@
+{
+  "main_commit": "16dd54977880d576654f112d8592a29b45c08882",
+  "consumer_commit": "cd8f26b5ab851341c00fb3563a18d4cff6d6c7b3",
+  "source": "analysis/change/grid.py eligible_pixels; results/integrated_qa/v1/canonical_lattice.csv",
+  "exact_pixel_mask_equal": true,
+  "eligible_pixels": 1202707,
+  "all_12320_lattice_counts_equal": true,
+  "consumer_owned_files_modified": false,
+  "archived_navya_tables_are_a_separate_legacy_path": true
+}

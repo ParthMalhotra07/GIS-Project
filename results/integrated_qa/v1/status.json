@@ -1,0 +1,80 @@
+{
+  "grid_id": "DAYAL_32643_30M_BBOX_V1_300M_V1",
+  "release_id": "archived-consumer-qa-v1",
+  "is_fixture": false,
+  "denominator_reconciliation": [
+    {
+      "year": 2005,
+      "canonical_pixels": 1202707,
+      "archived_pixels": 1202711,
+      "differing_cell_counts": 46
+    },
+    {
+      "year": 2010,
+      "canonical_pixels": 1202707,
+      "archived_pixels": 1202711,
+      "differing_cell_counts": 46
+    },
+    {
+      "year": 2015,
+      "canonical_pixels": 1202707,
+      "archived_pixels": 1202711,
+      "differing_cell_counts": 46
+    },
+    {
+      "year": 2020,
+      "canonical_pixels": 1202707,
+      "archived_pixels": 1202711,
+      "differing_cell_counts": 46
+    },
+    {
+      "year": 2025,
+      "canonical_pixels": 1202707,
+      "archived_pixels": 1202711,
+      "differing_cell_counts": 46
+    }
+  ],
+  "rules": {
+    "joint_coverage": [
+      50,
+      80,
+      90
+    ],
+    "large_built_loss_fraction": 0.3,
+    "reversal_high_fraction": 0.6,
+    "reversal_low_fraction": 0.3,
+    "class_disagreement_fraction": 0.2,
+    "near_zero_reflectance_sum": 0.01,
+    "ratio_stack_disagreement_abs": 0.001,
+    "lst_sensor_disagreement_c": 2,
+    "hotspot_coverage_percent": 50,
+    "permutations": [
+      999,
+      4999
+    ],
+    "seed": 42
+  },
+  "source_sha256": {
+    "results/thermal/cell_stats_2005.csv": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af",
+    "results/thermal/cell_stats_2010.csv": "8a0cab23f155a4d112d9fe2ad2d2b173dc1435123dad3a277030531b40207ced",
+    "results/thermal/cell_stats_2015.csv": "170569225717fc59ccee9a4806251b0de694029100a11e2b427b0eafbb5a23c9",
+    "results/thermal/cell_stats_2020.csv": "2999a0dfdc516a4c695dcec1516af35ba9327cb2a4f766ae5447afd9ff18e13a",
+    "results/thermal/cell_stats_2025.csv": "cc666bbe3bcce63730b46021250ab0c36793eaaa0e5b02ab24d550d7083fdf53",
+    "results/thermal/regression.csv": "21b34c432aa46a7577784fada638d9fec2962a1024c9c5f5a55b72c0711730c4",
+    "results/thermal/validation_final.json": "f4823bc1f197c3e00bb60234909008d5f17743e6118bf9b10b04e373b1f53b37",
+    "results/change/phase2/final/v1/builtup_change.csv": "de5c7d5ef11675d1cc91fa993ddd3a06213b5e6cf6c903c7fe8c3b8977d88aac",
+    "results/change/phase2/final/v1/class_area.csv": "ee8dd0d06be7ec5947c70e0f57af4cebebb3ee17aae480db5167cd1eadc59f16"
+  },
+  "statuses": {
+    "canonical_lattice": "validated",
+    "legacy_denominator_difference": "validated",
+    "archived_regression_associations": "experimental",
+    "definitive_lulc_transitions": "blocked",
+    "corrected_annual_and_matched_cell_statistics": "blocked",
+    "corrected_hotspot_persistence_scale_sensitivity": "blocked",
+    "pixel_level_ratio_root_cause": "not_evaluated",
+    "new_uncertainty_estimates": "not_evaluated"
+  },
+  "blocker": "Await harmonized producer manifests, exact-grid arrays/assets and dated independent classification evidence.",
+  "legacy_policy": "Archived means and numerators stay unchanged because the pixel support cannot be recovered from aggregate CSVs."
+}

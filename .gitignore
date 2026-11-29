@@ -45,15 +45,3 @@ htmlcov/
 *.env
 .env
 secrets.yml
-
-# Local planning materials, backups, and one-shot automation (keep out of the public repo)
-/GIS_Heat_Explorer_Integration_Guide.pdf
-/GIS_Project_Guide_For_Everyone.pdf
-/Parth_Dataset_and_Tool_Links.md
-/Parth_Plan_Land_Cover_Classification.pdf
-/Parth_START_PROMPT.txt
-/Parth_Land_Cover_Classification/Parth_Dataset_and_Tool_Links.md
-/Parth_Land_Cover_Classification/Parth_Plan_Land_Cover_Classification.pdf
-/Parth_Land_Cover_Classification/Parth_START_PROMPT.txt
-/labels/sites_backup.csv
-/run_automation.py

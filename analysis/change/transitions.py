@@ -19,10 +19,9 @@ import tempfile
 
 import numpy as np
 from pyproj import CRS
-import rasterio
 
 from .grid import ROOT, Grid, check_alignment, eligible_pixels, fingerprint, load_contract
-from .lulc_inputs import YEARS, class_validity, resolve_inputs, windows
+from .validity import YEARS, class_validity
 
 CLASSES = (1,2,3,4)
 PAIRS = ((2005,2010),(2010,2015),(2015,2020),(2020,2025),(2005,2025))
@@ -91,6 +90,8 @@ def reconcile(matrix, start, end, total, area):
 
 def analyze(sources, grid, aoi, *, pairs=PAIRS, block_size=256, domain=None):
     """Stream aligned windows: only five small tiles, never five full rasters."""
+    import rasterio
+    from .lulc_inputs import windows
     if set(sources) != set(YEARS) or any(y not in YEARS for pair in pairs for y in pair):
         raise ValueError('All five target-year sources and supported pair years required')
     area = pixel_area_km2(grid)
@@ -256,6 +257,8 @@ def code_provenance(root):
 
 
 def run_analysis(args):
+    import rasterio
+    from .lulc_inputs import resolve_inputs
     grid,aoi,config=load_contract(args.root)
     output=Path(args.output)
     if output.exists(): raise FileExistsError(f'Preserve versioned outputs: {output}')

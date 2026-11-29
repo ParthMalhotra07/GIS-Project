@@ -1,0 +1,92 @@
+{
+  "status": "legacy_method_reproduced",
+  "cause_status": "unresolved_at_individual_operation_level",
+  "requirement_complete": false,
+  "comparisons": [
+    {
+      "case": "legacy_default_geometry_clip_intersection",
+      "total": 1202711,
+      "cells_differing_from_navya": 0,
+      "cells_differing_from_canonical": 46
+    },
+    {
+      "case": "explicit_nongeodesic_clip_intersection",
+      "total": 1202706,
+      "cells_differing_from_navya": 39,
+      "cells_differing_from_canonical": 21
+    },
+    {
+      "case": "canonical_inverse_centres_full_cells",
+      "total": 1202707,
+      "cells_differing_from_navya": 46,
+      "cells_differing_from_canonical": 0
+    }
+  ],
+  "original_aoi": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          77.55,
+          12.65
+        ],
+        [
+          77.85,
+          12.65
+        ],
+        [
+          77.85,
+          12.95
+        ],
+        [
+          77.55,
+          12.95
+        ],
+        [
+          77.55,
+          12.65
+        ]
+      ]
+    ]
+  },
+  "explicit_nongeodesic_aoi": {
+    "geodesic": false,
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          77.55,
+          12.65
+        ],
+        [
+          77.85,
+          12.65
+        ],
+        [
+          77.85,
+          12.95
+        ],
+        [
+          77.55,
+          12.95
+        ],
+        [
+          77.55,
+          12.65
+        ]
+      ]
+    ]
+  },
+  "legacy_expression_matches_all_navya_cells": true,
+  "nongeodesic_expression_matches_canonical": false,
+  "canonical_ee_expression_matches_local": true,
+  "navya_stats_source": "gee/thermal/stats.py",
+  "navya_stats_sha256": "efab4388beaa41ea609207c3a9b91af57d3a333691edecc855e77875cee401ea",
+  "aoi_sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+  "grid_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+  "canonical_sha256": "8b5f2dc4ed898d1975b9ad13ba5b342814297b1ffcdc73e556af463ef92d9476",
+  "navya_table_sha256": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af",
+  "interpretation": "The committed AOI clip/intersection and unweighted reduction path reproduces every historical Navya denominator. The canonical inverse-centre mask on full cells reproduces Dayal. Changing geodesics alone does not establish the complete cause; remaining geometry/rasterization effects are unresolved.",
+  "historical_tables_corrected": false,
+  "downstream_rerun_required": true
+}

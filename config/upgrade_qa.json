@@ -1,0 +1,10 @@
+{
+  "version": "qa-screen-v1",
+  "minimum_joint_valid_frac": 0.8,
+  "large_built_loss_frac": 0.30,
+  "built_reversal_high_frac": 0.6,
+  "built_reversal_low_frac": 0.3,
+  "reversal_veg_min_frac": 0.5,
+  "index_min": -1,
+  "index_max": 1
+}

@@ -1,0 +1,8 @@
+{
+  "version": "exposure-v1",
+  "heat_year": 2020,
+  "population_year": 2020,
+  "minimum_coverage": 0.8,
+  "sensitivity_coverage": 0.9,
+  "top_k": [10, 25, 50]
+}

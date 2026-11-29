@@ -1,0 +1,7 @@
+{
+  "version": "facility-exposure-v1",
+  "heat_year": 2020,
+  "buffers_m": [300, 600],
+  "minimum_coverage": 0.8,
+  "ranking_hotspot_basis": "persistent"
+}

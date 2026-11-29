@@ -1,0 +1,16 @@
+Preserved completed export verification: 2025 l8_only
+Preserved completed export verification: 2025 l9_only
+Preserved completed export verification: 2005 primary
+Preserved completed export verification: 2010 primary
+Opening 2015 primary stack
+Opening 2015 primary qa
+Downloaded QA 2015 primary
+Reopened denominator/stack exports: 2015 primary 4600 samples verified
+Opening 2020 primary stack
+Opening 2020 primary qa
+Downloaded QA 2020 primary
+Reopened denominator/stack exports: 2020 primary 4600 samples verified
+Opening 2025 primary stack
+Opening 2025 primary qa
+Downloaded QA 2025 primary
+Reopened denominator/stack exports: 2025 primary 4600 samples verified

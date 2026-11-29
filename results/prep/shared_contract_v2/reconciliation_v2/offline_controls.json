@@ -1,0 +1,12 @@
+{
+  "is_fixture": false,
+  "eligible_total": 1202707,
+  "strict_vs_inclusive_pixel_disagreements": 0,
+  "centres_exactly_on_aoi_boundary": 0,
+  "nearest_centre_to_longitude_edge_degrees": 5.1565464787017845e-08,
+  "nearest_centre_to_latitude_edge_degrees": 1.73447158857698e-08,
+  "rounding": "No source coordinates are rounded; every raw unweighted experimental sum has zero fractional part. CSV integer conversion cannot create the discrepancy.",
+  "intermediate_1m_operation": "Vector intersection maxError=1 metre, not image resampling",
+  "intermediate_300m_operation": "Integer-offset vector squares and sum of 100 source sites, not image resampling",
+  "projection": "EPSG:32643 to EPSG:4326, always_xy; EE coordinate agreement verified in export_reopening records"
+}

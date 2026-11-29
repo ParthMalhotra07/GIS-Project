@@ -1,5 +1,86 @@
 # Dayal Landsat preprocessing
 
+## Current shared contract: v2
+
+The current `config/grid.json` fixes the primary annual window at January 1
+inclusive to May 1 exclusive. The confirmed AOI, EPSG:32643 grid, 1100 × 1120
+dimensions, affine transform, and class codes are unchanged. Use
+`gee.prep.shared_contract` and `gee.prep.release` for new source exports.
+See [the v2 handoff](../../results/prep/shared_contract_v2/HANDOFF.md).
+
+The older `pilot`, `final`, `phase2`, and `build_stack.js` workflows reproduce
+historical January–March products. `pilot.contract()` explicitly reads the
+frozen `legacy_grid_v1.json`; it does not describe the current primary window.
+Their existing outputs and `manifests/dayal.csv` remain historical evidence.
+The new release has its own manifest, `manifests/dayal_shared_contract_v2.csv`.
+Manifest evidence paths are relative to the repository root. Each row links
+its per-run actual scene IDs/dates, sensor counts and producer validation;
+shared coverage/scene-summary CSVs are selected by that row's year and variant.
+Refresh only these metadata links offline with
+`python -m gee.prep.release link-evidence --version shared_contract_v2`.
+The completed denominator investigation is in
+[`reconciliation_v2`](../../results/prep/shared_contract_v2/reconciliation_v2/README.md).
+`gee.prep.eligibility` supplies the corrected EE full-cell aggregation helper;
+use the explicit inverse-centre predicate without vector AOI intersections.
+The current merged Pulkit grid already agrees with that canonical rule.
+Do not combine historical classifications with v2 temperatures and report
+them as matched inputs. Owners must update and rerun dependent analyses.
+
+New source workflow, Windows PowerShell (Python API only):
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+python -m pip install -r gee/prep/requirements-shared.txt
+python -m pytest tests/prep/test_shared_contract.py -q
+python -m gee.prep.reconcile_masks
+# Directly compare all five historical Navya tables without changing them:
+python -m gee.prep.navya_reconciliation
+# Optional authenticated read-only reproduction of the historical eligibility path:
+python -m gee.prep.navya_reconciliation --probe-legacy-ee
+# Completed one-factor investigation and independent point controls:
+python -m gee.prep.denominator_investigation
+python -m gee.prep.denominator_points
+python -m gee.prep.denominator_investigation --summarize
+python -m gee.prep.denominator_exports
+# Skip authentication if an authorized EE session is already active.
+python -c "import ee; ee.Authenticate()"
+# Commit the producing source/config before submission. Existing versions fail closed.
+python -m gee.prep.release submit --version NEW_UNIQUE_VERSION
+python -m gee.prep.release status --version NEW_UNIQUE_VERSION
+# Run verify after every task reports COMPLETED.
+python -m gee.prep.release verify --version NEW_UNIQUE_VERSION --data-dir C:/GIS_DATA_DIR
+```
+
+On this checkout use `.venv/bin/python` with `PYTHONIOENCODING=utf-8`.
+`requirements-shared.txt` and the current release modules do not use rasterio
+or `earthengine.exe`. Historical regression tests still use their historical
+dependencies. No new authentication is needed for the recorded v2 run.
+
+The v2 stack keeps seven float32 bands, per-band validity, reflectance/K units,
+and -9999 GeoTIFF nodata. EE stack assets retain per-band masks. QA is uint16
+with **three** bands: `n_opt`, `n_temp`, `eligible`. Zero is a meaningful count;
+the explicit eligibility band distinguishes outside-AOI pixels in local QA
+files, which have no nodata sentinel. Consumers must read QA by name, rather
+than assume the legacy two-band schema. EE QA is masked outside the AOI.
+
+QA_PIXEL water remains eligible. Optical saturation only removes optical
+observations; LT05 thermal 6L/6H flags only remove thermal observations.
+Dropped pixels (LT05) and terrain occlusion (LC08/LC09) remove both domains.
+LC08/LC09 QA_RADSAT supplies no thermal saturation bit; native ST masks and
+zero DN are also checked. Six optical bands share validity, while thermal
+and downstream class validity remain separate. Optical values are not clipped.
+All sensors use C2/T1/L2SP, including the 2025 L8-only/L9-only sensitivities.
+The source contract records band adapters, scaling, QA bits, and official
+data-catalog references. Thermal source sampling is 120 m (L5) or 100 m
+(L8/L9); exporting on a 30 m grid adds no independent thermal detail.
+
+Use actual eligible pixel-centre counts per 300 m cell, excluding empty cells.
+Annual class fractions use each year's class-valid support. Period comparisons
+use the intersection of required endpoint masks and common support for both
+endpoints. Preserve 50% for historical hotspot reproduction; new matched-period
+primary is 80% joint coverage, with 50%/90% sensitivity. These are shared
+contract helpers, not edits to Pulkit's analysis pipeline.
+
 ## Phase 4 audit and real pilot reproduction
 
 See the [final handoff](../../docs/phase4_handoff.md) and the

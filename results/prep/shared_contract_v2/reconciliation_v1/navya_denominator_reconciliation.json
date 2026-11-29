@@ -1,0 +1,86 @@
+{
+  "status": "mismatch_confirmed",
+  "cause_status": "unresolved",
+  "requirement_complete": false,
+  "canonical_source": "results/prep/shared_contract_v2/cell_eligibility.csv",
+  "canonical_sha256": "8b5f2dc4ed898d1975b9ad13ba5b342814297b1ffcdc73e556af463ef92d9476",
+  "source_table_sha256": {
+    "results/thermal/cell_stats_2005.csv": "03e3a0123ad9c6471b2b4bcc0209f3cf837ca8e0f3dc52b884f7de792150e9af",
+    "results/thermal/cell_stats_2010.csv": "8a0cab23f155a4d112d9fe2ad2d2b173dc1435123dad3a277030531b40207ced",
+    "results/thermal/cell_stats_2015.csv": "170569225717fc59ccee9a4806251b0de694029100a11e2b427b0eafbb5a23c9",
+    "results/thermal/cell_stats_2020.csv": "2999a0dfdc516a4c695dcec1516af35ba9327cb2a4f766ae5447afd9ff18e13a",
+    "results/thermal/cell_stats_2025.csv": "cc666bbe3bcce63730b46021250ab0c36793eaaa0e5b02ab24d550d7083fdf53"
+  },
+  "prior_difference_source": "results/change/phase1/navya_denominator_differences.csv",
+  "prior_difference_sha256": "13a370091fcf92482be1a3fcdba630b9183062fbd3806db74c130815368e77f1",
+  "years": [
+    {
+      "year": 2005,
+      "canonical_total": 1202707,
+      "navya_total": 1202711,
+      "navya_minus_canonical": 4,
+      "differing_cells": 46,
+      "absolute_cell_count_difference": 230,
+      "canonical_nonempty_cells": 12211,
+      "navya_nonempty_cells": 12211,
+      "navya_lattice_rows": 12320,
+      "matches_prior_difference_table": true
+    },
+    {
+      "year": 2010,
+      "canonical_total": 1202707,
+      "navya_total": 1202711,
+      "navya_minus_canonical": 4,
+      "differing_cells": 46,
+      "absolute_cell_count_difference": 230,
+      "canonical_nonempty_cells": 12211,
+      "navya_nonempty_cells": 12211,
+      "navya_lattice_rows": 12320,
+      "matches_prior_difference_table": true
+    },
+    {
+      "year": 2015,
+      "canonical_total": 1202707,
+      "navya_total": 1202711,
+      "navya_minus_canonical": 4,
+      "differing_cells": 46,
+      "absolute_cell_count_difference": 230,
+      "canonical_nonempty_cells": 12211,
+      "navya_nonempty_cells": 12211,
+      "navya_lattice_rows": 12320,
+      "matches_prior_difference_table": true
+    },
+    {
+      "year": 2020,
+      "canonical_total": 1202707,
+      "navya_total": 1202711,
+      "navya_minus_canonical": 4,
+      "differing_cells": 46,
+      "absolute_cell_count_difference": 230,
+      "canonical_nonempty_cells": 12211,
+      "navya_nonempty_cells": 12211,
+      "navya_lattice_rows": 12320,
+      "matches_prior_difference_table": true
+    },
+    {
+      "year": 2025,
+      "canonical_total": 1202707,
+      "navya_total": 1202711,
+      "navya_minus_canonical": 4,
+      "differing_cells": 46,
+      "absolute_cell_count_difference": 230,
+      "canonical_nonempty_cells": 12211,
+      "navya_nonempty_cells": 12211,
+      "navya_lattice_rows": 12320,
+      "matches_prior_difference_table": true
+    }
+  ],
+  "year_cell_differences": 230,
+  "same_difference_pattern_all_years": true,
+  "cause_evidence": "The committed AOI clip/intersection and unweighted reduction path reproduces every historical Navya denominator. The canonical inverse-centre mask on full cells reproduces Dayal. Changing geodesics alone does not establish the complete cause; remaining geometry/rasterization effects are unresolved.",
+  "integration_status": "blocked for reuse of historical Navya denominators pending explicit reconciliation",
+  "preserved": "No thermal tables, masks, raster exports, AOI, class codes or consumer analyses changed",
+  "legacy_probe_evidence": "legacy_ee_probe.json",
+  "legacy_probe_current_inputs": true,
+  "legacy_method_reproduced": true
+}

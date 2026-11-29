@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "is_fixture": false,
+  "verification_commit": "325b73bf36e8eab79e912748dd255ffc928e506e",
+  "private_rasters_changed": false,
+  "assets_reopened": 14,
+  "every_qa_pixel_checked": true,
+  "sampled_stack_pixels": 32200,
+  "corrected_helper_ee_counts_match_all_cells": true,
+  "records": [
+    {
+      "year": 2025,
+      "variant": "l8_only",
+      "full_qa_pixel_equality": true
+    },
+    {
+      "year": 2025,
+      "variant": "l9_only",
+      "full_qa_pixel_equality": true
+    },
+    {
+      "year": 2005,
+      "variant": "primary",
+      "full_qa_pixel_equality": true
+    },
+    {
+      "year": 2010,
+      "variant": "primary",
+      "full_qa_pixel_equality": true
+    },
+    {
+      "year": 2015,
+      "variant": "primary",
+      "full_qa_pixel_equality": true
+    },
+    {
+      "year": 2020,
+      "variant": "primary",
+      "full_qa_pixel_equality": true
+    },
+    {
+      "year": 2025,
+      "variant": "primary",
+      "full_qa_pixel_equality": true
+    }
+  ]
+}
