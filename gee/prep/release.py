@@ -83,8 +83,10 @@ def submit(ee, grid, geometry, config, evidence, version):
     parent = f"{config['asset_root']}/final/{version}"
     if asset_exists(ee, parent):
         raise FileExistsError(f'Refusing to reuse existing release folder: {parent}')
-    tasks = [task.status() for task in ee.batch.Task.list()]
-    if any(version in t.get('description', '') for t in tasks):
+    # listOperations already contains task metadata; avoid a fresh network call
+    # for every historical task in the producer's account.
+    tasks = ee.data.listOperations()
+    if any(version in t.get('metadata', {}).get('description', '') for t in tasks):
         raise RuntimeError('Matching export tasks already exist')
     aoi = ee.Geometry(geometry, None, False)
     mask = contract.ee_eligible(ee, grid, geometry)
