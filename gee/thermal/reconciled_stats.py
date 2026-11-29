@@ -234,9 +234,24 @@ def validate_release_tables(out_dir: Path, canonical_path: Path = CANONICAL_CELL
         expected_area = year_classes["n_valid"] * 900 / 1_000_000
         if not np.allclose(year_classes["area_km2"], expected_area, rtol=0, atol=1e-12):
             raise RuntimeError(f"class area does not match valid pixel support for {year}")
+    index_audit = pd.read_csv(out_dir / "index_range_audit.csv")
+    if len(index_audit) != len(YEARS) * 3 or index_audit.duplicated(["year", "band"]).any():
+        raise RuntimeError("index range audit must contain one row per year and normalized index")
+    if index_audit[["minimum_raw_value", "maximum_raw_value",
+                    "minimum_nonzero_absolute_reflectance_sum"]].isna().any().any():
+        raise RuntimeError("index range audit is missing raw extrema or denominator evidence")
+    if (index_audit["minimum_nonzero_absolute_reflectance_sum"] <= 0).any():
+        raise RuntimeError("index range audit denominator minima must be positive nonzero sums")
+    expected_status = index_audit.apply(
+        lambda row: _index_status(int(row["below_minus_one_pixels"]), int(row["above_plus_one_pixels"])), axis=1)
+    if not index_audit["status"].equals(expected_status.rename("status")):
+        raise RuntimeError("index range audit status does not match out-of-range pixel counts")
     return {"status": "passed", "cell_support_by_year": cell_summaries,
             "class_rows": int(len(classes)), "years": list(YEARS),
-            "class_ids": [1, 2, 3, 4]}
+            "class_ids": [1, 2, 3, 4],
+            "index_range_rows": int(len(index_audit)),
+            "out_of_range_index_pixels": int(index_audit["below_minus_one_pixels"].sum()
+                                               + index_audit["above_plus_one_pixels"].sum())}
 
 
 def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
@@ -339,12 +354,16 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
         "comparison_caveat": "Differences from archived tables reflect shared_contract_v2 environmental inputs, lulc_v8 class inputs, and corrected pixel support; they are not attributable to the denominator change alone.",
         "source_scene_inventory": "source_scenes.csv",
         "source_scene_coverage": "source_scene_coverage.csv",
+        "index_range_audit": "index_range_audit.csv",
+        "index_range_audit_commit": commit,
         "inputs": [{key: row[key] for key in row} for row in inputs.to_dict("records")],
         "asset_grid_checks": asset_checks,
     }
     (out_dir / "release.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     class_frame = pd.DataFrame(class_rows)
     regression_frame = pd.DataFrame(regression_rows)
+    out_of_range_total = sum(row["below_minus_one_pixels"] + row["above_plus_one_pixels"]
+                             for row in range_audit)
     lines = [
         f"# Navya thermal statistics: {RELEASE_ID}", "",
         "This is a regenerated, versioned release. Earlier thermal tables and manifests are preserved.", "",
@@ -372,6 +391,9 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
         "See `coverage_by_band.csv` for per-year valid support by band and the common joint support. "
         "`index_range_audit.csv` preserves the raw NDVI/NDBI/NDWI extrema, counts out-of-range values, and "
         "records the smallest nonzero reflectance sum; flagged values are requests for review and are never clipped.", "",
+        f"The five-composite audit found {out_of_range_total:,} NDVI/NDBI/NDWI pixels outside [-1,1]. "
+        "All raw index values are retained; the minimum nonzero reflectance sum for each index/year is listed in "
+        "`index_range_audit.csv` for denominator review.", "",
         "## Retained cells and model fit", "",
         "| Year | Retained cells | Total cells | R² | Moran's I |", "|---:|---:|---:|---:|---:|",
     ]
@@ -399,6 +421,7 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
             "eligible_centres": denominator_check["eligible_pixel_total"],
             "cell_stats_path": f"results/thermal/release/{RELEASE_ID}/cell_stats_{year}.csv",
             "class_stats_path": f"results/thermal/release/{RELEASE_ID}/class_stats.csv",
+            "index_range_audit_path": f"results/thermal/release/{RELEASE_ID}/index_range_audit.csv",
             "producing_commit": commit, "status": "complete_independent_reference_not_evaluated",
             "historical_eligible_total_per_year": 1_202_711,
             "corrected_eligible_total_per_year": 1_202_707,
@@ -416,7 +439,8 @@ def run(out_dir: Path, inputs_path: Path = INPUTS) -> dict:
         "- The historic 50% joint-validity rule is retained for cell regression. Per-band and joint valid counts "
         "are in `coverage_by_band.csv`.\n"
         "- `index_range_audit.csv` records raw normalized-index extrema, out-of-range sample counts, and the minimum "
-        "nonzero reflectance sum. It flags values for review and never clips them.\n"
+        f"nonzero reflectance sum. This run found {out_of_range_total:,} pixels outside [-1,1]; it flags values for "
+        "review and never clips them.\n"
         "- Class-temperature summaries use canonical eligible centres intersected with valid LST and valid class "
         "codes. Empty class support is NA.\n"
         "- Primary scene IDs/dates and monthly coverage are in `source_scenes.csv` and `source_scene_coverage.csv`. "
