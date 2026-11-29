@@ -329,7 +329,12 @@ def run_release(path, output, grid, eligible, *, ee=None, approval=None, allow_f
         counts = path.parent/delivered["path"]
         if fingerprint(counts) != delivered["sha256"]:
             raise ValueError("Producer eligibility table checksum mismatch")
-        reconcile_denominators(canonical,read_csv(counts),require_match=True)
+        domain = delivered.get("domain", "full_lattice")
+        if domain not in ("full_lattice", "eligible_only"):
+            raise ValueError("Unknown producer eligibility table domain")
+        comparison = canonical if domain == "full_lattice" else [row for row in canonical if row["retained"]]
+        reconcile_denominators(comparison,read_csv(counts),count_field=delivered.get("count_field","eligible_pixels"),
+                               require_match=True)
         count_evidence = delivered["sha256"]
     with new_release(output) as stage:
         with (stage/"thermal_pixel_flags.csv").open("w",newline="",encoding="utf-8") as stream:

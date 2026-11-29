@@ -23,6 +23,14 @@ PRIMARY = {2005: ("LT05",), 2010: ("LT05",), 2015: ("LC08",), 2020: ("LC08",), 2
 VARIANTS = {(year, "primary"): sensors for year, sensors in PRIMARY.items()} | {
     (2025, "l8_only"): ("LC08",), (2025, "l9_only"): ("LC09",)}
 QA = {"fill", "dilated_cloud", "cloud", "shadow", "snow", "saturation_used_bands"}
+V7_ROOT = "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v7"
+
+
+def product_schema(product, declared_bands=None):
+    names, units, dtype, nodata = SCHEMA[product]
+    if product == "qa" and declared_bands == [*names, "eligible"]:
+        return (*names, "eligible"), (*units, "boolean"), dtype, nodata
+    return names, units, dtype, nodata
 
 
 def key_for(product):
@@ -72,7 +80,7 @@ def inspect_manifest(path, grid, *, allow_fixture=False, required=None):
             raise ValueError(f"{key}: producer manifest checksum mismatch")
         if len(manifest_product(original, row)) != 1:
             raise ValueError(f"{key}: product is not uniquely present in its producer manifest")
-        names, units, dtype, nodata = SCHEMA[product]
+        names, units, dtype, nodata = product_schema(product, row.get("bands"))
         if (row.get("bands") != list(names) or row.get("units") != list(units)
                 or row.get("dtype") != dtype.name or "nodata" not in row or row["nodata"] != nodata
                 or row.get("validity") != "per_band_binary_mask"):
@@ -107,6 +115,11 @@ def inspect_manifest(path, grid, *, allow_fixture=False, required=None):
                 raise ValueError(f"{key}: unexpected {sensor} bands, scaling or masking")
         if product == "lulc" and row.get("class_codes") != {"1": "built-up", "2": "vegetation", "3": "agriculture/barren", "4": "water"}:
             raise ValueError(f"{key}: class legend mismatch")
+        if product == "lulc" and not fixture:
+            suffix = f"_{variant}" if year == 2025 else ""
+            if (row["version"] != "lulc_v7" or row.get("producer_release_id") != "lulc_v7"
+                    or row["asset_id"] != f"{V7_ROOT}/lulc_{year}{suffix}"):
+                raise ValueError(f"{key}: only the seven canonical Parth lulc_v7 assets are accepted")
         records[key] = row
     expected = {(year, variant, product) for year, variant in variants for product in SCHEMA}
     if records.keys() != expected:
@@ -123,8 +136,8 @@ def inspect_manifest(path, grid, *, allow_fixture=False, required=None):
     return release, records
 
 
-def validate_arrays(arrays, product, grid):
-    names, _, dtype, sentinel = SCHEMA[product]
+def validate_arrays(arrays, product, grid, declared_bands=None):
+    names, _, dtype, sentinel = product_schema(product, declared_bands)
     keys = set(names) | {f"mask_{name}" for name in names}
     if set(arrays) != keys:
         raise ValueError(f"{product}: missing or unexpected value/mask bands")
@@ -147,7 +160,7 @@ def validate_arrays(arrays, product, grid):
 
 def download_ee(row, grid, ee):
     """Read exact-grid rectangular strips, preserving each original per-band mask."""
-    names, _, dtype, nodata = SCHEMA[row["product"]]
+    names, _, dtype, nodata = product_schema(row["product"], row["bands"])
     image = ee.Image(row["asset_id"])
     info = image.getInfo()
     if [band["id"] for band in info["bands"]] != list(names):
@@ -157,8 +170,13 @@ def download_ee(row, grid, ee):
                 or band["dimensions"] != [grid.width, grid.height]):
             raise ValueError(f"{row['asset_id']}: Earth Engine grid differs from manifest")
     tags = info.get("properties", {})
-    for key in ("release_id", "grid_id", "version", "year", "variant"):
-        if tags.get(key) != row[key]:
+    expected_tags = {key: row[key] for key in ("grid_id", "year", "variant")}
+    if row.get("producer_release_id"):
+        expected_tags["release_id"] = row["producer_release_id"]
+    else:
+        expected_tags["version"] = row["version"]
+    for key, value in expected_tags.items():
+        if tags.get(key) != value:
             raise ValueError(f"{row['asset_id']}: missing or conflicting Earth Engine property {key}")
     selected = image.select(list(names))
     masks = selected.mask().gt(0).rename([f"mask_{name}" for name in names]).unmask(0, False).toByte()
@@ -190,14 +208,18 @@ def read_product(row, manifest, grid, ee=None):
         with np.load(path, allow_pickle=False) as bundle:
             if len(bundle.files) != len(set(bundle.files)):
                 raise ValueError(f"{key_for(row)}: duplicate array member")
-            return validate_arrays(dict(bundle), row["product"], grid)
-    return validate_arrays(download_ee(row, grid, ee), row["product"], grid)
+            return validate_arrays(dict(bundle), row["product"], grid, row["bands"])
+    return validate_arrays(download_ee(row, grid, ee), row["product"], grid, row["bands"])
 
 
 def check_pixel_lineage(products, eligible, scene_count):
     stack, sm = products["stack"]
     qa, qm = products["qa"]
     env, em = products["env"]
+    if "eligible" in qa:
+        if (not np.isin(qa["eligible"][qm["eligible"]], (0, 1)).all()
+                or not np.array_equal(qm["eligible"] & (qa["eligible"] == 1), eligible)):
+            raise ValueError("Dayal QA eligible band differs from canonical pixel-centre membership")
     for band, support in (("n_opt", sm["red"]), ("n_temp", sm["lst_k"])):
         if np.any(eligible & (~qm[band] | (qa[band] > scene_count) | ((qa[band] > 0) != support))):
             raise ValueError(f"{band}: observation-count support disagrees with the stack")

@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from analysis.change.consumer_release import (QA, SCHEMA, VARIANTS, check_pixel_lineage,
-                                               inspect_manifest, validate_arrays)
+                                               inspect_manifest, product_schema, validate_arrays)
 from analysis.change.grid import Grid, eligible_pixels, fingerprint, load_contract
 from analysis.change.integration_qa import (archived_evidence, lattice, ratio_qa,
                                             reconcile_denominators, run_release)
@@ -52,6 +52,8 @@ def delivery(tmp_path):
                          reflectance_scale_offset=[.0000275,-.2],kelvin_scale_offset=[.00341802,149.0])
                       for sensor in sensors}
         for product,(names,units,dtype,nodata) in SCHEMA.items():
+            if product == "qa":
+                names,units,dtype,nodata = product_schema(product, ["n_opt","n_temp","eligible"])
             values = {}
             for band in names:
                 default = 1 if product == "qa" else {"red":.1,"nir":.2,"green":.1,"swir1":.2,"lst_k":300}.get(band,.15)
@@ -68,6 +70,11 @@ def delivery(tmp_path):
                 values[f"mask_{band}"] = np.ones(grid.shape,dtype=bool)
             if year == 2025 and product == "env":
                 values["ndvi"][15,15] = 1.25
+            if product == "qa":
+                values["eligible"] = eligible.astype(dtype)
+            if year == 2020 and product == "lulc":
+                values["class_id"][15,15] = 0
+                values["mask_class_id"][15,15] = False
             path = tmp_path/f"{year}-{variant}-{product}.npz"
             np.savez(path,**values)
             records.append(dict(**identity,year=year,variant=variant,product=product,version="synthetic-v1",
@@ -123,7 +130,8 @@ def test_raw_arrays_and_mask_diagnosis(delivery):
     source["mask_class_id"][10,10] = False
     arrays["stack"]["nir"][15,15] = .02
     arrays["stack"]["red"][15,15] = -.016
-    products = {name:validate_arrays(rasters,name,grid) for name,rasters in arrays.items()}
+    products = {name:validate_arrays(rasters,name,grid,rows[2025,"primary",name]["bands"])
+                for name,rasters in arrays.items()}
     records = list(ratio_qa({},2025,"primary",eligible,products))
     flag = next(r for r in records if r["band"]=="ndvi" and r["outside_unit_range"])
     assert flag["raw"] == 1.25 and flag["near_zero_denominator"] and flag["negative_reflectance"]
@@ -134,6 +142,7 @@ def test_raw_arrays_and_mask_diagnosis(delivery):
 
 
 def test_portable_pipeline_preserves_versions_and_outputs(delivery,tmp_path):
+    import csv
     manifest,grid,eligible = delivery
     output = tmp_path/"fixture-output"
     run_release(manifest,output,grid,eligible,allow_fixture=True)
@@ -144,5 +153,12 @@ def test_portable_pipeline_preserves_versions_and_outputs(delivery,tmp_path):
     assert len(report["matched_coverage_sensitivity"]) == 9
     assert (output/"hotspot_300m_b4999_primary.csv").exists()
     assert (output/"persistence_600m_b999_l9_only.csv").exists()
+    with (output/"annual_cells.csv").open(newline="") as source:
+        row = next(r for r in csv.DictReader(source) if r["year"] == "2020" and r["cell_id"] == "r001_c001")
+        assert row["eligible_pixels"] == "100" and row["class_valid_pixels"] == "99"
+        assert row["class_1_fraction"] == "1.0"
+    with (output/"matched_period_cells.csv").open(newline="") as source:
+        row = next(r for r in csv.DictReader(source) if r["start_year"] == "2015" and r["cell_id"] == "r001_c001")
+        assert row["joint_class_thermal_pixels"] == "99" and row["joint_class_thermal_fraction"] == "0.99"
     with pytest.raises(FileExistsError):
         run_release(manifest,output,grid,eligible,allow_fixture=True)
