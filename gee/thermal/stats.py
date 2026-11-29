@@ -16,7 +16,9 @@ from scipy import stats as scipy_stats
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from gee.thermal.derive_env import NODATA, OUTPUT_BANDS
-from gee.thermal.export_env import PROJECT, YEARS, grid_contract, region_for_grid
+from gee.thermal.export_env import YEARS, region_for_grid
+from gee.prep import shared_contract
+from gee.prep.eligibility import full_cells
 
 OUT = ROOT / "results" / "thermal"
 CLASS_LABELS = {1: "built-up", 2: "vegetation", 3: "agriculture/barren", 4: "water"}
@@ -275,28 +277,37 @@ def _download_fc(fc: Any, selectors: list[str], path: Path) -> None:
 
 
 def _real_cell_stats(ee: Any, env: Any, year: int, grid: dict, cells: Any, out_dir: Path) -> pd.DataFrame:
-    aoi = _load_aoi(ee)
-    projection = ee.Projection(grid["crs"], grid["transform"])
-    eligible = ee.Image.constant(1).rename("eligible").reproject(projection).clip(aoi)
-    joint = env.mask().reduce(ee.Reducer.min()).gt(0).rename("joint")
-    joint_n = ee.Image.constant(1).rename("joint_n").reproject(projection).updateMask(joint).clip(aoi).unmask(0, sameFootprint=False)
-    image = env.updateMask(joint).addBands(eligible.unmask(0, sameFootprint=False)).addBands(joint_n)
+    _, aoi_geometry = shared_contract.load(ROOT)
+    eligible = shared_contract.ee_eligible(ee, grid, aoi_geometry).unmask(0, sameFootprint=False)
+    joint = env.mask().reduce(ee.Reducer.min()).gt(0).And(eligible).rename("joint")
+    joint_n = eligible.multiply(0).add(1).rename("joint_n").updateMask(joint).unmask(0, sameFootprint=False)
+    image = env.updateMask(joint).addBands(eligible).addBands(joint_n)
     reducer = ee.Reducer.mean().combine(ee.Reducer.sum(), sharedInputs=True).unweighted()
-    aoi_cells = cells.map(lambda feature: feature.setGeometry(feature.geometry().intersection(aoi, 1)))
-    reduced = image.reduceRegions(collection=aoi_cells, reducer=reducer, crs=grid["crs"],
+    # Preserve each source band’s own count while retaining common-support means
+    # for the existing multivariate regression.
+    independent_counts = []
+    for name in OUTPUT_BANDS:
+        valid = env.select(name).mask().gt(0).And(eligible).rename(f"{name}_valid")
+        independent_counts.append(valid.unmask(0, sameFootprint=False))
+    image = image.addBands(ee.Image.cat(independent_counts))
+    reduced = image.reduceRegions(collection=full_cells(ee, grid), reducer=reducer, crs=grid["crs"],
                                   crsTransform=grid["transform"], tileScale=4)
     features = reduced.map(lambda f: f.set(
         "eligible_pixels", f.get("eligible_sum"),
     ).set("joint_valid_pixels", f.get("joint_n_sum")).set(
         "valid_fraction", ee.Number(f.get("joint_n_sum")).divide(ee.Number(f.get("eligible_sum")).max(1))
     ))
-    selectors = ["cell_id", "row", "col", "eligible_pixels", "joint_valid_pixels", "valid_fraction"]
+    selectors = ["cell_id", "cell_row", "cell_col", "eligible_pixels", "joint_valid_pixels", "valid_fraction"]
+    selectors += [f"{name}_valid_sum" for name in OUTPUT_BANDS]
     selectors += [f"{name}_mean" for name in OUTPUT_BANDS]
     path = out_dir / f"cell_stats_{year}.csv"
     _download_fc(features, selectors, path)
     frame = pd.read_csv(path)
+    frame = frame.rename(columns={"cell_row": "row", "cell_col": "col"})
     frame["eligible_pixels"] = frame["eligible_pixels"].fillna(0).astype(int)
     frame["joint_valid_pixels"] = frame["joint_valid_pixels"].fillna(0).astype(int)
+    for name in OUTPUT_BANDS:
+        frame[f"{name}_valid_pixels"] = frame.pop(f"{name}_valid_sum").fillna(0).astype(int)
     frame["valid_fraction"] = frame["valid_fraction"].fillna(0)
     frame["retained"] = (frame["eligible_pixels"] > 0) & (frame["valid_fraction"] >= 0.5)
     frame.loc[~frame["retained"], [f"{name}_mean" for name in OUTPUT_BANDS]] = np.nan
@@ -305,18 +316,20 @@ def _real_cell_stats(ee: Any, env: Any, year: int, grid: dict, cells: Any, out_d
 
 
 def _real_class_stats(ee: Any, env: Any, lulc_asset: str, year: int, grid: dict) -> tuple[list[dict], dict]:
-    aoi = _load_aoi(ee)
+    _, aoi_geometry = shared_contract.load(ROOT)
+    eligible = shared_contract.ee_eligible(ee, grid, aoi_geometry).unmask(0, sameFootprint=False)
     region = region_for_grid(grid)
     lulc = ee.Image(lulc_asset).select("class_id")
     lst = env.select("lst_c")
+    base_valid = eligible.And(lst.mask().gt(0)).And(lulc.mask().gt(0))
     rows = []
     reducer = (ee.Reducer.count().combine(ee.Reducer.mean(), sharedInputs=True)
                .combine(ee.Reducer.median(), sharedInputs=True)
                .combine(ee.Reducer.stdDev(), sharedInputs=True).unweighted())
     for class_id, label in CLASS_LABELS.items():
-        masked = lst.updateMask(lulc.eq(class_id)).rename("lst_c")
+        masked = lst.updateMask(base_valid.And(lulc.eq(class_id))).rename("lst_c")
         values = masked.reduceRegion(
-            reducer=reducer, geometry=aoi.intersection(region, 1), crs=grid["crs"],
+            reducer=reducer, geometry=region, crs=grid["crs"],
             crsTransform=grid["transform"], maxPixels=2e9, tileScale=4,
         ).getInfo()
         n = int(values.get("lst_c_count", 0) or 0)
@@ -425,64 +438,11 @@ def write_report(out_dir: Path = OUT) -> None:
 
 
 def run_real(years: tuple[int, ...] = YEARS, out_dir: Path = OUT) -> None:
-    import ee
-    ee.Initialize(project=PROJECT)
-    grid = grid_contract()
-    cells = _server_cells(ee, grid)
-    manifest = pd.read_csv(ROOT / "manifests" / "navya.csv")
-    parth = pd.read_csv(ROOT / "manifests" / "parth.csv")
-    lulc_rows = parth[(parth["version"] == "aligned_v4") &
-                      (parth["status"] == "asset_grid_verified_drive_export_completed")]
-    if len(lulc_rows) < len(years) or not set(years).issubset(set(lulc_rows["year"].astype(int))):
-        raise RuntimeError("Parth aligned_v4 manifest lacks one or more matching-year class assets")
-    for _, record in lulc_rows[lulc_rows["year"].isin(years)].iterrows():
-        asset_info = ee.data.getAsset(record["asset_uri"])
-        band = next((item for item in asset_info.get("bands", []) if item.get("id") == "class_id"), None)
-        if band is None:
-            raise RuntimeError(f"Parth asset has no class_id band: {record['asset_uri']}")
-        asset_grid = band.get("grid", {})
-        affine = asset_grid.get("affineTransform", {})
-        if (asset_grid.get("crsCode") != grid["crs"]
-                or asset_grid.get("dimensions") != {"width": grid["width"], "height": grid["height"]}
-                or affine.get("scaleX") != grid["transform"][0]
-                or affine.get("translateX") != grid["transform"][2]
-                or affine.get("scaleY") != grid["transform"][4]
-                or affine.get("translateY") != grid["transform"][5]):
-            raise RuntimeError(f"Parth class asset is not on the shared grid: {record['asset_uri']}")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    all_cells, regression_rows, correlations, class_rows, contrasts = {}, [], [], [], []
-    for year in years:
-        navya_row = manifest[(manifest["year"] == year) & (manifest["version"] == "final")]
-        if navya_row.empty:
-            raise RuntimeError(f"missing final Navya asset manifest row for {year}")
-        env = ee.Image(navya_row.iloc[0]["asset_uri"]).select(list(OUTPUT_BANDS))
-        frame = _real_cell_stats(ee, env, year, grid, cells, out_dir)
-        all_cells[year] = frame
-        diagnostics, corr, predictor_corr, residual = fit_relationships(frame)
-        joint = frame[frame["retained"]].dropna(subset=[f"{b}_mean" for b in OUTPUT_BANDS])
-        diagnostics["moran_i_residuals"] = moran_i_residuals(joint, residual)
-        diagnostics["year"] = year
-        coefficients = diagnostics.pop("coefficients")
-        diagnostics["ndvi_coefficient"] = coefficients["ndvi"]
-        diagnostics["ndbi_coefficient"] = coefficients["ndbi"]
-        diagnostics["ndwi_coefficient"] = coefficients["ndwi"]
-        diagnostics["single_index_fits"] = json.dumps(diagnostics["single_index_fits"], sort_keys=True)
-        regression_rows.append(diagnostics)
-        corr.insert(0, "year", year)
-        correlations.append(corr)
-        predictor_corr.to_csv(out_dir / f"predictor_correlations_{year}.csv")
-        match = lulc_rows[lulc_rows["year"] == year]
-        if match.empty or not isinstance(match.iloc[0]["asset_uri"], str):
-            raise RuntimeError(f"missing matching-year Parth aligned_v4 asset for {year}")
-        rows, contrast = _real_class_stats(ee, env, match.iloc[0]["asset_uri"], year, grid)
-        class_rows.extend(rows)
-        contrasts.append(contrast)
-    pd.concat(correlations, ignore_index=True).to_csv(out_dir / "correlations.csv", index=False)
-    pd.DataFrame(regression_rows).to_csv(out_dir / "regression.csv", index=False)
-    pd.DataFrame(class_rows).to_csv(out_dir / "class_stats.csv", index=False)
-    pd.DataFrame(contrasts).to_csv(out_dir / "contrast.csv", index=False)
-    make_plots(all_cells, out_dir)
-    write_report(out_dir)
+    raise RuntimeError(
+        "The archived v1 real-data runner is retired to prevent overwriting historical results. "
+        "Use `python -m gee.thermal.reconciled_stats --output "
+        "results/thermal/release/<new-release-id>` with an explicit versioned input manifest."
+    )
 
 
 def main() -> None:
