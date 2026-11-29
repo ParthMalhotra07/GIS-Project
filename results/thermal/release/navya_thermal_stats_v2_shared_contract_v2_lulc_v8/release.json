@@ -1,0 +1,416 @@
+{
+  "release_id": "navya_thermal_stats_v2_shared_contract_v2_lulc_v8",
+  "status": "complete",
+  "is_fixture": false,
+  "producing_commit": "5b7141b9d6578b5b7ee052e1bed5c76039d0c3d6",
+  "created_utc": "2026-11-29T14:52:17.209442+00:00",
+  "grid": {
+    "grid_id": "DAYAL_32643_30M_BBOX_V1",
+    "crs": "EPSG:32643",
+    "width": 1100,
+    "height": 1120,
+    "transform": [
+      30,
+      0,
+      776640,
+      0,
+      -30,
+      1433340
+    ]
+  },
+  "aoi_hash": "690067e4bc7a60fdfd10567701f60fa03de82657d739be2c1cec1e4bc15944b2",
+  "source_contract_version": "shared_contract_v2",
+  "eligible_denominator_reconciliation": {
+    "cells": 12320,
+    "eligible_pixel_total": 1202707,
+    "cell_mismatches": 0
+  },
+  "output_validation": {
+    "status": "passed",
+    "cell_support_by_year": {
+      "2005": {
+        "cells": 12320,
+        "eligible_pixel_total": 1202707,
+        "cell_mismatches": 0,
+        "joint_valid_pixels": 1202669,
+        "retained_cells": 12211
+      },
+      "2010": {
+        "cells": 12320,
+        "eligible_pixel_total": 1202707,
+        "cell_mismatches": 0,
+        "joint_valid_pixels": 1202673,
+        "retained_cells": 12211
+      },
+      "2015": {
+        "cells": 12320,
+        "eligible_pixel_total": 1202707,
+        "cell_mismatches": 0,
+        "joint_valid_pixels": 1202707,
+        "retained_cells": 12211
+      },
+      "2020": {
+        "cells": 12320,
+        "eligible_pixel_total": 1202707,
+        "cell_mismatches": 0,
+        "joint_valid_pixels": 1202707,
+        "retained_cells": 12211
+      },
+      "2025": {
+        "cells": 12320,
+        "eligible_pixel_total": 1202707,
+        "cell_mismatches": 0,
+        "joint_valid_pixels": 1202707,
+        "retained_cells": 12211
+      }
+    },
+    "class_rows": 20,
+    "years": [
+      2005,
+      2010,
+      2015,
+      2020,
+      2025
+    ],
+    "class_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "index_range_rows": 15,
+    "out_of_range_index_pixels": 0
+  },
+  "retained_cell_rule": "joint validity of lst_c/ndvi/ndbi/ndwi >= 50% of canonical eligible pixel centres",
+  "class_temperature_support": "canonical eligible centres AND valid LST AND valid LULC class code 1..4",
+  "thermal_independence_note": "30 m output sampling grid does not imply independent 30 m thermal detail",
+  "independent_reference_status": "not_evaluated; LULC v8 spectral-label accuracy is development-only",
+  "source_scene_inventory": "source_scenes.csv",
+  "source_scene_coverage": "source_scene_coverage.csv",
+  "inputs": [
+    {
+      "year": 2005,
+      "source_release_id": "shared_contract_v2",
+      "source_stack_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2005",
+      "lulc_release_id": "lulc_v8",
+      "lulc_asset": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2005",
+      "source_scene_count": 10,
+      "sensors": "LT05",
+      "start_inclusive": "2005-01-01",
+      "end_exclusive": "2005-05-01",
+      "source_producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "lulc_producing_commit": "4c0674800e4419725ca8f819c0e81505954f8ff3"
+    },
+    {
+      "year": 2010,
+      "source_release_id": "shared_contract_v2",
+      "source_stack_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2010",
+      "lulc_release_id": "lulc_v8",
+      "lulc_asset": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2010",
+      "source_scene_count": 7,
+      "sensors": "LT05",
+      "start_inclusive": "2010-01-01",
+      "end_exclusive": "2010-05-01",
+      "source_producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "lulc_producing_commit": "4c0674800e4419725ca8f819c0e81505954f8ff3"
+    },
+    {
+      "year": 2015,
+      "source_release_id": "shared_contract_v2",
+      "source_stack_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2015",
+      "lulc_release_id": "lulc_v8",
+      "lulc_asset": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2015",
+      "source_scene_count": 8,
+      "sensors": "LC08",
+      "start_inclusive": "2015-01-01",
+      "end_exclusive": "2015-05-01",
+      "source_producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "lulc_producing_commit": "4c0674800e4419725ca8f819c0e81505954f8ff3"
+    },
+    {
+      "year": 2020,
+      "source_release_id": "shared_contract_v2",
+      "source_stack_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2020",
+      "lulc_release_id": "lulc_v8",
+      "lulc_asset": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2020",
+      "source_scene_count": 8,
+      "sensors": "LC08",
+      "start_inclusive": "2020-01-01",
+      "end_exclusive": "2020-05-01",
+      "source_producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "lulc_producing_commit": "4c0674800e4419725ca8f819c0e81505954f8ff3"
+    },
+    {
+      "year": 2025,
+      "source_release_id": "shared_contract_v2",
+      "source_stack_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2025",
+      "lulc_release_id": "lulc_v8",
+      "lulc_asset": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_primary",
+      "source_scene_count": 24,
+      "sensors": "LC08+LC09",
+      "start_inclusive": "2025-01-01",
+      "end_exclusive": "2025-05-01",
+      "source_producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "lulc_producing_commit": "4c0674800e4419725ca8f819c0e81505954f8ff3"
+    }
+  ],
+  "asset_grid_checks": [
+    {
+      "year": 2005,
+      "stack": {
+        "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2005",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2",
+          "lst_k"
+        ],
+        "crs": "EPSG:32643",
+        "dimensions": {
+          "width": 1100,
+          "height": 1120
+        },
+        "affine": {
+          "scaleX": 30,
+          "shearX": 0,
+          "translateX": 776640,
+          "shearY": 0,
+          "scaleY": -30,
+          "translateY": 1433340
+        }
+      },
+      "lulc": {
+        "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2005",
+        "bands": [
+          "class_id"
+        ],
+        "crs": "EPSG:32643",
+        "dimensions": {
+          "width": 1100,
+          "height": 1120
+        },
+        "affine": {
+          "scaleX": 30,
+          "shearX": 0,
+          "translateX": 776640,
+          "shearY": 0,
+          "scaleY": -30,
+          "translateY": 1433340
+        }
+      }
+    },
+    {
+      "year": 2010,
+      "stack": {
+        "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2010",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2",
+          "lst_k"
+        ],
+        "crs": "EPSG:32643",
+        "dimensions": {
+          "width": 1100,
+          "height": 1120
+        },
+        "affine": {
+          "scaleX": 30,
+          "shearX": 0,
+          "translateX": 776640,
+          "shearY": 0,
+          "scaleY": -30,
+          "translateY": 1433340
+        }
+      },
+      "lulc": {
+        "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2010",
+        "bands": [
+          "class_id"
+        ],
+        "crs": "EPSG:32643",
+        "dimensions": {
+          "width": 1100,
+          "height": 1120
+        },
+        "affine": {
+          "scaleX": 30,
+          "shearX": 0,
+          "translateX": 776640,
+          "shearY": 0,
+          "scaleY": -30,
+          "translateY": 1433340
+        }
+      }
+    },
+    {
+      "year": 2015,
+      "stack": {
+        "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2015",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2",
+          "lst_k"
+        ],
+        "crs": "EPSG:32643",
+        "dimensions": {
+          "width": 1100,
+          "height": 1120
+        },
+        "affine": {
+          "scaleX": 30,
+          "shearX": 0,
+          "translateX": 776640,
+          "shearY": 0,
+          "scaleY": -30,
+          "translateY": 1433340
+        }
+      },
+      "lulc": {
+        "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2015",
+        "bands": [
+          "class_id"
+        ],
+        "crs": "EPSG:32643",
+        "dimensions": {
+          "width": 1100,
+          "height": 1120
+        },
+        "affine": {
+          "scaleX": 30,
+          "shearX": 0,
+          "translateX": 776640,
+          "shearY": 0,
+          "scaleY": -30,
+          "translateY": 1433340
+        }
+      }
+    },
+    {
+      "year": 2020,
+      "stack": {
+        "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2020",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2",
+          "lst_k"
+        ],
+        "crs": "EPSG:32643",
+        "dimensions": {
+          "width": 1100,
+          "height": 1120
+        },
+        "affine": {
+          "scaleX": 30,
+          "shearX": 0,
+          "translateX": 776640,
+          "shearY": 0,
+          "scaleY": -30,
+          "translateY": 1433340
+        }
+      },
+      "lulc": {
+        "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2020",
+        "bands": [
+          "class_id"
+        ],
+        "crs": "EPSG:32643",
+        "dimensions": {
+          "width": 1100,
+          "height": 1120
+        },
+        "affine": {
+          "scaleX": 30,
+          "shearX": 0,
+          "translateX": 776640,
+          "shearY": 0,
+          "scaleY": -30,
+          "translateY": 1433340
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "stack": {
+        "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2025",
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir",
+          "swir1",
+          "swir2",
+          "lst_k"
+        ],
+        "crs": "EPSG:32643",
+        "dimensions": {
+          "width": 1100,
+          "height": 1120
+        },
+        "affine": {
+          "scaleX": 30,
+          "shearX": 0,
+          "translateX": 776640,
+          "shearY": 0,
+          "scaleY": -30,
+          "translateY": 1433340
+        }
+      },
+      "lulc": {
+        "asset_id": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_primary",
+        "bands": [
+          "class_id"
+        ],
+        "crs": "EPSG:32643",
+        "dimensions": {
+          "width": 1100,
+          "height": 1120
+        },
+        "affine": {
+          "scaleX": 30,
+          "shearX": 0,
+          "translateX": 776640,
+          "shearY": 0,
+          "scaleY": -30,
+          "translateY": 1433340
+        }
+      }
+    }
+  ],
+  "report_commit": "b1c3f2d405b77b471bfae3f7097552980c065a08",
+  "replaces_archived_outputs": "Historical results/thermal cell_stats_YYYY.csv, class_stats.csv, regression.csv and related v1 tables remain unchanged.",
+  "comparison_caveat": "Differences from archived tables reflect shared_contract_v2 environmental inputs, lulc_v8 class inputs, and corrected pixel support; they are not attributable to the denominator change alone.",
+  "historical_outputs_preserved": true,
+  "historical_eligibility_reconciliation": {
+    "archived_total_per_year": 1202711,
+    "corrected_total_per_year": 1202707,
+    "archived_minus_corrected_per_year": 4,
+    "differing_cells_per_year": 46,
+    "absolute_cell_difference_per_year": 230,
+    "evidence": "results/prep/shared_contract_v2/reconciliation_v2/root_cause.json"
+  },
+  "index_range_audit_commit": "00074f156d18b1c62f81c722bdeafdd2e128559d",
+  "index_range_review": {
+    "rows": 15,
+    "out_of_range_pixels": 0,
+    "minimum_raw_index_value": -0.8918703198432922,
+    "maximum_raw_index_value": 0.9057666659355164,
+    "minimum_nonzero_reflectance_sum": 0.0233350005000829,
+    "status": "no_out_of_range_values_detected",
+    "raw_values_clipped": false
+  }
+}
