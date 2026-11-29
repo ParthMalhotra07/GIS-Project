@@ -92,8 +92,8 @@ def test_cli_release_and_qa(fixture_config, tmp_path):
     assert pair["joint_valid_pixels"] == 18
     assert pair["joint_valid_area_m2"] == pytest.approx(294 * 60 - 24 * 30 - 900, abs=1e-2)
     assert (pair["start_lst_c"], pair["end_lst_c"], pair["delta_lst_c"]) == pytest.approx((20, 24, 4))
-    assert pair["delta_built_frac"] == -1
-    assert pair["start_built_frac"] + pair["start_veg_frac"] == 1
+    assert pair["delta_built_frac"] == pytest.approx(-1, abs=1e-12)
+    assert pair["start_built_frac"] + pair["start_veg_frac"] == pytest.approx(1, abs=1e-12)
     assert float(annual[0]["water_frac"]) == pytest.approx(720 / 17640, abs=1e-6)
     assert float(annual[0]["lst_mean_c"]) > 20
     assert annual[2]["thermal_valid_frac"] == ""
