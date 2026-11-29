@@ -88,3 +88,11 @@ def test_out_of_range_indices_are_flagged_for_review_without_clipping():
     assert release._index_status(0, 0) == "no_out_of_range_values_detected"
     assert release._index_status(2, 0) == "unreviewed_out_of_range"
     assert release._index_status(0, 1) == "unreviewed_out_of_range"
+
+
+def test_index_range_audit_requires_a_nonzero_reflectance_denominator():
+    audit_path = (release.ROOT / "results" / "thermal" / "release" / release.RELEASE_ID
+                  / "index_range_audit.csv")
+    if audit_path.exists():
+        audit = pd.read_csv(audit_path)
+        assert audit["minimum_nonzero_absolute_reflectance_sum"].notna().all()

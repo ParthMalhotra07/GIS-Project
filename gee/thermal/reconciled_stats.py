@@ -188,7 +188,7 @@ def _index_range_audit(ee_api, stack, env, grid: dict, geometry: dict, year: int
             "minimum_raw_value": minmax.get(f"{name}_min"),
             "maximum_raw_value": minmax.get(f"{name}_max"),
             "below_minus_one_pixels": below_count, "above_plus_one_pixels": above_count,
-            "minimum_nonzero_absolute_reflectance_sum": minimum_denominator.get(f"{name}_abs_den_min"),
+            "minimum_nonzero_absolute_reflectance_sum": minimum_denominator.get(f"{name}_abs_den"),
             "status": _index_status(below_count, above_count),
             "action": "preserve raw values; review if outside [-1,1]; do not clip automatically",
         })
