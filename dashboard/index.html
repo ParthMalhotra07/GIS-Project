@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIS Heat Explorer</title>
+<style>
+:root{color-scheme:light;font:15px/1.5 system-ui,sans-serif;color:#183230;background:#edf3ef}
+body{margin:0}header{background:#153d36;color:#f5fff7;padding:26px max(20px,5vw)}
+h1,h2,p{margin:0}h1{font-size:clamp(1.7rem,4vw,2.7rem)}h2{font-size:1.1rem;margin:0 0 11px}
+main{max-width:1450px;margin:auto;padding:23px max(16px,4vw) 48px}
+#status{border-left:4px solid #bd8235;background:#fff6de;padding:8px 13px;margin-bottom:17px}
+.controls,.columns,.lower{display:grid;gap:14px}.controls{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+.columns,.lower{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}
+section,.panel{background:#fff;border:1px solid #cddbd3;border-radius:10px;padding:15px;min-width:0}
+label{display:block;font-weight:650}select,input,button{font:inherit;padding:7px 9px;border:1px solid #91a69b;border-radius:5px;background:#fff;color:inherit}
+select,input{width:100%;box-sizing:border-box}button{background:#215345;color:#fff;cursor:pointer}
+canvas{width:100%;aspect-ratio:1.3;display:block;background:#eff4f2;border-radius:5px;cursor:crosshair}
+pre{overflow:auto;white-space:pre-wrap;word-break:break-word;background:#f4f7f5;padding:9px;max-height:270px}
+small,#legend{display:block;margin-top:8px;color:#426257}form{display:flex;gap:8px}form input{flex:1}
+.pager{display:flex;align-items:center;gap:8px;margin-top:8px}details{margin-top:8px}
+@media(max-width:730px){.controls{grid-template-columns:1fr 1fr}.columns,.lower{grid-template-columns:1fr}}
+</style>
+<header><h1>GIS Heat Explorer</h1><p>Land cover, land-surface temperature and reviewed evidence for Electronic City–Anekal</p></header>
+<main>
+<p id="status" role="status">Opening release…</p>
+<div class="controls">
+<label>Start year<select id="start"></select></label>
+<label>End year<select id="end"></select></label>
+<label>Start map layer<select id="layer"></select></label>
+<label>End map layer<select id="endLayer"></select></label>
+<label>Selected cell<select id="cell"></select></label>
+</div>
+<div class="columns">
+<section><h2 id="yearA">Start map</h2><canvas id="mapA" aria-label="Start year map. Use selected cell list for keyboard navigation."></canvas></section>
+<section><h2 id="yearB">End map</h2><canvas id="mapB" aria-label="End year map. Use selected cell list for keyboard navigation."></canvas></section>
+</div>
+<p id="legend"></p>
+<div class="lower">
+<section><h2>Cell evidence</h2><pre id="cellEvidence">Select a cell.</pre></section>
+<section><h2>Ask about this cell</h2><form id="ask"><input id="question" aria-label="Evidence question" placeholder="What land-cover change was mapped here?" maxlength="500" required><button>Ask</button></form><p id="answer" aria-live="polite"></p><pre id="citations" hidden></pre></section>
+</div>
+<section>
+<h2>Analytical results</h2>
+<div class="controls">
+<label>Feature<select id="feature"></select></label>
+<label>Scope<select id="scope"><option value="all">All records</option><option value="cell">Selected cell</option></select></label>
+<label>Scenario<select id="scenario"><option value="">All scenarios</option></select></label>
+<label>Budget<select id="budget"><option value="">All budgets</option></select></label>
+<label>Strategy<select id="strategy"><option value="">All strategies</option></select></label>
+</div>
+<p id="featureStatus" role="status"></p>
+<div class="pager"><button id="previous">Previous</button><button id="more">Next</button><span id="range"></span></div>
+<pre id="rows"></pre>
+<details><summary>Methods and summary</summary><pre id="summary"></pre></details>
+</section>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const titles = {F01:'Land-cover QA',F02:'Population exposure',F03:'Matched thermal comparison',F04:'Facility exposure',F05:'Intervention allocation',F06:'Cooling-distance profiles',F09:'Heat backtest',F10:'Growth backtest',F11:'Conditional cooling scenarios'};
+const categoryColors={built_frac:'#ac484a',veg_frac:'#48834a',agri_barren_frac:'#ceaa63',water_frac:'#448bb0',hot:'#b94736',not_hot:'#689b84'};
+let release, offset=0, maps, mapRequest=0, cellRequest=0, featureRequest=0;
+const paths={mapA:[],mapB:[]};
+function fill(id, entries){el(id).replaceChildren(...entries.map(([value,label])=>new Option(label,value)));}
+function params(){return {release:release.release_id,cell:el('cell').value,start:el('start').value,end:el('end').value};}
+async function api(path,data={}){
+  const response=await fetch(path+'?'+new URLSearchParams(data));
+  const payload=await response.json();
+  if(!response.ok) throw Error(payload.error);
+  return payload;
+}
+function dump(id,data){el(id).textContent=JSON.stringify(data,null,2);}
+function report(error){el('status').textContent=error.message;}
+function polygons(geometry){return geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;}
+function draw(canvas,index){
+  const cx=canvas.getContext('2d');
+  const ratio=window.devicePixelRatio||1;
+  canvas.width=canvas.clientWidth*ratio;
+  canvas.height=canvas.clientHeight*ratio;
+  paths[canvas.id]=[];
+  const data=maps?.[index];
+  if(!data?.cells.length)return;
+  const coords=data.cells.flatMap(cell=>polygons(cell.geometry).flat(1).flat(1));
+  let xmin=Infinity,ymin=Infinity,xmax=-Infinity,ymax=-Infinity;
+  for(const [x,y] of coords){xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y);}
+  const lonScale=Math.cos((ymax+ymin)*Math.PI/360);
+  const w=(xmax-xmin)*lonScale, h=ymax-ymin;
+  const factor=Math.min((canvas.width-20*ratio)/(w||1),(canvas.height-20*ratio)/(h||1));
+  const x0=(canvas.width-w*factor)/2,y0=(canvas.height-h*factor)/2;
+  for(const cell of data.cells){
+    const path=new Path2D();
+    for(const polygon of polygons(cell.geometry)){
+      for(const ring of polygon){
+        ring.forEach(([x,y],i)=>path[i?'lineTo':'moveTo'](x0+(x-xmin)*lonScale*factor,y0+(ymax-y)*factor));
+        path.closePath();
+      }
+    }
+    const value=cell.values[index];
+    const range=data.scale;
+    const color=typeof value==='number'&&range
+      ? 'hsl('+(200-180*((value-range[0])/(range[1]-range[0]||1)))+' 58% 46%)'
+      : categoryColors[value] || '#ccd6ce';
+    cx.fillStyle=color; cx.fill(path,'evenodd');
+    if(cell.id===el('cell').value){cx.strokeStyle='#152f29';cx.lineWidth=2*ratio;cx.stroke(path);}
+    paths[canvas.id].push([path,cell.id]);
+  }
+}
+function redraw(){draw(el('mapA'),0);draw(el('mapB'),1);}
+async function updateMaps(){
+  const request=++mapRequest;
+  const p=params();
+  const layer=el('layer').value, endLayer=el('endLayer').value||layer;
+  const requestMap=metric=>api('/api/map',{layer:metric,start:p.start,end:p.end});
+  const result=await requestMap(layer);
+  const next=layer===endLayer?result:await requestMap(endLayer);
+  if(request!==mapRequest)return;
+  maps=[result,next];
+  el('yearA').textContent=p.start+' observation';
+  el('yearB').textContent=p.end+' observation';
+  const legend=el('layer').value==='Dominant mapped land cover'?'Red built-up · Green vegetation · Tan agriculture/barren · Blue water':
+    el('layer').value==='Hotspot status'?'Red hot · Green tested non-hot': 'Shared color scale across all release years';
+  const layerInfo=result.scale?legend+' · '+result.scale.map(v=>v.toFixed(2)).join(' to '):legend;
+  const source=el('layer').value==='Dominant mapped land cover'?'class_id':(el('layer').value==='NDVI'?'ndvi':
+    el('layer').value==='NDBI'?'ndbi':el('layer').value==='NDWI'?'ndwi':'lst_c');
+  const windows=[p.start,p.end].map(year=>[year,release.source_windows[year]?.[source]])
+    .filter(([,value])=>value).map(([year,value])=>year+' '+value).join(' · ');
+  el('legend').textContent=result.status==='available'?(layer===endLayer?layerInfo:layer+' / '+endLayer+' · Per-layer scales')+' · Grey unavailable'+(windows?' · '+windows:''):'Historical layers await review.';
+  redraw();
+}
+async function updateCell(){
+  const request=++cellRequest;
+  const data=await api('/api/cell',params());
+  if(request!==cellRequest)return;
+  dump('cellEvidence',data);
+  el('answer').textContent='';
+  el('citations').hidden=true;
+}
+async function updateFeature(){
+  const request=++featureRequest;
+  const p={feature:el('feature').value,offset:String(offset)};
+  if(el('scope').value==='cell')p.cell=el('cell').value;
+  for(const name of ['scenario','budget','strategy'])if(el(name).value)p[name]=el(name).value;
+  const result=await api('/api/feature',p);
+  if(request!==featureRequest)return;
+  fill('scenario',[['','All scenarios'],...result.scenarios.map(name=>[name,name])]);
+  fill('budget',[['','All budgets'],...result.budgets.map(v=>[v,v])]);
+  fill('strategy',[['','All strategies'],...result.strategies.map(v=>[v,v])]);
+  for(const name of ['scenario','budget','strategy'])el(name).value=p[name]||'';
+  el('featureStatus').textContent=result.status.replaceAll('_',' ');
+  el('range').textContent=result.total? (offset+1)+'–'+Math.min(offset+30,result.total)+' of '+result.total:'No rows';
+  el('previous').disabled=offset===0;
+  el('more').disabled=offset+30>=result.total;
+  dump('rows',result.rows);dump('summary',result.summary);
+}
+function selectCell(){
+  redraw();offset=0;
+  updateCell().catch(report);updateFeature().catch(report);
+}
+for(const id of ['mapA','mapB']){
+  el(id).addEventListener('click',event=>{
+    const canvas=el(id), bounds=canvas.getBoundingClientRect(), cx=canvas.getContext('2d');
+    const x=(event.clientX-bounds.left)*canvas.width/bounds.width;
+    const y=(event.clientY-bounds.top)*canvas.height/bounds.height;
+    const selected=paths[id].find(([path])=>cx.isPointInPath(path,x,y,'evenodd'));
+    if(selected){el('cell').value=selected[1];selectCell();}
+  });
+}
+el('cell').onchange=selectCell;
+for(const id of ['start','end','layer','endLayer'])el(id).onchange=()=>{updateMaps().catch(report);updateCell().catch(report);};
+for(const id of ['feature','scenario','scope','budget','strategy'])el(id).onchange=()=>{
+  if(id==='feature'||id==='scope')for(const field of ['scenario','budget','strategy'])el(field).value='';offset=0;updateFeature().catch(report);};
+el('previous').onclick=()=>{offset=Math.max(0,offset-30);updateFeature().catch(report);};
+el('more').onclick=()=>{offset+=30;updateFeature().catch(report);};
+window.addEventListener('resize',redraw);
+el('ask').onsubmit=async event=>{
+  event.preventDefault();
+  try {
+    const p=params();
+    const result=await api('/api/ask',{...p,question:el('question').value});
+    if(JSON.stringify(params())!==JSON.stringify(p))return;
+    el('answer').textContent=result.answer;
+    dump('citations',{status:result.status,reason:result.reason,evidence:result.evidence});
+    el('citations').hidden=false;
+  } catch(error){report(error);}
+};
+async function start(){
+  release=await api('/api/info');
+  el('status').textContent=(release.is_fixture?'Synthetic fixture · ':release.historical_available?'Reviewed release · ':'Awaiting review · ')+release.release_id+' · '+release.grid_id;
+  for(const id of ['start','end'])fill(id,release.years.map(year=>[year,year]));
+  el('end').value=release.years[1]??release.years[0];
+  fill('cell',release.cells.map(cell=>[cell,cell]));
+  fill('layer',release.layers.map(layer=>[layer,layer]));
+  fill('endLayer',[['','Same layer'],...release.layers.map(layer=>[layer,layer])]);
+  fill('feature',Object.entries(titles).map(([key,title])=>[key,title+' · '+release.features[key].replaceAll('_',' ')]));
+  await Promise.all([updateMaps(),updateCell(),updateFeature()]);
+}
+start().catch(report);
+</script>

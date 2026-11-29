@@ -1,0 +1,19 @@
+{
+  "version": "urban-expansion-2020-2025-v1",
+  "seed": 42,
+  "minimum_start_lulc_coverage": 0.8,
+  "minimum_joint_lulc_coverage": 0.8,
+  "minimum_start_nonbuilt_frac": 0.3,
+  "minimum_joint_start_nonbuilt_frac": 0.3,
+  "positive_new_built_frac": 0.2,
+  "sensitivity_new_built_frac": 0.3,
+  "neighbour_radius_m": 900,
+  "distance_cap_m": 1200,
+  "block_size_m": 4800,
+  "validation_buffer_m": 2400,
+  "holdout_every": 5,
+  "cv_folds": 3,
+  "minimum_class_per_fold": 2,
+  "minimum_test_spatial_blocks": 5,
+  "bootstrap_replicates": 399
+}

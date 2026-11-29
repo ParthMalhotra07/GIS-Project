@@ -1,0 +1,7 @@
+{
+  "period": [2015, 2020],
+  "scenarios": {
+    "primary": {"coverage": 0.8, "vegetation": 0.5, "gain_loss": 0.25, "conversion": 0.2, "stability": 0.1, "persistence": 0.4, "distance_m": 2000, "vegetation_caliper": 0.15, "lst_caliper_c": 1.5},
+    "strict": {"coverage": 0.9, "vegetation": 0.55, "gain_loss": 0.3, "conversion": 0.25, "stability": 0.08, "persistence": 0.5, "distance_m": 1500, "vegetation_caliper": 0.12, "lst_caliper_c": 1.2}
+  }
+}

@@ -1,0 +1,7 @@
+grid_id,release_id,is_fixture,variant,start_year,end_year,cell_id,flag,observed,threshold,rule,review_status
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,archived_aligned_v4,2005,2010,AOI,class_disappearance,1905->0,0,class 3 disappeared on archived pairwise support,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,archived_aligned_v4,2005,2025,AOI,class_disappearance,13712->0,0,class 4 disappeared on archived pairwise support,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,archived_aligned_v4,2010,2015,AOI,class_disappearance,1941->0,0,class 4 disappeared on archived pairwise support,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,archived_aligned_v4,2020,2025,AOI,class_disappearance,12226->0,0,class 4 disappeared on archived pairwise support,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,archived_aligned_v4,2020,2025,AOI,large_built_up_loss,0.3747455733081456,0.3,net mapped built-up loss divided by common valid count,unreviewed
+DAYAL_32643_30M_BBOX_V1_300M_V1,archived-consumer-qa-v1,False,archived_aligned_v4,2005,2025,AOI,large_built_up_loss,0.4109049275632242,0.3,net mapped built-up loss divided by common valid count,unreviewed

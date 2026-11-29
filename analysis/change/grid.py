@@ -8,16 +8,12 @@ import json
 from pathlib import Path
 
 from affine import Affine
-import fiona
 import numpy as np
-from pyproj import Transformer
-from rasterio.crs import CRS
-from rasterio.transform import array_bounds
+from pyproj import CRS, Transformer
 import shapely
 from shapely.geometry import box, mapping, shape
 from shapely.ops import transform
 
-from gee.prep import final
 
 ROOT = Path(__file__).resolve().parents[2]
 BLOCK = 10
@@ -88,23 +84,22 @@ def load_contract(root=ROOT):
     return grid, geometry, config
 
 
-def eligible_pixels(grid, wgs84_aoi):
-    """Centre inclusion, including points on AOI boundary; never pad pixels.
+def array_bounds(height, width, affine):
+    """Bounds for the north-up affine guaranteed by Grid."""
+    west, north = affine @ (0, 0)
+    east, south = affine @ (width, height)
+    return west, south, east, north
 
-    Reuse Dayal's accepted full-study rectangle implementation. For polygonal
-    AOIs use the same inverse-projected centres, with covers/intersects semantics.
-    Straight projected edges are deliberately not used as an AOI approximation.
-    """
-    geometry = mapping(wgs84_aoi)
-    try:
-        final.bbox(geometry)
-    except (AssertionError, ValueError, KeyError):
-        cols, rows = np.meshgrid(np.arange(grid.width)+.5, np.arange(grid.height)+.5)
-        x, y = grid.affine.c+30*cols, grid.affine.f-30*rows
-        lon, lat = Transformer.from_crs(grid.crs, 4326, always_xy=True).transform(x, y)
-        return shapely.intersects_xy(wgs84_aoi, lon, lat)
-    return final.eligible_pixels(dict(crs=grid.crs, transform=list(grid.affine)[:6],
-                                      width=grid.width, height=grid.height), geometry)
+
+def eligible_pixels(grid, wgs84_aoi):
+    """Dayal's inverse-projected pixel-centre rule, including AOI boundaries."""
+    x, y = np.meshgrid(grid.affine.c + grid.affine.a * (np.arange(grid.width) + .5),
+                       grid.affine.f + grid.affine.e * (np.arange(grid.height) + .5))
+    lon, lat = Transformer.from_crs(grid.crs, 4326, always_xy=True).transform(x, y)
+    west, south, east, north = wgs84_aoi.bounds
+    if wgs84_aoi.equals(box(west, south, east, north)):
+        return (lon >= west) & (lon <= east) & (lat >= south) & (lat <= north)
+    return shapely.intersects_xy(wgs84_aoi, lon, lat)
 
 
 def projected_aoi(grid, wgs84_aoi):
@@ -166,7 +161,7 @@ def select_window(grid, features, *, row, col, height, width):
 def check_alignment(dataset, grid, *, row=0, col=0, height=None, width=None):
     expected, height, width = grid.window(row, col, height, width)
     errors = []
-    if dataset.crs != CRS.from_user_input(grid.crs):
+    if dataset.crs is None or CRS.from_user_input(dataset.crs) != CRS.from_user_input(grid.crs):
         errors.append(f'CRS {dataset.crs} != {grid.crs}')
     if not np.allclose(dataset.transform[:6], expected[:6], rtol=0, atol=1e-7):
         errors.append(f'EE affine {list(dataset.transform)[:6]} != {list(expected)[:6]}')
@@ -180,6 +175,7 @@ def check_alignment(dataset, grid, *, row=0, col=0, height=None, width=None):
 
 
 def write_cells(path, grid, features):
+    import fiona
     path = Path(path)
     if path.exists():
         raise FileExistsError(f'{path}: preserve existing output; choose a new path')
