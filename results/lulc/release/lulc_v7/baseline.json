@@ -1,0 +1,32 @@
+{
+  "release_id": "lulc_v7",
+  "baseline_outputs": {
+    "metrics_path": "results/lulc/metrics.csv",
+    "metrics_committed_at": "cc94229417d899ad3ce494fafc5f324c02e018b6",
+    "model_selection_path": "results/lulc/model_selection.txt",
+    "model_selection_committed_at": "4a57879e5372c4625a95be6e4e52ba80a97201fe",
+    "manifest_path": "manifests/parth.csv",
+    "metrics_input_release_id": "not recorded in original metrics; direct imagery source/window cannot be conclusively bound",
+    "metric_output_type": "held-out development metrics using landsat_spectral labels",
+    "selected_model_record": "Selected model family: RF\nSelection method: GroupKFold by block_id, training split only; test OA is not used for selection.\nMean training-fold CV OA per family: {\"CART\": 0.7446666666666667, \"RF\": 0.7686666666666666, \"SVM\": 0.7326666666666667}\nPer-year mean training-fold CV OA: {\"CART\": {\"2005\": 0.686667, \"2010\": 0.9, \"2015\": 0.653333, \"2020\": 0.83, \"2025\": 0.653333}, \"RF\": {\"2005\": 0.726667, \"2010\": 0.833333, \"2015\": 0.72, \"2020\": 0.87, \"2025\": 0.693333}, \"SVM\": {\"2005\": 0.636667, \"2010\": 0.743333, \"2015\": 0.743333, \"2020\": 0.77, \"2025\": 0.77}}\nSettings: {\"n_estimators\": 100, \"n_jobs\": -1, \"random_state\": 42}\nRun at: 2026-11-25T16:36:53.598969+00:00\n"
+  },
+  "labels": {
+    "site_year_rows": 200,
+    "unique_anchor_sites": 40,
+    "years": [
+      2005,
+      2010,
+      2015,
+      2020,
+      2025
+    ],
+    "all_sources": [
+      "landsat_spectral"
+    ],
+    "independent_geographic_samples": 40,
+    "interpretation": "Repeated site-year rows are not independent sites; the 200 rows represent 40 anchor locations repeated across five years.",
+    "train_test_block_overlap": []
+  },
+  "independent_accuracy": "blocked_not_evaluated_no_independent_dated_reference_evidence_in_checkout",
+  "quality_gate": "not_passed_development_only_spectral_label_metrics"
+}

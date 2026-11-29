@@ -1,0 +1,80 @@
+{
+  "source_release_id": "lulc_v7",
+  "years": [
+    2020,
+    2025
+  ],
+  "support_rule": "class > 0 in both primary endpoint maps and AOI pixel center inside confirmed boundary",
+  "eligible_aoi_pixel_centers": 1202707,
+  "common_valid_pixel_count": 1202707,
+  "joint_coverage_fraction": 1.0,
+  "coverage_rule_checks": {
+    "0.5": true,
+    "0.8": true,
+    "0.9": true
+  },
+  "class_pixel_counts_common_support": {
+    "2020": {
+      "1": 1031063,
+      "2": 162668,
+      "3": 0,
+      "4": 8976
+    },
+    "2025": {
+      "1": 90389,
+      "2": 1096013,
+      "3": 16305,
+      "4": 0
+    }
+  },
+  "class_area_m2_common_support": {
+    "2020": {
+      "1": 927956700,
+      "2": 146401200,
+      "3": 0,
+      "4": 8078400
+    },
+    "2025": {
+      "1": 81350100,
+      "2": 986411700,
+      "3": 14674500,
+      "4": 0
+    }
+  },
+  "class_fractions_common_support": {
+    "2020": {
+      "1": 0.8572852739694705,
+      "2": 0.1352515616854313,
+      "3": 0.0,
+      "4": 0.007463164345098183
+    },
+    "2025": {
+      "1": 0.07515463034637697,
+      "2": 0.9112884518008126,
+      "3": 0.013556917852810369,
+      "4": 0.0
+    }
+  },
+  "built_up_change": {
+    "pixels_2020": 1031063,
+    "pixels_2025": 90389,
+    "pixel_delta": -940674,
+    "area_delta_m2": -846606600,
+    "percent_change_vs_2020": -91.23341638677753,
+    "denominator_pixel_count": 1202707,
+    "denominator_area_m2": 1082436300
+  },
+  "transition_pixel_counts_common_support": {
+    "11": 87077,
+    "12": 935088,
+    "13": 8898,
+    "21": 3223,
+    "22": 158148,
+    "23": 1297,
+    "41": 89,
+    "42": 2777,
+    "43": 6110
+  },
+  "built_up_to_vegetation_pixels": 935088,
+  "vegetation_to_built_up_pixels": 3223
+}
