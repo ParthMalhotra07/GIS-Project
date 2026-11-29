@@ -8,5 +8,8 @@
   "partial_cells": 399,
   "downstream_reanalysis": "required on updated source release by respective owners",
   "consumer_access": "not_evaluated under teammate accounts",
-  "independent_reference_validation": "not_evaluated"
+  "independent_reference_validation": "not_evaluated",
+  "navya_denominator_cause_status": "unresolved",
+  "navya_denominator_requirement_complete": false,
+  "navya_denominator_reconciliation_path": "reconciliation_v1/navya_denominator_reconciliation.json"
 }

@@ -22,9 +22,16 @@ L8-only and L9-only source comparisons. All use Collection 2 Tier 1 L2SP.
 Sensor bands, scaling, QA masks and limitations are in `config/grid.json`.
 
 There are 1,202,707 eligible source pixel centres and 12,211 nonempty 300 m
-cells; 399 cells have fewer than 100 eligible centres (minimum: 3). The historical consumer
-cell denominators match exactly. A polygon made from four projected corners
-disagrees at 277 pixels; it is an approximation of curved geographic edges.
+cells; 399 cells have fewer than 100 eligible centres (minimum: 3). These counts
+match **`analysis/change/cells.gpkg`, layer `cells`**, exactly. This comparison
+does not reconcile Navya's `results/thermal/cell_stats_*.csv` tables. Each of
+those five tables totals **1,202,711**, with **46 differing cells per year**.
+The specific denominator-cause requirement remains **open/unresolved**; see
+the [direct comparison and read-only reproduction](reconciliation_v1/README.md).
+
+A polygon made from four projected corners totals 1,202,708 and disagrees at
+277 pixels with the accepted mask; it is an approximation of curved geographic edges.
+That diagnostic does **not** establish the cause of Navya's 1,202,711 count.
 `mask_reconciliation.json` and `projected_edge_differences.csv` document this
 without changing the accepted AOI. Use inverse-WGS84 centre inclusion.
 
@@ -64,6 +71,9 @@ The full regression suite passes **141 tests** (five warnings in historical
 degenerate/disconnected hotspot fixtures); **11 current-workflow tests** also
 pass in an isolated environment where rasterio is absent. Console logs are
 `tests_full.txt` and `tests_isolated.txt`.
+The denominator/evidence follow-up passes [148 full-suite tests](reconciliation_v1/tests_full.txt)
+with the same five historical warnings and [18 isolated tests](reconciliation_v1/tests_isolated.txt).
+The original source-release logs above remain preserved.
 
 All **14 real source products** are exported and producer-verified: stack/QA
 pairs for five primary years and the two 2025 sensor sensitivities. Every EE
@@ -74,8 +84,16 @@ reopened for exact pixel equality, grid, units, dtype and nodata. This ran in
 the isolated environment without rasterio. `real_release_log.txt`, the seven
 per-run `validation_real.json` records, and `completion.json` hold the evidence.
 
-Use `manifests/dayal_shared_contract_v2.csv` for the 14 asset IDs, relative
-file paths, producing commits and file checksums. Asset root:
+Use the [source manifest](../../../manifests/dayal_shared_contract_v2.csv) for
+the 14 asset IDs, relative file paths, producing commits and file checksums.
+It now also provides per-sensor scene counts, optical/thermal/joint valid
+fractions, and repository-relative `run_metadata_path`, `scene_inventory_path`,
+`scene_summary_path`, `coverage_evidence_path`, and `producer_validation_path`.
+The linked per-run scene inventory contains actual product IDs and UTC dates.
+Filter the shared [scene summary](scene_summary.csv) and [coverage](coverage.csv)
+by the manifest row's `year` and `variant`; [all scene rows](scenes.csv) also
+carry those keys. No raster export or pixel checksum changed in this update.
+Asset root:
 `projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/`.
 Files are under `GIS_DATA_DIR/final/shared_contract_v2/{variant}/`.
 All primary optical and thermal coverages exceed 99.99%; tiny missing areas
@@ -94,6 +112,9 @@ comparisons and thresholds after those compatible products exist. Existing
 published analyses describe historical inputs; none are silently relabelled v2.
 The frozen `gee/prep/legacy_grid_v1.json` preserves the historical Jan–Mar
 pilot/final reproduction path while current `config/grid.json` governs v2.
+Navya must also rerun eligible and joint-valid counts on the accepted mask;
+replacing only the denominator column would leave statistics on mismatched
+pixel support. No historical thermal tables are corrected by this branch.
 
 Consumer access under teammates' accounts remains `not_evaluated`. Independent
 dated reference validation remains `not_evaluated`; Landsat-derived development

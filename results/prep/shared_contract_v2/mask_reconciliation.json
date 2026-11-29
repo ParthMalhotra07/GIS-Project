@@ -54,6 +54,10 @@
     "100": 11812
   },
   "historical_cell_differences": [],
+  "historical_cell_comparison_source": "analysis/change/cells.gpkg, layer cells only; not Navya thermal tables",
+  "navya_reconciliation_path": "reconciliation_v1/navya_denominator_reconciliation.json",
+  "navya_denominator_cause_status": "unresolved",
+  "navya_denominator_requirement_complete": false,
   "projected_corner_approximation_pixels": 1202708,
   "projected_corner_vs_inverse_centre_disagreements": 277,
   "rule": "Use inverse-WGS84 pixel centres; straight projected-corner approximation is diagnostic only",

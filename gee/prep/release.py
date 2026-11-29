@@ -40,6 +40,54 @@ def table(path, rows):
         writer.writerows(rows)
 
 
+def manifest_evidence(run, record, evidence):
+    """Repository-relative references; scene inventory holds actual IDs and UTC dates."""
+    base = evidence.relative_to(ROOT).as_posix()
+    per_run = f"{base}/{run['variant']}/{run['year']}"
+    fractions = {row['domain']: row['valid_fraction'] for row in record['coverage']}
+    return dict(sensor_scene_counts_json=json.dumps(run['sensors'], sort_keys=True),
+                run_metadata_path=f'{per_run}/run.json', scene_inventory_path=f'{per_run}/scenes.json',
+                scene_summary_path=f'{base}/scene_summary.csv', coverage_evidence_path=f'{base}/coverage.csv',
+                producer_validation_path=f'{per_run}/validation_real.json',
+                optical_valid_fraction=fractions['optical'], thermal_valid_fraction=fractions['thermal'],
+                joint_valid_fraction=fractions['optical_thermal_joint'])
+
+
+def scene_summary(run, scenes):
+    if not scenes or len(scenes) != run['scene_count']:
+        raise ValueError('Scene inventory count differs from the run')
+    timestamps = [scene['acquisition_utc'] for scene in scenes]
+    if any(not run['dates'][0] <= date[:10] < run['dates'][1] for date in timestamps):
+        raise ValueError('Actual scene date outside the fixed window')
+    months = Counter(date[5:7] for date in timestamps)
+    return dict(year=run['year'], variant=run['variant'], scene_count=len(scenes),
+                first_acquisition_utc=min(timestamps), last_acquisition_utc=max(timestamps),
+                january_scenes=months['01'], february_scenes=months['02'], march_scenes=months['03'],
+                april_scenes=months['04'], missing_months=','.join(m for m in ('01', '02', '03', '04') if not months[m]),
+                window_policy='January 1 inclusive to May 1 exclusive; not widened')
+
+
+def link_evidence(evidence):
+    """Enrich an already verified manifest offline, without recomputing raster exports."""
+    path = ROOT / 'manifests' / f'dayal_{evidence.name}.csv'
+    with path.open(encoding='utf-8', newline='') as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        directory = evidence / row['variant'] / row['year']
+        run = json.loads((directory / 'run.json').read_text(encoding='utf-8'))
+        record = json.loads((directory / 'validation_real.json').read_text(encoding='utf-8'))
+        if (row['asset_uri'] != run['asset_ids'][row['product']] or row['commit'] != run['producing_commit']
+                or row['commit'] != record['producing_commit'] or row['sha256'] != record['tiffs'][row['product']]['sha256']):
+            raise ValueError('Manifest differs from existing producer verification')
+        references = manifest_evidence(run, record, evidence)
+        for name, value in references.items():
+            if name.endswith('_path') and not (ROOT / value).is_file():
+                raise FileNotFoundError(value)
+        row.update(references)
+    table(path, rows)
+    print('Linked scene, sensor-count and coverage evidence for', len(rows), 'manifest products')
+
+
 def jobs(grid):
     return [(int(y), 'primary') for y in grid['source_contract']['sensor_by_year']] + [
         (2025, v) for v in grid['source_contract']['sensitivity_2025']]
@@ -258,7 +306,7 @@ def verify(ee, evidence, data_dir):
     cells = contract.cell_counts(eligible)
     table(evidence / 'cell_eligibility.csv', [dict(cell_id=f'r{r:03d}_c{c:03d}',
           eligible_pixel_count=int(cells[r, c])) for r, c in zip(*np.where(cells > 0))])
-    manifests, coverage_rows, scene_rows, arrays, cell_rows = [], [], [], {}, []
+    manifests, coverage_rows, scene_rows, arrays, cell_rows, summaries = [], [], [], {}, [], []
     for path in sorted(evidence.glob('*/*/run.json')):
         run = json.loads(path.read_text(encoding='utf-8'))
         if run['contract_sha256'] != contract.sha256(evidence / 'contract.json'):
@@ -320,7 +368,7 @@ def verify(ee, evidence, data_dir):
                                   sha256=record['tiffs'][product]['sha256'], commit=run['producing_commit'],
                                   contract_sha256=run['contract_sha256'], scene_count=run['scene_count'],
                                   start_inclusive=run['dates'][0], end_exclusive=run['dates'][1], status='producer_verified',
-                                  consumer_access='not_evaluated'))
+                                  consumer_access='not_evaluated', **manifest_evidence(run, record, evidence)))
         save(validation_path, record)
         coverage_rows.extend(rows)
         by_domain = {name: contract.cell_counts(mask) for name, mask in masks.items()}
@@ -329,6 +377,7 @@ def verify(ee, evidence, data_dir):
                               **{f'{name}_valid_pixels': int(counts[r, col]) for name, counts in by_domain.items()})
                          for r, col in zip(*np.where(cells > 0)))
         scenes = json.loads((path.parent / 'scenes.json').read_text(encoding='utf-8'))
+        summaries.append(scene_summary(run, scenes))
         scene_rows.extend(dict(year=run['year'], variant=run['variant'], **scene) for scene in scenes)
         arrays[(run['year'], run['variant'])] = (stack, masks)
         print('verified', run['year'], run['variant'], [(r['domain'], round(r['valid_fraction'], 6)) for r in rows], flush=True)
@@ -348,6 +397,7 @@ def verify(ee, evidence, data_dir):
                                     evidence='real_reopened_assets; sensitivity minus combined primary'))
     table(evidence / 'coverage.csv', coverage_rows)
     table(evidence / 'scenes.csv', scene_rows)
+    table(evidence / 'scene_summary.csv', summaries)
     table(evidence / 'sensitivity_2025.csv', sensitivity)
     table(evidence / 'annual_source_cell_coverage.csv', cell_rows)
     years = sorted(year for year, variant in arrays if variant == 'primary')
@@ -369,22 +419,27 @@ def verify(ee, evidence, data_dir):
           validated_utc=datetime.now(timezone.utc).isoformat(),
           grid_id=grid['grid_id'], eligible_pixels=int(eligible.sum()), cells=int((cells > 0).sum()),
           partial_cells=int(((cells > 0) & (cells < 100)).sum()),
+          navya_denominator_cause_status='unresolved', navya_denominator_requirement_complete=False,
+          navya_denominator_reconciliation_path='reconciliation_v1/navya_denominator_reconciliation.json',
           downstream_reanalysis='required on updated source release by respective owners',
           consumer_access='not_evaluated under teammate accounts', independent_reference_validation='not_evaluated'))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['submit', 'status', 'verify'])
+    parser.add_argument('action', choices=['submit', 'status', 'verify', 'link-evidence'])
     parser.add_argument('--version', default='shared_contract_v2')
     parser.add_argument('--data-dir', type=Path, default=Path(os.environ.get('GIS_DATA_DIR', ROOT / 'GIS_DATA_DIR')))
     args = parser.parse_args()
     if not re.fullmatch('[A-Za-z0-9_-]+', args.version):
         parser.error('Version must be a single safe path component')
+    evidence = ROOT / 'results/prep' / args.version
+    if args.action == 'link-evidence':
+        link_evidence(evidence)
+        return
     import ee
     config = json.loads((ROOT / 'config/earthengine.json').read_text(encoding='utf-8'))
     ee.Initialize(project=config['project'])
-    evidence = ROOT / 'results/prep' / args.version
     if args.action == 'submit':
         submit(ee, *contract.load(), config, evidence, args.version)
     elif args.action == 'status':

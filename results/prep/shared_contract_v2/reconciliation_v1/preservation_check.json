@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "comparison_ref": "8d13950",
+  "historical_tracked_artifacts_unchanged": 484,
+  "historical_local_tiffs_unchanged": 24,
+  "v2_private_raster_checksums_unchanged": 14,
+  "v2_per_run_validation_records_unchanged": 7,
+  "original_manifest_columns_and_values_unchanged": true,
+  "manifest_evidence_references_exist": true,
+  "navya_thermal_tables_unchanged": true,
+  "config_aoi_grid_and_class_files_unchanged": true,
+  "navya_denominator_requirement_complete": false
+}

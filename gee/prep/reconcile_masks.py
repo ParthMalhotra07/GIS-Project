@@ -12,9 +12,11 @@ import tifffile
 
 from gee.prep import shared_contract as c
 from gee.prep.release import save, table
+from gee.prep.navya_reconciliation import audit as audit_navya
 
 
 def reconcile(evidence, data_dir):
+    evidence = Path(evidence)
     grid, geometry = c.load()
     eligible = c.eligible_pixels(grid, geometry)
     counts = c.cell_counts(eligible)
@@ -56,6 +58,9 @@ def reconcile(evidence, data_dir):
                   min_nonempty_cell_eligible_pixels=int(counts[counts > 0].min()),
                   cell_denominator_histogram={str(int(n)): int(v) for n, v in zip(*np.unique(counts[counts > 0], return_counts=True))},
                   historical_cell_differences=differences,
+                  historical_cell_comparison_source='analysis/change/cells.gpkg, layer cells only; not Navya thermal tables',
+                  navya_reconciliation_path='reconciliation_v1/navya_denominator_reconciliation.json',
+                  navya_denominator_cause_status='unresolved', navya_denominator_requirement_complete=False,
                   projected_corner_approximation_pixels=int(projected_approximation.sum()),
                   projected_corner_vs_inverse_centre_disagreements=len(changed),
                   rule='Use inverse-WGS84 pixel centres; straight projected-corner approximation is diagnostic only',
@@ -63,8 +68,9 @@ def reconcile(evidence, data_dir):
                   class_validity='not inferred from optical/thermal masks; class producer must supply it',
                   independent_reference_validation='not_evaluated')
     save(evidence / 'mask_reconciliation.json', result)
+    audit_navya(evidence, evidence / 'reconciliation_v1')
     if differences:
-        raise ValueError('Historical consumer cell denominators differ; coordinate before integration')
+        raise ValueError('analysis/change/cells.gpkg denominators differ; coordinate before integration')
     print(json.dumps({k: result[k] for k in ('eligible_pixels', 'eligible_cells', 'partial_cells',
           'projected_corner_vs_inverse_centre_disagreements')}))
 

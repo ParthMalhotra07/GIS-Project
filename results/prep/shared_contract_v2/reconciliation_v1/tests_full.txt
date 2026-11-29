@@ -1,0 +1,21 @@
+........................................................................ [ 48%]
+........................................................................ [ 97%]
+....                                                                     [100%]
+=============================== warnings summary ===============================
+tests/change/test_hotspots.py::test_island_exclusion_and_disconnected_components
+tests/change/test_hotspots.py::test_complete_neighbourhood_zero_analytical_variance_is_untested
+  /Users/dayalgupta/Desktop/GIS-Project/.venv/lib/python3.13/site-packages/esda/getisord.py:476: RuntimeWarning: divide by zero encountered in divide
+    z_scores = (statistic - expected_value) / np.sqrt(expected_variance)
+
+tests/change/test_hotspots.py::test_island_exclusion_and_disconnected_components
+tests/change/test_hotspots.py::test_complete_neighbourhood_zero_analytical_variance_is_untested
+  /Users/dayalgupta/Desktop/GIS-Project/.venv/lib/python3.13/site-packages/esda/getisord.py:392: RuntimeWarning: divide by zero encountered in divide
+    self.z_sim = (self.Gs - self.EG_sim) / self.seG_sim
+
+tests/change/test_hotspots.py::test_disconnected_components_keep_one_annual_population
+  /Users/dayalgupta/Desktop/GIS-Project/.venv/lib/python3.13/site-packages/libpysal/weights/util.py:819: UserWarning: The weights matrix is not fully connected:
+   There are 2 disconnected components.
+    w = W(neighbors, weights, ids, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+148 passed, 5 warnings in 14.07s

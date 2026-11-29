@@ -13,6 +13,11 @@ historical January–March products. `pilot.contract()` explicitly reads the
 frozen `legacy_grid_v1.json`; it does not describe the current primary window.
 Their existing outputs and `manifests/dayal.csv` remain historical evidence.
 The new release has its own manifest, `manifests/dayal_shared_contract_v2.csv`.
+Manifest evidence paths are relative to the repository root. Each row links
+its per-run actual scene IDs/dates, sensor counts and producer validation;
+shared coverage/scene-summary CSVs are selected by that row's year and variant.
+Refresh only these metadata links offline with
+`python -m gee.prep.release link-evidence --version shared_contract_v2`.
 Do not combine historical classifications with v2 temperatures and report
 them as matched inputs. Owners must update and rerun dependent analyses.
 
@@ -23,6 +28,10 @@ $env:PYTHONIOENCODING = "utf-8"
 python -m pip install -r gee/prep/requirements-shared.txt
 python -m pytest tests/prep/test_shared_contract.py -q
 python -m gee.prep.reconcile_masks
+# Directly compare all five historical Navya tables without changing them:
+python -m gee.prep.navya_reconciliation
+# Optional authenticated read-only reproduction of the historical eligibility path:
+python -m gee.prep.navya_reconciliation --probe-legacy-ee
 # Skip authentication if an authorized EE session is already active.
 python -c "import ee; ee.Authenticate()"
 # Commit the producing source/config before submission. Existing versions fail closed.
