@@ -1,5 +1,8 @@
 name: Consumer QA
 on:
+  push:
+    branches: [fix/pulkit-integration-qa]
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:

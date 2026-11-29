@@ -52,3 +52,15 @@ Parth's optional `--approval` JSON binds `release_id` and `manifest_sha256`, and
 The archived audit command was also smoke-tested with all rasterio imports explicitly forbidden. The full legacy regression suite used the existing local scientific environment, which provides the original GeoTIFF dependencies. Windows itself and the authenticated Earth Engine download were not exercised here.
 
 Verification on this branch: 141 Python tests passed in the legacy plus corrective suites, including 11 corrective tests. All 11 corrective tests also passed with rasterio imports forbidden. The Node preprocessing test passed. The synthetic full run exercises both scales, the historic permutation settings, sensor alternatives, raw ratio preservation, source disagreement, missing or duplicate denominators, and post-validation archival output. The small synthetic hotspot grids can produce undefined local variance, which remains explicitly untested via the existing inference code.
+
+## Producer intake recheck
+
+The intake inventory at `results/integrated_qa/v1/producer-intake-v7.json` was regenerated with:
+
+```powershell
+python -m analysis.change.producer_intake --output results/integrated_qa/v1/producer-intake-v7-reproduced.json
+```
+
+Fetch the producer branches first so the pinned Git objects are available. The command cross-checks Parth's v7 index, detailed manifest and producer reopen evidence, Dayal's v2 retained-cell eligibility table and scene lists, and Navya's published manifest. The seven v7 asset IDs and all annual valid class counts reconcile against the 1,202,707 AOI-centre denominator. The 12,211 retained cell counts exactly match Dayal's published table. Scene IDs and acquisition dates agree for all seven slots. Parth's v7 rows still cite `final/v1/stack_YYYY` under shared-grid provenance, while Dayal's current stacks are under `final/shared_contract_v2/{variant}/`. The join requires a producer attestation of input equivalence or a corrected producer delivery. Comparable scenes alone do not establish identical composites, masks or provenance.
+
+Navya's available manifest still gives five earlier `thermal/final/v1/env_YYYY` assets. The seven corresponding v2 environmental slots, including both 2025 single-sensor products, are unconfirmed or absent. This reviewer lacks authenticated Earth Engine access. The generated JSON is a blocked intake inventory, not a harmonized input manifest or corrected raster analysis. Independent accuracy remains blocked. The consumer now accepts the v2 QA `eligible` band and the producer's retained-only count CSV via `domain: eligible_only` and `count_field: eligible_pixel_count`. Any pixel membership mismatch fails validation. The consumer binds Parth's `producer_release_id: lulc_v7` separately from the identity of the eventual composite bundle.
