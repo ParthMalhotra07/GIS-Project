@@ -159,6 +159,15 @@ def test_array_verification_rejects_wrong_masks_and_keeps_thermal_gap():
         release.validate_arrays(stack, qa, eligible, 2)
 
 
+def test_partial_release_inventory_is_not_ready(tmp_path):
+    grid, _ = c.load()
+    release.save(tmp_path / 'contract.json', grid)
+    run = tmp_path / 'primary/2005/run.json'
+    release.save(run, {'tasks': {'stack': 'fixture-task'}})
+    with pytest.raises(RuntimeError, match='Incomplete release'):
+        release.status(None, tmp_path)
+
+
 def test_current_release_source_has_no_rasterio_import():
     import ast
     for module in (c, release):

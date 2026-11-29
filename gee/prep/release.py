@@ -154,8 +154,13 @@ def submit(ee, grid, geometry, config, evidence, version):
 
 
 def status(ee, evidence):
+    grid = json.loads((evidence / 'contract.json').read_text(encoding='utf-8'))
+    expected = {evidence / variant / str(year) / 'run.json' for year, variant in jobs(grid)}
+    actual = set(evidence.glob('*/*/run.json'))
+    if actual != expected:
+        raise RuntimeError('Incomplete release run inventory; inspect before taking further action')
     records = []
-    for path in sorted(evidence.glob('*/*/run.json')):
+    for path in sorted(actual):
         run = json.loads(path.read_text(encoding='utf-8'))
         tasks = ee.data.getTaskStatus(list(run['tasks'].values()))
         save(path.parent / 'tasks.json', tasks)
@@ -253,9 +258,11 @@ def verify(ee, evidence, data_dir):
     cells = contract.cell_counts(eligible)
     table(evidence / 'cell_eligibility.csv', [dict(cell_id=f'r{r:03d}_c{c:03d}',
           eligible_pixel_count=int(cells[r, c])) for r, c in zip(*np.where(cells > 0))])
-    manifests, coverage_rows, scene_rows, arrays = [], [], [], {}
+    manifests, coverage_rows, scene_rows, arrays, cell_rows = [], [], [], {}, []
     for path in sorted(evidence.glob('*/*/run.json')):
         run = json.loads(path.read_text(encoding='utf-8'))
+        if run['contract_sha256'] != contract.sha256(evidence / 'contract.json'):
+            raise ValueError('Run contract differs from the frozen release contract')
         downloaded, metadata = {}, {}
         validation_path = path.parent / 'validation_real.json'
         for product, (names, units, dtype, nodata) in PRODUCTS.items():
@@ -264,11 +271,20 @@ def verify(ee, evidence, data_dir):
             for name in ('contract_sha256', 'producing_commit', 'variant', 'version'):
                 if info['properties'].get(name) != run[name]:
                     raise ValueError(f'Asset provenance mismatch: {name}')
+            if (info['properties'].get('start_inclusive') != run['dates'][0]
+                    or info['properties'].get('end_exclusive') != run['dates'][1]
+                    or info['properties'].get('scene_count') != run['scene_count']
+                    or info['properties'].get('band_units_json') != json.dumps(units)):
+                raise ValueError('Asset season/count/units differ from the release record')
             if [b['id'] for b in info['bands']] != names:
                 raise ValueError('Asset band order mismatch')
             for band in info['bands']:
                 if band['crs'] != grid['crs'] or band['crs_transform'] != grid['transform'] or band['dimensions'] != [grid['width'], grid['height']]:
                     raise ValueError('Reopened asset grid mismatch')
+                actual_type = band['data_type']
+                if (dtype == 'float32' and actual_type['precision'] != 'float') or (
+                        dtype == 'uint16' and (actual_type['precision'], actual_type['min'], actual_type['max']) != ('int', 0, 65535)):
+                    raise ValueError('Reopened asset dtype mismatch')
             downloaded[product] = download(ee, image, grid, product)
             metadata[product] = info
         stack, qa = downloaded['stack'], downloaded['qa']
@@ -280,6 +296,7 @@ def verify(ee, evidence, data_dir):
                      valid_fraction=float(mask.sum() / eligible.sum()), evidence='real_reopened_ee_asset_and_geotiff')
                 for name, mask in masks.items()]
         record = dict(year=run['year'], variant=run['variant'], evidence='real_reopened_ee_asset_and_geotiff',
+                      validated_utc=datetime.now(timezone.utc).isoformat(),
                       coverage=rows, assets=metadata, tiffs={}, producing_commit=run['producing_commit'],
                       optical_without_thermal=int((masks['optical'] & ~masks['thermal']).sum()),
                       thermal_without_optical=int((masks['thermal'] & ~masks['optical']).sum()),
@@ -306,6 +323,11 @@ def verify(ee, evidence, data_dir):
                                   consumer_access='not_evaluated'))
         save(validation_path, record)
         coverage_rows.extend(rows)
+        by_domain = {name: contract.cell_counts(mask) for name, mask in masks.items()}
+        cell_rows.extend(dict(year=run['year'], variant=run['variant'], cell_id=f'r{r:03d}_c{col:03d}',
+                              eligible_pixel_count=int(cells[r, col]),
+                              **{f'{name}_valid_pixels': int(counts[r, col]) for name, counts in by_domain.items()})
+                         for r, col in zip(*np.where(cells > 0)))
         scenes = json.loads((path.parent / 'scenes.json').read_text(encoding='utf-8'))
         scene_rows.extend(dict(year=run['year'], variant=run['variant'], **scene) for scene in scenes)
         arrays[(run['year'], run['variant'])] = (stack, masks)
@@ -327,8 +349,24 @@ def verify(ee, evidence, data_dir):
     table(evidence / 'coverage.csv', coverage_rows)
     table(evidence / 'scenes.csv', scene_rows)
     table(evidence / 'sensitivity_2025.csv', sensitivity)
+    table(evidence / 'annual_source_cell_coverage.csv', cell_rows)
+    years = sorted(year for year, variant in arrays if variant == 'primary')
+    periods = list(zip(years, years[1:])) + [(years[0], years[-1])]
+    period_rows = []
+    for start, end in periods:
+        for threshold in (.5, .8, .9):
+            for domain in ('optical', 'thermal', 'optical_thermal_joint'):
+                result = contract.coverage(eligible, arrays[(start, 'primary')][1][domain],
+                                           arrays[(end, 'primary')][1][domain], threshold=threshold)
+                period_rows.append(dict(start_year=start, end_year=end, domain=domain,
+                    minimum_joint_coverage=threshold, included_cells=int(result['included'].sum()),
+                    excluded_cells=int(((cells > 0) & ~result['included']).sum()),
+                    common_valid_pixels=int(result['common_valid'].sum()),
+                    class_dependent_analysis='not_evaluated; requires compatible v2 class-valid masks'))
+    table(evidence / 'period_source_coverage.csv', period_rows)
     table(ROOT / 'manifests' / f'dayal_{evidence.name}.csv', manifests)
     save(evidence / 'completion.json', dict(status='producer_verified', products=len(manifests),
+          validated_utc=datetime.now(timezone.utc).isoformat(),
           grid_id=grid['grid_id'], eligible_pixels=int(eligible.sum()), cells=int((cells > 0).sum()),
           partial_cells=int(((cells > 0) & (cells < 100)).sum()),
           downstream_reanalysis='required on updated source release by respective owners',
