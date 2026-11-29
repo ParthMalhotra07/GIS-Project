@@ -1,0 +1,11 @@
+numpy
+affine
+pyproj
+shapely
+scipy
+libpysal
+esda
+numba
+threadpoolctl
+earthengine-api
+pytest
