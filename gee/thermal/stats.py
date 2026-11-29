@@ -16,7 +16,7 @@ from scipy import stats as scipy_stats
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from gee.thermal.derive_env import NODATA, OUTPUT_BANDS
-from gee.thermal.export_env import PROJECT, YEARS, grid_contract, region_for_grid
+from gee.thermal.export_env import YEARS, region_for_grid
 from gee.prep import shared_contract
 from gee.prep.eligibility import full_cells
 
@@ -438,64 +438,11 @@ def write_report(out_dir: Path = OUT) -> None:
 
 
 def run_real(years: tuple[int, ...] = YEARS, out_dir: Path = OUT) -> None:
-    import ee
-    ee.Initialize(project=PROJECT)
-    grid = grid_contract()
-    cells = _server_cells(ee, grid)
-    manifest = pd.read_csv(ROOT / "manifests" / "navya.csv")
-    parth = pd.read_csv(ROOT / "manifests" / "parth.csv")
-    lulc_rows = parth[(parth["version"] == "aligned_v4") &
-                      (parth["status"] == "asset_grid_verified_drive_export_completed")]
-    if len(lulc_rows) < len(years) or not set(years).issubset(set(lulc_rows["year"].astype(int))):
-        raise RuntimeError("Parth aligned_v4 manifest lacks one or more matching-year class assets")
-    for _, record in lulc_rows[lulc_rows["year"].isin(years)].iterrows():
-        asset_info = ee.data.getAsset(record["asset_uri"])
-        band = next((item for item in asset_info.get("bands", []) if item.get("id") == "class_id"), None)
-        if band is None:
-            raise RuntimeError(f"Parth asset has no class_id band: {record['asset_uri']}")
-        asset_grid = band.get("grid", {})
-        affine = asset_grid.get("affineTransform", {})
-        if (asset_grid.get("crsCode") != grid["crs"]
-                or asset_grid.get("dimensions") != {"width": grid["width"], "height": grid["height"]}
-                or affine.get("scaleX") != grid["transform"][0]
-                or affine.get("translateX") != grid["transform"][2]
-                or affine.get("scaleY") != grid["transform"][4]
-                or affine.get("translateY") != grid["transform"][5]):
-            raise RuntimeError(f"Parth class asset is not on the shared grid: {record['asset_uri']}")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    all_cells, regression_rows, correlations, class_rows, contrasts = {}, [], [], [], []
-    for year in years:
-        navya_row = manifest[(manifest["year"] == year) & (manifest["version"] == "final")]
-        if navya_row.empty:
-            raise RuntimeError(f"missing final Navya asset manifest row for {year}")
-        env = ee.Image(navya_row.iloc[0]["asset_uri"]).select(list(OUTPUT_BANDS))
-        frame = _real_cell_stats(ee, env, year, grid, cells, out_dir)
-        all_cells[year] = frame
-        diagnostics, corr, predictor_corr, residual = fit_relationships(frame)
-        joint = frame[frame["retained"]].dropna(subset=[f"{b}_mean" for b in OUTPUT_BANDS])
-        diagnostics["moran_i_residuals"] = moran_i_residuals(joint, residual)
-        diagnostics["year"] = year
-        coefficients = diagnostics.pop("coefficients")
-        diagnostics["ndvi_coefficient"] = coefficients["ndvi"]
-        diagnostics["ndbi_coefficient"] = coefficients["ndbi"]
-        diagnostics["ndwi_coefficient"] = coefficients["ndwi"]
-        diagnostics["single_index_fits"] = json.dumps(diagnostics["single_index_fits"], sort_keys=True)
-        regression_rows.append(diagnostics)
-        corr.insert(0, "year", year)
-        correlations.append(corr)
-        predictor_corr.to_csv(out_dir / f"predictor_correlations_{year}.csv")
-        match = lulc_rows[lulc_rows["year"] == year]
-        if match.empty or not isinstance(match.iloc[0]["asset_uri"], str):
-            raise RuntimeError(f"missing matching-year Parth aligned_v4 asset for {year}")
-        rows, contrast = _real_class_stats(ee, env, match.iloc[0]["asset_uri"], year, grid)
-        class_rows.extend(rows)
-        contrasts.append(contrast)
-    pd.concat(correlations, ignore_index=True).to_csv(out_dir / "correlations.csv", index=False)
-    pd.DataFrame(regression_rows).to_csv(out_dir / "regression.csv", index=False)
-    pd.DataFrame(class_rows).to_csv(out_dir / "class_stats.csv", index=False)
-    pd.DataFrame(contrasts).to_csv(out_dir / "contrast.csv", index=False)
-    make_plots(all_cells, out_dir)
-    write_report(out_dir)
+    raise RuntimeError(
+        "The archived v1 real-data runner is retired to prevent overwriting historical results. "
+        "Use `python -m gee.thermal.reconciled_stats --output "
+        "results/thermal/release/<new-release-id>` with an explicit versioned input manifest."
+    )
 
 
 def main() -> None:

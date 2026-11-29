@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from gee.thermal import reconciled_stats as release
+from gee.thermal import reconciled_stats as release, stats
 
 
 def test_input_manifest_pins_shared_season_sensor_sources_and_all_years():
@@ -51,6 +51,11 @@ def test_reconciled_run_requires_new_output_directory(tmp_path):
     existing.mkdir()
     with pytest.raises(FileExistsError, match="refusing to overwrite"):
         release.run(existing)
+
+
+def test_archived_real_runner_fails_closed_instead_of_overwriting_v1_outputs(tmp_path):
+    with pytest.raises(RuntimeError, match="archived v1 real-data runner is retired"):
+        stats.run_real(out_dir=tmp_path)
 
 
 def test_all_corrected_cell_denominators_match_and_a_single_error_fails():
