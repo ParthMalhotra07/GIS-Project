@@ -1,0 +1,505 @@
+{
+  "year": 2025,
+  "variant": "l8_only",
+  "evidence": "real_reopened_ee_asset_and_geotiff",
+  "validated_utc": "2026-11-29T10:40:37.237570+00:00",
+  "coverage": [
+    {
+      "year": 2025,
+      "variant": "l8_only",
+      "domain": "optical",
+      "eligible_pixels": 1202707,
+      "valid_pixels": 1202707,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_ee_asset_and_geotiff"
+    },
+    {
+      "year": 2025,
+      "variant": "l8_only",
+      "domain": "thermal",
+      "eligible_pixels": 1202707,
+      "valid_pixels": 1202707,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_ee_asset_and_geotiff"
+    },
+    {
+      "year": 2025,
+      "variant": "l8_only",
+      "domain": "optical_thermal_joint",
+      "eligible_pixels": 1202707,
+      "valid_pixels": 1202707,
+      "valid_fraction": 1.0,
+      "evidence": "real_reopened_ee_asset_and_geotiff"
+    }
+  ],
+  "assets": {
+    "stack": {
+      "type": "Image",
+      "bands": [
+        {
+          "id": "blue",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "green",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "red",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "nir",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "swir1",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "swir2",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "lst_k",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "float"
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        }
+      ],
+      "version": 1795948744943636,
+      "id": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/l8_only/stack_2025",
+      "properties": {
+        "scene_count": 12,
+        "aoi_version": "dayal-bbox-v1",
+        "aoi_sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+        "year": 2025,
+        "producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+        "band_order_json": "[\"blue\", \"green\", \"red\", \"nir\", \"swir1\", \"swir2\", \"lst_k\"]",
+        "band_units_json": "[\"reflectance\", \"reflectance\", \"reflectance\", \"reflectance\", \"reflectance\", \"reflectance\", \"kelvin\"]",
+        "version": "shared_contract_v2",
+        "start_inclusive": "2025-01-01",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "sensor_counts_json": "{\"LANDSAT_8\": 12}",
+        "system:footprint": {
+          "type": "LinearRing",
+          "coordinates": [
+            [
+              77.5496856198041,
+              12.953125612656063
+            ],
+            [
+              77.54967652305059,
+              12.953081384188827
+            ],
+            [
+              77.54662906960219,
+              12.649792173364029
+            ],
+            [
+              77.54674033283148,
+              12.649666744736765
+            ],
+            [
+              77.54683453911257,
+              12.64952873297147
+            ],
+            [
+              77.5468798490695,
+              12.649519866465154
+            ],
+            [
+              77.85017709189606,
+              12.64644597443282
+            ],
+            [
+              77.85030576103242,
+              12.646554291099692
+            ],
+            [
+              77.85044734052441,
+              12.64664607773746
+            ],
+            [
+              77.85045650000464,
+              12.64669038438463
+            ],
+            [
+              77.8538663031956,
+              12.949903357733284
+            ],
+            [
+              77.85375517157694,
+              12.950028930041452
+            ],
+            [
+              77.8536610498117,
+              12.950167121897877
+            ],
+            [
+              77.85361560266533,
+              12.950176029065442
+            ],
+            [
+              77.54995607295031,
+              12.953326056308397
+            ],
+            [
+              77.54982723167092,
+              12.953217608563323
+            ],
+            [
+              77.5496856198041,
+              12.953125612656063
+            ]
+          ]
+        },
+        "scope": "final",
+        "variant": "l8_only",
+        "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+        "system:asset_size": 32831722,
+        "end_exclusive": "2025-05-01"
+      }
+    },
+    "qa": {
+      "type": "Image",
+      "bands": [
+        {
+          "id": "n_opt",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "int",
+            "min": 0,
+            "max": 65535
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "n_temp",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "int",
+            "min": 0,
+            "max": 65535
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        },
+        {
+          "id": "eligible",
+          "data_type": {
+            "type": "PixelType",
+            "precision": "int",
+            "min": 0,
+            "max": 65535
+          },
+          "dimensions": [
+            1100,
+            1120
+          ],
+          "crs": "EPSG:32643",
+          "crs_transform": [
+            30,
+            0,
+            776640,
+            0,
+            -30,
+            1433340
+          ]
+        }
+      ],
+      "version": 1795948716166957,
+      "id": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/l8_only/qa_2025",
+      "properties": {
+        "scene_count": 12,
+        "aoi_version": "dayal-bbox-v1",
+        "aoi_sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+        "year": 2025,
+        "producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+        "band_order_json": "[\"n_opt\", \"n_temp\", \"eligible\"]",
+        "band_units_json": "[\"observations\", \"observations\", \"boolean\"]",
+        "version": "shared_contract_v2",
+        "start_inclusive": "2025-01-01",
+        "grid_id": "DAYAL_32643_30M_BBOX_V1",
+        "sensor_counts_json": "{\"LANDSAT_8\": 12}",
+        "system:footprint": {
+          "type": "LinearRing",
+          "coordinates": [
+            [
+              77.5496856198041,
+              12.953125612656063
+            ],
+            [
+              77.54967652305059,
+              12.953081384188827
+            ],
+            [
+              77.54662906960219,
+              12.649792173364029
+            ],
+            [
+              77.54674033283148,
+              12.649666744736765
+            ],
+            [
+              77.54683453911257,
+              12.64952873297147
+            ],
+            [
+              77.5468798490695,
+              12.649519866465154
+            ],
+            [
+              77.85017709189606,
+              12.64644597443282
+            ],
+            [
+              77.85030576103242,
+              12.646554291099692
+            ],
+            [
+              77.85044734052441,
+              12.64664607773746
+            ],
+            [
+              77.85045650000464,
+              12.64669038438463
+            ],
+            [
+              77.8538663031956,
+              12.949903357733284
+            ],
+            [
+              77.85375517157694,
+              12.950028930041452
+            ],
+            [
+              77.8536610498117,
+              12.950167121897877
+            ],
+            [
+              77.85361560266533,
+              12.950176029065442
+            ],
+            [
+              77.54995607295031,
+              12.953326056308397
+            ],
+            [
+              77.54982723167092,
+              12.953217608563323
+            ],
+            [
+              77.5496856198041,
+              12.953125612656063
+            ]
+          ]
+        },
+        "scope": "final",
+        "variant": "l8_only",
+        "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+        "system:asset_size": 134980,
+        "end_exclusive": "2025-05-01"
+      }
+    }
+  },
+  "tiffs": {
+    "stack": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/final/shared_contract_v2/l8_only/stack_2025.tif",
+      "sha256": "8e21e0f914ebdd0169f11fae13dea7fd23ce3fa344c89f9f41e4bb852b0b7c28",
+      "shape": [
+        7,
+        1120,
+        1100
+      ],
+      "dtype": "float32",
+      "nodata": -9999
+    },
+    "qa": {
+      "path": "/Users/dayalgupta/Desktop/GIS-Project/GIS_DATA_DIR/final/shared_contract_v2/l8_only/qa_2025.tif",
+      "sha256": "2b08aedd6ff5a7c8ace6ca9e195a644ee2ddda9bc81fb9de7ec6fcbb3c292bbf",
+      "shape": [
+        3,
+        1120,
+        1100
+      ],
+      "dtype": "uint16",
+      "nodata": null
+    }
+  },
+  "producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+  "optical_without_thermal": 0,
+  "thermal_without_optical": 0,
+  "class_validity": "not_evaluated; Dayal source exports contain no classes",
+  "independent_reference_validation": "not_evaluated",
+  "distributions": {
+    "blue": {
+      "min": -0.11354000121355057,
+      "max": 0.47395625710487366,
+      "median": 0.045795001089572906
+    },
+    "green": {
+      "min": -0.001312499982304871,
+      "max": 0.5512725114822388,
+      "median": 0.08219125121831894
+    },
+    "red": {
+      "min": -0.00545124989002943,
+      "max": 0.6093937754631042,
+      "median": 0.10012125223875046
+    },
+    "nir": {
+      "min": 0.013358750380575657,
+      "max": 0.6774975061416626,
+      "median": 0.22878000140190125
+    },
+    "swir1": {
+      "min": 0.008642500266432762,
+      "max": 1.0869450569152832,
+      "median": 0.23682375252246857
+    },
+    "swir2": {
+      "min": 0.007666250225156546,
+      "max": 1.183305025100708,
+      "median": 0.17221249639987946
+    },
+    "lst_k": {
+      "min": 291.19305419921875,
+      "max": 320.3829345703125,
+      "median": 309.5666198730469
+    }
+  }
+}

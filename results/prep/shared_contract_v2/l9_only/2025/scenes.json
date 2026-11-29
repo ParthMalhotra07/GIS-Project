@@ -1,0 +1,134 @@
+[
+  {
+    "CLOUD_COVER": 12.78,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_144051_20250116_20250117_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC09_144051_20250116",
+    "system:time_start": 1737004264147,
+    "acquisition_utc": "2025-01-16T05:11:04.147000+00:00"
+  },
+  {
+    "CLOUD_COVER": 18.05,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_143051_20250125_20250128_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LC09_143051_20250125",
+    "system:time_start": 1737781491984,
+    "acquisition_utc": "2025-01-25T05:04:51.984000+00:00"
+  },
+  {
+    "CLOUD_COVER": 16.56,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_144051_20250201_20250202_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC09_144051_20250201",
+    "system:time_start": 1738386658977,
+    "acquisition_utc": "2025-02-01T05:10:58.977000+00:00"
+  },
+  {
+    "CLOUD_COVER": 19.86,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_143051_20250210_20250211_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LC09_143051_20250210",
+    "system:time_start": 1739163890855,
+    "acquisition_utc": "2025-02-10T05:04:50.855000+00:00"
+  },
+  {
+    "CLOUD_COVER": 0,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_144051_20250217_20250219_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC09_144051_20250217",
+    "system:time_start": 1739769063740,
+    "acquisition_utc": "2025-02-17T05:11:03.740000+00:00"
+  },
+  {
+    "CLOUD_COVER": 4.26,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_143051_20250226_20250227_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LC09_143051_20250226",
+    "system:time_start": 1740546286307,
+    "acquisition_utc": "2025-02-26T05:04:46.307000+00:00"
+  },
+  {
+    "CLOUD_COVER": 71.89,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_144051_20250305_20250306_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC09_144051_20250305",
+    "system:time_start": 1741151456773,
+    "acquisition_utc": "2025-03-05T05:10:56.773000+00:00"
+  },
+  {
+    "CLOUD_COVER": 0.03,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_143051_20250314_20250315_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LC09_143051_20250314",
+    "system:time_start": 1741928682572,
+    "acquisition_utc": "2025-03-14T05:04:42.572000+00:00"
+  },
+  {
+    "CLOUD_COVER": 12.85,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_144051_20250321_20250322_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC09_144051_20250321",
+    "system:time_start": 1742533843504,
+    "acquisition_utc": "2025-03-21T05:10:43.504000+00:00"
+  },
+  {
+    "CLOUD_COVER": 12.11,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_144051_20250406_20250407_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC09_144051_20250406",
+    "system:time_start": 1743916243210,
+    "acquisition_utc": "2025-04-06T05:10:43.210000+00:00"
+  },
+  {
+    "CLOUD_COVER": 27.99,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_143051_20250415_20250416_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 143,
+    "WRS_ROW": 51,
+    "system:index": "LC09_143051_20250415",
+    "system:time_start": 1744693473551,
+    "acquisition_utc": "2025-04-15T05:04:33.551000+00:00"
+  },
+  {
+    "CLOUD_COVER": 1.33,
+    "LANDSAT_PRODUCT_ID": "LC09_L2SP_144051_20250422_20250423_02_T1",
+    "PROCESSING_LEVEL": "L2SP",
+    "SPACECRAFT_ID": "LANDSAT_9",
+    "WRS_PATH": 144,
+    "WRS_ROW": 51,
+    "system:index": "LC09_144051_20250422",
+    "system:time_start": 1745298638787,
+    "acquisition_utc": "2025-04-22T05:10:38.787000+00:00"
+  }
+]

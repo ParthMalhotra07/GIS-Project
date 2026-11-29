@@ -1,0 +1,12 @@
+{
+  "status": "producer_verified",
+  "products": 14,
+  "validated_utc": "2026-11-29T10:45:06.882900+00:00",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "eligible_pixels": 1202707,
+  "cells": 12211,
+  "partial_cells": 399,
+  "downstream_reanalysis": "required on updated source release by respective owners",
+  "consumer_access": "not_evaluated under teammate accounts",
+  "independent_reference_validation": "not_evaluated"
+}

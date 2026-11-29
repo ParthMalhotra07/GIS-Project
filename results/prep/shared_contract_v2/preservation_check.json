@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "baseline_commit": "68c989accdcc0de7fe2db10d9cc478ba6ae59079",
+  "preserved_tracked_artifacts": 484,
+  "preserved_local_real_tiffs": 24,
+  "changed_historical_artifacts": [],
+  "changed_historical_tiffs": [],
+  "new_verified_private_tiffs": 14,
+  "new_tiffs_all_git_ignored": true,
+  "legacy_grid_matches_baseline": true,
+  "parth_lulc_and_pulkit_analysis_files_changed": false
+}

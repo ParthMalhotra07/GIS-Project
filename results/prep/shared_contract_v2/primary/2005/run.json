@@ -1,0 +1,32 @@
+{
+  "year": 2005,
+  "variant": "primary",
+  "scope": "final",
+  "version": "shared_contract_v2",
+  "producing_commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+  "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+  "aoi_sha256": "04f00169aee5fda4b400484bda37d30a4df4bd24bb0d2aeb4dfda159ad945f63",
+  "classes_sha256": "61039c5bfb6c4d90f5ff720cde7c8f9d08d8a397b1ca3057dc22d585a1c567df",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "aoi_version": "dayal-bbox-v1",
+  "dates": [
+    "2005-01-01",
+    "2005-05-01"
+  ],
+  "sensors": {
+    "LANDSAT_5": 10
+  },
+  "scene_count": 10,
+  "eligible_pixels": 1202707,
+  "project": "gis-landcover-bengaluru-515517",
+  "asset_ids": {
+    "stack": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2005",
+    "qa": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/qa_2005"
+  },
+  "tasks": {
+    "stack": "SEJ2FTGGSCOEMLNXTVXWS44K",
+    "qa": "BRMWRGMPL7KO3RC6LO7ZOPRQ"
+  },
+  "independent_reference_validation": "not_evaluated; source exports are not independent reference truth",
+  "consumer_access": "not_evaluated under teammate accounts"
+}

@@ -22,7 +22,7 @@ L8-only and L9-only source comparisons. All use Collection 2 Tier 1 L2SP.
 Sensor bands, scaling, QA masks and limitations are in `config/grid.json`.
 
 There are 1,202,707 eligible source pixel centres and 12,211 nonempty 300 m
-cells; 399 cells have fewer than 100 eligible centres. The historical consumer
+cells; 399 cells have fewer than 100 eligible centres (minimum: 3). The historical consumer
 cell denominators match exactly. A polygon made from four projected corners
 disagrees at 277 pixels; it is an approximation of curved geographic edges.
 `mask_reconciliation.json` and `projected_edge_differences.csv` document this
@@ -41,10 +41,51 @@ in `gee/prep/shared_contract.py` implement these rules without modifying consume
 
 ## Release and handoff gates
 
-Source implementation and synthetic regression checks are being validated.
-Real export, reopened verification and sensor sensitivity records will be
-added here before branch delivery. Until those records exist, do not treat
-the new source manifest as producer-ready.
+`scene_summary.csv` records actual acquisition ranges and counts per month.
+The primary scene counts are 10 (2005), 7 (2010), 8 (2015), 8 (2020), and
+24 (2025: 12 L8 + 12 L9). Both 2025 sensor-only variants contain 12 scenes.
+The 2010 returned L2SP collection has **no April scenes**; its last acquisition
+is March 29. The configured window remains January 1–May 1, without widening.
+Spatial pixel coverage does not establish equivalent temporal sampling.
+
+`annual_source_cell_coverage.csv` supplies the optical, thermal and joint valid
+pixel counts per eligible cell. `period_source_coverage.csv` reports source-only
+common coverage at 50%/80%/90% for adjacent periods and 2005–2025. These are
+source QA inputs; class-dependent comparisons remain `not_evaluated` until the
+class producer supplies compatible v2 maps and explicit class-valid masks.
+`sensitivity_2025.csv` compares each single-sensor export to combined primary
+on common valid support per band. It is a source sensitivity check.
+Differences combine sensor and acquisition-date sampling effects; they do not
+isolate sensor bias.
+
+Validation code is committed separately from the producing source commit
+`af31de4c27a9d521ec47ca04b4d5f7f16469209e`, retained in every export record.
+The full regression suite passes **141 tests** (five warnings in historical
+degenerate/disconnected hotspot fixtures); **11 current-workflow tests** also
+pass in an isolated environment where rasterio is absent. Console logs are
+`tests_full.txt` and `tests_isolated.txt`.
+
+All **14 real source products** are exported and producer-verified: stack/QA
+pairs for five primary years and the two 2025 sensor sensitivities. Every EE
+asset was reopened for provenance, exact CRS/affine/dimensions, band names,
+units and dtype. Every downloaded pixel was checked against the independent
+observation-count bands and the accepted AOI mask. Every local GeoTIFF was
+reopened for exact pixel equality, grid, units, dtype and nodata. This ran in
+the isolated environment without rasterio. `real_release_log.txt`, the seven
+per-run `validation_real.json` records, and `completion.json` hold the evidence.
+
+Use `manifests/dayal_shared_contract_v2.csv` for the 14 asset IDs, relative
+file paths, producing commits and file checksums. Asset root:
+`projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/`.
+Files are under `GIS_DATA_DIR/final/shared_contract_v2/{variant}/`.
+All primary optical and thermal coverages exceed 99.99%; tiny missing areas
+remain recorded rather than filled or corrected. This does not resolve the
+2010 temporal gap or replace independent reference validation.
+
+`preservation_check.json` confirms that all 484 historical tracked artifacts
+and all 24 pre-existing real TIFFs retain their original hashes; all 14 new
+private TIFFs are Git-ignored. AOI and class definitions are byte-for-byte
+unchanged. No historical outputs or the original Dayal manifest were replaced.
 
 Parth must consume the v2 contract, regenerate compatible classifications and
 metadata, and rerun his QA. Navya must derive her next outputs from v2 sources,
