@@ -45,12 +45,19 @@ def manifest_evidence(run, record, evidence):
     base = evidence.relative_to(ROOT).as_posix()
     per_run = f"{base}/{run['variant']}/{run['year']}"
     fractions = {row['domain']: row['valid_fraction'] for row in record['coverage']}
-    return dict(sensor_scene_counts_json=json.dumps(run['sensors'], sort_keys=True),
+    result = dict(sensor_scene_counts_json=json.dumps(run['sensors'], sort_keys=True),
                 run_metadata_path=f'{per_run}/run.json', scene_inventory_path=f'{per_run}/scenes.json',
                 scene_summary_path=f'{base}/scene_summary.csv', coverage_evidence_path=f'{base}/coverage.csv',
                 producer_validation_path=f'{per_run}/validation_real.json',
                 optical_valid_fraction=fractions['optical'], thermal_valid_fraction=fractions['thermal'],
                 joint_valid_fraction=fractions['optical_thermal_joint'])
+    root_cause = evidence / 'reconciliation_v2/root_cause.json'
+    if root_cause.exists():
+        result.update(denominator_reconciliation_path=f'{base}/reconciliation_v2/README.md',
+                      denominator_cell_evidence_path=f'{base}/reconciliation_v2/cell_diagnostic.csv',
+                      denominator_corrected_counts_path=f'{base}/reconciliation_v2/corrected_cell_eligibility.csv',
+                      denominator_root_cause_status=json.loads(root_cause.read_text(encoding='utf-8'))['status'])
+    return result
 
 
 def scene_summary(run, scenes):

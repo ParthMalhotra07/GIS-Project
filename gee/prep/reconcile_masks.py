@@ -67,8 +67,20 @@ def reconcile(evidence, data_dir):
                   historical_stacks=local_records,
                   class_validity='not inferred from optical/thermal masks; class producer must supply it',
                   independent_reference_validation='not_evaluated')
+    current_report = evidence / 'reconciliation_v2/root_cause.json'
+    if current_report.exists():
+        from gee.prep.denominator_investigation import validate_corrected
+        corrected = json.loads((current_report.parent / 'cases/binary_full.json').read_text())['values']
+        validate_corrected(corrected, grid, geometry)
+        root_cause = json.loads(current_report.read_text())
+        if root_cause['status'] != 'demonstrated':
+            raise ValueError('Current denominator investigation has not passed')
+        result.update(navya_reconciliation_path='reconciliation_v2/root_cause.json',
+                      navya_denominator_cause_status='demonstrated', navya_denominator_requirement_complete=True,
+                      historical_navya_statistics_rerun=False)
     save(evidence / 'mask_reconciliation.json', result)
-    audit_navya(evidence, evidence / 'reconciliation_v1')
+    if not current_report.exists():
+        audit_navya(evidence, evidence / 'reconciliation_v1')
     if differences:
         raise ValueError('analysis/change/cells.gpkg denominators differ; coordinate before integration')
     print(json.dumps({k: result[k] for k in ('eligible_pixels', 'eligible_cells', 'partial_cells',

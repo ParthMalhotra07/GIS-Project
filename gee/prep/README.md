@@ -18,6 +18,11 @@ its per-run actual scene IDs/dates, sensor counts and producer validation;
 shared coverage/scene-summary CSVs are selected by that row's year and variant.
 Refresh only these metadata links offline with
 `python -m gee.prep.release link-evidence --version shared_contract_v2`.
+The completed denominator investigation is in
+[`reconciliation_v2`](../../results/prep/shared_contract_v2/reconciliation_v2/README.md).
+`gee.prep.eligibility` supplies the corrected EE full-cell aggregation helper;
+use the explicit inverse-centre predicate without vector AOI intersections.
+The current merged Pulkit grid already agrees with that canonical rule.
 Do not combine historical classifications with v2 temperatures and report
 them as matched inputs. Owners must update and rerun dependent analyses.
 
@@ -32,6 +37,11 @@ python -m gee.prep.reconcile_masks
 python -m gee.prep.navya_reconciliation
 # Optional authenticated read-only reproduction of the historical eligibility path:
 python -m gee.prep.navya_reconciliation --probe-legacy-ee
+# Completed one-factor investigation and independent point controls:
+python -m gee.prep.denominator_investigation
+python -m gee.prep.denominator_points
+python -m gee.prep.denominator_investigation --summarize
+python -m gee.prep.denominator_exports
 # Skip authentication if an authorized EE session is already active.
 python -c "import ee; ee.Authenticate()"
 # Commit the producing source/config before submission. Existing versions fail closed.

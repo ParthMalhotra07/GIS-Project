@@ -3,6 +3,8 @@
 Run as python -m gee.prep.denominator_points. No authentication or I/O on import.
 """
 import json
+import argparse
+from pathlib import Path
 
 from pyproj import Transformer
 
@@ -72,10 +74,13 @@ def check_points(ee, output=DEFAULT_OUTPUT):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
     import ee
     config = json.loads((c.ROOT / 'config/earthengine.json').read_text())
     ee.Initialize(project=config['project'])
-    check_points(ee)
+    check_points(ee, args.output)
 
 
 if __name__ == '__main__':
