@@ -155,15 +155,26 @@ def audit_labels_and_metrics():
 
 
 def audit_new_release_maps(ee):
-    """Add exact-AOI-center transition and disappearance checks for lulc_v5."""
+    """Add exact inclusive-AOI-center transition and disappearance checks."""
     grid = json.loads((ROOT / "config" / "grid.json").read_text(encoding="utf-8"))
     aoi_doc = json.loads((ROOT / "config" / "aoi.geojson").read_text(encoding="utf-8"))
     aoi = ee.Geometry(aoi_doc["features"][0]["geometry"], None, False)
-    reduction = dict(geometry=aoi, crs=grid["crs"], crsTransform=grid["transform"],
+    geometry = aoi_doc["features"][0]["geometry"]
+    ring = geometry["coordinates"][0]
+    corners = {(float(point[0]), float(point[1])) for point in ring[:-1]}
+    if geometry.get("type") != "Polygon" or len(grid.get("bounds", [])) != 4 or len(ring) != 5 or len(corners) != 4:
+        raise ValueError("LULC center audit requires the confirmed single-ring rectangular AOI")
+    xs, ys = zip(*corners)
+    projection = ee.Projection(grid["crs"], grid["transform"])
+    lonlat = ee.Image.pixelLonLat().reproject(projection)
+    inside = (lonlat.select("longitude").gte(min(xs)).And(lonlat.select("longitude").lte(max(xs)))
+              .And(lonlat.select("latitude").gte(min(ys))).And(lonlat.select("latitude").lte(max(ys))))
+    region = ee.Geometry.Rectangle(grid["bounds"], grid["crs"], False)
+    reduction = dict(geometry=region, crs=grid["crs"], crsTransform=grid["transform"],
                      maxPixels=10_000_000, tileScale=4)
     image20 = ee.Image(f"projects/gis-landcover-bengaluru-515517/assets/final/{RELEASE_VERSION}/lulc_2020").select("class_id")
     image25 = ee.Image(f"projects/gis-landcover-bengaluru-515517/assets/final/{RELEASE_VERSION}/lulc_2025_primary").select("class_id")
-    common = image20.gt(0).And(image25.gt(0))
+    common = image20.gt(0).And(image25.gt(0)).And(inside)
     transition_hist = image20.multiply(10).add(image25).updateMask(common).reduceRegion(
         ee.Reducer.frequencyHistogram().unweighted(), **reduction
     ).getInfo().get("class_id", {})
@@ -226,9 +237,18 @@ def audit_aligned_v4_maps(ee, shared):
     geometry = aoi_doc["features"][0]["geometry"]
     projection = ee.Projection(grid_doc["crs"], grid_doc["transform"])
     aoi = ee.Geometry(geometry, None, False)
-    reduce_kwargs = dict(geometry=aoi, crs=grid_doc["crs"],
+    ring = geometry["coordinates"][0]
+    corners = {(float(point[0]), float(point[1])) for point in ring[:-1]}
+    if geometry.get("type") != "Polygon" or len(ring) != 5 or len(corners) != 4:
+        raise ValueError("LULC center audit requires the confirmed single-ring rectangular AOI")
+    xs, ys = zip(*corners)
+    lonlat = ee.Image.pixelLonLat().reproject(projection)
+    inside = (lonlat.select("longitude").gte(min(xs)).And(lonlat.select("longitude").lte(max(xs)))
+              .And(lonlat.select("latitude").gte(min(ys))).And(lonlat.select("latitude").lte(max(ys))))
+    region = ee.Geometry.Rectangle(grid_doc["bounds"], grid_doc["crs"], False)
+    reduce_kwargs = dict(geometry=region, crs=grid_doc["crs"],
                          crsTransform=grid_doc["transform"], maxPixels=10_000_000, tileScale=4)
-    eligible = int(ee.Image.constant(1).rename("eligible").reproject(projection).reduceRegion(
+    eligible = int(inside.rename("eligible").reduceRegion(
         ee.Reducer.sum().unweighted(), **reduce_kwargs
     ).getInfo().get("eligible", 0))
     assets, images, valid = {}, {}, {}
@@ -245,7 +265,7 @@ def audit_aligned_v4_maps(ee, shared):
         if metadata["transform"] != grid_doc["transform"] or metadata["dimensions"] != [1100, 1120]:
             raise ValueError(f"aligned_v4 grid mismatch for {year}: {metadata}")
         image = ee.Image(asset_id).select("class_id")
-        mask = image.gt(0)
+        mask = image.gt(0).And(inside)
         histogram = image.updateMask(mask).reduceRegion(
             ee.Reducer.frequencyHistogram().unweighted(), **reduce_kwargs
         ).getInfo().get("class_id", {})

@@ -143,10 +143,21 @@ def _projection_and_aoi(shared, ee):
     aoi_doc = json.loads((ROOT / "config" / "aoi.geojson").read_text(encoding="utf-8"))
     projection = ee.Projection(grid_doc["crs"], grid_doc["transform"])
     aoi = ee.Geometry(aoi_doc["features"][0]["geometry"], None, False)
-    return grid_doc, aoi_doc, projection, aoi
+    geometry = aoi_doc["features"][0]["geometry"]
+    ring = geometry.get("coordinates", [[]])[0]
+    corners = {(float(point[0]), float(point[1])) for point in ring[:-1]}
+    if geometry.get("type") != "Polygon" or len(geometry.get("coordinates", [])) != 1 or len(ring) != 5 or len(corners) != 4:
+        raise ValueError("LULC center counting requires the confirmed single-ring rectangular AOI")
+    xs, ys = zip(*corners)
+    lonlat = ee.Image.pixelLonLat().reproject(projection)
+    inside = (lonlat.select("longitude").gte(min(xs)).And(lonlat.select("longitude").lte(max(xs)))
+              .And(lonlat.select("latitude").gte(min(ys))).And(lonlat.select("latitude").lte(max(ys)))
+              .rename("inside_aoi"))
+    region = ee.Geometry.Rectangle(grid_doc["bounds"], grid_doc["crs"], False)
+    return grid_doc, aoi_doc, projection, aoi, inside, region
 
 
-def _validate_asset(ee, row, expected_samples, grid, projection, aoi):
+def _validate_asset(ee, row, expected_samples, grid, projection, aoi, inside, region):
     asset_id = row["asset_uri"]
     info = ee.Image(asset_id).getInfo()
     if len(info.get("bands", [])) != 1:
@@ -195,12 +206,13 @@ def _validate_asset(ee, row, expected_samples, grid, projection, aoi):
 
     image = ee.Image(asset_id).select("class_id")
     valid = image.gt(0)
-    reduce = dict(geometry=aoi, crs=grid["crs"], crsTransform=grid["transform"],
+    reduce = dict(geometry=region, crs=grid["crs"], crsTransform=grid["transform"],
                   maxPixels=10_000_000, tileScale=4)
-    support = int(valid.unmask(0).reduceRegion(
+    included = valid.And(inside)
+    support = int(included.unmask(0).reduceRegion(
         ee.Reducer.sum().unweighted(), **reduce
     ).getInfo().get("class_id", 0))
-    histogram = image.updateMask(valid).reduceRegion(
+    histogram = image.updateMask(included).reduceRegion(
         ee.Reducer.frequencyHistogram().unweighted(), **reduce
     ).getInfo().get("class_id", {})
     class_counts = {str(code): int(histogram.get(str(code), histogram.get(code, 0)))
@@ -327,7 +339,7 @@ def _validate_drive(ee, service, folder_id, task, grid, expected_samples):
 def main(poll_interval=30):
     ee.Initialize(project=PROJECT_ID)
     shared = load_shared_contract(ROOT)
-    grid, aoi_doc, projection, aoi = _projection_and_aoi(shared, ee)
+    grid, aoi_doc, projection, aoi, inside, region = _projection_and_aoi(shared, ee)
     manifest_path = OUTPUT_DIR / "manifest.csv"
     tasks_path = OUTPUT_DIR / "tasks.json"
     fields, manifest = _read_csv(manifest_path)
@@ -343,7 +355,7 @@ def main(poll_interval=30):
     drive = build("drive", "v3", credentials=ee.data.get_persistent_credentials(), cache_discovery=False)
     assets, drives = [], []
     for row, task in zip(manifest, tasks):
-        assets.append(_validate_asset(ee, row, expected_samples, grid, projection, aoi))
+        assets.append(_validate_asset(ee, row, expected_samples, grid, projection, aoi, inside, region))
         drives.append(_validate_drive(ee, drive, destination["folder_id"], task, grid, expected_samples))
         status_by_id = {task_id: states[task_id].get("state")
                         for task_id in (task.get("asset_task_id"), task.get("drive_task_id")) if task_id}

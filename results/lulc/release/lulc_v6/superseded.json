@@ -1,0 +1,9 @@
+{
+  "release_id": "lulc_v6",
+  "status": "superseded_noncanonical",
+  "reason": "The 30 m inclusive-center denominator fix was applied and all EE/Drive maps verified, but exports were created before the fix was committed; their embedded producing commit therefore does not identify the source code that generated the corrected counts.",
+  "eligible_pixel_centers": 1202707,
+  "superseded_by": "lulc_v7",
+  "assets_preserved": true,
+  "do_not_use_as_canonical_release": true
+}

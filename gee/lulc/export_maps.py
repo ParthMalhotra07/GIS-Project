@@ -92,15 +92,33 @@ def _classify(ee, image, labels, projection):
     return classified, valid, frame, model
 
 
-def _pixel_counts(ee, image, valid, aoi, grid):
+def _aoi_center_mask(ee, aoi_doc, projection):
+    """Inclusive geographic pixel-center mask for the fixed rectangular AOI."""
+    geometry = aoi_doc["features"][0]["geometry"]
+    if geometry.get("type") != "Polygon" or len(geometry.get("coordinates", [])) != 1:
+        raise ValueError("LULC center counting requires the confirmed single-ring rectangular AOI")
+    ring = geometry["coordinates"][0]
+    corners = {(float(point[0]), float(point[1])) for point in ring[:-1]}
+    if len(ring) != 5 or len(corners) != 4 or ring[0] != ring[-1]:
+        raise ValueError("LULC center counting requires the confirmed axis-aligned rectangular AOI")
+    xs, ys = zip(*corners)
+    lonlat = ee.Image.pixelLonLat().reproject(projection)
+    return (lonlat.select("longitude").gte(min(xs))
+            .And(lonlat.select("longitude").lte(max(xs)))
+            .And(lonlat.select("latitude").gte(min(ys)))
+            .And(lonlat.select("latitude").lte(max(ys))).rename("inside_aoi"))
+
+
+def _pixel_counts(ee, image, valid, inside_aoi, region, grid):
     kwargs = dict(
-        geometry=aoi, crs=grid["crs"], crsTransform=grid["transform"],
+        geometry=region, crs=grid["crs"], crsTransform=grid["transform"],
         maxPixels=10_000_000, tileScale=4,
     )
-    valid_count = valid.gt(0).unmask(0).reduceRegion(
+    included = valid.gt(0).And(inside_aoi)
+    valid_count = included.unmask(0).reduceRegion(
         reducer=ee.Reducer.sum().unweighted(), **kwargs
     ).getInfo()
-    histogram = image.reduceRegion(
+    histogram = image.updateMask(included).reduceRegion(
         reducer=ee.Reducer.frequencyHistogram().unweighted(), **kwargs
     ).getInfo().get("class_id", {})
     counts = {str(code): int(histogram.get(str(code), histogram.get(code, 0))) for code in CLASS_CODES}
@@ -112,16 +130,17 @@ def _pixel_counts(ee, image, valid, aoi, grid):
     return support, counts
 
 
-def _matched_counts(ee, image, valid, aoi, grid):
+def _matched_counts(ee, image, valid, inside_aoi, region, grid):
     kwargs = dict(
-        geometry=aoi, crs=grid["crs"], crsTransform=grid["transform"],
+        geometry=region, crs=grid["crs"], crsTransform=grid["transform"],
         maxPixels=10_000_000, tileScale=4,
     )
-    valid_centers = valid.gt(0).unmask(0)
+    included = valid.gt(0).And(inside_aoi)
+    valid_centers = included.unmask(0)
     support = valid_centers.reduceRegion(
         ee.Reducer.sum().unweighted(), **kwargs
     ).getInfo()
-    histogram = image.updateMask(valid).reduceRegion(
+    histogram = image.updateMask(included).reduceRegion(
         ee.Reducer.frequencyHistogram().unweighted(), **kwargs
     ).getInfo().get("class_id", {})
     count = int(next(iter(support.values()), 0) or 0)
@@ -133,9 +152,9 @@ def _matched_counts(ee, image, valid, aoi, grid):
     }
 
 
-def _count_true(ee, image, aoi, grid):
+def _count_true(ee, image, region, grid):
     result = image.unmask(0).reduceRegion(
-        reducer=ee.Reducer.sum().unweighted(), geometry=aoi,
+        reducer=ee.Reducer.sum().unweighted(), geometry=region,
         crs=grid["crs"], crsTransform=grid["transform"],
         maxPixels=10_000_000, tileScale=4,
     ).getInfo()
@@ -263,8 +282,8 @@ def main():
     # Export the complete affine grid footprint. Insetting this region by even
     # one metre drops the outermost pixel row and column at 30 m resolution.
     region = ee.Geometry.Rectangle(grid["bounds"], grid["crs"], False)
-    full_grid = ee.Image.constant(1).rename("inside").reproject(projection)
-    eligible_pixels = _count_true(ee, full_grid, aoi, grid)
+    inside_aoi = _aoi_center_mask(ee, aoi_doc, projection)
+    eligible_pixels = _count_true(ee, inside_aoi, region, grid)
     labels = pd.read_csv(LABELS_CSV)
     if set(labels["year"].unique()) != {2005, 2010, 2015, 2020, 2025}:
         raise ValueError("labels do not contain exactly the five agreed target years")
@@ -299,7 +318,7 @@ def main():
         for variant, sensors in variants:
             image, provenance = build_composite(ee, aoi, year, sensors=sensors, grid=grid)
             classified, valid, samples, model_provenance = _classify(ee, image, year_labels, projection)
-            valid_pixels, class_pixels = _pixel_counts(ee, classified, valid, aoi, grid)
+            valid_pixels, class_pixels = _pixel_counts(ee, classified, valid, inside_aoi, region, grid)
             provenance.update({
                 "model_provenance": model_provenance,
                 "shared_grid_release_id": shared["source_manifest_release_ids"].get(str(year), {}),
@@ -373,7 +392,7 @@ def main():
     )
     common_support, matched_class_counts = {}, {}
     for variant, (classified, _) in classifications.items():
-        count, hist = _matched_counts(ee, classified, common, aoi, grid)
+        count, hist = _matched_counts(ee, classified, common, inside_aoi, region, grid)
         common_support[variant] = count
         matched_class_counts[variant] = hist
         stored = next(plan[5] for plan in plans if plan[0] == 2025 and plan[1] == variant)
@@ -398,7 +417,7 @@ def main():
     disagreement = {}
     for left, right in (("primary", "l8_only"), ("primary", "l9_only"), ("l8_only", "l9_only")):
         different = classifications[left][0].neq(classifications[right][0]).updateMask(common)
-        disagreement[f"{left}_vs_{right}"] = _count_true(ee, different, aoi, grid)
+        disagreement[f"{left}_vs_{right}"] = _count_true(ee, different.And(inside_aoi), region, grid)
     sensitivity_report = {
         "year": 2025, "primary_sensors": ["LC08", "LC09"],
         "sensitivity_sensors": {"l8_only": ["LC08"], "l9_only": ["LC09"]},
@@ -483,7 +502,7 @@ def main():
     common_period_support, endpoint_classes = {}, {}
     for year in (2020, 2025):
         classified = endpoint[year][6]
-        count, counts = _matched_counts(ee, classified, common_2020_2025, aoi, grid)
+        count, counts = _matched_counts(ee, classified, common_2020_2025, inside_aoi, region, grid)
         common_period_support[str(year)] = count
         endpoint_classes[str(year)] = counts
         endpoint[year][5]["common_period_valid_pixel_count"] = count
