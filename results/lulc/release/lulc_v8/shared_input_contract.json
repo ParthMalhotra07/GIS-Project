@@ -1,0 +1,567 @@
+{
+  "grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "crs": "EPSG:32643",
+  "transform": [
+    30,
+    0,
+    776640,
+    0,
+    -30,
+    1433340
+  ],
+  "width": 1100,
+  "height": 1120,
+  "aoi_version": "dayal-bbox-v1",
+  "window_rule": "January 1 inclusive to May 1 exclusive",
+  "repository_configured_window": {
+    "start_inclusive": "2020-01-01",
+    "end_exclusive": "2020-04-01",
+    "parth_end_exclusive": "2020-04-30",
+    "team_agreement": "unresolved; use Dayal plan for pilot"
+  },
+  "repository_window_conflict": true,
+  "producer_window_conflicts": [],
+  "source_manifest_release_ids": {
+    "2005": {
+      "version": "shared_contract_v2",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2005",
+      "commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "producer_dates": "2005-01-01",
+      "start_inclusive": "2005-01-01",
+      "end_exclusive": "2005-05-01",
+      "scene_count": 10,
+      "variant": "primary",
+      "source_manifest_release_id": "shared_contract_v2",
+      "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+      "contract_version": "shared_contract_v2",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1"
+    },
+    "2010": {
+      "version": "shared_contract_v2",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2010",
+      "commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "producer_dates": "2010-01-01",
+      "start_inclusive": "2010-01-01",
+      "end_exclusive": "2010-05-01",
+      "scene_count": 7,
+      "variant": "primary",
+      "source_manifest_release_id": "shared_contract_v2",
+      "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+      "contract_version": "shared_contract_v2",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1"
+    },
+    "2015": {
+      "version": "shared_contract_v2",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2015",
+      "commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "producer_dates": "2015-01-01",
+      "start_inclusive": "2015-01-01",
+      "end_exclusive": "2015-05-01",
+      "scene_count": 8,
+      "variant": "primary",
+      "source_manifest_release_id": "shared_contract_v2",
+      "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+      "contract_version": "shared_contract_v2",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1"
+    },
+    "2020": {
+      "version": "shared_contract_v2",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2020",
+      "commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "producer_dates": "2020-01-01",
+      "start_inclusive": "2020-01-01",
+      "end_exclusive": "2020-05-01",
+      "scene_count": 8,
+      "variant": "primary",
+      "source_manifest_release_id": "shared_contract_v2",
+      "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+      "contract_version": "shared_contract_v2",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1"
+    },
+    "2025_l8_only": {
+      "version": "shared_contract_v2",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/l8_only/stack_2025",
+      "commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "producer_dates": "2025-01-01",
+      "start_inclusive": "2025-01-01",
+      "end_exclusive": "2025-05-01",
+      "scene_count": 12,
+      "variant": "l8_only",
+      "source_manifest_release_id": "shared_contract_v2",
+      "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+      "contract_version": "shared_contract_v2",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1"
+    },
+    "2025_l9_only": {
+      "version": "shared_contract_v2",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/l9_only/stack_2025",
+      "commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "producer_dates": "2025-01-01",
+      "start_inclusive": "2025-01-01",
+      "end_exclusive": "2025-05-01",
+      "scene_count": 12,
+      "variant": "l9_only",
+      "source_manifest_release_id": "shared_contract_v2",
+      "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+      "contract_version": "shared_contract_v2",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1"
+    },
+    "2025": {
+      "version": "shared_contract_v2",
+      "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2025",
+      "commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+      "producer_dates": "2025-01-01",
+      "start_inclusive": "2025-01-01",
+      "end_exclusive": "2025-05-01",
+      "scene_count": 24,
+      "variant": "primary",
+      "source_manifest_release_id": "shared_contract_v2",
+      "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+      "contract_version": "shared_contract_v2",
+      "grid_id": "DAYAL_32643_30M_BBOX_V1"
+    }
+  },
+  "producer_season_metadata_available": true,
+  "expected_shared_schema": [
+    "release_id",
+    "year",
+    "sensors",
+    "scene_ids",
+    "scene_dates",
+    "start_inclusive",
+    "end_exclusive",
+    "processing_level",
+    "grid_id",
+    "crs",
+    "transform",
+    "width",
+    "height"
+  ],
+  "shared_contract_status": "validated_shared_contract_v2_metadata",
+  "contract_version": "shared_contract_v2",
+  "producer_scene_inventory": {
+    "2005": [
+      {
+        "id": "LT05_L2SP_143051_20050110_20200902_02_T1",
+        "date": "2005-01-10",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_144051_20050117_20200902_02_T1",
+        "date": "2005-01-17",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_143051_20050126_20200902_02_T1",
+        "date": "2005-01-26",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_144051_20050202_20200902_02_T1",
+        "date": "2005-02-02",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_144051_20050218_20200902_02_T1",
+        "date": "2005-02-18",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_144051_20050306_20200902_02_T1",
+        "date": "2005-03-06",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_143051_20050315_20200902_02_T1",
+        "date": "2005-03-15",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_143051_20050331_20200902_02_T1",
+        "date": "2005-03-31",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_144051_20050407_20200902_02_T1",
+        "date": "2005-04-07",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_143051_20050416_20200902_02_T1",
+        "date": "2005-04-16",
+        "processing_level": "L2SP"
+      }
+    ],
+    "2010": [
+      {
+        "id": "LT05_L2SP_144051_20100115_20200825_02_T1",
+        "date": "2010-01-15",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_143051_20100124_20200825_02_T1",
+        "date": "2010-01-24",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_144051_20100131_20200825_02_T1",
+        "date": "2010-01-31",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_143051_20100209_20200824_02_T1",
+        "date": "2010-02-09",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_144051_20100216_20200824_02_T1",
+        "date": "2010-02-16",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_143051_20100225_20200824_02_T1",
+        "date": "2010-02-25",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LT05_L2SP_143051_20100329_20200824_02_T1",
+        "date": "2010-03-29",
+        "processing_level": "L2SP"
+      }
+    ],
+    "2015": [
+      {
+        "id": "LC08_L2SP_144051_20150113_20200910_02_T1",
+        "date": "2015-01-13",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20150129_20200909_02_T1",
+        "date": "2015-01-29",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20150214_20200909_02_T1",
+        "date": "2015-02-14",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20150318_20200909_02_T1",
+        "date": "2015-03-18",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20150403_20200909_02_T1",
+        "date": "2015-04-03",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20150412_20200909_02_T1",
+        "date": "2015-04-12",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20150419_20200909_02_T1",
+        "date": "2015-04-19",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20150428_20200909_02_T1",
+        "date": "2015-04-28",
+        "processing_level": "L2SP"
+      }
+    ],
+    "2020": [
+      {
+        "id": "LC08_L2SP_144051_20200111_20200823_02_T1",
+        "date": "2020-01-11",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20200127_20200823_02_T1",
+        "date": "2020-01-27",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20200212_20200823_02_T1",
+        "date": "2020-02-12",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20200228_20200822_02_T1",
+        "date": "2020-02-28",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20200315_20200822_02_T1",
+        "date": "2020-03-15",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20200331_20200822_02_T1",
+        "date": "2020-03-31",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20200416_20200822_02_T1",
+        "date": "2020-04-16",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20200425_20200822_02_T1",
+        "date": "2020-04-25",
+        "processing_level": "L2SP"
+      }
+    ],
+    "2025_l8_only": [
+      {
+        "id": "LC08_L2SP_144051_20250108_20250121_02_T1",
+        "date": "2025-01-08",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250124_20250130_02_T1",
+        "date": "2025-01-24",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20250202_20250208_02_T1",
+        "date": "2025-02-02",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250209_20250215_02_T1",
+        "date": "2025-02-09",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20250218_20250226_02_T1",
+        "date": "2025-02-18",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250225_20250304_02_T1",
+        "date": "2025-02-25",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20250306_20250312_02_T1",
+        "date": "2025-03-06",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250313_20250325_02_T1",
+        "date": "2025-03-13",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250329_20250401_02_T1",
+        "date": "2025-03-29",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20250407_20250415_02_T1",
+        "date": "2025-04-07",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250414_20250424_02_T1",
+        "date": "2025-04-14",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250430_20250508_02_T1",
+        "date": "2025-04-30",
+        "processing_level": "L2SP"
+      }
+    ],
+    "2025_l9_only": [
+      {
+        "id": "LC09_L2SP_144051_20250116_20250117_02_T1",
+        "date": "2025-01-16",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_143051_20250125_20250128_02_T1",
+        "date": "2025-01-25",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250201_20250202_02_T1",
+        "date": "2025-02-01",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_143051_20250210_20250211_02_T1",
+        "date": "2025-02-10",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250217_20250219_02_T1",
+        "date": "2025-02-17",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_143051_20250226_20250227_02_T1",
+        "date": "2025-02-26",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250305_20250306_02_T1",
+        "date": "2025-03-05",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_143051_20250314_20250315_02_T1",
+        "date": "2025-03-14",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250321_20250322_02_T1",
+        "date": "2025-03-21",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250406_20250407_02_T1",
+        "date": "2025-04-06",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_143051_20250415_20250416_02_T1",
+        "date": "2025-04-15",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250422_20250423_02_T1",
+        "date": "2025-04-22",
+        "processing_level": "L2SP"
+      }
+    ],
+    "2025": [
+      {
+        "id": "LC08_L2SP_144051_20250108_20250121_02_T1",
+        "date": "2025-01-08",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250116_20250117_02_T1",
+        "date": "2025-01-16",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250124_20250130_02_T1",
+        "date": "2025-01-24",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_143051_20250125_20250128_02_T1",
+        "date": "2025-01-25",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250201_20250202_02_T1",
+        "date": "2025-02-01",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20250202_20250208_02_T1",
+        "date": "2025-02-02",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250209_20250215_02_T1",
+        "date": "2025-02-09",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_143051_20250210_20250211_02_T1",
+        "date": "2025-02-10",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250217_20250219_02_T1",
+        "date": "2025-02-17",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20250218_20250226_02_T1",
+        "date": "2025-02-18",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250225_20250304_02_T1",
+        "date": "2025-02-25",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_143051_20250226_20250227_02_T1",
+        "date": "2025-02-26",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250305_20250306_02_T1",
+        "date": "2025-03-05",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20250306_20250312_02_T1",
+        "date": "2025-03-06",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250313_20250325_02_T1",
+        "date": "2025-03-13",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_143051_20250314_20250315_02_T1",
+        "date": "2025-03-14",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250321_20250322_02_T1",
+        "date": "2025-03-21",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250329_20250401_02_T1",
+        "date": "2025-03-29",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250406_20250407_02_T1",
+        "date": "2025-04-06",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_143051_20250407_20250415_02_T1",
+        "date": "2025-04-07",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250414_20250424_02_T1",
+        "date": "2025-04-14",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_143051_20250415_20250416_02_T1",
+        "date": "2025-04-15",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC09_L2SP_144051_20250422_20250423_02_T1",
+        "date": "2025-04-22",
+        "processing_level": "L2SP"
+      },
+      {
+        "id": "LC08_L2SP_144051_20250430_20250508_02_T1",
+        "date": "2025-04-30",
+        "processing_level": "L2SP"
+      }
+    ]
+  },
+  "producer_contract_note": "Shared contract v2 is present and its grid, season, stack manifest, and scene inventories passed schema validation. This metadata match does not prove pixelwise equality of independently masked composites.",
+  "status": "validated_shared_contract_v2_metadata",
+  "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+  "producer_window_metadata_available": true
+}

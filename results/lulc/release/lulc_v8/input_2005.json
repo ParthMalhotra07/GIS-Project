@@ -1,0 +1,156 @@
+{
+  "year": 2005,
+  "sensors": [
+    "LT05"
+  ],
+  "scene_ids": [
+    "LT05_L2SP_143051_20050110_20200902_02_T1",
+    "LT05_L2SP_144051_20050117_20200902_02_T1",
+    "LT05_L2SP_143051_20050126_20200902_02_T1",
+    "LT05_L2SP_144051_20050202_20200902_02_T1",
+    "LT05_L2SP_144051_20050218_20200902_02_T1",
+    "LT05_L2SP_144051_20050306_20200902_02_T1",
+    "LT05_L2SP_143051_20050315_20200902_02_T1",
+    "LT05_L2SP_143051_20050331_20200902_02_T1",
+    "LT05_L2SP_144051_20050407_20200902_02_T1",
+    "LT05_L2SP_143051_20050416_20200902_02_T1"
+  ],
+  "source_release_id": "LANDSAT_C2_T1_L2_2005_LT05",
+  "scenes": [
+    {
+      "id": "LT05_L2SP_143051_20050110_20200902_02_T1",
+      "date": "2005-01-10",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_144051_20050117_20200902_02_T1",
+      "date": "2005-01-17",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_143051_20050126_20200902_02_T1",
+      "date": "2005-01-26",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_144051_20050202_20200902_02_T1",
+      "date": "2005-02-02",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_144051_20050218_20200902_02_T1",
+      "date": "2005-02-18",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_144051_20050306_20200902_02_T1",
+      "date": "2005-03-06",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_143051_20050315_20200902_02_T1",
+      "date": "2005-03-15",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_143051_20050331_20200902_02_T1",
+      "date": "2005-03-31",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_144051_20050407_20200902_02_T1",
+      "date": "2005-04-07",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LT05_L2SP_143051_20050416_20200902_02_T1",
+      "date": "2005-04-16",
+      "sensor": "LT05",
+      "processing_level": "L2SP"
+    }
+  ],
+  "scene_dates": [
+    "2005-01-10",
+    "2005-01-17",
+    "2005-01-26",
+    "2005-02-02",
+    "2005-02-18",
+    "2005-03-06",
+    "2005-03-15",
+    "2005-03-31",
+    "2005-04-07",
+    "2005-04-16"
+  ],
+  "scene_count": 10,
+  "scene_count_by_sensor": {
+    "LT05": 10
+  },
+  "start_inclusive": "2005-01-01",
+  "end_exclusive": "2005-05-01",
+  "processing_level": "L2SP",
+  "band_mapping": {
+    "LT05": {
+      "SR_B1": "blue",
+      "SR_B2": "green",
+      "SR_B3": "red",
+      "SR_B4": "nir",
+      "SR_B5": "swir1",
+      "SR_B7": "swir2"
+    }
+  },
+  "scale": 2.75e-05,
+  "offset": -0.2,
+  "qa_pixel_excluded_bits": {
+    "LT05": 59
+  },
+  "qa_radsat_used_bits": {
+    "LT05": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  "qa_radsat_invalid_flag_bits": {
+    "LT05": [
+      9
+    ]
+  },
+  "shared_grid_release_id": {
+    "version": "shared_contract_v2",
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2005",
+    "commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+    "producer_dates": "2005-01-01",
+    "start_inclusive": "2005-01-01",
+    "end_exclusive": "2005-05-01",
+    "scene_count": 10,
+    "variant": "primary",
+    "source_manifest_release_id": "shared_contract_v2",
+    "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+    "contract_version": "shared_contract_v2",
+    "grid_id": "DAYAL_32643_30M_BBOX_V1"
+  },
+  "producing_commit": "4c0674800e4419725ca8f819c0e81505954f8ff3",
+  "label_rows": 40,
+  "valid_sample_rows": 40,
+  "valid_sample_fraction": 1.0,
+  "valid_sample_counts_by_band": {
+    "blue": 40,
+    "green": 40,
+    "red": 40,
+    "nir": 40,
+    "swir1": 40,
+    "swir2": 40
+  }
+}

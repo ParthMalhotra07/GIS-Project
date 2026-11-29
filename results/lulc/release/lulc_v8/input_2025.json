@@ -1,0 +1,290 @@
+{
+  "year": 2025,
+  "sensors": [
+    "LC08",
+    "LC09"
+  ],
+  "scene_ids": [
+    "LC08_L2SP_144051_20250108_20250121_02_T1",
+    "LC09_L2SP_144051_20250116_20250117_02_T1",
+    "LC08_L2SP_144051_20250124_20250130_02_T1",
+    "LC09_L2SP_143051_20250125_20250128_02_T1",
+    "LC09_L2SP_144051_20250201_20250202_02_T1",
+    "LC08_L2SP_143051_20250202_20250208_02_T1",
+    "LC08_L2SP_144051_20250209_20250215_02_T1",
+    "LC09_L2SP_143051_20250210_20250211_02_T1",
+    "LC09_L2SP_144051_20250217_20250219_02_T1",
+    "LC08_L2SP_143051_20250218_20250226_02_T1",
+    "LC08_L2SP_144051_20250225_20250304_02_T1",
+    "LC09_L2SP_143051_20250226_20250227_02_T1",
+    "LC09_L2SP_144051_20250305_20250306_02_T1",
+    "LC08_L2SP_143051_20250306_20250312_02_T1",
+    "LC08_L2SP_144051_20250313_20250325_02_T1",
+    "LC09_L2SP_143051_20250314_20250315_02_T1",
+    "LC09_L2SP_144051_20250321_20250322_02_T1",
+    "LC08_L2SP_144051_20250329_20250401_02_T1",
+    "LC09_L2SP_144051_20250406_20250407_02_T1",
+    "LC08_L2SP_143051_20250407_20250415_02_T1",
+    "LC08_L2SP_144051_20250414_20250424_02_T1",
+    "LC09_L2SP_143051_20250415_20250416_02_T1",
+    "LC09_L2SP_144051_20250422_20250423_02_T1",
+    "LC08_L2SP_144051_20250430_20250508_02_T1"
+  ],
+  "source_release_id": "LANDSAT_C2_T1_L2_2025_LC08+LC09",
+  "scenes": [
+    {
+      "id": "LC08_L2SP_144051_20250108_20250121_02_T1",
+      "date": "2025-01-08",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_144051_20250116_20250117_02_T1",
+      "date": "2025-01-16",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_144051_20250124_20250130_02_T1",
+      "date": "2025-01-24",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_143051_20250125_20250128_02_T1",
+      "date": "2025-01-25",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_144051_20250201_20250202_02_T1",
+      "date": "2025-02-01",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_143051_20250202_20250208_02_T1",
+      "date": "2025-02-02",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_144051_20250209_20250215_02_T1",
+      "date": "2025-02-09",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_143051_20250210_20250211_02_T1",
+      "date": "2025-02-10",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_144051_20250217_20250219_02_T1",
+      "date": "2025-02-17",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_143051_20250218_20250226_02_T1",
+      "date": "2025-02-18",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_144051_20250225_20250304_02_T1",
+      "date": "2025-02-25",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_143051_20250226_20250227_02_T1",
+      "date": "2025-02-26",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_144051_20250305_20250306_02_T1",
+      "date": "2025-03-05",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_143051_20250306_20250312_02_T1",
+      "date": "2025-03-06",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_144051_20250313_20250325_02_T1",
+      "date": "2025-03-13",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_143051_20250314_20250315_02_T1",
+      "date": "2025-03-14",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_144051_20250321_20250322_02_T1",
+      "date": "2025-03-21",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_144051_20250329_20250401_02_T1",
+      "date": "2025-03-29",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_144051_20250406_20250407_02_T1",
+      "date": "2025-04-06",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_143051_20250407_20250415_02_T1",
+      "date": "2025-04-07",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_144051_20250414_20250424_02_T1",
+      "date": "2025-04-14",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_143051_20250415_20250416_02_T1",
+      "date": "2025-04-15",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC09_L2SP_144051_20250422_20250423_02_T1",
+      "date": "2025-04-22",
+      "sensor": "LC09",
+      "processing_level": "L2SP"
+    },
+    {
+      "id": "LC08_L2SP_144051_20250430_20250508_02_T1",
+      "date": "2025-04-30",
+      "sensor": "LC08",
+      "processing_level": "L2SP"
+    }
+  ],
+  "scene_dates": [
+    "2025-01-08",
+    "2025-01-16",
+    "2025-01-24",
+    "2025-01-25",
+    "2025-02-01",
+    "2025-02-02",
+    "2025-02-09",
+    "2025-02-10",
+    "2025-02-17",
+    "2025-02-18",
+    "2025-02-25",
+    "2025-02-26",
+    "2025-03-05",
+    "2025-03-06",
+    "2025-03-13",
+    "2025-03-14",
+    "2025-03-21",
+    "2025-03-29",
+    "2025-04-06",
+    "2025-04-07",
+    "2025-04-14",
+    "2025-04-15",
+    "2025-04-22",
+    "2025-04-30"
+  ],
+  "scene_count": 24,
+  "scene_count_by_sensor": {
+    "LC08": 12,
+    "LC09": 12
+  },
+  "start_inclusive": "2025-01-01",
+  "end_exclusive": "2025-05-01",
+  "processing_level": "L2SP",
+  "band_mapping": {
+    "LC08": {
+      "SR_B2": "blue",
+      "SR_B3": "green",
+      "SR_B4": "red",
+      "SR_B5": "nir",
+      "SR_B6": "swir1",
+      "SR_B7": "swir2"
+    },
+    "LC09": {
+      "SR_B2": "blue",
+      "SR_B3": "green",
+      "SR_B4": "red",
+      "SR_B5": "nir",
+      "SR_B6": "swir1",
+      "SR_B7": "swir2"
+    }
+  },
+  "scale": 2.75e-05,
+  "offset": -0.2,
+  "qa_pixel_excluded_bits": {
+    "LC08": 63,
+    "LC09": 63
+  },
+  "qa_radsat_used_bits": {
+    "LC08": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "LC09": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "qa_radsat_invalid_flag_bits": {
+    "LC08": [
+      11
+    ],
+    "LC09": [
+      11
+    ]
+  },
+  "shared_grid_release_id": {
+    "version": "shared_contract_v2",
+    "asset_uri": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/stack_2025",
+    "commit": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+    "producer_dates": "2025-01-01",
+    "start_inclusive": "2025-01-01",
+    "end_exclusive": "2025-05-01",
+    "scene_count": 24,
+    "variant": "primary",
+    "source_manifest_release_id": "shared_contract_v2",
+    "contract_sha256": "81d733fa3f3395960dff78c5608440d7c70fe0e49b598698bed3ef2b722e01ee",
+    "contract_version": "shared_contract_v2",
+    "grid_id": "DAYAL_32643_30M_BBOX_V1"
+  },
+  "producing_commit": "4c0674800e4419725ca8f819c0e81505954f8ff3",
+  "label_rows": 40,
+  "valid_sample_rows": 40,
+  "valid_sample_fraction": 1.0,
+  "valid_sample_counts_by_band": {
+    "blue": 40,
+    "green": 40,
+    "red": 40,
+    "nir": 40,
+    "swir1": 40,
+    "swir2": 40
+  }
+}
