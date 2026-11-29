@@ -35,9 +35,10 @@
   "aoi_path": "config/aoi.geojson",
   "season": {
     "start_inclusive": "2020-01-01",
-    "end_exclusive": "2020-04-01",
-    "parth_end_exclusive": "2020-04-30",
-    "team_agreement": "unresolved; use Dayal plan for pilot"
+    "end_exclusive": "2020-05-01",
+    "annual_start_month_day": "01-01",
+    "annual_end_month_day_exclusive": "05-01",
+    "team_agreement": "Fixed project instruction supplied by Dayal on 2026-11-29; January through April; no automatic widening"
   },
   "full_grid": {
     "scope": "final",
@@ -80,8 +81,213 @@
       1430340
     ]
   },
-  "pixel_inclusion": "pixel center inside WGS84 AOI and selected grid window",
+  "pixel_inclusion": "Inverse-project each 30 m pixel centre to WGS84; inside or on the unchanged AOI boundary; binary eligibility",
   "parth_alignment": "all five aligned_v4 EE assets reopened: EPSG:32643, transform [30,0,776640,0,-30,1433340], 1100x1120; Drive tasks completed; local TIFF metadata not reopened",
-  "grid_status": "exact provisional contract; no teammate approval",
-  "construction": "Densified WGS84 bbox transformed to UTM43N; outward snapped to 30m; width/height padded to multiples of 10 for 300m cells"
+  "grid_status": "Fixed shared grid per project instruction; numeric grid and AOI unchanged",
+  "construction": "Densified WGS84 bbox transformed to UTM43N; outward snapped to 30m; width/height padded to multiples of 10 for 300m cells",
+  "contract_version": "shared_contract_v2",
+  "source_contract": {
+    "collection": "Collection 2 Tier 1 Level 2",
+    "processing_level": "L2SP",
+    "composite": "per-band median after observation QA; optical validity joint across six optical bands; thermal validity independent",
+    "optical_scale": 2.75e-05,
+    "optical_offset": -0.2,
+    "thermal_scale": 0.00341802,
+    "thermal_offset": 149.0,
+    "sensor_by_year": {
+      "2005": [
+        "LT05"
+      ],
+      "2010": [
+        "LT05"
+      ],
+      "2015": [
+        "LC08"
+      ],
+      "2020": [
+        "LC08"
+      ],
+      "2025": [
+        "LC08",
+        "LC09"
+      ]
+    },
+    "sensitivity_2025": {
+      "l8_only": [
+        "LC08"
+      ],
+      "l9_only": [
+        "LC09"
+      ]
+    },
+    "sensors": {
+      "LT05": {
+        "optical_bands": [
+          "SR_B1",
+          "SR_B2",
+          "SR_B3",
+          "SR_B4",
+          "SR_B5",
+          "SR_B7"
+        ],
+        "thermal_band": "ST_B6",
+        "qa_pixel_excluded_bits": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "optical_saturation_bits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "thermal_saturation_bits": [
+          5,
+          8
+        ],
+        "shared_radsat_excluded_bits": [
+          9
+        ],
+        "native_thermal_resolution_m": 120
+      },
+      "LC08": {
+        "optical_bands": [
+          "SR_B2",
+          "SR_B3",
+          "SR_B4",
+          "SR_B5",
+          "SR_B6",
+          "SR_B7"
+        ],
+        "thermal_band": "ST_B10",
+        "qa_pixel_excluded_bits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "optical_saturation_bits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "thermal_saturation_bits": [],
+        "shared_radsat_excluded_bits": [
+          11
+        ],
+        "native_thermal_resolution_m": 100
+      },
+      "LC09": {
+        "optical_bands": [
+          "SR_B2",
+          "SR_B3",
+          "SR_B4",
+          "SR_B5",
+          "SR_B6",
+          "SR_B7"
+        ],
+        "thermal_band": "ST_B10",
+        "qa_pixel_excluded_bits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "optical_saturation_bits": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "thermal_saturation_bits": [],
+        "shared_radsat_excluded_bits": [
+          11
+        ],
+        "native_thermal_resolution_m": 100
+      }
+    },
+    "water": "QA_PIXEL bit 7 retained",
+    "thermal_saturation_note": "LT05 reject both 6L/6H flags conservatively; LC08/LC09 QA_RADSAT has no TIRS saturation flag; use ST source mask and nonzero DN, and shared terrain flag",
+    "resampling": "Earth Engine default nearest neighbour for source evaluation on fixed grid; no claim of independent 30 m thermal detail",
+    "references": [
+      "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LT05_C02_T1_L2",
+      "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+      "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2"
+    ]
+  },
+  "coverage_contract": {
+    "cell_size_m": 300,
+    "source_pixels_per_cell_side": 10,
+    "cell_id": "r{row//10:03d}_c{col//10:03d} using global zero-based source indices",
+    "denominator": "actual eligible pixel centres per cell; exclude empty cells",
+    "annual_class_fraction": "class pixel count / that year valid class pixels within eligible AOI",
+    "period_comparison": "intersection of required valid masks in both years; common pixel support for both endpoints",
+    "historic_hotspot_min_coverage": 0.5,
+    "matched_period_primary_min_joint_coverage": 0.8,
+    "matched_period_sensitivity_min_joint_coverage": [
+      0.5,
+      0.9
+    ],
+    "class_validity": "independent class codes 1..4 with explicit source class mask; 0 nodata; never inferred from thermal validity"
+  },
+  "export_contract": {
+    "release": "shared_contract_v2",
+    "asset_path": "final/shared_contract_v2/{variant}/{product}_{year}",
+    "stack": {
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir",
+        "swir1",
+        "swir2",
+        "lst_k"
+      ],
+      "dtype": "float32",
+      "ee_nodata": "per-band masks",
+      "file_nodata": -9999
+    },
+    "qa": {
+      "bands": [
+        "n_opt",
+        "n_temp",
+        "eligible"
+      ],
+      "dtype": "uint16",
+      "zero": "meaningful no-observation count or outside AOI; eligible explicitly identifies AOI",
+      "ee_nodata": "outside AOI masked; zero counts within AOI valid"
+    },
+    "class_codes": {
+      "0": "nodata",
+      "1": "built-up",
+      "2": "vegetation",
+      "3": "agriculture/barren",
+      "4": "water"
+    },
+    "write_policy": "new version only; reject existing assets, release records, and local files",
+    "metadata": [
+      "actual scene IDs, UTC dates and counts by sensor",
+      "season bounds",
+      "grid and AOI IDs and hashes",
+      "mask and scaling contract hash",
+      "producing commit",
+      "scope and sensitivity variant",
+      "band names, units, nodata, data types",
+      "export task status and reopened validation"
+    ]
+  }
 }

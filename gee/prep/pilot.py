@@ -40,7 +40,9 @@ def table(path, fields, rows):
 
 
 def contract():
-    grid = json.loads((ROOT / 'config/grid.json').read_text())
+    # Historical v1/v2 pilot reproduction stays on its original Jan–Mar contract.
+    # New source releases use gee.prep.shared_contract and gee.prep.release.
+    grid = json.loads(Path(__file__).with_name('legacy_grid_v1.json').read_text())
     aoi = json.loads((ROOT / 'config/aoi.geojson').read_text())
     p = grid['pilot_grid']
     t = grid['transform']
