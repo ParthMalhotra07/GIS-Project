@@ -90,7 +90,20 @@ Year/class sample support is limited and not geographically independent across y
 ## Historic map change review
 
 The existing aligned_v4 2020 and 2025 assets were reopened and checked against the shared 30 m grid. Class areas are compared on the same pixels valid in both years; each class fraction uses the documented support denominator. `historic_map_audit.json` records pixel-center AOI count, common support, 50/80/90% coverage checks, per-class counts, area deltas, and transition counts.
-Anomaly flags are requests for review, not corrections. No independent dated reference evidence is available, so flags remain unreviewed with insufficient reference.
+Anomaly flags are requests for review, not corrections. A cross-source diagnostic is recorded in `anomaly_cross_sensor_review.json`; it is independent-product evidence, not human-interpreted ground truth.
+
+### Cross-source review of 2020–2025 anomalies
+
+On the exact 1,202,707 eligible AOI pixel-centre grid, ESA WorldCover v100 (2020) mapped 267,620 built-up and 7,137 water centres; v200 (2021) mapped 280,380 built-up and 8,912 water centres. Dynamic World January–April label modes mapped 525,026 built-up and 12,981 water centres in 2020, and 614,564 built-up and 20,458 water centres in 2025.
+
+LULC v8 instead maps built-up from 1,031,066 to 90,396 centres (-91.23%) and water from 8,976 to zero. Its 935,084 built-up→vegetation transitions are not reproduced by the Dynamic World 2020→2025 seasonal modes (14,511 built-up→vegetation centres); Dynamic World built-up→built-up is 499,730 centres. This independent-sensor/product comparison materially contradicts the mapped collapse and water disappearance.
+
+This review identifies a serious unresolved map anomaly; it does not establish which map is correct. ESA WorldCover 2021 is not a 2025 reference, and Dynamic World is an automated Sentinel-2 product rather than independent human interpretation. No class labels or maps were changed. The anomaly remains unresolved pending dated, higher-resolution interpretation, independent review and probability-sample accuracy assessment.
+
+### AI-assisted visual screening (v1)
+
+AI-assisted visual screening complete; anomalies remain unresolved. A seeded (20261130) sample of 30 eligible AOI pixel centres (12 built-up→vegetation, 8 water→non-water, 5 stable built-up, 5 stable vegetation) was screened against dated very-high-resolution captures (Esri World Imagery Wayback; capture dates 2020-01-28 to 2020-02-29 for all points and 2025-02-03 to 2025-02-13 for 29 of 30, recorded per point). Built-up→vegetation: 0 supported, 12 contradicted, 0 uncertain. Water→non-water: 1 supported, 6 contradicted, 1 uncertain. Stable controls: 5 supported, 3 contradicted, 2 uncertain. Overall: 6 supported, 21 contradicted, 3 uncertain. Records, validation and limitations are in `anomaly_screening_v1/`.
+The 20 anomaly points are a targeted, non-probability sample; they cannot estimate map accuracy or area and do not represent all changed pixels. One control (`stable_builtup_control_02`) has a 2024-05-01 capture instead of 2025 and is excluded from 2025-specific conclusions. The labels are AI interpretations, not ground truth or human review. Independent dated-reference accuracy remains `blocked_not_evaluated`; no maps or class labels were changed.
 
 ## LULC-specific quality gate
 
