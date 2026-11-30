@@ -1,0 +1,12 @@
+{
+  "design": "simple random sampling without replacement, map-blind",
+  "frame": "eligible inclusive-AOI pixel centres, EPSG:32643 30 m grid DAYAL_32643_30M_BBOX_V1",
+  "frame_size": 1202707,
+  "n": 300,
+  "seed": 20261201,
+  "rng": "numpy.random.default_rng(seed).choice",
+  "inclusion_probability": 0.0002494373109992708,
+  "sample_size_rationale": "worst-case SE(OA)=sqrt(0.25/n)=0.0289; 95% CI half-width ~0.057 per year",
+  "reference_years": "2020 and 2025 evaluated where a dated VHR capture falls in the map year; 2015/2010 availability reported; 2005 has no dated VHR in the source",
+  "blinding": "sample drawn and interpreted without reading the map; map classes attached afterwards"
+}

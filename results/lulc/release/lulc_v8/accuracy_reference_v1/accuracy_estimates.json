@@ -1,0 +1,370 @@
+{
+  "label": "AI-assisted reference interpretation; not human review or verified ground truth",
+  "design": "map-blind SRS without replacement",
+  "min_support": 20,
+  "years": {
+    "2020": {
+      "sampled": 300,
+      "usable": 300,
+      "excluded": {},
+      "excluded_unclear": 0,
+      "reference_composition": {
+        "n": 300,
+        "classes": {
+          "built-up": {
+            "proportion": 0.16666666666666666,
+            "se": 0.021549836835077215,
+            "ci95": [
+              0.12442898646991532,
+              0.208904346863418
+            ]
+          },
+          "vegetation": {
+            "proportion": 0.3333333333333333,
+            "se": 0.02725862704153533,
+            "ci95": [
+              0.2799064243319241,
+              0.38676024233474254
+            ]
+          },
+          "agriculture/barren": {
+            "proportion": 0.4666666666666667,
+            "se": 0.028847819293185122,
+            "ci95": [
+              0.41012494085202383,
+              0.5232083924813096
+            ]
+          },
+          "water": {
+            "proportion": 0.03333333333333333,
+            "se": 0.010379775936284972,
+            "ci95": [
+              0.012988972498214787,
+              0.053677694168451875
+            ]
+          }
+        }
+      },
+      "mapped_fractions_valid_support": {
+        "built-up": 0.8572877683425806,
+        "vegetation": 0.13524906731232128,
+        "agriculture/barren": 0.0,
+        "water": 0.007463164345098183
+      },
+      "overall_accuracy_upper_bound_from_marginals": {
+        "point": 0.3093788983240861,
+        "note": "upper bound implied by class shares; not an accuracy estimate"
+      },
+      "n": 300,
+      "confusion_counts_map_rows_ref_cols": [
+        [
+          50,
+          68,
+          130,
+          7
+        ],
+        [
+          0,
+          32,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "overall_accuracy": 0.2833333333333333,
+      "users_accuracy": {
+        "built-up": {
+          "status": "estimated",
+          "support": 255,
+          "estimate": 0.19607843137254902,
+          "ci95_bootstrap": [
+            0.14901960784313725,
+            0.24490199241752034
+          ],
+          "se_binomial": 0.02491178768853611
+        },
+        "vegetation": {
+          "status": "estimated",
+          "support": 42,
+          "estimate": 0.7619047619047619,
+          "ci95_bootstrap": [
+            0.625,
+            0.8918918918918919
+          ],
+          "se_binomial": 0.06651717102567412
+        },
+        "agriculture/barren": {
+          "status": "insufficient_support",
+          "support": 0,
+          "point_estimate": null
+        },
+        "water": {
+          "status": "insufficient_support",
+          "support": 3,
+          "point_estimate": 1.0
+        }
+      },
+      "producers_accuracy": {
+        "built-up": {
+          "status": "estimated",
+          "support": 50,
+          "estimate": 1.0,
+          "ci95_bootstrap": [
+            1.0,
+            1.0
+          ]
+        },
+        "vegetation": {
+          "status": "estimated",
+          "support": 100,
+          "estimate": 0.32,
+          "ci95_bootstrap": [
+            0.22823616600790514,
+            0.4128677633660233
+          ]
+        },
+        "agriculture/barren": {
+          "status": "estimated",
+          "support": 140,
+          "estimate": 0.0,
+          "ci95_bootstrap": [
+            0.0,
+            0.0
+          ]
+        },
+        "water": {
+          "status": "insufficient_support",
+          "support": 10,
+          "point_estimate": 0.3
+        }
+      },
+      "map_row_support": {
+        "built-up": 255,
+        "vegetation": 42,
+        "agriculture/barren": 0,
+        "water": 3
+      },
+      "reference_column_support": {
+        "built-up": 50,
+        "vegetation": 100,
+        "agriculture/barren": 140,
+        "water": 10
+      },
+      "overall_accuracy_se": 0.026056595588414368,
+      "overall_accuracy_ci95_bootstrap": [
+        0.23333333333333334,
+        0.33666666666666667
+      ],
+      "area_proportion_map": {
+        "built-up": 0.85,
+        "vegetation": 0.14,
+        "agriculture/barren": 0.0,
+        "water": 0.01
+      },
+      "area_proportion_reference": {
+        "built-up": 0.16666666666666666,
+        "vegetation": 0.3333333333333333,
+        "agriculture/barren": 0.4666666666666667,
+        "water": 0.03333333333333333
+      },
+      "status": "estimated_ai_assisted_reference"
+    },
+    "2025": {
+      "sampled": 300,
+      "usable": 300,
+      "excluded": {},
+      "excluded_unclear": 0,
+      "reference_composition": {
+        "n": 300,
+        "classes": {
+          "built-up": {
+            "proportion": 0.26666666666666666,
+            "se": 0.025570858773353286,
+            "ci95": [
+              0.2165477834708942,
+              0.3167855498624391
+            ]
+          },
+          "vegetation": {
+            "proportion": 0.37,
+            "se": 0.027917811540545193,
+            "ci95": [
+              0.3152810893805314,
+              0.4247189106194686
+            ]
+          },
+          "agriculture/barren": {
+            "proportion": 0.33,
+            "se": 0.027189711892757602,
+            "ci95": [
+              0.2767081646901951,
+              0.38329183530980493
+            ]
+          },
+          "water": {
+            "proportion": 0.03333333333333333,
+            "se": 0.010379775936284972,
+            "ci95": [
+              0.012988972498214787,
+              0.053677694168451875
+            ]
+          }
+        }
+      },
+      "mapped_fractions_valid_support": {
+        "built-up": 0.07516045055030028,
+        "vegetation": 0.9112834630545927,
+        "agriculture/barren": 0.013556086395107038,
+        "water": 0.0
+      },
+      "overall_accuracy_upper_bound_from_marginals": {
+        "point": 0.4587165369454073,
+        "note": "upper bound implied by class shares; not an accuracy estimate"
+      },
+      "n": 300,
+      "confusion_counts_map_rows_ref_cols": [
+        [
+          13,
+          0,
+          11,
+          0
+        ],
+        [
+          67,
+          111,
+          88,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "overall_accuracy": 0.41333333333333333,
+      "users_accuracy": {
+        "built-up": {
+          "status": "estimated",
+          "support": 24,
+          "estimate": 0.5416666666666666,
+          "ci95_bootstrap": [
+            0.3333333333333333,
+            0.7391304347826086
+          ],
+          "se_binomial": 0.10389457216622948
+        },
+        "vegetation": {
+          "status": "estimated",
+          "support": 273,
+          "estimate": 0.4065934065934066,
+          "ci95_bootstrap": [
+            0.3489208633093525,
+            0.46691176470588236
+          ],
+          "se_binomial": 0.029783237013718815
+        },
+        "agriculture/barren": {
+          "status": "insufficient_support",
+          "support": 3,
+          "point_estimate": 0.0
+        },
+        "water": {
+          "status": "insufficient_support",
+          "support": 0,
+          "point_estimate": null
+        }
+      },
+      "producers_accuracy": {
+        "built-up": {
+          "status": "estimated",
+          "support": 80,
+          "estimate": 0.1625,
+          "ci95_bootstrap": [
+            0.08694310252281266,
+            0.24471767594108
+          ]
+        },
+        "vegetation": {
+          "status": "estimated",
+          "support": 111,
+          "estimate": 1.0,
+          "ci95_bootstrap": [
+            1.0,
+            1.0
+          ]
+        },
+        "agriculture/barren": {
+          "status": "estimated",
+          "support": 99,
+          "estimate": 0.0,
+          "ci95_bootstrap": [
+            0.0,
+            0.0
+          ]
+        },
+        "water": {
+          "status": "insufficient_support",
+          "support": 10,
+          "point_estimate": 0.0
+        }
+      },
+      "map_row_support": {
+        "built-up": 24,
+        "vegetation": 273,
+        "agriculture/barren": 3,
+        "water": 0
+      },
+      "reference_column_support": {
+        "built-up": 80,
+        "vegetation": 111,
+        "agriculture/barren": 99,
+        "water": 10
+      },
+      "overall_accuracy_se": 0.028474503241047167,
+      "overall_accuracy_ci95_bootstrap": [
+        0.3566666666666667,
+        0.47
+      ],
+      "area_proportion_map": {
+        "built-up": 0.08,
+        "vegetation": 0.91,
+        "agriculture/barren": 0.01,
+        "water": 0.0
+      },
+      "area_proportion_reference": {
+        "built-up": 0.26666666666666666,
+        "vegetation": 0.37,
+        "agriculture/barren": 0.33,
+        "water": 0.03333333333333333
+      },
+      "status": "estimated_ai_assisted_reference"
+    },
+    "2005": {
+      "status": "not_evaluated_insufficient_dated_reference_imagery"
+    },
+    "2010": {
+      "status": "not_evaluated_insufficient_dated_reference_imagery"
+    },
+    "2015": {
+      "status": "not_evaluated_insufficient_dated_reference_imagery"
+    }
+  }
+}
