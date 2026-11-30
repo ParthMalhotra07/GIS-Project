@@ -1,0 +1,124 @@
+{
+  "label": "AI-assisted reference interpretation; not human review or verified ground truth",
+  "design": "map-blind SRS without replacement",
+  "min_support": 20,
+  "years": {
+    "2020": {
+      "sampled": 300,
+      "usable": 300,
+      "excluded": {},
+      "excluded_unclear": 0,
+      "reference_composition": {
+        "n": 300,
+        "classes": {
+          "built-up": {
+            "proportion": 0.16666666666666666,
+            "se": 0.021549836835077215,
+            "ci95": [
+              0.12442898646991532,
+              0.208904346863418
+            ]
+          },
+          "vegetation": {
+            "proportion": 0.3333333333333333,
+            "se": 0.02725862704153533,
+            "ci95": [
+              0.2799064243319241,
+              0.38676024233474254
+            ]
+          },
+          "agriculture/barren": {
+            "proportion": 0.4666666666666667,
+            "se": 0.028847819293185122,
+            "ci95": [
+              0.41012494085202383,
+              0.5232083924813096
+            ]
+          },
+          "water": {
+            "proportion": 0.03333333333333333,
+            "se": 0.010379775936284972,
+            "ci95": [
+              0.012988972498214787,
+              0.053677694168451875
+            ]
+          }
+        }
+      },
+      "mapped_fractions_valid_support": {
+        "built-up": 0.8572877683425806,
+        "vegetation": 0.13524906731232128,
+        "agriculture/barren": 0.0,
+        "water": 0.007463164345098183
+      },
+      "overall_accuracy_upper_bound_from_marginals": {
+        "point": 0.3093788983240861,
+        "note": "upper bound implied by class shares; not an accuracy estimate"
+      },
+      "status": "blocked_map_classes_not_extracted"
+    },
+    "2025": {
+      "sampled": 300,
+      "usable": 300,
+      "excluded": {},
+      "excluded_unclear": 0,
+      "reference_composition": {
+        "n": 300,
+        "classes": {
+          "built-up": {
+            "proportion": 0.26666666666666666,
+            "se": 0.025570858773353286,
+            "ci95": [
+              0.2165477834708942,
+              0.3167855498624391
+            ]
+          },
+          "vegetation": {
+            "proportion": 0.37,
+            "se": 0.027917811540545193,
+            "ci95": [
+              0.3152810893805314,
+              0.4247189106194686
+            ]
+          },
+          "agriculture/barren": {
+            "proportion": 0.33,
+            "se": 0.027189711892757602,
+            "ci95": [
+              0.2767081646901951,
+              0.38329183530980493
+            ]
+          },
+          "water": {
+            "proportion": 0.03333333333333333,
+            "se": 0.010379775936284972,
+            "ci95": [
+              0.012988972498214787,
+              0.053677694168451875
+            ]
+          }
+        }
+      },
+      "mapped_fractions_valid_support": {
+        "built-up": 0.07516045055030028,
+        "vegetation": 0.9112834630545927,
+        "agriculture/barren": 0.013556086395107038,
+        "water": 0.0
+      },
+      "overall_accuracy_upper_bound_from_marginals": {
+        "point": 0.4587165369454073,
+        "note": "upper bound implied by class shares; not an accuracy estimate"
+      },
+      "status": "blocked_map_classes_not_extracted"
+    },
+    "2005": {
+      "status": "not_evaluated_insufficient_dated_reference_imagery"
+    },
+    "2010": {
+      "status": "not_evaluated_insufficient_dated_reference_imagery"
+    },
+    "2015": {
+      "status": "not_evaluated_insufficient_dated_reference_imagery"
+    }
+  }
+}
