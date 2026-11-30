@@ -100,6 +100,11 @@ LULC v8 instead maps built-up from 1,031,066 to 90,396 centres (-91.23%) and wat
 
 This review identifies a serious unresolved map anomaly; it does not establish which map is correct. ESA WorldCover 2021 is not a 2025 reference, and Dynamic World is an automated Sentinel-2 product rather than independent human interpretation. No class labels or maps were changed. The anomaly remains unresolved pending dated, higher-resolution interpretation, independent review and probability-sample accuracy assessment.
 
+### AI-assisted visual screening (v1)
+
+AI-assisted visual screening complete; anomalies remain unresolved. A seeded (20261130) sample of 30 eligible AOI pixel centres (12 built-up→vegetation, 8 water→non-water, 5 stable built-up, 5 stable vegetation) was screened against dated very-high-resolution captures (Esri World Imagery Wayback; capture dates 2020-01-28 to 2020-02-29 for all points and 2025-02-03 to 2025-02-13 for 29 of 30, recorded per point). Built-up→vegetation: 0 supported, 12 contradicted, 0 uncertain. Water→non-water: 1 supported, 6 contradicted, 1 uncertain. Stable controls: 5 supported, 3 contradicted, 2 uncertain. Overall: 6 supported, 21 contradicted, 3 uncertain. Records, validation and limitations are in `anomaly_screening_v1/`.
+The 20 anomaly points are a targeted, non-probability sample; they cannot estimate map accuracy or area and do not represent all changed pixels. One control (`stable_builtup_control_02`) has a 2024-05-01 capture instead of 2025 and is excluded from 2025-specific conclusions. The labels are AI interpretations, not ground truth or human review. Independent dated-reference accuracy remains `blocked_not_evaluated`; no maps or class labels were changed.
+
 ## LULC-specific quality gate
 
 The `lulc_v8` exports were validated: 14 tasks completed, EE asset validation `passed`, Drive GeoTIFF validation `passed`. The independent accuracy gate remains `export_validated_accuracy_gate_blocked`.
