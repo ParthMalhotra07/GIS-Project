@@ -59,6 +59,13 @@ and GeoEye-1, 0.31–0.5 m), inside the January–April window.
 latest image is **2024-05-01**. Its result rests on the 2020 capture, and it
 is excluded from every 2025-specific statement.
 
+*Addendum (2026-12-01):* a later Wayback release (2026-11-18, id 3692) holds a
+**2025-08-03** WorldView-3 capture here, showing a new road corridor under
+construction through the cell. That is outside the January–April window and
+after the 2025 composite period, so it is context only. It does not change the
+row, the flag or the counts, and the point stays excluded from 2025-specific
+conclusions.
+
 ## Counts (recomputed by the validator)
 
 | Stratum | n | Supported | Contradicted | Uncertain |
