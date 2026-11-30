@@ -12,12 +12,19 @@ changed.
 | `../anomaly_screening_sample.csv` | Generated sample (PR #10, `gee/lulc/sample_anomaly_review.py`, seed 20261130). Unchanged. |
 | `screening_results.csv` | The same 30 rows with imagery and screening fields filled. Adds `screening_result`, `cell_row`, `cell_col` and `view_zoom`. |
 | `independent_draw_raw.csv` | Raw export from a separate Earth Engine Code Editor draw (same seed and rules), kept as-is. Its `x`/`y` are grid pixel indices. |
-| `validation.json` | Output of `gee/lulc/validate_anomaly_screening.py`. |
+| `validation.json` | Output of `gee/lulc/validate_anomaly_screening.py` (re-run with `--check`). |
+
+`gee/lulc/sample_anomaly_review.py` now documents the water stratum as codes
+41/42/43, not 43, and refuses a sampled code outside its stratum. The sampled
+points and the generated CSV are unchanged.
 
 ## Sample design: what it can and cannot show
 
-There are 30 points, stratified on **mapped** v8 classes: 12 built-up→vegetation,
-8 water→non-water, 5 stable built-up and 5 stable vegetation. The **20 anomaly
+There are 30 points, stratified on **mapped** v8 classes: 12 built-up→vegetation
+(code 12), 8 water→non-water, 5 stable built-up (code 11) and 5 stable
+vegetation (code 22). The water stratum pools codes 41, 42 and 43, and each row
+keeps its actual code: 2 rows are 42 (water→vegetation) and 6 are 43
+(water→agriculture/barren). None fell in code 41. The **20 anomaly
 points are a targeted, non-probability sample.** The strata cover very
 different numbers of pixels (935,084, 8,976, 87,084 and 158,145 eligible
 centres), and the points are not weighted. The results show whether the
@@ -33,8 +40,11 @@ accuracy or area, and do not represent all changed pixels.**
   same-seed draw.
 - `cell_row`/`cell_col` equal a pyproj reprojection of each lon/lat on the
   confirmed grid (EPSG:32643, 30 m, origin 776640 / 1433340).
+- Each transition code equals 10 × class_2020 + class_2025 and is allowed for
+  its stratum (water keeps 41/42/43).
 - All screening fields are filled, with valid legend and result values and
-  ISO capture dates.
+  ISO capture dates. Each source column names the Wayback release and id,
+  provider, sensor and resolution, and no capture date equals its release date.
 
 ## Imagery dates
 

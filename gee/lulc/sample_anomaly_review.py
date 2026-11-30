@@ -12,11 +12,13 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "results/lulc/release/lulc_v8/anomaly_screening_sample.csv"
 PROJECT = "gis-landcover-bengaluru-515517"
 SEED = 20261130
+# (name, sample size, eligible map transition codes 10*class_2020 + class_2025).
+# The water stratum pools 41, 42 and 43; each row keeps its own actual code.
 STRATA = {
-    1: ("builtup_to_vegetation", 12, 12),
-    2: ("water_to_nonwater", 8, 43),
-    3: ("stable_builtup_control", 5, 11),
-    4: ("stable_vegetation_control", 5, 22),
+    1: ("builtup_to_vegetation", 12, (12,)),
+    2: ("water_to_nonwater", 8, (41, 42, 43)),
+    3: ("stable_builtup_control", 5, (11,)),
+    4: ("stable_vegetation_control", 5, (22,)),
 }
 
 
@@ -60,11 +62,14 @@ def main() -> None:
             grouped[code].append(feature)
 
     rows = []
-    for code, (name, target_n, _transition_code) in STRATA.items():
+    for code, (name, target_n, eligible_codes) in STRATA.items():
         if len(grouped[code]) < target_n:
             raise RuntimeError(f"stratum {name} has {len(grouped[code])} samples; expected {target_n}")
         for seq, feature in enumerate(grouped[code], 1):
             lon, lat = feature["geometry"]["coordinates"]
+            actual = 10 * int(feature["properties"]["map_class_2020"]) + int(feature["properties"]["map_class_2025"])
+            if actual not in eligible_codes:
+                raise RuntimeError(f"{name}: sampled transition {actual} not in {eligible_codes}")
             rows.append({
                 "sample_id": f"{name}_{seq:02d}", "stratum": name,
                 "map_transition_code": 10 * int(feature["properties"]["map_class_2020"])

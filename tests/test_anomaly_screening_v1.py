@@ -47,6 +47,7 @@ def rewrite(path, row_index, **changes):
     ({"screening_result": ""}, "screening_result is empty"),
     ({"ai_class_2025": "forest"}, "not in legend"),
     ({"imagery_2020_date": "2020-12-16"}, "release dates are not capture dates"),
+    ({"source_2025": "Google Earth"}, "attribution not in the expected"),
 ])
 def test_broken_record_is_rejected(copy_record, changes, message):
     rewrite(copy_record, 0, **changes)
@@ -75,3 +76,12 @@ def test_report_builder_flags_and_report_are_consistent():
                      "Overall: 6 supported, 21 contradicted, 3 uncertain.",
                      "targeted, non-probability sample", "2024-05-01", "`blocked_not_evaluated`"):
         assert sentence in report and json.dumps(sentence, ensure_ascii=False)[1:-1] in builder
+
+
+def test_water_rows_keep_actual_transition_codes(copy_record):
+    report = v.validate()
+    assert report["transition_codes_by_stratum"]["water_to_nonwater"] == {"42": 2, "43": 6}
+    # A water row relabelled to a non-water code (with matching classes) is rejected.
+    rewrite(copy_record, 12, map_transition_code="33", map_class_2020="3")
+    report = v.validate()
+    assert any("not allowed for water_to_nonwater" in e for e in report["errors"])

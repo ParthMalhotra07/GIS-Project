@@ -33,6 +33,11 @@ OUT = V1 / "validation.json"
 
 STRATA = {"builtup_to_vegetation": 12, "water_to_nonwater": 8,
           "stable_builtup_control": 5, "stable_vegetation_control": 5}
+# Actual map transition codes allowed per stratum (water pools 41/42/43).
+STRATUM_CODES = {"builtup_to_vegetation": {12}, "water_to_nonwater": {41, 42, 43},
+                 "stable_builtup_control": {11}, "stable_vegetation_control": {22}}
+SOURCE = re.compile(r"^Esri World Imagery Wayback release (\d{4}-\d{2}-\d{2}) \(release (\d+)\); "
+                    r"(Maxar|Vantor) (\S+) (\d+(?:\.\d+)?) m$")
 RESULT_VALUES = {"supported", "contradicted", "uncertain"}
 CLASSES = {"built-up", "vegetation", "agriculture/barren", "water", "unclear"}
 SAMPLE_FIELDS = ["sample_id", "stratum", "map_transition_code", "map_class_2020",
@@ -88,6 +93,8 @@ def validate() -> dict:
                 warnings.append(f"{s['sample_id']}: generated sample already has {f} filled")
         if int(r["map_transition_code"]) != 10 * int(r["map_class_2020"]) + int(r["map_class_2025"]):
             errors.append(f"{r['sample_id']}: transition code inconsistent with map classes")
+        if int(r["map_transition_code"]) not in STRATUM_CODES.get(r["stratum"], set()):
+            errors.append(f"{r['sample_id']}: transition code {r['map_transition_code']} not allowed for {r['stratum']}")
 
     if len(draw) != len(results):
         errors.append(f"independent draw has {len(draw)} rows")
@@ -125,7 +132,10 @@ def validate() -> dict:
             elif not ("01" <= date[5:7] <= "04"):
                 temporal.append({"sample_id": sid, "target_year": int(year), "capture_date": date,
                                  "issue": "capture outside Jan-Apr window"})
-            if "release" in r[f"source_{year}"] and date in r[f"source_{year}"].split("release", 1)[1][:12]:
+            match = SOURCE.match(r[f"source_{year}"])
+            if not match:
+                errors.append(f"{sid}: source_{year} attribution not in the expected release/provider/sensor/resolution form")
+            elif match.group(1) == date:
                 errors.append(f"{sid}: capture date equals the Wayback release date; release dates are not capture dates")
     return {
         "status": "pass" if not errors else "fail",
@@ -135,9 +145,13 @@ def validate() -> dict:
                    "coordinates/classes/pixel indices equal independent same-seed draw",
                    "cell row/col equal pyproj reprojection on confirmed grid",
                    "all screening fields filled; legend and result vocabularies",
-                   "ISO capture dates; target-year and Jan-Apr window; capture date not taken from release date"],
+                   "transition code = 10*class_2020 + class_2025 and allowed for its stratum (water keeps 41/42/43)",
+                   "ISO capture dates; target-year and Jan-Apr window; capture date not taken from release date",
+                   "source attribution names Wayback release id, provider, sensor and resolution"],
         "counts": (counts(results) if Counter(r["stratum"] for r in results) == Counter(STRATA)
                    and all(r["screening_result"] in RESULT_VALUES for r in results) else None),
+        "transition_codes_by_stratum": {s: dict(sorted(Counter(r["map_transition_code"] for r in results
+                                                                if r["stratum"] == s).items())) for s in STRATA},
         "temporal_flags": temporal, "errors": errors, "warnings": warnings,
         "note": "AI-assisted visual screening record; targeted non-probability sample; not ground truth or accuracy.",
     }
@@ -150,7 +164,8 @@ def main() -> None:
     report = validate()
     if not args.check:
         OUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({k: report[k] for k in ("status", "counts", "temporal_flags", "errors")}, indent=2))
+    print(json.dumps({k: report[k] for k in ("status", "counts", "transition_codes_by_stratum",
+                                             "temporal_flags", "errors")}, indent=2))
     raise SystemExit(0 if report["status"] == "pass" else 1)
 
 

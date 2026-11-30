@@ -11,7 +11,9 @@
     "coordinates/classes/pixel indices equal independent same-seed draw",
     "cell row/col equal pyproj reprojection on confirmed grid",
     "all screening fields filled; legend and result vocabularies",
-    "ISO capture dates; target-year and Jan-Apr window; capture date not taken from release date"
+    "transition code = 10*class_2020 + class_2025 and allowed for its stratum (water keeps 41/42/43)",
+    "ISO capture dates; target-year and Jan-Apr window; capture date not taken from release date",
+    "source attribution names Wayback release id, provider, sensor and resolution"
   ],
   "counts": {
     "by_stratum": {
@@ -50,6 +52,21 @@
       "contradicted": 21,
       "supported": 6,
       "uncertain": 3
+    }
+  },
+  "transition_codes_by_stratum": {
+    "builtup_to_vegetation": {
+      "12": 12
+    },
+    "water_to_nonwater": {
+      "42": 2,
+      "43": 6
+    },
+    "stable_builtup_control": {
+      "11": 5
+    },
+    "stable_vegetation_control": {
+      "22": 5
     }
   },
   "temporal_flags": [
