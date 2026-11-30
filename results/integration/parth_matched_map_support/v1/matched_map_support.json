@@ -1,0 +1,236 @@
+{
+  "release_id": "parth_matched_map_support_v1",
+  "grid_id": "DAYAL_32643_30M_BBOX_V1",
+  "grid": {
+    "crs": "EPSG:32643",
+    "transform": [
+      30,
+      0,
+      776640,
+      0,
+      -30,
+      1433340
+    ],
+    "width": 1100,
+    "height": 1120
+  },
+  "source_commits": {
+    "shared_contract_v2": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+    "lulc_v8": "4c0674800e4419725ca8f819c0e81505954f8ff3"
+  },
+  "support_reconciliation": {
+    "qa_asset": "projects/gis-landcover-bengaluru-515517/assets/final/shared_contract_v2/primary/qa_2020",
+    "eligible_pixel_centres": 1202707,
+    "canonical_centres": 1202707,
+    "cell_count": 12320,
+    "eligible_cells": 12211,
+    "zero_eligible_cells": 109,
+    "cell_count_mismatches": 0
+  },
+  "annual_maps": [
+    {
+      "year": 2020,
+      "variant": "primary",
+      "asset": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2020",
+      "valid_class_pixels": 1202707,
+      "class_pixels": {
+        "1": 1031066,
+        "2": 162665,
+        "3": 0,
+        "4": 8976
+      }
+    },
+    {
+      "year": 2025,
+      "variant": "primary",
+      "asset": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_primary",
+      "valid_class_pixels": 1202707,
+      "class_pixels": {
+        "1": 90396,
+        "2": 1096007,
+        "3": 16304,
+        "4": 0
+      }
+    },
+    {
+      "year": 2025,
+      "variant": "l8_only",
+      "asset": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_l8_only",
+      "valid_class_pixels": 1202707,
+      "class_pixels": {
+        "1": 121842,
+        "2": 1064363,
+        "3": 16502,
+        "4": 0
+      }
+    },
+    {
+      "year": 2025,
+      "variant": "l9_only",
+      "asset": "projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_l9_only",
+      "valid_class_pixels": 1202692,
+      "class_pixels": {
+        "1": 57766,
+        "2": 1128120,
+        "3": 16806,
+        "4": 0
+      }
+    }
+  ],
+  "matched_2020_2025_transitions": [
+    {
+      "start_year": 2020,
+      "end_year": 2025,
+      "end_variant": "primary",
+      "common_valid_pixels": 1202707,
+      "matrix_rows_start_1_to_4_cols_end_1_to_4": [
+        [
+          87084,
+          935084,
+          8898,
+          0
+        ],
+        [
+          3223,
+          158145,
+          1297,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          89,
+          2778,
+          6109,
+          0
+        ]
+      ],
+      "start_class_totals": [
+        1031066,
+        162665,
+        0,
+        8976
+      ],
+      "end_class_totals": [
+        90396,
+        1096007,
+        16304,
+        0
+      ]
+    },
+    {
+      "start_year": 2020,
+      "end_year": 2025,
+      "end_variant": "l8_only",
+      "common_valid_pixels": 1202707,
+      "matrix_rows_start_1_to_4_cols_end_1_to_4": [
+        [
+          118030,
+          903817,
+          9219,
+          0
+        ],
+        [
+          3714,
+          157655,
+          1296,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          98,
+          2891,
+          5987,
+          0
+        ]
+      ],
+      "start_class_totals": [
+        1031066,
+        162665,
+        0,
+        8976
+      ],
+      "end_class_totals": [
+        121842,
+        1064363,
+        16502,
+        0
+      ]
+    },
+    {
+      "start_year": 2020,
+      "end_year": 2025,
+      "end_variant": "l9_only",
+      "common_valid_pixels": 1202692,
+      "matrix_rows_start_1_to_4_cols_end_1_to_4": [
+        [
+          55547,
+          966437,
+          9069,
+          0
+        ],
+        [
+          2167,
+          159001,
+          1495,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          52,
+          2682,
+          6242,
+          0
+        ]
+      ],
+      "start_class_totals": [
+        1031053,
+        162663,
+        0,
+        8976
+      ],
+      "end_class_totals": [
+        57766,
+        1128120,
+        16806,
+        0
+      ]
+    }
+  ],
+  "2025_sensor_sensitivity": {
+    "primary_vs_l8_only": {
+      "common_valid_pixels": 1202707,
+      "disagreeing_pixels": 41880,
+      "disagreement_fraction": 0.034821448615498206
+    },
+    "primary_vs_l9_only": {
+      "common_valid_pixels": 1202692,
+      "disagreeing_pixels": 49678,
+      "disagreement_fraction": 0.04130567094484706
+    },
+    "l8_only_vs_l9_only": {
+      "common_valid_pixels": 1202692,
+      "disagreeing_pixels": 85926,
+      "disagreement_fraction": 0.0714447256654239
+    }
+  },
+  "interpretation": {
+    "independent_accuracy": "blocked_not_evaluated",
+    "map_anomalies": "remain_unresolved; matched support quantifies mapped classes but does not establish real-world change",
+    "method_limit": "Exact class-mask and QA support only; this release does not rerun environmental-index or thermal spatial analyses."
+  }
+}
