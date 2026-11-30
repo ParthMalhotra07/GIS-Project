@@ -1,0 +1,66 @@
+{
+  "status": "pass",
+  "inputs": {
+    "anomaly_screening_sample.csv": "results/lulc/release/lulc_v8/anomaly_screening_sample.csv",
+    "screening_results.csv": "results/lulc/release/lulc_v8/anomaly_screening_v1/screening_results.csv",
+    "independent_draw_raw.csv": "results/lulc/release/lulc_v8/anomaly_screening_v1/independent_draw_raw.csv"
+  },
+  "checks": [
+    "30 unique ids and stratum sizes",
+    "ids/order/strata/codes/classes/coordinates equal generated sample",
+    "coordinates/classes/pixel indices equal independent same-seed draw",
+    "cell row/col equal pyproj reprojection on confirmed grid",
+    "all screening fields filled; legend and result vocabularies",
+    "ISO capture dates; target-year and Jan-Apr window; capture date not taken from release date"
+  ],
+  "counts": {
+    "by_stratum": {
+      "builtup_to_vegetation": {
+        "contradicted": 12,
+        "supported": 0,
+        "uncertain": 0
+      },
+      "water_to_nonwater": {
+        "contradicted": 6,
+        "supported": 1,
+        "uncertain": 1
+      },
+      "stable_builtup_control": {
+        "contradicted": 3,
+        "supported": 1,
+        "uncertain": 1
+      },
+      "stable_vegetation_control": {
+        "contradicted": 0,
+        "supported": 4,
+        "uncertain": 1
+      }
+    },
+    "anomaly_changes_n20": {
+      "contradicted": 18,
+      "supported": 1,
+      "uncertain": 1
+    },
+    "stable_controls_n10": {
+      "contradicted": 3,
+      "supported": 5,
+      "uncertain": 2
+    },
+    "overall_n30": {
+      "contradicted": 21,
+      "supported": 6,
+      "uncertain": 3
+    }
+  },
+  "temporal_flags": [
+    {
+      "sample_id": "stable_builtup_control_02",
+      "target_year": 2025,
+      "capture_date": "2024-05-01",
+      "issue": "capture year differs from target year; exclude from year-specific conclusions"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "note": "AI-assisted visual screening record; targeted non-probability sample; not ground truth or accuracy."
+}
