@@ -1,0 +1,4 @@
+{
+  "status": "not_run_needs_open_buildings_export",
+  "doc": "Vertical vs outward growth: does building height/volume explain LST beyond built-up footprint?\n\nNeeds per-cell building metrics from Google Open Buildings 2.5D Temporal, produced by\n``gee/heatrisk/export_context.py`` (columns ``bldg_presence_YYYY``, ``bldg_height_m_YYYY``,\n``bldg_count_YYYY`` for 2016\u20132023). Without that file this step is reported as not run.\n\nModels (relative LST 2025 and its 2015->2025 change; HC1 SEs, spatially autocorrelated\ncells so treat SEs as optimistic):\n  A: rel_LST ~ footprint (presence) + NDVI\n  B: rel_LST ~ footprint + mean height + NDVI\nHeight adds explanatory power if its coefficient is clearly positive and R\u00b2 rises from A to B."
+}

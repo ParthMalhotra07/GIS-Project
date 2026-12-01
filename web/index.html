@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corridor heat — Electronic City to Anekal</title>
+<meta name="description" content="Dry-season land surface temperature, hotspots, metro catchments and greening priorities for the Electronic City–Anekal corridor, Bengaluru, 2005–2025.">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="Controls and results">
+    <header class="brand">
+      <h1>Corridor heat</h1>
+      <p>Electronic City to Anekal, Bengaluru. Dry-season surface temperature from Landsat, 2005–2025, on 300 m cells.</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" aria-selected="true" data-tab="heat">Heat</button>
+      <button role="tab" aria-selected="false" data-tab="hotspots">Hotspots</button>
+      <button role="tab" aria-selected="false" data-tab="metro">Metro</button>
+      <button role="tab" aria-selected="false" data-tab="green">Greening</button>
+      <button role="tab" aria-selected="false" data-tab="about">About</button>
+    </nav>
+
+    <section class="panel" data-panel="heat">
+      <fieldset class="layer-pick">
+        <legend>Show on the map</legend>
+        <label><input type="radio" name="metric" value="rel_lst" checked> Temperature vs corridor median</label>
+        <label><input type="radio" name="metric" value="lst_c"> Surface temperature (°C)</label>
+        <label><input type="radio" name="metric" value="ndvi"> Vegetation (NDVI)</label>
+        <label><input type="radio" name="metric" value="ndbi"> Built-up index (NDBI)</label>
+        <label><input type="radio" name="metric" value="change"> Warming 2015 → 2025</label>
+      </fieldset>
+      <div class="legend" id="legend" aria-live="polite"></div>
+      <p class="hint">Click any cell to see its history. Drag the years at the bottom to move through time.</p>
+      <label class="toggle"><input type="checkbox" id="compare"> Compare two years side by side</label>
+      <div class="compare-pick" id="compare-pick" hidden>
+        <label>Left year <select id="left-year"></select></label>
+        <label>Right year <select id="right-year"></select></label>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="hotspots" hidden>
+      <p>Hot clusters found with the Getis–Ord Gi* statistic (999 permutations, false-discovery rate 5%).</p>
+      <div class="choices" role="radiogroup" aria-label="Hotspot view">
+        <label><input type="radio" name="hsview" value="year" checked> Hot in the selected year</label>
+        <label><input type="radio" name="hsview" value="persistent"> Hot in 3 or more of 5 years</label>
+        <label><input type="radio" name="hsview" value="emerging"> New by 2025</label>
+      </div>
+      <dl class="facts" id="hs-facts"></dl>
+      <p class="note" id="hs-note"></p>
+    </section>
+
+    <section class="panel" data-panel="metro" hidden>
+      <p>Did land near Yellow Line stations heat up faster than similar land away from any metro line? Each cell within 800 m of a station is matched to its 5 closest look-alikes from 2015, 2–8 km away.</p>
+      <div id="did-chart" class="chart" role="img" aria-label="Difference in warming, station areas minus matched areas"></div>
+      <p class="note">The Jan–Apr 2025 images were taken before the line opened on 10 Aug 2025, so this measures the construction years, not trains running.</p>
+      <h2>Raw warming by distance from a station</h2>
+      <div id="grad-chart" class="chart"></div>
+      <h2>Station by station, 2015 → 2025</h2>
+      <ol class="stations" id="station-list"></ol>
+    </section>
+
+    <section class="panel" data-panel="green" hidden>
+      <p>Where would new trees help most? Settled cells are ranked on heat, how often they were hotspots, missing vegetation and how many schools, clinics and bus stops they hold.</p>
+      <label class="budget">Cells to green: <output id="budget-out">100</output>
+        <input type="range" id="budget" min="10" max="400" step="10" value="100">
+      </label>
+      <dl class="facts" id="green-facts"></dl>
+      <p class="note">Cooling is an estimate from how temperature varies with vegetation across cells today. It is an association, not a promise.</p>
+    </section>
+
+    <section class="panel" data-panel="about" hidden>
+      <h2>How to read this</h2>
+      <p>Every year's composite has its own overall temperature, so maps compare each cell with the corridor median for that year. A value of +3 means 3 °C hotter than a typical cell that season.</p>
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li>Landsat 5 / 8 / 9 Collection 2 Level 2 (USGS), Jan 1 – May 1 composites, thermal release v2.</li>
+        <li>Stations, schools, clinics, bus stops and lakes: © OpenStreetMap contributors, ODbL.</li>
+        <li>Imagery basemap: Esri World Imagery.</li>
+      </ul>
+      <h2>Limits</h2>
+      <ul class="sources" id="caveats"></ul>
+      <p class="note" id="build-info"></p>
+    </section>
+
+    <section class="inspector" id="inspector" hidden aria-live="polite">
+      <div class="inspector-head">
+        <h2 id="insp-title">Cell</h2>
+        <button class="close" id="insp-close" aria-label="Close cell details">×</button>
+      </div>
+      <div id="insp-chart" class="chart small"></div>
+      <dl class="facts" id="insp-facts"></dl>
+    </section>
+  </aside>
+
+  <main class="stage">
+    <div id="map" class="map" aria-label="Map of the corridor"></div>
+    <div id="map-right" class="map map-right" hidden aria-label="Comparison map"></div>
+    <div id="swipe" class="swipe" hidden role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to compare years"></div>
+    <div class="stage-tools">
+      <label class="toggle on-map"><input type="checkbox" id="imagery" checked> Satellite</label>
+    </div>
+    <div class="years" role="radiogroup" aria-label="Year" id="years"></div>
+    <div class="loading" id="loading">Loading 12,211 cells…</div>
+  </main>
+</div>
+<script src="vendor/maplibre/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

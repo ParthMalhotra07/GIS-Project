@@ -1,0 +1,45 @@
+{
+  "source": [
+    "Facilities come from OpenStreetMap (\u00a9 OpenStreetMap contributors, ODbL), fetched with",
+    "Overpass for the corridor bounding box: schools/colleges/kindergartens, hospitals/clinics/",
+    "doctors and bus stops. OSM completeness varies by area, so counts are lower bounds."
+  ],
+  "zones": {
+    "persistent_hotspot": {
+      "cells": 930,
+      "area_km2": 82.13759999999999,
+      "school_count": 5,
+      "school_share_of_corridor": 0.005213764337851929,
+      "health_count": 0,
+      "health_share_of_corridor": 0.0,
+      "bus_stop_count": 4,
+      "bus_stop_share_of_corridor": 0.004282655246252677
+    },
+    "emerging_2025_hotspot": {
+      "cells": 725,
+      "area_km2": 63.914399999999986,
+      "school_count": 7,
+      "school_share_of_corridor": 0.0072992700729927005,
+      "health_count": 5,
+      "health_share_of_corridor": 0.006510416666666667,
+      "bus_stop_count": 5,
+      "bus_stop_share_of_corridor": 0.0053533190578158455
+    },
+    "hot_2025": {
+      "cells": 1320,
+      "area_km2": 116.42039999999997,
+      "school_count": 7,
+      "school_share_of_corridor": 0.0072992700729927005,
+      "health_count": 5,
+      "health_share_of_corridor": 0.006510416666666667,
+      "bus_stop_count": 6,
+      "bus_stop_share_of_corridor": 0.006423982869379015
+    }
+  },
+  "corridor_totals": {
+    "school": 959,
+    "health": 768,
+    "bus_stop": 934
+  },
+  "population": "not_run_needs_gee_export"
+}
