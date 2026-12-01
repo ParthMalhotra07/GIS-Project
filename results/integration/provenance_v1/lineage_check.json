@@ -1,0 +1,320 @@
+{
+  "status": "pass",
+  "failures": [],
+  "checks": {
+    "producing_commits": {
+      "pass": true,
+      "detail": {
+        "shared_contract_v2": "af31de4c27a9d521ec47ca04b4d5f7f16469209e",
+        "lulc_v8": "4c0674800e4419725ca8f819c0e81505954f8ff3",
+        "thermal_stats_v2": "5b7141b9d6578b5b7ee052e1bed5c76039d0c3d6"
+      }
+    },
+    "variant_inventory": {
+      "pass": true,
+      "detail": {
+        "stack_qa_class_variants": [
+          "2005/primary",
+          "2010/primary",
+          "2015/primary",
+          "2020/primary",
+          "2025/l8_only",
+          "2025/l9_only",
+          "2025/primary"
+        ],
+        "thermal_v2_years": [
+          2005,
+          2010,
+          2015,
+          2020,
+          2025
+        ],
+        "thermal_v2_variants": "primary only (statistics release; no L8-only/L9-only environmental arrays)"
+      }
+    },
+    "asset_links": {
+      "pass": true,
+      "detail": [
+        {
+          "year": 2005,
+          "stack_matches_shared_v2": true,
+          "class_matches_lulc_v8": true,
+          "ok": true
+        },
+        {
+          "year": 2010,
+          "stack_matches_shared_v2": true,
+          "class_matches_lulc_v8": true,
+          "ok": true
+        },
+        {
+          "year": 2015,
+          "stack_matches_shared_v2": true,
+          "class_matches_lulc_v8": true,
+          "ok": true
+        },
+        {
+          "year": 2020,
+          "stack_matches_shared_v2": true,
+          "class_matches_lulc_v8": true,
+          "ok": true
+        },
+        {
+          "year": 2025,
+          "stack_matches_shared_v2": true,
+          "class_matches_lulc_v8": true,
+          "ok": true
+        },
+        {
+          "year": 2005,
+          "variant": "primary",
+          "lulc_v8_source_stack_matches_shared_v2": true,
+          "ok": true
+        },
+        {
+          "year": 2010,
+          "variant": "primary",
+          "lulc_v8_source_stack_matches_shared_v2": true,
+          "ok": true
+        },
+        {
+          "year": 2015,
+          "variant": "primary",
+          "lulc_v8_source_stack_matches_shared_v2": true,
+          "ok": true
+        },
+        {
+          "year": 2020,
+          "variant": "primary",
+          "lulc_v8_source_stack_matches_shared_v2": true,
+          "ok": true
+        },
+        {
+          "year": 2025,
+          "variant": "primary",
+          "lulc_v8_source_stack_matches_shared_v2": true,
+          "ok": true
+        },
+        {
+          "year": 2025,
+          "variant": "l8_only",
+          "lulc_v8_source_stack_matches_shared_v2": true,
+          "ok": true
+        },
+        {
+          "year": 2025,
+          "variant": "l9_only",
+          "lulc_v8_source_stack_matches_shared_v2": true,
+          "ok": true
+        }
+      ]
+    },
+    "scene_lineage": {
+      "pass": true,
+      "detail": [
+        {
+          "year": 2005,
+          "variant": "primary",
+          "lulc_v8_scenes": 10,
+          "shared_v2_scenes": 10,
+          "dayal_scene_count": 10,
+          "identical": true
+        },
+        {
+          "year": 2010,
+          "variant": "primary",
+          "lulc_v8_scenes": 7,
+          "shared_v2_scenes": 7,
+          "dayal_scene_count": 7,
+          "identical": true
+        },
+        {
+          "year": 2015,
+          "variant": "primary",
+          "lulc_v8_scenes": 8,
+          "shared_v2_scenes": 8,
+          "dayal_scene_count": 8,
+          "identical": true
+        },
+        {
+          "year": 2020,
+          "variant": "primary",
+          "lulc_v8_scenes": 8,
+          "shared_v2_scenes": 8,
+          "dayal_scene_count": 8,
+          "identical": true
+        },
+        {
+          "year": 2025,
+          "variant": "l8_only",
+          "lulc_v8_scenes": 12,
+          "shared_v2_scenes": 12,
+          "dayal_scene_count": 12,
+          "identical": true
+        },
+        {
+          "year": 2025,
+          "variant": "l9_only",
+          "lulc_v8_scenes": 12,
+          "shared_v2_scenes": 12,
+          "dayal_scene_count": 12,
+          "identical": true
+        },
+        {
+          "year": 2025,
+          "variant": "primary",
+          "lulc_v8_scenes": 24,
+          "shared_v2_scenes": 24,
+          "dayal_scene_count": 24,
+          "identical": true
+        },
+        {
+          "year": 2005,
+          "variant": "primary",
+          "thermal_v2_scene_count": 10,
+          "identical": true
+        },
+        {
+          "year": 2010,
+          "variant": "primary",
+          "thermal_v2_scene_count": 7,
+          "identical": true
+        },
+        {
+          "year": 2015,
+          "variant": "primary",
+          "thermal_v2_scene_count": 8,
+          "identical": true
+        },
+        {
+          "year": 2020,
+          "variant": "primary",
+          "thermal_v2_scene_count": 8,
+          "identical": true
+        },
+        {
+          "year": 2025,
+          "variant": "primary",
+          "thermal_v2_scene_count": 24,
+          "identical": true
+        }
+      ]
+    },
+    "fixed_window_jan1_to_may1_exclusive": {
+      "pass": true,
+      "detail": [
+        {
+          "year": 2005,
+          "variant": "primary",
+          "ok": true,
+          "first": "2005-01-10",
+          "last": "2005-04-16"
+        },
+        {
+          "year": 2010,
+          "variant": "primary",
+          "ok": true,
+          "first": "2010-01-15",
+          "last": "2010-03-29"
+        },
+        {
+          "year": 2015,
+          "variant": "primary",
+          "ok": true,
+          "first": "2015-01-13",
+          "last": "2015-04-28"
+        },
+        {
+          "year": 2020,
+          "variant": "primary",
+          "ok": true,
+          "first": "2020-01-11",
+          "last": "2020-04-25"
+        },
+        {
+          "year": 2025,
+          "variant": "l8_only",
+          "ok": true,
+          "first": "2025-01-08",
+          "last": "2025-04-30"
+        },
+        {
+          "year": 2025,
+          "variant": "l9_only",
+          "ok": true,
+          "first": "2025-01-16",
+          "last": "2025-04-22"
+        },
+        {
+          "year": 2025,
+          "variant": "primary",
+          "ok": true,
+          "first": "2025-01-08",
+          "last": "2025-04-30"
+        }
+      ]
+    },
+    "no_april_2010_scenes": {
+      "pass": true,
+      "detail": {
+        "lulc_v8": 0,
+        "shared_v2": 0
+      }
+    },
+    "support_denominators": {
+      "pass": true,
+      "detail": {
+        "thermal_v2_reconciliation": {
+          "cells": 12320,
+          "eligible_pixel_total": 1202707,
+          "cell_mismatches": 0
+        },
+        "lulc_v8_class_support": {
+          "2005/primary": {
+            "eligible": 1202707,
+            "class_valid": 1202669
+          },
+          "2010/primary": {
+            "eligible": 1202707,
+            "class_valid": 1202673
+          },
+          "2015/primary": {
+            "eligible": 1202707,
+            "class_valid": 1202707
+          },
+          "2020/primary": {
+            "eligible": 1202707,
+            "class_valid": 1202707
+          },
+          "2025/l8_only": {
+            "eligible": 1202707,
+            "class_valid": 1202707
+          },
+          "2025/l9_only": {
+            "eligible": 1202707,
+            "class_valid": 1202692
+          },
+          "2025/primary": {
+            "eligible": 1202707,
+            "class_valid": 1202707
+          }
+        },
+        "common_2025_three_way_support": 1202692
+      }
+    },
+    "coverage_rules_declared": {
+      "pass": true,
+      "detail": {
+        "thermal_v2_retained_cell_rule": "joint validity of lst_c/ndvi/ndbi/ndwi >= 50% of canonical eligible pixel centres",
+        "historic_hotspot_rule": "50% (unchanged)",
+        "new_matched_period_rule": "80% primary with 50%/90% sensitivity (issue #9); applies to new spatial QA, not to the published thermal statistics"
+      }
+    }
+  },
+  "scope": "repository records only; assets not re-opened; no producer sign-off, team acceptance or independent review is implied",
+  "not_verified_here": [
+    "class-valid vs optical-QA agreement (recorded by the v8 EE reopen review)",
+    "per-cell spatial reconciliation on arrays (Pulkit, issue #9)",
+    "environmental arrays for 2025 L8-only/L9-only (not produced by thermal v2)"
+  ]
+}
