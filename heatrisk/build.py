@@ -17,7 +17,7 @@ import argparse
 import csv
 import json
 import subprocess
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -183,7 +183,7 @@ def main(argv=None) -> None:
     jdump(OUT / "vertical.json", vert)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False).stdout.strip()
     summary = {
-        "generated_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),  # noqa: UP017  (Python 3.10)
         "code_commit": commit or None,
         "inputs": {"thermal_release": THERMAL.name, "thermal_release_commit": release_meta().get("producing_commit"),
                    "lattice": str(CELLS_GPKG.relative_to(ROOT)), "stations": str(a.stations.relative_to(ROOT)),
