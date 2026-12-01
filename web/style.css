@@ -143,3 +143,14 @@ input[type="range"] { accent-color: var(--metro); width: 100%; }
   .brand h1 { font-size: var(--fs-2); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.area-actions { display:flex; flex-wrap:wrap; gap:.4rem }
+#area-report { color:var(--mist); background:var(--slate); border:1px solid var(--line); border-radius:.7rem; width:min(38rem,90vw); max-height:85vh; overflow:auto }
+#area-report::backdrop { background:#08151bba }
+#area-report form { float:right }
+#area-report th:first-child { text-align:left }
+#area-report td,#area-report thead th { text-align:right }
+#area-report button,#mark-inspected { font:inherit; background:var(--slate-2); color:var(--mist); padding:.4rem .7rem; border:1px solid var(--line); border-radius:.3rem }
+
+.tabs { flex-wrap:wrap }
+#match-status {white-space:pre-line}

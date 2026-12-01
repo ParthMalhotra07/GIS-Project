@@ -21,6 +21,7 @@
       <button role="tab" aria-selected="false" data-tab="hotspots">Hotspots</button>
       <button role="tab" aria-selected="false" data-tab="metro">Metro</button>
       <button role="tab" aria-selected="false" data-tab="green">Greening</button>
+      <button role="tab" aria-selected="false" data-tab="areas">Compare areas</button>
       <button role="tab" aria-selected="false" data-tab="about">About</button>
     </nav>
 
@@ -72,6 +73,23 @@
       <p class="note">Cooling is an estimate from how temperature varies with vegetation across cells today. It is an association, not a promise.</p>
     </section>
 
+    <section class="panel" data-panel="areas" hidden>
+      <h2>Compare marked cells</h2>
+      <label>Mark in <select id="area-group"><option>A</option><option>B</option></select></label>
+      <label>Selection tool <select id="area-tool"><option value="cell">Individual cells</option><option value="box">Rectangle</option></select></label>
+      <p id="area-hint" aria-live="polite"></p>
+      <p id="area-count" aria-live="polite"></p>
+      <button id="area-hot">Add visible hotspot cells for the selected year</button>
+      <div class="area-actions"><button id="area-undo">Undo</button><button id="area-clear">Clear active group</button><button id="area-fit">Zoom to marks</button></div>
+      <fieldset><legend>Find a comparable neighborhood</legend>
+      <label>Baseline <select id="match-base"></select></label>
+      <label>Outcome <select id="match-end"></select></label>
+      <label>Minimum gap <select id="match-gap"><option value="300">300 m</option><option value="900">900 m</option><option value="1800">1.8 km</option></select></label>
+      <button id="match-find">Find match for A</button><output id="match-status" aria-live="polite"></output>
+      <button id="match-apply" hidden>Use preview as B and compare</button></fieldset>
+      <button id="area-results">Open comparison dashboard</button>
+      <small id="area-storage">Marks are saved in this browser.</small>
+    </section>
     <section class="panel" data-panel="about" hidden>
       <h2>How to read this</h2>
       <p>Every year's composite has its own overall temperature, so maps compare each cell with the corridor median for that year. A value of +3 means 3 °C hotter than a typical cell that season.</p>
@@ -108,6 +126,10 @@
   </main>
 </div>
 <script src="vendor/maplibre/maplibre-gl.js"></script>
+<dialog id="area-report" aria-labelledby="report-title"><form method="dialog"><button autofocus>Close</button></form>
+<h2 id="report-title">Area comparison</h2><label>Observation year <select id="report-year"></select></label>
+<div id="report-body"></div><button id="report-export">Export marked cells CSV</button></dialog>
+<script src="areas.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

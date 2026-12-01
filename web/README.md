@@ -39,3 +39,14 @@ Actions**.
 
 MapLibre GL JS is BSD-3-Clause (`vendor/maplibre/LICENSE.txt`). Instrument Sans is under the
 SIL OFL 1.1 (`vendor/fonts/OFL.txt`). Map data is © OpenStreetMap contributors (ODbL).
+
+### Comparable neighborhoods
+
+In **Compare areas**, mark one connected group A (1–400 full 300 m cells).
+Choose a baseline, a later outcome and a minimum gap between cell edges.
+The search translates the footprint without rotation. It compares baseline
+relative surface temperature, NDVI and NDBI using the standard deviation
+across complete corridor cells. Each informative variable must balance
+within 0.25 standard deviations. The closest balanced footprint is previewed
+with a dashed outline. Applying it replaces group B and opens the outcome
+report. Undo restores the previous B. This is an observational comparison.

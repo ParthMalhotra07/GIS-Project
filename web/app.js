@@ -16,6 +16,7 @@
 
   let cells, summary, stations, maps = [], ranges = {};
 
+  let areaTools;
   function ramp(field, stops) {
     const expr = ["interpolate", ["linear"], ["get", field]];
     stops.forEach(([v, c]) => expr.push(v, c));
@@ -67,6 +68,7 @@
   }
 
   function repaint() {
+    areaTools.refreshMaps();
     const yrs = state.compare ? [state.left, state.right] : [state.year];
     maps.forEach((m, i) => {
       if (!m.getLayer("cells")) return;
@@ -130,8 +132,12 @@
       bounds: [[77.546, 12.646], [77.854, 12.953]], fitBoundsOptions: { padding: { top: 20, bottom: 90, left: 20, right: 20 } },
       maxBounds: [[77.35, 12.5], [78.05, 13.1]], dragRotate: false, pitchWithRotate: false,
     });
-    m.on("load", () => { addLayers(m); repaint(); });
-    m.on("click", "cells", (e) => select(e.features[0].id));
+    m.on("load", () => { addLayers(m); areaTools.addLayers(m); repaint(); });
+    m.on("click", "cells", e => {
+      const id = e.features[0].id;
+      if (state.tab === "areas") areaTools.pick(cells.features[id].properties);
+      else select(id);
+    });
     m.on("mouseenter", "cells", () => { m.getCanvas().style.cursor = "pointer"; });
     m.on("mouseleave", "cells", () => { m.getCanvas().style.cursor = ""; });
     return m;
@@ -243,6 +249,9 @@
 
   // --- Controls -------------------------------------------------------------------------------
   function setTab(tab) {
+    if (tab !== "heat" && state.compare) { $("compare").checked=false; setCompare(false); }
+    if (tab === "areas") select(null);
+    areaTools.cancelCorner();
     state.tab = tab;
     document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
     document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.dataset.panel !== tab; });
@@ -321,6 +330,7 @@
     }
     $("caveats").innerHTML = summary.caveats.map((c) => `<li>${c}</li>`).join("");
     $("build-info").textContent = `Built ${summary.generated_utc.slice(0, 10)} from commit ${summary.code_commit || "uncommitted"}; thermal release ${summary.inputs.thermal_release}.`;
+    areaTools = createAreaTools(new Map(cells.features.map(f=>[f.properties.cell_id,f])), maps, YEARS, state);
     initControls();
     didChart();
     const m = makeMap("map");
