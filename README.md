@@ -89,6 +89,12 @@ Each producer maintains `manifests/<owner>.csv`. Use `status=ready` only after r
 
 ## Integrated analysis and review package
 
+> **Status (2026-12-01):** this Phase 4 package was built on LULC `aligned_v4` and
+> Navya thermal `final/v1` (see `results/change/phase4/release_inventory.json`). It
+> predates the current releases — shared_contract_v2 (`af31de4`), LULC v8
+> (`4c06748`) and thermal statistics v2 (`5b7141b`) — and was not recomputed on
+> them. The v8/v2 integration is tracked in issue #9.
+
 Dayal Gupta implemented Pulkit Pandey's assigned GIS analysis/integration
 workstream under the user's takeover instruction, preserving existing producer
 attribution. The fixed grid, real transitions, annual Gi*, persistence, endpoint
