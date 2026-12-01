@@ -1,0 +1,179 @@
+{
+  "design": "Did cells near Yellow Line stations warm faster than comparable cells away from metro lines?\n\nDesign (difference-in-differences with nearest-neighbour matching):\n- Treated: cells whose centroid is within ``TREAT_M`` (800 m, ~10 min walk) of a Yellow Line\n  station inside the AOI.\n- Control pool: cells 2\u20138 km from every metro station (any line, open or planned).\n- Matching: each treated cell is matched (with replacement) to the ``K`` nearest control cells\n  on standardised 2015 relative LST, NDVI and NDBI (pre-construction conditions).\n- Outcome: relative LST (cell minus corridor median per year), so composite-level\n  differences between years cancel.\n- Effect for period a->b = mean over treated of [\u0394T_treated - mean \u0394T_matched controls].\n  2015->2025 is the main contrast (construction began 2017). 2005->2015 is a placebo\n  pre-trend check and should be near 0.\n- CI: station-cluster bootstrap (treated cells resampled by station).\n\nTiming caveat: the Jan\u2013Apr 2025 composite PRECEDES the line's opening (10 Aug 2025), so the\nestimate captures construction-period and station-area development, not metro operation.",
+  "treat_radius_m": 800.0,
+  "control_band_m": [
+    2000.0,
+    8000.0
+  ],
+  "k_matches": 5,
+  "treated_cells": 300,
+  "control_pool_cells": 3098,
+  "stations_with_treated_cells": 16,
+  "balance_2015": {
+    "rel_lst": {
+      "treated_mean": -1.6805428967157967,
+      "matched_control_mean": -1.665338921979538,
+      "control_pool_mean": 0.07271724894499967
+    },
+    "ndvi": {
+      "treated_mean": 0.27325737223190033,
+      "matched_control_mean": 0.2746671941824729,
+      "control_pool_mean": 0.33277042243425886
+    },
+    "ndbi": {
+      "treated_mean": -0.008342785067258236,
+      "matched_control_mean": -0.005409534374981547,
+      "control_pool_mean": 0.043402884391256155
+    }
+  },
+  "contrasts": {
+    "2005_2015": {
+      "label": "placebo_pre_trend",
+      "did_rel_lst_c": 0.2080550391573173,
+      "ci95_station_cluster_bootstrap": [
+        -0.4365550994296624,
+        0.8697293986821859
+      ],
+      "treated_mean_change": -0.1395120841183323,
+      "matched_control_mean_change": -0.3475671232756493
+    },
+    "2015_2020": {
+      "label": "construction_early",
+      "did_rel_lst_c": -0.20421911323348263,
+      "ci95_station_cluster_bootstrap": [
+        -0.5189729350679295,
+        0.1285045371314984
+      ],
+      "treated_mean_change": 0.887468282381681,
+      "matched_control_mean_change": 1.0916873956151634
+    },
+    "2015_2025": {
+      "label": "main_pre_opening",
+      "did_rel_lst_c": 0.1957184632363165,
+      "ci95_station_cluster_bootstrap": [
+        -0.1606697177370023,
+        0.531169584030891
+      ],
+      "treated_mean_change": 1.0354848956425953,
+      "matched_control_mean_change": 0.8397664324062788
+    },
+    "2020_2025": {
+      "label": "construction_late",
+      "did_rel_lst_c": 0.39993757646979916,
+      "ci95_station_cluster_bootstrap": [
+        -0.14272058066027934,
+        0.8873094048583872
+      ],
+      "treated_mean_change": 0.14801661326091448,
+      "matched_control_mean_change": -0.2519209632088847
+    }
+  },
+  "per_station_2015_2025": {
+    "BTM Layout": {
+      "cells": 16,
+      "did_2015_2025": -0.6214293304889937
+    },
+    "Beratena Agrahara": {
+      "cells": 17,
+      "did_2015_2025": 0.20688489442713046
+    },
+    "Biocon Hebbagodi": {
+      "cells": 20,
+      "did_2015_2025": 1.1001741409301764
+    },
+    "Bommanahalli": {
+      "cells": 17,
+      "did_2015_2025": -1.043128350650562
+    },
+    "Central Silk Board": {
+      "cells": 19,
+      "did_2015_2025": -0.32956418489155115
+    },
+    "Delta Electronics Bommasandra": {
+      "cells": 21,
+      "did_2015_2025": 0.5184740010216152
+    },
+    "Electronic City": {
+      "cells": 19,
+      "did_2015_2025": 0.5694768069119419
+    },
+    "Hongasandra": {
+      "cells": 20,
+      "did_2015_2025": -0.30330575389861997
+    },
+    "Hosa Road": {
+      "cells": 18,
+      "did_2015_2025": 0.26275161912706235
+    },
+    "Huskur Road": {
+      "cells": 18,
+      "did_2015_2025": 0.7567286131117077
+    },
+    "Infosys Foundation Konappana Agrahara": {
+      "cells": 18,
+      "did_2015_2025": -0.7458608120812323
+    },
+    "Jayadeva Hospital": {
+      "cells": 19,
+      "did_2015_2025": 0.36124026529412645
+    },
+    "Kudlu Gate": {
+      "cells": 20,
+      "did_2015_2025": 1.2507668260574327
+    },
+    "Ragigudda": {
+      "cells": 16,
+      "did_2015_2025": -0.24903807738092396
+    },
+    "Rashtreeya Vidyalaya Road": {
+      "cells": 21,
+      "did_2015_2025": -0.33762749656798186
+    },
+    "Singasandra": {
+      "cells": 21,
+      "did_2015_2025": 1.2267438559759232
+    }
+  },
+  "distance_gradient": [
+    {
+      "band_m": [
+        0,
+        500
+      ],
+      "cells": 137,
+      "mean_change_rel_lst_2015_2025": 0.9109666726885012
+    },
+    {
+      "band_m": [
+        500,
+        1000
+      ],
+      "cells": 264,
+      "mean_change_rel_lst_2015_2025": 0.9756509586536498
+    },
+    {
+      "band_m": [
+        1000,
+        2000
+      ],
+      "cells": 502,
+      "mean_change_rel_lst_2015_2025": 0.3316436268323891
+    },
+    {
+      "band_m": [
+        2000,
+        4000
+      ],
+      "cells": 1160,
+      "mean_change_rel_lst_2015_2025": 0.26696268605478546
+    },
+    {
+      "band_m": [
+        4000,
+        8000
+      ],
+      "cells": 2118,
+      "mean_change_rel_lst_2015_2025": -0.8738454939209507
+    }
+  ]
+}

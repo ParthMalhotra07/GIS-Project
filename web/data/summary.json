@@ -1,0 +1,364 @@
+{
+  "generated_utc": "2026-12-01T11:23:34+00:00",
+  "code_commit": "3e4fe78",
+  "inputs": {
+    "thermal_release": "navya_thermal_stats_v2_shared_contract_v2_lulc_v8",
+    "thermal_release_commit": "5b7141b9d6578b5b7ee052e1bed5c76039d0c3d6",
+    "lattice": "analysis/change/cells.gpkg",
+    "stations": "data/heatrisk/metro_stations.csv",
+    "facilities": "data/heatrisk/osm_facilities.csv",
+    "context": "not_available"
+  },
+  "cells": 12211,
+  "hotspots": {
+    "permutations": 999,
+    "hot_cells_by_year": {
+      "2005": 1467,
+      "2010": 1507,
+      "2015": 1734,
+      "2020": 1555,
+      "2025": 1320
+    },
+    "persistent_cells": 930,
+    "emerging_2025_cells": 725,
+    "backtest": {
+      "population_cells": 9358,
+      "new_2025_hotspots": 489,
+      "auc_rel_lst_2020": 0.6668446723162709,
+      "auc_rel_lst_change_2015_2020": 0.4635829724222672,
+      "auc_low_ndvi_2020": 0.5422891388192738
+    },
+    "note": "Gi* on thermal v2 cell means; not the issue #9 rerun"
+  },
+  "metro": {
+    "treated_cells": 300,
+    "control_pool_cells": 3098,
+    "contrasts": {
+      "2005_2015": {
+        "label": "placebo_pre_trend",
+        "did_rel_lst_c": 0.2080550391573173,
+        "ci95_station_cluster_bootstrap": [
+          -0.4365550994296624,
+          0.8697293986821859
+        ],
+        "treated_mean_change": -0.1395120841183323,
+        "matched_control_mean_change": -0.3475671232756493
+      },
+      "2015_2020": {
+        "label": "construction_early",
+        "did_rel_lst_c": -0.20421911323348263,
+        "ci95_station_cluster_bootstrap": [
+          -0.5189729350679295,
+          0.1285045371314984
+        ],
+        "treated_mean_change": 0.887468282381681,
+        "matched_control_mean_change": 1.0916873956151634
+      },
+      "2015_2025": {
+        "label": "main_pre_opening",
+        "did_rel_lst_c": 0.1957184632363165,
+        "ci95_station_cluster_bootstrap": [
+          -0.1606697177370023,
+          0.531169584030891
+        ],
+        "treated_mean_change": 1.0354848956425953,
+        "matched_control_mean_change": 0.8397664324062788
+      },
+      "2020_2025": {
+        "label": "construction_late",
+        "did_rel_lst_c": 0.39993757646979916,
+        "ci95_station_cluster_bootstrap": [
+          -0.14272058066027934,
+          0.8873094048583872
+        ],
+        "treated_mean_change": 0.14801661326091448,
+        "matched_control_mean_change": -0.2519209632088847
+      }
+    },
+    "distance_gradient": [
+      {
+        "band_m": [
+          0,
+          500
+        ],
+        "cells": 137,
+        "mean_change_rel_lst_2015_2025": 0.9109666726885012
+      },
+      {
+        "band_m": [
+          500,
+          1000
+        ],
+        "cells": 264,
+        "mean_change_rel_lst_2015_2025": 0.9756509586536498
+      },
+      {
+        "band_m": [
+          1000,
+          2000
+        ],
+        "cells": 502,
+        "mean_change_rel_lst_2015_2025": 0.3316436268323891
+      },
+      {
+        "band_m": [
+          2000,
+          4000
+        ],
+        "cells": 1160,
+        "mean_change_rel_lst_2015_2025": 0.26696268605478546
+      },
+      {
+        "band_m": [
+          4000,
+          8000
+        ],
+        "cells": 2118,
+        "mean_change_rel_lst_2015_2025": -0.8738454939209507
+      }
+    ],
+    "per_station_2015_2025": {
+      "BTM Layout": {
+        "cells": 16,
+        "did_2015_2025": -0.6214293304889937
+      },
+      "Beratena Agrahara": {
+        "cells": 17,
+        "did_2015_2025": 0.20688489442713046
+      },
+      "Biocon Hebbagodi": {
+        "cells": 20,
+        "did_2015_2025": 1.1001741409301764
+      },
+      "Bommanahalli": {
+        "cells": 17,
+        "did_2015_2025": -1.043128350650562
+      },
+      "Central Silk Board": {
+        "cells": 19,
+        "did_2015_2025": -0.32956418489155115
+      },
+      "Delta Electronics Bommasandra": {
+        "cells": 21,
+        "did_2015_2025": 0.5184740010216152
+      },
+      "Electronic City": {
+        "cells": 19,
+        "did_2015_2025": 0.5694768069119419
+      },
+      "Hongasandra": {
+        "cells": 20,
+        "did_2015_2025": -0.30330575389861997
+      },
+      "Hosa Road": {
+        "cells": 18,
+        "did_2015_2025": 0.26275161912706235
+      },
+      "Huskur Road": {
+        "cells": 18,
+        "did_2015_2025": 0.7567286131117077
+      },
+      "Infosys Foundation Konappana Agrahara": {
+        "cells": 18,
+        "did_2015_2025": -0.7458608120812323
+      },
+      "Jayadeva Hospital": {
+        "cells": 19,
+        "did_2015_2025": 0.36124026529412645
+      },
+      "Kudlu Gate": {
+        "cells": 20,
+        "did_2015_2025": 1.2507668260574327
+      },
+      "Ragigudda": {
+        "cells": 16,
+        "did_2015_2025": -0.24903807738092396
+      },
+      "Rashtreeya Vidyalaya Road": {
+        "cells": 21,
+        "did_2015_2025": -0.33762749656798186
+      },
+      "Singasandra": {
+        "cells": 21,
+        "did_2015_2025": 1.2267438559759232
+      }
+    },
+    "balance_2015": {
+      "rel_lst": {
+        "treated_mean": -1.6805428967157967,
+        "matched_control_mean": -1.665338921979538,
+        "control_pool_mean": 0.07271724894499967
+      },
+      "ndvi": {
+        "treated_mean": 0.27325737223190033,
+        "matched_control_mean": 0.2746671941824729,
+        "control_pool_mean": 0.33277042243425886
+      },
+      "ndbi": {
+        "treated_mean": -0.008342785067258236,
+        "matched_control_mean": -0.005409534374981547,
+        "control_pool_mean": 0.043402884391256155
+      }
+    }
+  },
+  "cooling": {
+    "2005": {
+      "water": {
+        "n_source_cells": 8,
+        "adjacent_minus_far_c": -3.9098201513999906,
+        "reach_m_within_0p25c_of_far_field": 1200
+      },
+      "green": {
+        "n_source_cells": 1222,
+        "adjacent_minus_far_c": -0.1845541209596766,
+        "reach_m_within_0p25c_of_far_field": 300
+      }
+    },
+    "2010": {
+      "water": {
+        "n_source_cells": 25,
+        "adjacent_minus_far_c": -5.331406445591826,
+        "reach_m_within_0p25c_of_far_field": 1800
+      },
+      "green": {
+        "n_source_cells": 1222,
+        "adjacent_minus_far_c": -0.35803059229073164,
+        "reach_m_within_0p25c_of_far_field": 600
+      }
+    },
+    "2015": {
+      "water": {
+        "n_source_cells": 10,
+        "adjacent_minus_far_c": -4.867413112267044,
+        "reach_m_within_0p25c_of_far_field": 1800
+      },
+      "green": {
+        "n_source_cells": 1222,
+        "adjacent_minus_far_c": -1.3529869708529096,
+        "reach_m_within_0p25c_of_far_field": 900
+      }
+    },
+    "2020": {
+      "water": {
+        "n_source_cells": 13,
+        "adjacent_minus_far_c": -3.003243161552776,
+        "reach_m_within_0p25c_of_far_field": 900
+      },
+      "green": {
+        "n_source_cells": 1222,
+        "adjacent_minus_far_c": -1.414945510313764,
+        "reach_m_within_0p25c_of_far_field": 900
+      }
+    },
+    "2025": {
+      "water": {
+        "n_source_cells": 11,
+        "adjacent_minus_far_c": -4.623332111543566,
+        "reach_m_within_0p25c_of_far_field": 1500
+      },
+      "green": {
+        "n_source_cells": 1222,
+        "adjacent_minus_far_c": -1.3259564253278995,
+        "reach_m_within_0p25c_of_far_field": 900
+      }
+    }
+  },
+  "settlement_heat_contrast": {
+    "definition": "settled = >=1 OSM facility or top-quartile NDBI 2025 (or >=500 residents if population available)",
+    "settled_cells": 4271,
+    "mean_rel_lst_settled_minus_other_c": {
+      "2005": 1.0547057056646167,
+      "2010": 1.0565546229063552,
+      "2015": 0.6528978740737883,
+      "2020": 1.298745336010553,
+      "2025": 1.4992413592761515
+    },
+    "share_of_persistent_hotspots_in_settled_cells": 0.6913978494623656
+  },
+  "exposure": {
+    "persistent_hotspot": {
+      "cells": 930,
+      "area_km2": 82.13759999999999,
+      "school_count": 5,
+      "school_share_of_corridor": 0.005213764337851929,
+      "health_count": 0,
+      "health_share_of_corridor": 0.0,
+      "bus_stop_count": 4,
+      "bus_stop_share_of_corridor": 0.004282655246252677
+    },
+    "emerging_2025_hotspot": {
+      "cells": 725,
+      "area_km2": 63.914399999999986,
+      "school_count": 7,
+      "school_share_of_corridor": 0.0072992700729927005,
+      "health_count": 5,
+      "health_share_of_corridor": 0.006510416666666667,
+      "bus_stop_count": 5,
+      "bus_stop_share_of_corridor": 0.0053533190578158455
+    },
+    "hot_2025": {
+      "cells": 1320,
+      "area_km2": 116.42039999999997,
+      "school_count": 7,
+      "school_share_of_corridor": 0.0072992700729927005,
+      "health_count": 5,
+      "health_share_of_corridor": 0.006510416666666667,
+      "bus_stop_count": 6,
+      "bus_stop_share_of_corridor": 0.006423982869379015
+    }
+  },
+  "exposure_population": "not_run_needs_gee_export",
+  "priority": {
+    "weights": {
+      "heat": 0.35,
+      "persistence": 0.2,
+      "deficit": 0.25,
+      "exposure": 0.2
+    },
+    "target_ndvi": 0.45,
+    "exposure_basis": "osm_facility_count",
+    "eligible_cells": 4051,
+    "ndvi_slope_c_per_unit": -0.5343596588593141,
+    "model_r2": 0.591222160769833,
+    "budgets": [
+      {
+        "cells": 25,
+        "area_km2": 2.25,
+        "mean_indicative_cooling_c": 0.08993485742522266,
+        "mean_ndvi_gain": 0.16830398016422993
+      },
+      {
+        "cells": 50,
+        "area_km2": 4.499999999999999,
+        "mean_indicative_cooling_c": 0.09038080588506275,
+        "mean_ndvi_gain": 0.16913852755650882
+      },
+      {
+        "cells": 100,
+        "area_km2": 8.846999999999998,
+        "mean_indicative_cooling_c": 0.09066014317786246,
+        "mean_ndvi_gain": 0.16966127901831643
+      },
+      {
+        "cells": 200,
+        "area_km2": 17.5509,
+        "mean_indicative_cooling_c": 0.08631208372942294,
+        "mean_ndvi_gain": 0.16152432598237568
+      },
+      {
+        "cells": 400,
+        "area_km2": 35.1918,
+        "mean_indicative_cooling_c": 0.08122516321185476,
+        "mean_ndvi_gain": 0.1520046692619805
+      }
+    ]
+  },
+  "vertical": "not_run_needs_open_buildings_export",
+  "caveats": [
+    "LST compared across years as relative LST (cell minus corridor median) because composites differ.",
+    "Jan\u2013Apr 2025 imagery precedes the Yellow Line opening (10 Aug 2025): metro estimates describe construction-period change.",
+    "OSM facility counts are lower bounds; OSM data \u00a9 OpenStreetMap contributors (ODbL).",
+    "Indicative cooling is a cross-sectional association, not a causal effect.",
+    "Land cover (LULC v8) is not used: its class marginals are implausible (see docs/acceptance)."
+  ]
+}
