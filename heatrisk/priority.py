@@ -61,7 +61,10 @@ def run(rel: dict, hs: dict, fac: dict, pop: np.ndarray | None) -> dict:
     score = sum(WEIGHTS[k] * np.nan_to_num(v) for k, v in terms.items())
     cooling = np.where(eligible, -slope * gain, np.nan)
     score = np.where(eligible, score, np.nan)
-    order = np.argsort(-np.nan_to_num(score, nan=-1))
+    # Round before ranking so ties (and ~1e-15 BLAS differences between CPUs) break by cell order,
+    # making ranks identical on every machine.
+    key = np.round(np.nan_to_num(score, nan=-1.0), 9)
+    order = np.lexsort((np.arange(len(score)), -key))
     rank = np.full(len(score), -1)
     rank[order[: eligible.sum()]] = np.arange(1, eligible.sum() + 1)
     return {"score": score, "rank": rank, "terms": terms, "eligible": eligible,

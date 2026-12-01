@@ -136,3 +136,14 @@ def test_web_payload_matches_results():
     assert len(w["node_lon"][0]) == max(w["columns"]["col"]) + 2
     lon, lat = np.array(w["node_lon"]), np.array(w["node_lat"])
     assert 77.5 < lon.min() < lon.max() < 77.9 and 12.6 < lat.min() < lat.max() < 13.0
+
+
+def test_priority_rank_is_stable_under_tiny_numeric_noise(base):
+    cells, rel = base
+    fac = {g: np.zeros(len(cells), int) for g in exposure.GROUPS}
+    fac["bus_stop"][::7] = 1
+    hs = {"hot_years": np.zeros(len(cells))}
+    a = priority.run(rel, hs, fac, None)["rank"]
+    noisy = {k: (v + 1e-13 if k.startswith("rel_lst") else v) for k, v in rel.items()}
+    b = priority.run(noisy, hs, fac, None)["rank"]
+    assert np.array_equal(a, b)
