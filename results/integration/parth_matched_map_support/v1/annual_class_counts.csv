@@ -1,0 +1,5 @@
+year,variant,asset,valid_class_pixels,class_1_pixels,class_2_pixels,class_3_pixels,class_4_pixels
+2020,primary,projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2020,1202707,1031066,162665,0,8976
+2025,primary,projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_primary,1202707,90396,1096007,16304,0
+2025,l8_only,projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_l8_only,1202707,121842,1064363,16502,0
+2025,l9_only,projects/gis-landcover-bengaluru-515517/assets/final/lulc_v8/lulc_2025_l9_only,1202692,57766,1128120,16806,0
