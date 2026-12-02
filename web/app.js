@@ -16,7 +16,7 @@
 
   let cells, summary, stations, maps = [], ranges = {};
 
-  let areaTools;
+  let areaTools, forecast;
   function ramp(field, stops) {
     const expr = ["interpolate", ["linear"], ["get", field]];
     stops.forEach(([v, c]) => expr.push(v, c));
@@ -35,6 +35,7 @@
 
   // --- Paint for the current state -------------------------------------------------------
   function fillFor(year) {
+    if (state.tab === "forecast") return forecast.paint();
     if (state.tab === "hotspots") {
       const f = state.hsview === "year" ? `hot_${year}` : state.hsview === "persistent" ? "persistent" : "emerging_2025";
       return ["case", ["==", ["get", f], 1], "#c8562f", "rgba(239,230,207,0.2)"];
@@ -135,7 +136,8 @@
     m.on("load", () => { addLayers(m); areaTools.addLayers(m); repaint(); });
     m.on("click", "cells", e => {
       const id = e.features[0].id;
-      if (state.tab === "areas") areaTools.pick(cells.features[id].properties);
+      if (state.tab === "forecast") forecast.inspect(cells.features[id].properties);
+      else if (state.tab === "areas") areaTools.pick(cells.features[id].properties);
       else select(id);
     });
     m.on("mouseenter", "cells", () => { m.getCanvas().style.cursor = "pointer"; });
@@ -250,12 +252,13 @@
   // --- Controls -------------------------------------------------------------------------------
   function setTab(tab) {
     if (tab !== "heat" && state.compare) { $("compare").checked=false; setCompare(false); }
-    if (tab === "areas") select(null);
+    if (tab === "areas" || tab === "forecast") select(null);
+    if (tab === "forecast") forecast.load();
     areaTools.cancelCorner();
     state.tab = tab;
     document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
     document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.dataset.panel !== tab; });
-    $("years").hidden = state.compare || tab === "metro" || tab === "green";
+    $("years").hidden = state.compare || tab === "metro" || tab === "green" || tab === "forecast";
     repaint();
   }
 
@@ -331,6 +334,7 @@
     $("caveats").innerHTML = summary.caveats.map((c) => `<li>${c}</li>`).join("");
     $("build-info").textContent = `Built ${summary.generated_utc.slice(0, 10)} from commit ${summary.code_commit || "uncommitted"}; thermal release ${summary.inputs.thermal_release}.`;
     areaTools = createAreaTools(new Map(cells.features.map(f=>[f.properties.cell_id,f])), maps, YEARS, state);
+    forecast = createForecast(repaint);
     initControls();
     didChart();
     const m = makeMap("map");

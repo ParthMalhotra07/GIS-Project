@@ -21,6 +21,7 @@
       <button role="tab" aria-selected="false" data-tab="hotspots">Hotspots</button>
       <button role="tab" aria-selected="false" data-tab="metro">Metro</button>
       <button role="tab" aria-selected="false" data-tab="green">Greening</button>
+      <button role="tab" aria-selected="false" data-tab="forecast">Forecast</button>
       <button role="tab" aria-selected="false" data-tab="areas">Compare areas</button>
       <button role="tab" aria-selected="false" data-tab="about">About</button>
     </nav>
@@ -73,6 +74,18 @@
       <p class="note">Cooling is an estimate from how temperature varies with vegetation across cells today. It is an association, not a promise.</p>
     </section>
 
+    <section class="panel" data-panel="forecast" hidden>
+      <h2>Could 2020 anticipate new hotspots?</h2>
+      <p>Rank cells tested outside hotspots in both 2015 and 2020. Yellow marks the 100 highest scores.</p>
+      <label>Ranking <select id="forecast-model"></select></label>
+      <button id="forecast-reveal">Reveal 2025</button>
+      <label id="forecast-filter-label" hidden>Show <select id="forecast-filter">
+        <option value="all">All outcomes</option><option value="hit">Hits</option>
+        <option value="falseAlarm">False alarms</option><option value="miss">Misses</option></select></label>
+      <p id="forecast-status" aria-live="polite"></p>
+      <p id="forecast-cell">Click a cell to inspect its rank.</p>
+      <button id="forecast-retry" hidden>Retry loading forecast</button>
+    </section>
     <section class="panel" data-panel="areas" hidden>
       <h2>Compare marked cells</h2>
       <label>Mark in <select id="area-group"><option>A</option><option>B</option></select></label>
@@ -129,6 +142,7 @@
 <dialog id="area-report" aria-labelledby="report-title"><form method="dialog"><button autofocus>Close</button></form>
 <h2 id="report-title">Area comparison</h2><label>Observation year <select id="report-year"></select></label>
 <div id="report-body"></div><button id="report-export">Export marked cells CSV</button></dialog>
+<script src="forecast.js"></script>
 <script src="areas.js"></script>
 <script src="app.js"></script>
 </body>

@@ -50,3 +50,19 @@ across complete corridor cells. Each informative variable must balance
 within 0.25 standard deviations. The closest balanced footprint is previewed
 with a dashed outline. Applying it replaces group B and opens the outcome
 report. Undo restores the previous B. This is an observational comparison.
+
+### Historical forecast challenge
+
+Open Forecast to inspect a top-100 ranking generated from 2015 and 2020
+measurements. Reveal 2025 to map hits, misses and false alarms. Switch the
+ranking to compare both trained models with the 2020 relative-LST baseline.
+
+Regenerate the browser artifact with `python -m heatrisk.forecast` from the
+repository root using the release Python dependencies. The input is the
+published, rounded heat-risk cell table. Features are cutoff-year relative
+temperature and three indices, plus five-year changes. A finite Gi* z-score
+identifies a tested cell. The development comparison trains at cutoff 2010
+and evaluates at cutoff 2015 on reserved 3 km spatial blocks with a 600 m
+training buffer. The winner is frozen by development average precision.
+Final fitting uses both earlier windows, and 2025 outcomes are used only
+for historical evaluation. The scores are ranks within this corridor.
