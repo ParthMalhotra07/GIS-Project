@@ -66,3 +66,34 @@ and evaluates at cutoff 2015 on reserved 3 km spatial blocks with a 600 m
 training buffer. The winner is frozen by development average precision.
 Final fitting uses both earlier windows, and 2025 outcomes are used only
 for historical evaluation. The scores are ranks within this corridor.
+
+### Satellite evidence and independent review
+
+Open **Forecast → Inspect dated satellite examples** for six illustrative
+logistic-regression outcomes (two hits, misses and false alarms each). The
+swipe compares Copernicus Sentinel-2 L2A RGB observations on 14 March 2020
+and 15 March 2025. The central 300 m footprint contains 900 displayed 10 m
+pixels. Common clear support requires SCL class 4, 5 or 6 on both dates.
+Candidate vegetation loss is SCL 4 → 5 on that support; SCL originates
+at 20 m. Percentages require at least 80% common clear coverage. These
+examples illustrate model outcomes and cannot estimate corridor-wide
+land-cover accuracy. Rebuild with
+`python gee/heatrisk/export_change_patches.py` (public Earth Search / Sentinel COGs).
+
+Open **About → Open blind review studio** for the frozen 300-pixel
+probability sample in 2020 and 2025. The separate review page draws a
+projected 30 m footprint over the dated Esri Wayback release recorded
+at that point. Tile access requires internet. Missing imagery can be
+recorded as uninterpretable. Drafts and frozen responses stay in browser
+storage. JSON exports preserve revision IDs for idempotent imports. CSV
+is available for analysis. Reveal the map and AI comparison only after
+submitting an independent response. This workflow does not itself produce
+an accuracy estimate. Rebuild the queue with
+`python gee/heatrisk/export_review_queue.py`.
+
+With an authorized Earth Engine project, pass `--ee-project PROJECT_ID` to
+the patch exporter to add Dynamic World overlays for the same tile and dates.
+This path requires one matching dated image per scene and ≥0.60 top-class
+probability on each date. It intersects confidence coverage with the common
+Sentinel clear mask and reports vegetation loss and built-up gain separately.
+The committed examples use the public Sentinel scene-classification method.

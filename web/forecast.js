@@ -15,6 +15,7 @@ function createForecast(repaint) {
   }
   function inspect(p) {
     cell=p;
+    if(p) document.getElementById("change-link").href="evidence.html#change/"+encodeURIComponent(p.cell_id);
     if(!data || !cell) return;
     const i=index.get(p.cell_id);
     if(i===undefined) {el("cell").textContent=p.cell_id+" is outside the prediction cohort.";return;}

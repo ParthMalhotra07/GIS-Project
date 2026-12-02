@@ -1,0 +1,15 @@
+.evidence {max-width:52rem;margin:auto;padding:1.25rem}
+.evidence header {border-bottom:1px solid var(--line);padding-bottom:1rem}
+.evidence a {color:#a5dce6}
+.evidence nav,.controls,.dates {display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.evidence label,.evidence form {display:grid;gap:.25rem;margin:.5rem 0}
+.evidence button,.evidence select,.evidence input,.evidence textarea {font:inherit;color:var(--mist);background:var(--slate-2);border:1px solid var(--line);border-radius:.3rem;padding:.5rem}
+.evidence input[type=range]{width:100%}
+.evidence figure,#reference-image {max-width:32rem;margin:1rem auto;aspect-ratio:1;position:relative;background:#182029}
+.patch img {position:absolute;inset:0;width:100%;image-rendering:pixelated}
+.patch i {position:absolute;inset:33.333%;border:2px solid white;box-shadow:0 0 0 1px #25333a}
+.patch::after {content:"";position:absolute;top:0;bottom:0;left:var(--swipe,50%);border-left:2px solid white}
+#reference-image {overflow:hidden}
+#reference-image svg {width:100%;height:100%}
+.dates {justify-content:space-between}
+.evidence button:disabled {opacity:.55;cursor:default}
