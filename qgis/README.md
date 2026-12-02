@@ -17,7 +17,7 @@ print layout, and the layout exports to PNG.
 
 | Group | Layers |
 |---|---|
-| Context | Lakes ≥ 2 ha (OSM), Namma Metro stations (OSM), 800 m Yellow Line catchments, schools / health / bus stops (OSM) |
+| Context | Lakes ≥ 2 ha (OSM), Namma Metro stations (OSM), 800 m Yellow Line straight-line buffers and walking catchments, schools / health / bus stops (OSM) |
 | Analysis | Greening priority (top 200), emerging 2025 hotspots, persistent hotspots, Δ relative LST 2015→2025 |
 | Relative LST by year | 2005, 2010, 2015, 2020, 2025 (cell minus corridor median, °C) |
 | Heat by year (animate) | `cells_by_year`, with start and end dates set for the Temporal Controller |
@@ -30,14 +30,12 @@ print layout, and the layout exports to PNG.
    - Open **View → Panels → Temporal Controller** and choose *Animated temporal navigation*.
    - Set the step to 5 years and press ▶.
    - To save the frames, use the 🎬 *Export animation* button, then join them into a GIF or MP4.
-2. **Walking catchments instead of 800 m circles.**
-   - Run **Plugins → QuickOSM** with `highway` / *any value* / *Layer extent* to get the
-     roads in the corridor.
-   - Run **Processing → Network analysis → Service area (from layer)**: start points =
-     *Metro stations* filtered to `"line" LIKE '%yellow%'`, travel cost = 800 m, strategy =
-     *Shortest*.
-   - Compare the result with `station_catchments_800m`. Optionally re-run
-     `heatrisk.metro` using these polygons.
+2. **Walking catchments.**
+   - Turn on **Yellow Line 800 m walking catchments** and compare with the straight-line
+     buffers. You can also open `web/data/walking_catchments.geojson` directly in QGIS.
+   - Inspect `needs_entrance_review` on BTM Layout. The polygons reflect Valhalla's
+     pedestrian network from mapped station points. The matched temperature analysis uses the buffers.
+   - Refresh the public routing snapshot with `python -m heatrisk.walking`, then rebuild the GeoPackage.
 3. **Reproduce the Gi\* hotspots in QGIS.**
    - Install the *Hotspot Analysis* plugin.
    - Run it on `cells` with field `lst_c_2025`, *Queen contiguity*, and 999 permutations.
@@ -65,11 +63,12 @@ print layout, and the layout exports to PNG.
 
 ## Population and building height
 
-`gee/heatrisk/export_context.py` needs an authenticated Earth Engine session. It writes
-`data/heatrisk/context_per_cell.csv` with GHS-POP 2020 residents and Open Buildings 2.5D
-Temporal presence, height and count for 2016–2023. Re-run `python -m heatrisk.build`
-afterwards. Population then replaces facility counts in the exposure and priority
-scores, and the vertical-growth models run.
+The heat-risk build detects the [prepared native GHS-POP crop](../docs/upgrade/population_exposure.md)
+or accepts its manifest via `--population-manifest`. It adds estimated 2020 residents to the
+`cells` layer and uses those estimates as the exposure term in the greening score.
+`python -m heatrisk.building_source` refreshes the 2016 and 2023 Open Buildings height
+and presence inputs from Google's public rasters. Run `python -m heatrisk.build` to update the
+GeoPackage and `results/heatrisk/v1/vertical.json`.
 
 ## Data and licences
 

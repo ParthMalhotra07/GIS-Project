@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import tempfile
 import sys
 import urllib.request
 from pathlib import Path
@@ -53,21 +54,33 @@ def to300_from_fine(img, reducer, fine=None):
 
 
 def fetch(img) -> np.ndarray:
-    url = img.getDownloadURL({"format": "NPY", "crs": CRS, "crs_transform": T300, "dimensions": [W, H]})
-    with urllib.request.urlopen(url) as r:
+    nodata = -9999
+    url = img.float().unmask(nodata, False).getDownloadURL(
+        {"format": "NPY", "crs": CRS, "crs_transform": T300, "dimensions": [W, H]})
+    with urllib.request.urlopen(url, timeout=120) as r:
         arr = np.load(io.BytesIO(r.read()))
-    return arr[arr.dtype.names[0]] if arr.dtype.names else arr
+    values = arr[arr.dtype.names[0]] if arr.dtype.names else arr
+    return np.where(values == nodata, np.nan, values)
 
 
-def build_images():
+def build_images(*, include_population=True):
     import ee
-    pop = ee.Image("JRC/GHSL/P2023A/GHS_POP/2020").select("population_count")
-    density = pop.divide(ee.Image.pixelArea())                       # residents per m²
-    out = {"population_2020": to300(density, ee.Reducer.mean()).multiply(300 * 300)}
-    col = ee.ImageCollection("GOOGLE/Research/open-buildings-temporal/v1")
+    out = {}
+    if include_population:
+        pop = ee.Image("JRC/GHSL/P2023A/GHS_POP/2020").select("population_count")
+        density = pop.divide(ee.Image.pixelArea())
+        out["population_2020"] = to300(density, ee.Reducer.mean()).multiply(300 * 300)
+    extent = ee.Geometry.Rectangle(
+        [T300[2], T300[5] - H * T300[0], T300[2] + W * T300[0], T300[5]], CRS, False)
+    col = ee.ImageCollection("GOOGLE/Research/open-buildings-temporal/v1").filterBounds(extent)
     for y in YEARS:
-        t = ee.Date.fromYMD(y, 6, 30).millis().divide(1000)
-        img = col.filter(ee.Filter.eq("inference_time_epoch_s", t)).mosaic()
+        start = ee.Date.fromYMD(y, 1, 1)
+        end = start.advance(1, "year")
+        annual = col.filter(ee.Filter.gte("inference_time_epoch_s", start.millis().divide(1000))).filter(
+            ee.Filter.lt("inference_time_epoch_s", end.millis().divide(1000)))
+        if not annual.size().getInfo():
+            raise ValueError(f"No Open Buildings tiles intersect the grid in {y}")
+        img = annual.mosaic()
         pres = img.select("building_presence")
         h = img.select("building_height").updateMask(pres.gt(0.5))
         out[f"bldg_presence_{y}"] = to300_from_fine(pres, ee.Reducer.mean())
@@ -80,21 +93,28 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--project", required=True)
     ap.add_argument("--output", type=Path, default=OUT)
+    ap.add_argument("--buildings-only", action="store_true", help="skip the legacy population estimate")
     a = ap.parse_args(argv)
     import ee
     ee.Initialize(project=a.project)
     from heatrisk.data import load_cells
     cells = load_cells()
-    arrays = {k: fetch(v).astype(float) for k, v in build_images().items()}
+    arrays = {k: fetch(v) for k, v in build_images(include_population=not a.buildings_only).items()}
     for k, v in arrays.items():
         if v.shape != (H, W):
             raise ValueError(f"{k}: got {v.shape}, expected {(H, W)}")
+        valid = v[cells.row, cells.col]
+        if not np.isfinite(valid).any() or np.any(valid < 0):
+            raise ValueError(f"{k}: empty or negative values on the analysis grid")
     a.output.parent.mkdir(parents=True, exist_ok=True)
-    with a.output.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["cell_id", *arrays])
-        for cid, r, c in zip(cells.cell_id, cells.row, cells.col, strict=True):
-            w.writerow([cid, *[("" if not np.isfinite(v[r, c]) else f"{v[r, c]:.4f}") for v in arrays.values()]])
+    with tempfile.TemporaryDirectory(dir=a.output.parent) as stage:
+        candidate = Path(stage) / a.output.name
+        with candidate.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["cell_id", *arrays])
+            for cid, r, c in zip(cells.cell_id, cells.row, cells.col, strict=True):
+                w.writerow([cid, *[("" if not np.isfinite(v[r, c]) else f"{v[r, c]:.4f}") for v in arrays.values()]])
+        candidate.replace(a.output)
     print(f"wrote {a.output} ({len(cells)} cells, {len(arrays)} columns)")
 
 

@@ -21,6 +21,9 @@
       <button role="tab" aria-selected="false" data-tab="hotspots">Hotspots</button>
       <button role="tab" aria-selected="false" data-tab="metro">Metro</button>
       <button role="tab" aria-selected="false" data-tab="green">Greening</button>
+      <button role="tab" aria-selected="false" data-tab="exposure">Exposure</button>
+      <button role="tab" aria-selected="false" data-tab="cooling">Cooling</button>
+      <button role="tab" aria-selected="false" data-tab="areas">Compare areas</button>
       <button role="tab" aria-selected="false" data-tab="about">About</button>
     </nav>
 
@@ -31,6 +34,7 @@
         <label><input type="radio" name="metric" value="lst_c"> Surface temperature (°C)</label>
         <label><input type="radio" name="metric" value="ndvi"> Vegetation (NDVI)</label>
         <label><input type="radio" name="metric" value="ndbi"> Built-up index (NDBI)</label>
+        <label><input type="radio" name="metric" value="ndwi"> Water index (NDWI)</label>
         <label><input type="radio" name="metric" value="change"> Warming 2015 → 2025</label>
       </fieldset>
       <div class="legend" id="legend" aria-live="polite"></div>
@@ -50,13 +54,20 @@
         <label><input type="radio" name="hsview" value="emerging"> New by 2025</label>
       </div>
       <dl class="facts" id="hs-facts"></dl>
-      <p class="note" id="hs-note"></p>
+      <h2>Hot cells by year</h2><div id="annual-chart"></div><h2>Backtest AUC</h2><div id="auc-chart"></div><p class="note" id="hs-note"></p>
     </section>
 
     <section class="panel" data-panel="metro" hidden>
-      <p>Did land near Yellow Line stations heat up faster than similar land away from any metro line? Each cell within 800 m of a station is matched to its 5 closest look-alikes from 2015, 2–8 km away.</p>
+      <p>Each cell within 800 m straight-line distance of a Yellow Line station is matched to five similar 2015 cells 2–8 km from metro stations.</p>
+      <label id="walking-control" hidden><input type="checkbox" id="walking" checked> Show 800 m walking catchments</label>
+      <p class="note" id="walking-note" hidden>Teal outlines follow the OpenStreetMap pedestrian network from mapped station points. Amber marks a catchment that needs entrance verification. Dashed yellow outlines show the straight-line buffers used in the temperature comparison.</p>
       <div id="did-chart" class="chart" role="img" aria-label="Difference in warming, station areas minus matched areas"></div>
-      <p class="note">The Jan–Apr 2025 images were taken before the line opened on 10 Aug 2025, so this measures the construction years, not trains running.</p>
+      <p class="note">The chart ends in January–April 2025, during the construction period before the August opening.</p>
+      <section id="post-opening" hidden>
+        <h2>First dry season after opening</h2>
+        <p id="post-opening-value"></p>
+        <p class="note">Exploratory comparison of January–April 2025 and 2026. Other changes around stations may contribute to the difference.</p>
+      </section>
       <h2>Raw warming by distance from a station</h2>
       <div id="grad-chart" class="chart"></div>
       <h2>Station by station, 2015 → 2025</h2>
@@ -64,14 +75,40 @@
     </section>
 
     <section class="panel" data-panel="green" hidden>
-      <p>Where would new trees help most? Settled cells are ranked on heat, how often they were hotspots, missing vegetation and how many schools, clinics and bus stops they hold.</p>
-      <label class="budget">Cells to green: <output id="budget-out">100</output>
+      <p>Settled cells are ranked on heat, hotspot persistence, vegetation deficit and residential or facility exposure.</p>
+      <label class="budget">Cells to prioritize <output id="budget-out">100</output>
         <input type="range" id="budget" min="10" max="400" step="10" value="100">
       </label>
       <dl class="facts" id="green-facts"></dl>
+      <h2>Ranked shortlist</h2><button id="csv">Download shortlist CSV</button>
+      <div class="table-scroll"><table><thead><tr><th>Rank</th><th>Cell</th><th>Score</th><th>Facilities</th></tr></thead><tbody id="shortlist"></tbody></table></div>
+      <p class="note">Select a cell for its weighted score contributions and facility counts.</p>
       <p class="note">Cooling is an estimate from how temperature varies with vegetation across cells today. It is an association, not a promise.</p>
     </section>
 
+    <section class="panel" data-panel="exposure" hidden>
+      <h2>Exposure inside hotspots</h2>
+      <label>Hotspot zone <select id="zone"><option value="year">Selected year</option><option value="persistent">Hot in 3+ years</option><option value="emerging_2025">New by 2025</option></select></label>
+      <fieldset id="groups"><legend>Mapped facilities in this zone</legend></fieldset>
+      <p id="population" aria-live="polite" hidden></p>
+      <p class="note">OSM facilities recorded in December 2026, overlaid on historical hotspots. Counts reflect mapped sites and can understate local coverage.</p>
+    </section>
+    <section class="panel" data-panel="cooling" hidden>
+      <h2>Cooling by distance</h2>
+      <label>Source cells <select id="cool-source"><option value="water">Water</option><option value="green">Dense vegetation</option></select></label>
+      <div id="profile"></div><p class="note">Bands measure distance between 300 m cell centres. Water is identified from spectral indices and dense vegetation from the annual top NDVI decile. These temperature differences describe an association.</p>
+    </section>
+    <section class="panel" data-panel="areas" hidden>
+      <h2>Compare marked cells</h2>
+      <label>Mark in <select id="area-group"><option>A</option><option>B</option></select></label>
+      <label>Selection tool <select id="area-tool"><option value="cell">Individual cells</option><option value="box">Rectangle</option></select></label>
+      <p id="area-hint" aria-live="polite"></p>
+      <p id="area-count" aria-live="polite"></p>
+      <button id="area-hot">Add visible hotspot cells for the selected year</button>
+      <div class="area-actions"><button id="area-undo">Undo</button><button id="area-clear">Clear active group</button><button id="area-fit">Zoom to marks</button></div>
+      <button id="area-results">Open comparison dashboard</button>
+      <small id="area-storage">Marks are saved in this browser.</small>
+    </section>
     <section class="panel" data-panel="about" hidden>
       <h2>How to read this</h2>
       <p>Every year's composite has its own overall temperature, so maps compare each cell with the corridor median for that year. A value of +3 means 3 °C hotter than a typical cell that season.</p>
@@ -79,28 +116,41 @@
       <ul class="sources">
         <li>Landsat 5 / 8 / 9 Collection 2 Level 2 (USGS), Jan 1 – May 1 composites, thermal release v2.</li>
         <li>Stations, schools, clinics, bus stops and lakes: © OpenStreetMap contributors, ODbL.</li>
+        <li>Estimated 2020 residents: European Commission Joint Research Centre, GHS-POP R2023A.</li>
         <li>Imagery basemap: Esri World Imagery.</li>
       </ul>
       <h2>Limits</h2>
       <ul class="sources" id="caveats"></ul>
+      <section id="building-association" hidden>
+        <h2>Building height and surface heat</h2>
+        <p id="building-result"></p>
+        <p class="note">Google Open Buildings estimates height and building confidence. The 2023 building estimates are compared with 2025 daytime surface temperature.</p>
+      </section>
+      <p class="note">Land-cover change linked to heat is pending the spatial rerun and independent land-cover validation. <a href="https://github.com/ParthMalhotra07/GIS-Project/issues/9">Integration issue #9</a></p>
       <p class="note" id="build-info"></p>
     </section>
 
-    <section class="inspector" id="inspector" hidden aria-live="polite">
-      <div class="inspector-head">
-        <h2 id="insp-title">Cell</h2>
-        <button class="close" id="insp-close" aria-label="Close cell details">×</button>
-      </div>
-      <div id="insp-chart" class="chart small"></div>
-      <dl class="facts" id="insp-facts"></dl>
-    </section>
+
   </aside>
 
   <main class="stage">
     <div id="map" class="map" aria-label="Map of the corridor"></div>
     <div id="map-right" class="map map-right" hidden aria-label="Comparison map"></div>
     <div id="swipe" class="swipe" hidden role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to compare years"></div>
-    <div class="stage-tools">
+    <section class="inspector" id="inspector" hidden aria-live="polite">
+      <div class="inspector-head">
+        <h2 id="insp-title">Cell</h2>
+        <button class="close" id="insp-close" aria-label="Close cell details">×</button>
+      </div>
+      <details id="drawer" open><summary>Cell details</summary><button id="mark-inspected">Mark for comparison</button><div id="insp-chart" class="chart small"></div>
+      <dl class="facts" id="insp-facts"></dl></details>
+    </section>
+    <div id="compare-labels" hidden></div>
+    <details class="map-key"><summary>Legend</summary><div id="map-legend"></div><small>● Yellow Line · ○ Other station<br>Blue outline · Lake<br>Yellow outline · Selected cell</small></details>
+    <div class="stage-tools"><details><summary>Map tools</summary>
+      <form id="search"><label>Station name or cell ID<input id="query" list="places" required></label><datalist id="places"></datalist><button>Find</button><output id="search-status"></output></form>
+      <label>Layer opacity <input id="opacity" type="range" min="0" max="100" value="80"></label>
+      <button id="reset-map">Reset to study area</button><button id="share">Copy view link</button></details>
       <label class="toggle on-map"><input type="checkbox" id="imagery" checked> Satellite</label>
     </div>
     <div class="years" role="radiogroup" aria-label="Year" id="years"></div>
@@ -108,6 +158,10 @@
   </main>
 </div>
 <script src="vendor/maplibre/maplibre-gl.js"></script>
+<dialog id="area-report" aria-labelledby="report-title"><form method="dialog"><button autofocus>Close</button></form>
+<h2 id="report-title">Area comparison</h2><label>Observation year <select id="report-year"></select></label>
+<div id="report-body"></div><button id="report-export">Export marked cells CSV</button></dialog>
+<script src="areas.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

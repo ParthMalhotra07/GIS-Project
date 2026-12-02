@@ -111,8 +111,12 @@ def test_vertical_runs_with_synthetic_export(base):
     rng = np.random.default_rng(1)
     b = {"bldg_presence_2023": rng.uniform(0, 1, n), "bldg_height_m_2023": rng.uniform(3, 30, n),
          "bldg_presence_2016": rng.uniform(0, 1, n), "bldg_height_m_2016": rng.uniform(3, 30, n)}
+    b["bldg_height_m_2023"][:10] = np.nan
     out = vertical.run(rel, b)
     assert out["status"] == "run" and "height_m" in out["rel_lst_2025"]["model_B"]["coef"]
+    model = out["rel_lst_2025"]
+    assert model["model_A"]["n"] == model["model_B"]["n"] == n - 10
+    assert model["r2_gain"] >= 0
 
 
 def test_committed_outputs_are_consistent():

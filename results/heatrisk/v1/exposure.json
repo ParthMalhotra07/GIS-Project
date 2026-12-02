@@ -13,7 +13,9 @@
       "health_count": 0,
       "health_share_of_corridor": 0.0,
       "bus_stop_count": 4,
-      "bus_stop_share_of_corridor": 0.004282655246252677
+      "bus_stop_share_of_corridor": 0.004282655246252677,
+      "population_2020": 34671.39120847261,
+      "population_share": 0.01998404019877445
     },
     "emerging_2025_hotspot": {
       "cells": 725,
@@ -23,7 +25,9 @@
       "health_count": 5,
       "health_share_of_corridor": 0.006510416666666667,
       "bus_stop_count": 5,
-      "bus_stop_share_of_corridor": 0.0053533190578158455
+      "bus_stop_share_of_corridor": 0.0053533190578158455,
+      "population_2020": 62394.53502766549,
+      "population_share": 0.035963220762598225
     },
     "hot_2025": {
       "cells": 1320,
@@ -33,13 +37,47 @@
       "health_count": 5,
       "health_share_of_corridor": 0.006510416666666667,
       "bus_stop_count": 6,
-      "bus_stop_share_of_corridor": 0.006423982869379015
+      "bus_stop_share_of_corridor": 0.006423982869379015,
+      "population_2020": 79659.71326910972,
+      "population_share": 0.045914595772081936
     }
   },
   "corridor_totals": {
     "school": 959,
     "health": 768,
-    "bus_stop": 934
+    "bus_stop": 934,
+    "population_2020": 1734954.036501532
   },
-  "population": "not_run_needs_gee_export"
+  "annual_hotspot_population_2020": {
+    "2005": 149934.97533131612,
+    "2010": 96493.98284859894,
+    "2015": 92223.90169270319,
+    "2020": 58884.71910573843,
+    "2025": 79659.71326910972
+  },
+  "population": "ghs_pop_2020_per_cell",
+  "population_source": {
+    "is_fixture": false,
+    "source_id": "GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0",
+    "version": "R2023A V1.0",
+    "tile": "R8_C26",
+    "observation_year": 2020,
+    "download_date": "2026-11-28",
+    "units": "people_per_pixel",
+    "attribution": "European Commission, Joint Research Centre (JRC), GHS-POP R2023A",
+    "archive_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R8_C26.zip",
+    "archive_sha256": "04e4b4832a9874c8a357b6ec9840c3712de2ea28f95aed3977d39acf5a1a3787",
+    "path": "ghs_pop_2020_native_aoi.tif",
+    "sha256": "0391171fa87c5d0b9d9dc326f4735ebb9b04c5eda0012e6b05032c825d1ff4b6",
+    "input_qa_sha256": "c2a9eef9d9546f8b5230ecc57843722ff340bfb45343ea8b1bbf43eb0ab03414",
+    "manifest_sha256": "c1d21db88b17573b209a0bf0b707599c016af848229adb7e7385440e8b232ae6",
+    "minimum_cell_population_coverage": 0.999999999997864,
+    "direct_footprint_population": 1734954.0365015233,
+    "allocated_population": 1734954.036501532,
+    "residual_people": 8.614733815193176e-09,
+    "relative_tolerance": 1e-09,
+    "absolute_tolerance_people": 1e-06,
+    "valid_population_area_m2": 1087527970.8734446,
+    "footprint_area_m2": 1087527970.8734405
+  }
 }

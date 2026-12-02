@@ -156,7 +156,7 @@ def build() -> Path:
     st = layer("metro_stations", "Metro stations")
     st.renderer().setSymbol(QgsMarkerSymbol.createSimple({"name": "circle", "color": "#f5c400", "size": "3",
                                                            "outline_color": "#000000"}))
-    catch = layer("station_catchments_800m", "Yellow Line 800 m catchments")
+    catch = layer("station_catchments_800m", "Yellow Line 800 m straight-line buffers")
     catch.renderer().setSymbol(QgsFillSymbol.createSimple({"color": "0,0,0,0", "outline_color": "#c79a00",
                                                            "outline_width": "0.5"}))
     fac = layer("facilities", "Schools, health, bus stops (OSM)")
@@ -167,6 +167,12 @@ def build() -> Path:
     for lyr in (st, catch, fac):
         project.addMapLayer(lyr, False)
         ctx.addLayer(lyr)
+    walking = QgsVectorLayer(f"{GPKG}|layername=station_walk_800m", "Yellow Line 800 m walking catchments", "ogr")
+    if walking.isValid():
+        walking.renderer().setSymbol(QgsFillSymbol.createSimple(
+            {"color": "0,0,0,0", "outline_color": "#2b9a7c", "outline_width": "0.6"}))
+        project.addMapLayer(walking, False)
+        ctx.addLayer(walking)
 
     an = root.addGroup("Analysis")
     specs = [

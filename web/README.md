@@ -19,11 +19,14 @@ because browsers block `fetch` from `file://`.
 |---|---|
 | Heat | Step through 2005–2025 with the year bar (or the ← → keys). Switch between temperature relative to the corridor median, absolute °C, NDVI, NDBI and 2015→2025 warming. Use **Compare two years** for a swipe view. |
 | Hotspots | Gi* hot cells for the selected year, cells hot in 3 or more of 5 years, and cells new by 2025, with backtest figures. |
-| Metro | Matched difference-in-differences around the 16 Yellow Line stations, the raw distance gradient, and per-station estimates. Click a station name to fly to it. |
+| Metro | Compare 800 m pedestrian catchments with straight-line buffers, read the pre- and post-opening matched estimates, and select a station to fly to it. |
 | Greening | Choose how many cells to green. The map shows the top-ranked settled cells, with area, indicative cooling and the facilities inside them. |
 | About | Sources, limits, and the commit the data was built from. |
+| Compare areas | Mark separate A and B groups by clicking cells, selecting opposite rectangle corners, or adding visible hotspots. Open the comparison dashboard for yearly means, facility totals, differences and five-year histories. Export the marked cells as CSV. Groups persist in this browser. |
+| Exposure | Overlay education, health and bus-stop locations on yearly, persistent or emerging hotspots and view estimated 2020 residents in the selected footprint. |
+| Cooling | Explore water and dense-vegetation distance bands by year, with relative temperature and the number of cells in each band. |
 
-Click any cell to see its five-year temperature history and details.
+Click a cell for its five-year history, selected-year indices and greening score contributions. Swipe comparison shows both years and their difference. The Greening tab includes a ranked, downloadable shortlist. Map tools provide cell and station search, layer opacity, a study-area reset and a shareable view link.
 
 The satellite basemap (Esri World Imagery) and station-label glyphs (demotiles.maplibre.org)
 load from the internet. Without them the map still works, just with a plain background and

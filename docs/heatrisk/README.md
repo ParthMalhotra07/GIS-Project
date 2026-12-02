@@ -11,7 +11,8 @@ deliberately not used, because its class marginals are implausible (see `docs/ac
 | Analysis | `heatrisk/` (`python -m heatrisk.build`) | `results/heatrisk/v1/` |
 | QGIS | `qgis/build_project.py`, `qgis/README.md` | `qgis/heatrisk.qgz` (+ generated `qgis/heatrisk.gpkg`) |
 | Dashboard | `web/` | static site, see `web/README.md` |
-| Earth Engine (optional) | `gee/heatrisk/export_context.py` | `data/heatrisk/context_per_cell.csv` (population, building height) |
+| Population source | `analysis.upgrade.population_source` | Native JRC population crop and manifest |
+| Building source | `heatrisk.building_source` | `data/heatrisk/context_per_cell.csv` and source metadata |
 | Inputs fetched once | `data/heatrisk/` | 31 metro stations, 3,170 OSM facilities, 228 lakes ≥ 2 ha (OSM, 2026-12-01) |
 
 Composites differ between years (season, sensor), so all cross-year comparisons use
@@ -22,7 +23,7 @@ Composites differ between years (season, sensor), so all cross-year comparisons 
 **1. Hotspots.**
 - Gi* finds 1,320–1,734 hot cells per year (BH q < 0.05). 930 cells are hot in at least
   3 of 5 years, and 725 are new by 2025.
-- Settled cells average +0.7 to +1.5 °C above other cells (+1.5 °C in 2025). 69% of
+- Settled cells average +0.6 to +1.5 °C above other cells (+1.5 °C in 2025). About 70% of
   persistent hotspots are settled by our rule, but they hold very few OSM schools or
   clinics. Most are high-NDBI industrial or bare-plot land in the south, around
   Jigani–Anekal–Attibele.
@@ -37,6 +38,12 @@ Composites differ between years (season, sensor), so all cross-year comparisons 
   reflects that station areas were already different in 2015.
 - The Jan–Apr 2025 composite precedes the 10 Aug 2025 opening, so this covers the
   construction period only.
+- The separate January–April 2025 to 2026 analysis compares common clear Landsat
+  support at the same matched cells. The post-opening contrast is −0.11 °C, with a
+  95% station-bootstrap interval of −0.41 to +0.19 °C. This comparison is observational.
+- The walking layer uses Valhalla's OpenStreetMap pedestrian graph from mapped
+  station points. BTM Layout has a flagged snap near the flyover and needs entrance
+  verification. The thermal comparisons use straight-line station buffers.
 
 **3. Cooling reach.**
 - Lakes: cells next to the 8–25 water cells are 3.0–5.3 °C cooler than the far field,
@@ -45,18 +52,29 @@ Composites differ between years (season, sensor), so all cross-year comparisons 
   reach of about 0.3–0.9 km.
 
 **4. Greening priority.**
-- 4,051 settled cells are ranked on heat, hotspot persistence, vegetation deficit and
-  exposure.
+- 4,526 settled cells are ranked on heat, hotspot persistence, vegetation deficit and
+  estimated residential population.
 - The cross-sectional association is −0.53 °C per unit NDVI (controlling for NDBI,
   R² 0.59). Raising NDVI to 0.45 in the top 100 cells (8.8 km²) gives only about
   **0.09 °C** indicative cooling.
 - Greening alone is a weak lever. Protecting and restoring lakes shows much larger
   local cooling.
 
-**5. Vertical growth and population.** Not run yet. These need
-`gee/heatrisk/export_context.py`, which requires an authenticated Earth Engine session.
-After that, re-run the build: population then replaces facility counts in exposure and
-priority, and the height-vs-footprint models run.
+**5. Population exposure.** Native 2020 JRC population counts were allocated to
+AOI-clipped analysis cells by source-pixel overlap, with conservation checked against
+an independent AOI integral. The persistent and emerging footprints contain about
+34,671 and 62,395 estimated 2020 residents respectively. The exposure year describes
+the population epoch and the hotspot year describes the mapped heat footprint.
+
+**6. Building height and footprint proxy.** The 2016 and 2023 public Open Buildings
+rasters were sampled at 20 m and aggregated to the full 300 m lattice squares. Mean
+building confidence is a footprint proxy. Mean height uses sampled pixels with
+confidence above 0.5 and positive height. Of 12,211 cells with presence in both years,
+5,994 had height at both endpoints. The joint change model explains about 0.3% of
+2015–2025 relative LST change. For 2025 relative LST, height adds about 3.1 percentage
+points of in-sample explained variance across 7,378 cells. The periods differ and the
+model assumes spatially independent errors, so these are exploratory associations.
+[Technical output and source provenance](../../results/heatrisk/v1/vertical.json)
 
 ## Limits
 
@@ -72,6 +90,9 @@ priority, and the height-vs-footprint models run.
 
 ```bash
 pip install -r analysis/change/requirements-release.txt   # numpy, scipy, pyproj, geopandas, esda …
+python -m heatrisk.walking
+python -m heatrisk.post_opening --output results/heatrisk/v1/metro_post_opening.json
+python -m heatrisk.building_source
 python -m heatrisk.build                  # ~30 s; writes results/heatrisk/v1, qgis/heatrisk.gpkg, web/data
 python3 qgis/build_project.py             # with PyQGIS; writes qgis/heatrisk.qgz
 python -m pytest -q tests/test_heatrisk.py

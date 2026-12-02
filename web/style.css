@@ -143,3 +143,33 @@ input[type="range"] { accent-color: var(--metro); width: 100%; }
   .brand h1 { font-size: var(--fs-2); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.tabs { flex-wrap:wrap; justify-content:flex-start; gap:0 .45rem }
+.stage-tools, .map-key, .inspector, #compare-labels { background:var(--slate); border:1px solid var(--line); border-radius:.45rem; padding:.5rem .7rem }
+.stage-tools { max-width:min(17rem,60%); display:grid; gap:.3rem }
+.stage-tools label,.stage-tools form { display:block; margin:.35rem 0 }
+.stage-tools input { max-width:100% }
+summary,button { cursor:pointer }
+.map-key,.inspector,#compare-labels { position:absolute; z-index:4; left:.7rem }
+.map-key { top:.7rem; max-width:46% }
+.inspector { bottom:4rem; width:min(21rem,calc(100% - 3rem)); max-height:44%; overflow:auto; margin:0; box-shadow:0 4px 20px #0005 }
+.inspector .facts { grid-template-columns:minmax(50%,1fr) auto }
+#compare-labels { left:50%; transform:translateX(-50%); bottom:.8rem; white-space:nowrap }
+.years { left:50%; right:auto; transform:translateX(-50%); bottom:.65rem; gap:.2rem; background:var(--slate); border-radius:.5rem; padding:.25rem }
+.years button { color:var(--mist); font-size:.95rem; padding:.45rem }
+.years button[aria-checked=true] { background:var(--metro); color:var(--slate); border-radius:.3rem }
+.table-scroll { max-height:19rem; overflow:auto }
+table { width:100%; border-collapse:collapse }
+th,td { padding:.3rem; text-align:left; border-bottom:1px solid var(--line) }
+.panel button,.stage-tools button { font:inherit; color:var(--mist); background:var(--slate-2); border:1px solid var(--line); border-radius:.3rem; padding:.3rem .5rem }
+.plot-row { display:grid; grid-template-columns:6rem 1fr 3.5rem; align-items:center; gap:.4rem; margin:.3rem 0 }
+.plot-row meter { width:100% }
+#groups label,#search-status { display:block }
+.profile-bar { position:relative; min-width:3rem; background:linear-gradient(to right,transparent 49%,var(--line) 50%,transparent 51%) }
+.profile-bar i { position:absolute; top:35%; height:30%; background:#80c8cf }
+.area-actions { display:flex; flex-wrap:wrap; gap:.4rem }
+#area-report { color:var(--mist); background:var(--slate); border:1px solid var(--line); border-radius:.7rem; width:min(38rem,90vw); max-height:85vh; overflow:auto }
+#area-report::backdrop { background:#08151bba }
+#area-report form { float:right }
+#area-report th:first-child { text-align:left }
+#area-report td,#area-report thead th { text-align:right }
+#area-report button,#mark-inspected { font:inherit; background:var(--slate-2); color:var(--mist); padding:.4rem .7rem; border:1px solid var(--line); border-radius:.3rem }

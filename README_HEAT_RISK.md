@@ -20,19 +20,19 @@ dashboard**. LULC is not used anywhere.
 
 | Folder | What it is |
 |---|---|
-| `heatrisk/` | Python analysis package. One command runs everything: `python -m heatrisk.build` (~30 s). |
+| `heatrisk/` | Python analysis package. `python -m heatrisk.build` rebuilds the outputs from prepared inputs. |
 | `results/heatrisk/v1/` | Committed outputs: per-cell table, summary, metro, cooling, exposure, priority budgets. |
 | `qgis/` | `heatrisk.qgz` QGIS project, `build_project.py` (PyQGIS script that builds it), and a step-by-step guide (`qgis/README.md`). |
 | `web/` | The dashboard: a static website (MapLibre map), with no build step needed. |
 | `data/heatrisk/` | Inputs fetched once from OpenStreetMap on 2026-12-01: 31 metro stations, 3,170 schools/clinics/bus stops, 228 lakes. |
-| `gee/heatrisk/export_context.py` | Earth Engine script for population (GHS-POP 2020) and building height (Google Open Buildings 2016–2023). **Not run yet; needs an Earth Engine login.** |
+| `heatrisk/building_source.py` | Public Open Buildings height and presence retrieval for 2016 and 2023. |
+| `heatrisk/walking.py` and `heatrisk/post_opening.py` | Pedestrian catchment export and post-opening Landsat comparison. |
 | `tests/test_heatrisk.py` | 13 tests. |
 | `docs/heatrisk/README.md` | Short technical write-up of methods and results. |
 | `.github/workflows/pages.yml` | Optional: publishes the dashboard on GitHub Pages (a repo admin must turn Pages on). |
 
-Nothing existing was edited except one line added to `.gitignore` (so the 25 MB generated
-`qgis/heatrisk.gpkg` is not committed). The existing hotspot code in `analysis/change/hotspots.py`
-is reused, not changed.
+The build generates `qgis/heatrisk.gpkg` locally and reuses the hotspot code in
+`analysis/change/hotspots.py`.
 
 ## How it works (plain version)
 
@@ -48,13 +48,13 @@ is reused, not changed.
   how much each group warmed (difference-in-differences).
 - **Cooling reach:** how much cooler cells next to lakes and dense trees are, and how far
   that reaches.
-- **Exposure:** schools, clinics and bus stops (OpenStreetMap) inside hotspots.
+- **Exposure:** mapped schools, clinics and bus stops, plus GHS-POP estimates of 2020 residents inside hotspot footprints.
 - **Greening priority:** ranks settled cells by heat, how often they were hotspots, missing
-  vegetation and facilities. It also gives an *indicative* cooling estimate.
+  vegetation and 2020 population when available. It also gives an *indicative* cooling estimate.
 
 ## What we found
 
-1. **930 cells are persistent hotspots** and **725 are new by 2025**. Built-up cells were
+1. **930 cells are persistent hotspots** and **725 are new by 2025**. Cells identified as settled were
    **1.5 °C hotter** than the rest in 2025. The biggest hot patches are industrial and bare
    plotted land in the south (Jigani, Anekal, Attibele), which has few schools or clinics.
 2. **The Yellow Line did not clearly heat its surroundings:** +0.20 °C, 95% range −0.16 to
@@ -107,14 +107,30 @@ Click any cell to see its 20-year history.
 - The dashboard was checked in a real browser (desktop and phone sizes): every tab,
   cell click and compare mode.
 
-## Not done / limits (be upfront about these in the report)
+## Data and validation status
 
-- **Population and building height** are not in yet. Run
-  `python gee/heatrisk/export_context.py --project gis-landcover-bengaluru-515517` with
-  Earth Engine logged in, then re-run the build. Population then replaces facility
-  counts, and the "vertical growth vs sprawl" models run.
-- The hotspots here are computed from the thermal v2 cell averages. This is **not** the
-  issue #9 rerun, which still needs the exact rasters and Earth Engine access.
+- **Population.** The build checks the native JRC raster checksum and conserves the source
+  population over the clipped AOI. About 34,671 modelled 2020 residents are in the persistent
+  hotspot footprint and 62,395 in the emerging 2025 footprint. These estimates describe
+  residential locations from a single population epoch. [Source and crop instructions](docs/upgrade/population_exposure.md)
+- **Vertical and outward growth.** Google Open Buildings presence and height were sampled at
+  20 m and summarized on the 300 m grid for 2016 and 2023. Within the 5,994 cells with
+  height at both endpoints, changes in presence and height explained about 0.3% of the
+  observed 2015–2025 variation in relative surface-temperature change. Presence is an
+  uncalibrated building-confidence proxy. The result is exploratory and awaits independent
+  review. [Models and source tile inventory](results/heatrisk/v1/vertical.json)
+- **Walking catchments.** The Metro tab has 800 m Valhalla pedestrian contours for all 16
+  stations. BTM Layout requires entrance verification because the station point produced
+  a much smaller contour than the other stations. [Routing method](https://valhalla.github.io/valhalla/api/isochrone/)
+- **Post-opening metro comparison.** January–April 2025 and 2026 have 1,202,703 shared
+  eligible centres with at least two clear thermal observations in both seasons.
+  The 300 matched station-area cells had a −0.11 °C contrast (95% station-bootstrap interval
+  −0.41 to +0.19 °C). The interval includes zero. Other development around stations may
+  contribute to this comparison. [Scene inventory and coverage sensitivity](results/heatrisk/v1/metro_post_opening.json)
+- **Land-cover change linked to heat.** The published release records and cell denominators
+  reconcile. The spatial rerun requires Earth Engine read access to the exact v8 class and
+  shared-v2 stack/QA arrays, plus environmental arrays derived from those stacks. Definitive
+  transitions also require independent dated reference evidence. [Integration issue #9](https://github.com/ParthMalhotra07/GIS-Project/issues/9)
 - Confidence ranges ignore spatial autocorrelation, so they are a bit too narrow.
 - OpenStreetMap misses some facilities, so the counts are lower bounds.
 - "Indicative cooling" is an association across cells, not a guaranteed effect.
@@ -122,5 +138,6 @@ Click any cell to see its 20-year history.
 
 ## Data credits
 
-Landsat Collection 2 (USGS) · © OpenStreetMap contributors (ODbL) · Esri World Imagery
+Landsat Collection 2 (USGS) · European Commission Joint Research Centre (GHS-POP R2023A) ·
+Google Open Buildings 2.5D Temporal V1 (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · Esri World Imagery
 (dashboard basemap) · MapLibre GL JS (BSD-3) · Instrument Sans font (SIL OFL).

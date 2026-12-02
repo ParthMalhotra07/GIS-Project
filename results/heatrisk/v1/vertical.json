@@ -1,4 +1,170 @@
 {
-  "status": "not_run_needs_open_buildings_export",
-  "doc": "Vertical vs outward growth: does building height/volume explain LST beyond built-up footprint?\n\nNeeds per-cell building metrics from Google Open Buildings 2.5D Temporal, produced by\n``gee/heatrisk/export_context.py`` (columns ``bldg_presence_YYYY``, ``bldg_height_m_YYYY``,\n``bldg_count_YYYY`` for 2016\u20132023). Without that file this step is reported as not run.\n\nModels (relative LST 2025 and its 2015->2025 change; HC1 SEs, spatially autocorrelated\ncells so treat SEs as optimistic):\n  A: rel_LST ~ footprint (presence) + NDVI\n  B: rel_LST ~ footprint + mean height + NDVI\nHeight adds explanatory power if its coefficient is clearly positive and R\u00b2 rises from A to B."
+  "status": "run",
+  "building_year": 2023,
+  "review_status": "pending",
+  "design": "Vertical vs outward growth: does building height/volume explain LST beyond built-up footprint?\n\nNeeds per-cell building metrics from Google Open Buildings 2.5D Temporal. Presence is\nmean building-confidence and serves as a footprint proxy. Height averages building-like pixels.\n\nModels (relative LST 2025 and its 2015->2025 change; HC1 SEs, spatially autocorrelated\ncells so treat SEs as optimistic):\n  A: rel_LST ~ presence + NDVI\n  B: rel_LST ~ presence + mean height + NDVI\nBoth models use identical rows so the in-sample R\u00b2 difference is comparable.",
+  "rel_lst_2025": {
+    "model_A": {
+      "n": 7378,
+      "r2": 0.1772047116750416,
+      "coef": {
+        "intercept": 4.245800989588248,
+        "presence": -6.280551624454995,
+        "ndvi": -9.824276251809277
+      },
+      "se_hc1": {
+        "intercept": 0.21073165030436122,
+        "presence": 0.28551072886637524,
+        "ndvi": 0.4806477207882715
+      },
+      "note": "HC1 SEs ignore spatial autocorrelation and are too narrow for 300 m cells"
+    },
+    "model_B": {
+      "n": 7378,
+      "r2": 0.208295646931122,
+      "coef": {
+        "intercept": 4.764128649944604,
+        "presence": -6.008668533677198,
+        "height_m": -0.05190587251948955,
+        "ndvi": -10.35485376094088
+      },
+      "se_hc1": {
+        "intercept": 0.21599567462295488,
+        "presence": 0.2845405258323166,
+        "height_m": 0.0034848718337888336,
+        "ndvi": 0.4839895734121843
+      },
+      "note": "HC1 SEs ignore spatial autocorrelation and are too narrow for 300 m cells"
+    },
+    "r2_gain": 0.03109093525608042
+  },
+  "rel_lst_change_2015_2025": {
+    "model_A": {
+      "n": 7378,
+      "r2": 0.0841142831534839,
+      "coef": {
+        "intercept": 0.5924412157924984,
+        "presence": 2.6344757980347553,
+        "ndvi": -2.4172247849304975
+      },
+      "se_hc1": {
+        "intercept": 0.15671974022600024,
+        "presence": 0.23242704463315117,
+        "ndvi": 0.3663892785971038
+      },
+      "note": "HC1 SEs ignore spatial autocorrelation and are too narrow for 300 m cells"
+    },
+    "model_B": {
+      "n": 7378,
+      "r2": 0.08510745134901254,
+      "coef": {
+        "intercept": 0.6938821495192605,
+        "presence": 2.68768552752142,
+        "height_m": -0.01015840090544029,
+        "ndvi": -2.521063113573281
+      },
+      "se_hc1": {
+        "intercept": 0.16123919816310908,
+        "presence": 0.23284783862316108,
+        "height_m": 0.0036105365209201296,
+        "ndvi": 0.36905037141545427
+      },
+      "note": "HC1 SEs ignore spatial autocorrelation and are too narrow for 300 m cells"
+    },
+    "r2_gain": 0.0009931681955286376
+  },
+  "growth_2016_2023": {
+    "n": 5994,
+    "r2": 0.0032856091041112423,
+    "coef": {
+      "intercept": 0.14206899967498204,
+      "d_presence": 0.5360585196279883,
+      "d_height_m": -0.026685980776423243
+    },
+    "se_hc1": {
+      "intercept": 0.0274487498196346,
+      "d_presence": 0.6973238333918239,
+      "d_height_m": 0.006253178170862065
+    },
+    "note": "HC1 SEs ignore spatial autocorrelation and are too narrow for 300 m cells"
+  },
+  "growth_support": {
+    "presence_only_model": {
+      "n": 12211,
+      "r2": 0.0010438164987471854,
+      "coef": {
+        "intercept": 0.13197108626342724,
+        "d_presence": -1.8837723226602017
+      },
+      "se_hc1": {
+        "intercept": 0.01963197268906601,
+        "d_presence": 0.5942651381662168
+      },
+      "note": "HC1 SEs ignore spatial autocorrelation and are too narrow for 300 m cells"
+    },
+    "presence_only_model_same_cells_as_height": {
+      "n": 5994,
+      "r2": 6.893849917810613e-06,
+      "coef": {
+        "intercept": 0.1538827079758572,
+        "d_presence": 0.1215634607196104
+      },
+      "se_hc1": {
+        "intercept": 0.027373723059295186,
+        "d_presence": 0.6882188212179284
+      },
+      "note": "HC1 SEs ignore spatial autocorrelation and are too narrow for 300 m cells"
+    },
+    "note": "The joint change model uses cells with height observations at both endpoints. The full presence-only model also includes cells outside that cohort."
+  },
+  "source": {
+    "source": "Google Open Buildings 2.5D Temporal V1 (CC BY 4.0)",
+    "years": {
+      "2016": {
+        "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/3b_EPSG_32643_2016_06_30.json",
+        "sha256": "31e6dc35c43b894c0f36569eb8d8bd81de050a02c0ed5b506a8fb4ef34832802",
+        "tiles": [
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_5xg62sWVBG8.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_7-RJAm-WYSE.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_AYjTdKt8Gd8.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_Ck7zQMvk1tc.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_Eu0nZz8ihm4.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_Q2H50haMdm4.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_bvGsU2Zt_fE.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_hXqKtZuLh78.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_rNRQzecN74A.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_sepbKDw1ZNs.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_uFgpTUI6ToU.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2016_06_30/tile_ydbp6MFK7Vw.tif"
+        ],
+        "presence_cells": 12211,
+        "height_cells": 6339
+      },
+      "2023": {
+        "url": "https://storage.googleapis.com/open-buildings-temporal-data/v1/manifests/3b_EPSG_32643_2023_06_30.json",
+        "sha256": "cd4f2f0bb0dd6eda9a8b8e3a8194b20cc9d84c7098a9a2d9a477283929bdb0cf",
+        "tiles": [
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_5xg62sWVBG8.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_7-RJAm-WYSE.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_AYjTdKt8Gd8.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_Ck7zQMvk1tc.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_Eu0nZz8ihm4.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_Q2H50haMdm4.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_bvGsU2Zt_fE.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_hXqKtZuLh78.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_rNRQzecN74A.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_sepbKDw1ZNs.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_uFgpTUI6ToU.tif",
+          "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3bae4_2023_06_30/tile_ydbp6MFK7Vw.tif"
+        ],
+        "presence_cells": 12211,
+        "height_cells": 7378
+      }
+    },
+    "sample_m": 20,
+    "target_source_overview_factor": 32,
+    "height_threshold": 0.5,
+    "presence_definition": "Mean uncalibrated building confidence in each full lattice square",
+    "context_sha256": "59e9341958aea728d8e60b083ab8764e0b4d00be956a36c0b2d1732f2f282d63"
+  }
 }
