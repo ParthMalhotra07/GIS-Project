@@ -123,7 +123,7 @@ def write_spatial(rows, stations, lake_path: Path, fac_path: Path) -> None:
     write_web_cells(rows)
 
 
-WEB_FIELDS = (["cell_id", "row", "col", "hot_years", "persistent", "emerging_2025", "rel_lst_change_2015_2025",
+WEB_FIELDS = (["area_km2", "cell_id", "row", "col", "hot_years", "persistent", "emerging_2025", "rel_lst_change_2015_2025",
                "n_school", "n_health", "n_bus_stop", "population_2020", "dist_yellow_m", "nearest_yellow",
                "metro_treated", "priority_score", "priority_rank", "indicative_cooling_c", "ndvi_gain_needed"]
               + [f"{v}_{y}" for y in YEARS for v in ("lst_c", "rel_lst", "ndvi", "ndbi", "ndwi", "gi_z", "hot")])

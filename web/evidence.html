@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Satellite evidence · Corridor heat</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="evidence.css"></head>
+<body><main class="evidence"><header><a href="index.html">← Corridor heat map</a><h1>Satellite evidence</h1><nav><a href="#change">Change inspector</a><a href="#review">Blind review studio</a></nav></header>
+<section id="change" hidden><h2>Satellite change inspector</h2><label>Forecast example <select id="example"></select></label>
+<figure class="patch" id="patch"><img id="before" alt="Earlier Sentinel-2 observation"><img id="after" alt="Later Sentinel-2 observation"><img id="overlay" alt="Candidate change overlay" hidden><i></i></figure>
+<div class="dates"><span id="left-date"></span><span id="right-date"></span></div>
+<label>Swipe between dates <input id="swipe-patch" type="range" value="50"></label>
+<label id="change-method-label" hidden>Change method <select id="change-method"><option value="scl">Sentinel-2 scene classification</option><option value="dw">Dynamic World probabilities</option></select></label><label><input type="checkbox" id="show-overlay"> Highlight candidate change</label>
+<p id="patch-detail"></p><p class="note">The outlined 300 m cell is measured on a common 10 m grid. For the scene-classification method, pink marks vegetation changing to non-vegetated land, resampled from 20 m. Seasonal conditions can change that label. Gray pixels lack common clear coverage.</p>
+<p id="credits"></p></section>
+<section id="review" hidden><h2>Blind land-cover review</h2>
+<div class="controls"><label>Sample <select id="ref"></select></label><label>Year <select id="year"><option>2020</option><option>2025</option></select></label><button id="next">Next sample</button></div>
+<p id="image-meta"></p><div id="reference-image" aria-label="Dated imagery with 30 m reference footprint"></div><p id="tile-status" role="status"></p>
+<form id="review-form"><label>Reviewer ID <input id="reviewer" required maxlength="60" autocomplete="off"></label>
+<label>Dominant cover inside outline <select id="label" required><option value="">Choose class</option><option>built-up</option><option>vegetation</option><option>agriculture/barren</option><option>water</option><option>uninterpretable</option></select></label>
+<label>Confidence <select id="confidence"><option>low</option><option>medium</option><option>high</option></select></label>
+<label>Evidence or uncertainty <textarea id="reason" required maxlength="600"></textarea></label>
+<button id="submit-review">Freeze review</button></form>
+<p id="comparison"></p><button id="reveal" hidden>Reveal map and AI labels</button><p id="progress"></p>
+<div class="controls"><button id="json-export">Export reviews JSON</button><button id="csv-export">Export CSV</button><label>Import reviews JSON <input id="import" type="file" accept=".json"></label></div><p id="import-status" role="status"></p>
+<p class="note">The probability sample covers 300 locations in two years. Each outline is one 30 m pixel. Reviewers record the dominant cover independently. Submissions stay in this browser until exported.</p>
+</section><p id="error" role="alert"></p></main><script src="evidence.js"></script></body></html>

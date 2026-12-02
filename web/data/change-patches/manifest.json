@@ -1,0 +1,58 @@
+{
+  "scenes": [
+    {
+      "item": "S2B_43PGQ_20200314_0_L2A",
+      "date": "2020-03-14",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_43PGQ_20200314_0_L2A"
+    },
+    {
+      "item": "S2A_43PGQ_20250315_0_L2A",
+      "date": "2025-03-15",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_43PGQ_20250315_0_L2A"
+    }
+  ],
+  "records": [
+    {
+      "cell": "r104_c004",
+      "kind": "hit",
+      "valid": 900,
+      "total": 900,
+      "fraction": 0.0
+    },
+    {
+      "cell": "r083_c090",
+      "kind": "hit",
+      "valid": 900,
+      "total": 900,
+      "fraction": 0.0
+    },
+    {
+      "cell": "r106_c100",
+      "kind": "miss",
+      "valid": 900,
+      "total": 900,
+      "fraction": 0.02666666666666667
+    },
+    {
+      "cell": "r034_c072",
+      "kind": "miss",
+      "valid": 900,
+      "total": 900,
+      "fraction": 0.0
+    },
+    {
+      "cell": "r004_c104",
+      "kind": "false alarm",
+      "valid": 900,
+      "total": 900,
+      "fraction": 0.057777777777777775
+    },
+    {
+      "cell": "r033_c097",
+      "kind": "false alarm",
+      "valid": 900,
+      "total": 900,
+      "fraction": 0.0
+    }
+  ]
+}
