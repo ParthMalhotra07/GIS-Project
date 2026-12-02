@@ -16,6 +16,95 @@
 
   let cells, summary, stations, maps = [], ranges = {};
 
+  let playback, toastTimer, renderedLegend;
+  const compactHUD = matchMedia("(max-width: 900px)");
+
+  function setupDrawers() {
+    const drawers = ["layers-drawer", "tools-drawer", "legend-drawer"].map($);
+    const layout = () => {
+      drawers[0].open = drawers[2].open = !compactHUD.matches;
+    };
+    layout();
+    compactHUD.addEventListener("change", layout);
+    for (const drawer of drawers) {
+      drawer.addEventListener("toggle", () => {
+        if (compactHUD.matches && drawer.open) {
+          for (const other of drawers) if (other !== drawer) other.open = false;
+        }
+      });
+    }
+  }
+
+  function showToast(message) {
+    const toast = $("share-toast");
+    clearTimeout(toastTimer);
+    toast.classList.add("is-visible");
+    toast.textContent = message;
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+      toast.textContent = "";
+    }, 2200);
+  }
+
+  // Delay subsequent indicators so quick pans and local year repaints don't flash.
+  const mapLoading = (() => {
+    const awaitingFrame = new Set();
+    let showTimer, hideTimer;
+    const activeMaps = () => maps.filter((_, i) => i === 0 || state.compare);
+    function update() {
+      const active = activeMaps();
+      const busy = active.some(m => awaitingFrame.has(m) || !m.getSource("cells") ||
+        !m.isSourceLoaded("cells") || (state.imagery && !m.isSourceLoaded("imagery")));
+      const overlay = $("loading");
+      const visible = overlay.classList.contains("is-loading");
+      if ($("year-play").disabled && active[0]?.getSource("cells") && active[0].isSourceLoaded("cells")) {
+        $("year-play").disabled = false;
+      }
+      if (busy) {
+        clearTimeout(hideTimer);
+        hideTimer = undefined;
+        if (!visible && !showTimer) {
+          showTimer = setTimeout(() => {
+            showTimer = undefined;
+            overlay.hidden = false;
+            overlay.classList.add("is-loading");
+          }, 140);
+        }
+      } else if (active.length) {
+        clearTimeout(showTimer);
+        showTimer = undefined;
+        if (!overlay.hidden && !hideTimer) {
+          overlay.classList.remove("is-loading");
+          hideTimer = setTimeout(() => {
+            overlay.hidden = true;
+            hideTimer = undefined;
+          }, 240);
+        }
+      }
+    }
+    function track(map) {
+      for (const event of ["sourcedataloading", "sourcedata"]) {
+        map.on(event, e => {
+          if (e.sourceId === "cells" || e.sourceId === "imagery") update();
+        });
+      }
+      map.on("idle", update);
+      map.on("error", update);
+    }
+    function waitForYear() {
+      for (const map of activeMaps()) {
+        if (!map.getLayer("cells") || awaitingFrame.has(map)) continue;
+        awaitingFrame.add(map);
+        map.once("render", () => {
+          awaitingFrame.delete(map);
+          update();
+        });
+      }
+      update();
+    }
+    return { track, update, waitForYear };
+  })();
+
   let areaTools, forecast, planner, scaleView;
   function ramp(field, stops) {
     const expr = ["interpolate", ["linear"], ["get", field]];
@@ -59,10 +148,14 @@
 
   function legendHTML() {
     const bar = (stops, ticks, caption) => {
-      const g = stops.map(([, c], i) => `${c} ${(i / (stops.length - 1)) * 100}%`).join(",");
+      const min = stops[0][0], max = stops.at(-1)[0];
+      const g = stops.map(([v, c]) => `${c} ${100 * (v - min) / (max - min)}%`).join(",");
       return `<div class="caption">${caption}</div><div class="bar" style="background:linear-gradient(to right,${g})"></div>
         <div class="ticks">${ticks.map((t) => `<span>${t}</span>`).join("")}</div>`;
     };
+    if (state.tab === "hotspots") return "Orange · Hotspot zone";
+    if (state.tab === "green") return "Green · Prioritized cells";
+    if (state.tab === "metro") return bar(HEAT, ["−3 °C", "0", "+3 °C"], "Relative warming 2015–25");
     if (state.metric === "rel_lst") return bar(HEAT, ["−6 °C", "0", "+6 °C"], "Cooler or hotter than the corridor median");
     if (state.metric === "lst_c") { const [lo, hi] = ranges[`lst_c_${state.year}`]; return bar(HEAT, [`${fmt(lo)} °C`, `${fmt(hi)} °C`], `Surface temperature, Jan–Apr ${state.year}`); }
     if (state.metric === "ndvi") return bar(NDVI, ["bare", "", "dense green"], "Vegetation (NDVI)");
@@ -76,15 +169,33 @@
     maps.forEach((m, i) => {
       if (!m.getLayer("cells")) return;
       m.setPaintProperty("cells", "fill-color", fillFor(yrs[i] ?? state.year));
-      m.setPaintProperty("cells", "fill-opacity", state.imagery ? 0.8 : 1);
+      m.setPaintProperty("cells", "fill-opacity", Number($("opacity").value) / 100);
       m.setLayoutProperty("imagery", "visibility", state.imagery ? "visible" : "none");
       const showMetro = state.tab === "metro";
       ["catchments", "stations", "station-labels"].forEach((id) => m.setLayoutProperty(id, "visibility", showMetro || id === "stations" ? "visible" : "none"));
     });
-    $("legend").innerHTML = legendHTML();
-    document.querySelectorAll("#years button").forEach((b) => b.setAttribute("aria-checked", String(+b.dataset.year === state.year)));
+    const legend = legendHTML();
+    if (renderedLegend !== legend) {
+      $("legend").innerHTML = $("map-legend").innerHTML = legend;
+      renderedLegend = legend;
+    }
+    for (const id of ["opacity", "budget"]) {
+      const input = $(id);
+      input.style.setProperty("--range-progress", `${100 * (input.value - input.min) / (input.max - input.min)}%`);
+    }
+    const opacity = `${$("opacity").value}%`;
+    $("opacity-out").value = opacity;
+    $("opacity").setAttribute("aria-valuetext", opacity);
+    $("compare-labels").hidden=!state.compare;
+    $("compare-labels").textContent="Left "+state.left+"  |  Right "+state.right;
+    document.querySelectorAll("#years button").forEach(b => {
+      const active = +b.dataset.year === state.year;
+      b.setAttribute("aria-checked", String(active));
+      b.tabIndex = active ? 0 : -1;
+    });
     if (state.tab === "hotspots") renderHotspots();
     if (state.tab === "green") renderGreen();
+    mapLoading.update();
   }
 
   // --- Data --------------------------------------------------------------------------------
@@ -132,9 +243,10 @@
       container, attributionControl: { compact: true },
       style: { version: 8, glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf", sources: {}, layers: [
         { id: "bg", type: "background", paint: { "background-color": "#0f1a21" } }] },
-      bounds: [[77.546, 12.646], [77.854, 12.953]], fitBoundsOptions: { padding: { top: 20, bottom: 90, left: 20, right: 20 } },
+      bounds: studyBounds, fitBoundsOptions: { padding: { top: 20, bottom: 90, left: 20, right: 20 } },
       maxBounds: [[77.35, 12.5], [78.05, 13.1]], dragRotate: false, pitchWithRotate: false,
     });
+    mapLoading.track(m);
     m.on("load", () => { addLayers(m); areaTools.addLayers(m); repaint(); });
     m.on("click", "cells", e => {
       const id = e.features[0].id;
@@ -254,6 +366,32 @@
   }
 
   // --- Controls -------------------------------------------------------------------------------
+  function setYear(year) {
+    if (year === state.year) return;
+    state.year = year;
+    mapLoading.waitForYear();
+    repaint();
+  }
+
+  function setPlayback(on) {
+    clearInterval(playback);
+    const button = $("year-play");
+    button.toggleAttribute("data-playing", on);
+    button.title = on ? "Pause timeline" : "Play timeline";
+    button.setAttribute("aria-label", button.title);
+    if (on) {
+      const advance = () => setYear(YEARS[(YEARS.indexOf(state.year) + 1) % YEARS.length]);
+      advance();
+      playback = setInterval(advance, 1400);
+    }
+  }
+
+  function updateTimeline() {
+    const hidden = state.compare || state.tab === "metro" || state.tab === "green" || ["forecast", "allocate", "ask"].includes(state.tab);
+    $("timeline").hidden = $("years").hidden = hidden;
+    if (hidden) setPlayback(false);
+  }
+
   function setTab(tab) {
     if (tab !== "heat" && state.compare) { $("compare").checked=false; setCompare(false); }
     if (["areas","forecast","allocate","scale","ask"].includes(tab)) select(null);
@@ -262,9 +400,13 @@
     state.tab = tab;
     if(tab==="scale") scaleView.load();
     if(tab==="allocate") planner.render();
-    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+    document.querySelectorAll(".tabs button").forEach(b => {
+      const active = b.dataset.tab === tab;
+      b.setAttribute("aria-selected", String(active));
+      b.tabIndex = active ? 0 : -1;
+    });
     document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.dataset.panel !== tab; });
-    $("years").hidden = state.compare || tab === "metro" || tab === "green" || ["forecast","allocate","ask"].includes(tab);
+    updateTimeline();
     repaint();
   }
 
@@ -273,7 +415,7 @@
     $("compare-pick").hidden = !on;
     $("map-right").hidden = !on;
     $("swipe").hidden = !on;
-    $("years").hidden = on || state.tab === "metro" || state.tab === "green";
+    updateTimeline();
     if (on && maps.length === 1) {
       const m2 = makeMap("map-right");
       maps.push(m2);
@@ -281,7 +423,10 @@
       const sync = (a, b) => a.on("move", () => { if (syncing) return; syncing = true; b.jumpTo({ center: a.getCenter(), zoom: a.getZoom() }); syncing = false; });
       sync(maps[0], m2); sync(m2, maps[0]);
     }
-    if (maps[1]) maps[1].resize();
+    if (maps[1] && on) {
+      maps[1].resize();
+      maps[1].jumpTo({ center: maps[0].getCenter(), zoom: maps[0].getZoom() });
+    }
     repaint();
   }
 
@@ -297,6 +442,7 @@
     el.addEventListener("pointerdown", (e) => { dragging = true; el.setPointerCapture(e.pointerId); });
     el.addEventListener("pointermove", (e) => dragging && move(e.clientX));
     el.addEventListener("pointerup", () => { dragging = false; });
+    el.addEventListener("lostpointercapture", () => { dragging = false; });
     el.addEventListener("keydown", (e) => {
       const r = stage.getBoundingClientRect(), cur = el.getBoundingClientRect().left + 2;
       if (e.key === "ArrowLeft") move(cur - r.width * 0.05);
@@ -304,25 +450,138 @@
     });
   }
 
+  const studyBounds = [[77.546, 12.646], [77.854, 12.953]];
+
+  function setupMapTools(byCell) {
+    $("opacity").addEventListener("input", () => {
+      $("opacity").setAttribute("data-adjusted", "");
+      repaint();
+    });
+    for (const station of stations.features) {
+      $("places").append(new Option(station.properties.name, station.properties.name));
+    }
+    $("search").addEventListener("submit", event => {
+      event.preventDefault();
+      const query = $("query").value.trim().toLowerCase();
+      const cell = byCell.get(query);
+      const station = stations.features.find(f => f.properties.name.toLowerCase() === query);
+      if (cell) {
+        const [a, , b] = cell.geometry.coordinates[0];
+        select(cell.id);
+        maps[0].flyTo({ center: a.map((v, i) => (v + b[i]) / 2), zoom: 14 });
+      } else if (station) {
+        maps[0].flyTo({ center: station.geometry.coordinates, zoom: 14 });
+      }
+      $("search-status").textContent = cell || station ? "Found" : "No matching cell or station";
+    });
+    $("reset-map").addEventListener("click", () => maps[0].fitBounds(studyBounds, { padding: 45 }));
+    $("share").addEventListener("click", async () => {
+      const url = new URL(location.href);
+      const params = new URLSearchParams();
+      for (const key of ["tab", "metric", "year", "hsview", "budget", "left", "right", "compare", "imagery"]) {
+        params.set(key, state[key]);
+      }
+      params.set("opacity", $("opacity").value);
+      const center = maps[0].getCenter();
+      params.set("view", [center.lng, center.lat, maps[0].getZoom()].map(v => v.toFixed(5)).join(","));
+      url.hash = params.toString();
+      history.replaceState(null, "", url);
+      try {
+        await navigator.clipboard.writeText(url.href);
+        showToast("Copied!");
+      } catch {
+        showToast("Copy the updated address from your browser");
+      }
+    });
+  }
+
+  function restoreMapView() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    if (!params.size) return;
+    for (const key of ["metric", "hsview"]) {
+      const radio = Array.from(document.getElementsByName(key)).find(input => input.value === params.get(key));
+      if (radio) {
+        radio.checked = true;
+        state[key] = radio.value;
+      }
+    }
+    for (const key of ["year", "left", "right"]) {
+      if (YEARS.includes(Number(params.get(key)))) state[key] = Number(params.get(key));
+    }
+    $("left-year").value = state.left;
+    $("right-year").value = state.right;
+    if (params.has("budget")) state.budget = Number($("budget").value = params.get("budget"));
+    state.imagery = $("imagery").checked = params.get("imagery") !== "false";
+    $("opacity").value = params.get("opacity") ?? (state.imagery ? 80 : 100);
+    if (params.has("opacity")) $("opacity").setAttribute("data-adjusted", "");
+    const tab = Array.from(document.querySelectorAll(".tabs button")).find(button => button.dataset.tab === params.get("tab"));
+    if (tab) setTab(tab.dataset.tab);
+    const [lng, lat, zoom] = (params.get("view") || "").split(",").map(Number);
+    if ([lng, lat, zoom].every(Number.isFinite) && Math.abs(lat) <= 85) {
+      maps[0].jumpTo({ center: [lng, lat], zoom });
+    }
+    if (state.tab === "heat" && params.get("compare") === "true") {
+      $("compare").checked = true;
+      setCompare(true);
+    }
+  }
+
   function initControls() {
     $("years").innerHTML = YEARS.map((y) => `<button role="radio" data-year="${y}" aria-checked="${y === state.year}">${y}</button>`).join("");
-    $("years").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.year = +b.dataset.year; repaint(); } });
+    $("year-play").addEventListener("click", e => setPlayback(!e.currentTarget.hasAttribute("data-playing")));
+    document.addEventListener("visibilitychange", () => { if (document.hidden) setPlayback(false); });
+    $("years").addEventListener("click", e => {
+      const button = e.target.closest("button");
+      if (button) {
+        setPlayback(false);
+        setYear(+button.dataset.year);
+      }
+    });
     document.addEventListener("keydown", (e) => {
-      if (e.target.matches("input, select") || state.compare) return;
+      const inYears = $("years").contains(e.target);
+      if ($("timeline").hidden || $("area-report").open || (!inYears &&
+        e.target.closest("input, select, textarea, button, summary, a, #swipe, .map"))) return;
       const i = YEARS.indexOf(state.year);
-      if (e.key === "ArrowRight" && i < YEARS.length - 1) { state.year = YEARS[i + 1]; repaint(); }
-      if (e.key === "ArrowLeft" && i > 0) { state.year = YEARS[i - 1]; repaint(); }
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step || (!inYears && (e.key === "ArrowUp" || e.key === "ArrowDown"))) return;
+      e.preventDefault();
+      setPlayback(false);
+      const next = inYears ? (i + step + YEARS.length) % YEARS.length : i + step;
+      if (YEARS[next]) setYear(YEARS[next]);
+      if (inYears) $("years").querySelector('[aria-checked="true"]').focus();
     });
     document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+    document.querySelector(".tabs").addEventListener("keydown", e => {
+      const tabs = Array.from(e.currentTarget.querySelectorAll("button"));
+      const index = tabs.indexOf(e.target);
+      const next = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[e.key];
+      if (next === undefined || index < 0) return;
+      e.preventDefault();
+      tabs[next].click();
+      tabs[next].focus();
+    });
     document.querySelectorAll('input[name="metric"]').forEach((r) => r.addEventListener("change", () => { state.metric = r.value; repaint(); }));
     document.querySelectorAll('input[name="hsview"]').forEach((r) => r.addEventListener("change", () => { state.hsview = r.value; repaint(); }));
     $("budget").addEventListener("input", (e) => { state.budget = +e.target.value; repaint(); });
-    $("imagery").addEventListener("change", (e) => { state.imagery = e.target.checked; repaint(); });
+    $("imagery").addEventListener("change", e => {
+      state.imagery = e.target.checked;
+      if (!$("opacity").hasAttribute("data-adjusted")) $("opacity").value = state.imagery ? 80 : 100;
+      repaint();
+    });
     $("compare").addEventListener("change", (e) => setCompare(e.target.checked));
     ["left-year", "right-year"].forEach((id, k) => {
       $(id).innerHTML = YEARS.map((y) => `<option value="${y}">${y}</option>`).join("");
       $(id).value = k ? state.right : state.left;
-      $(id).addEventListener("change", (e) => { state[k ? "right" : "left"] = +e.target.value; repaint(); });
+      $(id).addEventListener("change", (e) => {
+        state[k ? "right" : "left"] = +e.target.value;
+        mapLoading.waitForYear();
+        repaint();
+      });
     });
     $("insp-close").addEventListener("click", () => select(null));
     initSwipe();
@@ -334,7 +593,8 @@
         .map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.json(); })));
       summary = sum; stations = st; cells = buildCells(raw);
     } catch (err) {
-      $("loading").textContent = `Could not load the data (${err.message}). Serve this folder over HTTP, for example: python -m http.server -d web`;
+      $("loading").classList.add("is-error");
+      $("loading-status").textContent = `Could not load the data (${err.message}). Serve this folder over HTTP, for example: python -m http.server -d web`;
       return;
     }
     $("caveats").innerHTML = summary.caveats.map((c) => `<li>${c}</li>`).join("");
@@ -349,10 +609,11 @@
     didChart();
     const m = makeMap("map");
     maps.push(m);
-    // Hide the cover once the cells are drawn; satellite tiles may keep loading behind it.
-    const ready = (e) => { if (e.sourceId === "cells" && m.isSourceLoaded("cells")) { $("loading").hidden = true; m.off("sourcedata", ready); } };
-    m.on("sourcedata", ready);
+    setupMapTools(byCell);
+    restoreMapView();
+    repaint();
   }
 
+  setupDrawers();
   main();
 })();

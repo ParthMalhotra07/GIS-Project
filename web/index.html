@@ -9,139 +9,164 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-thermometer" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 11v7"/></symbol>
+  <symbol id="icon-sprout" viewBox="0 0 24 24"><path d="M7 20h10m-5 0v-7m0 1C6 14 3 11 3 5c5 0 9 2 9 8 0-6 4-9 9-9 0 6-3 10-9 10Z"/></symbol>
+  <symbol id="icon-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3"/></symbol>
+  <symbol id="icon-droplets" viewBox="0 0 24 24"><path d="M7 16a4 4 0 0 0 4-4c0-2-1.2-3.1-2-4L7 6 5 8c-.8.9-2 2-2 4a4 4 0 0 0 4 4Zm7-10 1-2 3 3c2 2 3 4 3 7a6 6 0 0 1-9 5"/></symbol>
+  <symbol id="icon-trending" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8m-6 0h6v6"/></symbol>
+  <symbol id="icon-controls" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M6 8h.01M6 12h.01"/></symbol>
+  <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#0d1321"/><circle cx="16" cy="17" r="2" fill="#0d1321"/></symbol>
+  <symbol id="icon-legend" viewBox="0 0 24 24"><path d="M7 6h13M7 12h13M7 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7m2.4 4.6a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.7-1.7"/></symbol>
+  <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="3"/></symbol>
+</svg>
 <div class="app">
   <aside class="rail" aria-label="Controls and results">
-    <header class="brand">
-      <h1>Corridor heat</h1>
-      <p>Electronic City to Anekal, Bengaluru. Dry-season surface temperature from Landsat, 2005–2025, on 300 m cells.</p>
-    </header>
+    <details id="layers-drawer" open>
+      <summary class="brand"><h1><svg class="icon" aria-hidden="true"><use href="#icon-controls"></use></svg>Corridor Heat</h1></summary>
+      <div class="rail-content">
+        <header class="study">
+          <p>Electronic City to Anekal</p>
+          <small>Bengaluru · Landsat · 300 m cells</small>
+        </header>
 
-    <nav class="tabs" role="tablist" aria-label="Views">
-      <button role="tab" aria-selected="true" data-tab="heat">Heat</button>
-      <button role="tab" aria-selected="false" data-tab="hotspots">Hotspots</button>
-      <button role="tab" aria-selected="false" data-tab="metro">Metro</button>
-      <button role="tab" aria-selected="false" data-tab="green">Greening</button>
-      <button role="tab" aria-selected="false" data-tab="forecast">Forecast</button>
-      <button role="tab" aria-selected="false" data-tab="areas">Compare areas</button>
-      <button role="tab" aria-selected="false" data-tab="allocate">Allocation</button>
-      <button role="tab" aria-selected="false" data-tab="scale">Scale</button>
-      <button role="tab" aria-selected="false" data-tab="ask">Ask</button>
-      <button role="tab" aria-selected="false" data-tab="about">About</button>
-    </nav>
 
-    <section class="panel" data-panel="heat">
-      <fieldset class="layer-pick">
-        <legend>Show on the map</legend>
-        <label><input type="radio" name="metric" value="rel_lst" checked> Temperature vs corridor median</label>
-        <label><input type="radio" name="metric" value="lst_c"> Surface temperature (°C)</label>
-        <label><input type="radio" name="metric" value="ndvi"> Vegetation (NDVI)</label>
-        <label><input type="radio" name="metric" value="ndbi"> Built-up index (NDBI)</label>
-        <label><input type="radio" name="metric" value="change"> Warming 2015 → 2025</label>
-      </fieldset>
-      <div class="legend" id="legend" aria-live="polite"></div>
-      <p class="hint">Click any cell to see its history. Drag the years at the bottom to move through time.</p>
-      <label class="toggle"><input type="checkbox" id="compare"> Compare two years side by side</label>
-      <div class="compare-pick" id="compare-pick" hidden>
-        <label>Left year <select id="left-year"></select></label>
-        <label>Right year <select id="right-year"></select></label>
+        <nav class="tabs" role="tablist" aria-label="Views">
+          <button id="tab-heat" role="tab" aria-controls="panel-heat" aria-selected="true" data-tab="heat">Heat</button>
+          <button id="tab-hotspots" role="tab" aria-controls="panel-hotspots" aria-selected="false" data-tab="hotspots" tabindex="-1">Hotspots</button>
+          <button id="tab-metro" role="tab" aria-controls="panel-metro" aria-selected="false" data-tab="metro" tabindex="-1">Metro</button>
+          <button id="tab-green" role="tab" aria-controls="panel-green" aria-selected="false" data-tab="green" tabindex="-1">Greening</button>
+          <button id="tab-forecast" role="tab" aria-controls="panel-forecast" aria-selected="false" data-tab="forecast" tabindex="-1">Forecast</button>
+          <button id="tab-areas" role="tab" aria-controls="panel-areas" aria-selected="false" data-tab="areas" tabindex="-1">Compare areas</button>
+          <button id="tab-allocate" role="tab" aria-controls="panel-allocate" aria-selected="false" data-tab="allocate" tabindex="-1">Allocation</button>
+          <button id="tab-scale" role="tab" aria-controls="panel-scale" aria-selected="false" data-tab="scale" tabindex="-1">Scale</button>
+          <button id="tab-ask" role="tab" aria-controls="panel-ask" aria-selected="false" data-tab="ask" tabindex="-1">Ask</button>
+          <button id="tab-about" role="tab" aria-controls="panel-about" aria-selected="false" data-tab="about" tabindex="-1">About</button>
+        </nav>
+
+        <section class="panel" id="panel-heat" role="tabpanel" aria-labelledby="tab-heat" data-panel="heat">
+          <fieldset class="layer-pick">
+            <legend>Show on the map</legend>
+            <label><input type="radio" name="metric" value="rel_lst" checked><svg class="icon" aria-hidden="true"><use href="#icon-thermometer"></use></svg> Temperature vs corridor median</label>
+            <label><input type="radio" name="metric" value="lst_c"><svg class="icon" aria-hidden="true"><use href="#icon-thermometer"></use></svg> Surface temperature (°C)</label>
+            <label><input type="radio" name="metric" value="ndvi"><svg class="icon" aria-hidden="true"><use href="#icon-sprout"></use></svg> Vegetation (NDVI)</label>
+            <label><input type="radio" name="metric" value="ndbi"><svg class="icon" aria-hidden="true"><use href="#icon-building"></use></svg> Built-up index (NDBI)</label>
+            <label><input type="radio" name="metric" value="change"><svg class="icon" aria-hidden="true"><use href="#icon-trending"></use></svg> Warming 2015 → 2025</label>
+          </fieldset>
+          <div class="legend" id="legend" hidden></div>
+          <p class="hint">Select a map cell to see its temperature history.</p>
+          <label class="toggle"><input type="checkbox" role="switch" id="compare"> Compare two years side by side</label>
+          <div class="compare-pick" id="compare-pick" hidden>
+            <label>Left year <select id="left-year"></select></label>
+            <label>Right year <select id="right-year"></select></label>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-hotspots" role="tabpanel" aria-labelledby="tab-hotspots" data-panel="hotspots" hidden>
+          <p>Hot clusters found with the Getis–Ord Gi* statistic (999 permutations, false-discovery rate 5%).</p>
+          <div class="choices" role="radiogroup" aria-label="Hotspot view">
+            <label><input type="radio" name="hsview" value="year" checked> Hot in the selected year</label>
+            <label><input type="radio" name="hsview" value="persistent"> Hot in 3 or more of 5 years</label>
+            <label><input type="radio" name="hsview" value="emerging"> New by 2025</label>
+          </div>
+          <dl class="facts" id="hs-facts"></dl>
+          <p class="note" id="hs-note"></p>
+        </section>
+
+        <section class="panel" id="panel-metro" role="tabpanel" aria-labelledby="tab-metro" data-panel="metro" hidden>
+          <p>Did land near Yellow Line stations heat up faster than similar land away from any metro line? Each cell within 800 m of a station is matched to its 5 closest look-alikes from 2015, 2–8 km away.</p>
+          <div id="did-chart" class="chart" role="img" aria-label="Difference in warming, station areas minus matched areas"></div>
+          <p class="note">The Jan–Apr 2025 images were taken before the line opened on 10 Aug 2025, so this measures the construction years, not trains running.</p>
+          <h2>Raw warming by distance from a station</h2>
+          <div id="grad-chart" class="chart"></div>
+          <h2>Station by station, 2015 → 2025</h2>
+          <ol class="stations" id="station-list"></ol>
+        </section>
+
+        <section class="panel" id="panel-green" role="tabpanel" aria-labelledby="tab-green" data-panel="green" hidden>
+          <p>Where would new trees help most? Settled cells are ranked on heat, how often they were hotspots, missing vegetation and how many schools, clinics and bus stops they hold.</p>
+          <label class="budget">Cells to green: <output id="budget-out">100</output>
+            <input type="range" id="budget" min="10" max="400" step="10" value="100">
+          </label>
+          <dl class="facts" id="green-facts"></dl>
+          <p class="note">Cooling is an estimate from how temperature varies with vegetation across cells today. It is an association, not a promise.</p>
+        </section>
+
+        <section class="panel" id="panel-forecast" role="tabpanel" aria-labelledby="tab-forecast" data-panel="forecast" hidden>
+          <h2>Could 2020 anticipate new hotspots?</h2>
+          <p>Rank cells tested outside hotspots in both 2015 and 2020. Yellow marks the 100 highest scores.</p>
+          <label>Ranking <select id="forecast-model"></select></label>
+          <button id="forecast-reveal">Reveal 2025</button>
+          <label id="forecast-filter-label" hidden>Show <select id="forecast-filter">
+            <option value="all">All outcomes</option><option value="hit">Hits</option>
+            <option value="falseAlarm">False alarms</option><option value="miss">Misses</option></select></label>
+          <p id="forecast-status" aria-live="polite"></p>
+          <a id="change-link" href="evidence.html#change">Inspect dated satellite examples</a>
+          <p id="forecast-cell">Click a cell to inspect its rank.</p>
+          <button id="forecast-retry" hidden>Retry loading forecast</button>
+        </section>
+        <section class="panel" id="panel-areas" role="tabpanel" aria-labelledby="tab-areas" data-panel="areas" hidden>
+          <h2>Compare marked cells</h2>
+          <label>Mark in <select id="area-group"><option>A</option><option>B</option></select></label>
+          <label>Selection tool <select id="area-tool"><option value="cell">Individual cells</option><option value="box">Rectangle</option></select></label>
+          <p id="area-hint" aria-live="polite"></p>
+          <p id="area-count" aria-live="polite"></p>
+          <button id="area-hot">Add visible hotspot cells for the selected year</button>
+          <div class="area-actions"><button id="area-undo">Undo</button><button id="area-clear">Clear active group</button><button id="area-fit">Zoom to marks</button></div>
+          <fieldset><legend>Find a comparable neighborhood</legend>
+          <label>Baseline <select id="match-base"></select></label>
+          <label>Outcome <select id="match-end"></select></label>
+          <label>Minimum gap <select id="match-gap"><option value="300">300 m</option><option value="900">900 m</option><option value="1800">1.8 km</option></select></label>
+          <button id="match-find">Find match for A</button><output id="match-status" aria-live="polite"></output>
+          <button id="match-apply" hidden>Use preview as B and compare</button></fieldset>
+          <button id="area-results">Open comparison dashboard</button>
+          <small id="area-storage">Marks are saved in this browser.</small>
+        </section>
+        <section class="panel" id="panel-allocate" role="tabpanel" aria-labelledby="tab-allocate" data-panel="allocate" hidden>
+          <h2>Greening allocation challenge</h2>
+          <label>Cell budget <input type="number" id="plan-budget" min="1" step="1" value="50"></label>
+          <label>Objective <select id="plan-objective"><option value="heat">Maximum positive heat burden</option><option value="facilities">Most mapped facilities</option><option value="zones">Most distinct 3 km zones</option></select></label>
+          <p>Click pale green eligible cells to build your manual shortlist, or import A. Teal shows the optimized selection, pink your selection, and yellow their overlap.</p>
+          <button id="plan-from-a">Use Group A and its budget</button><button id="plan-clear">Clear manual shortlist</button>
+          <p id="plan-notice"></p><p id="plan-status"></p><table id="plan-results"></table><p id="plan-overlap"></p><button id="plan-export">Export scenario rows</button>
+          <p class="note">Each cell costs one budget unit. Heat burden is positive 2025 temperature above the corridor median multiplied by eligible area. Facilities and geographic coverage use heat as a tie-breaker, followed by cell ID.</p>
+        </section>
+        <section class="panel" id="panel-scale" role="tabpanel" aria-labelledby="tab-scale" data-panel="scale" hidden><h2>Spatial scale sensitivity</h2>
+          <label>Grid size <select id="scale-size"><option>300</option><option>600</option><option>900</option></select> metres</label>
+          <label>View <select id="scale-layer"><option value="hot">Annual hotspot area</option><option value="priority">Greening shortlist · fixed area</option></select></label>
+          <p id="scale-result"></p><p id="scale-unit">Click a cell to identify its analysis unit.</p><button id="scale-retry" hidden>Retry loading scale results</button>
+          <p class="note">At each resolution, thermal means use joint-valid pixel counts. Gi* uses 999 permutations and a separate 5% false-discovery correction for each year and scale. The greening comparison uses a fixed 2025 planning footprint.</p>
+        </section>
+        <section class="panel" id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" data-panel="ask" hidden><h2>Ask about the evidence</h2>
+          <label>Question <select id="ask-question"><option value="heat">Which area was hotter?</option><option value="history">Which area was hotter across the five years?</option><option value="hot">Which area had the larger hotspot share?</option><option value="school">Which area contains more education sites?</option><option value="health">Which area contains more health sites?</option><option value="bus">Which area contains more bus stops?</option><option value="allocation">What did the allocation objective change?</option></select></label>
+          <label>Observation year <select id="ask-year"></select></label><button id="ask-run">Answer using current selection</button>
+          <p id="ask-result" aria-live="polite" style="white-space:pre-line"></p><small id="ask-sources"></small><button id="ask-export" disabled>Download answer evidence</button>
+        </section>
+        <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" data-panel="about" hidden>
+          <h2>Land-cover evidence</h2><a href="evidence.html#review">Open blind review studio</a>
+          <h2>How to read this</h2>
+          <p>Every year's composite has its own overall temperature, so maps compare each cell with the corridor median for that year. A value of +3 means 3 °C hotter than a typical cell that season.</p>
+          <h2>Sources</h2>
+          <ul class="sources">
+            <li>Landsat 5 / 8 / 9 Collection 2 Level 2 (USGS), Jan 1 – May 1 composites, thermal release v2.</li>
+            <li>Stations, schools, clinics, bus stops and lakes: © OpenStreetMap contributors, ODbL.</li>
+            <li>Imagery basemap: Esri World Imagery.</li>
+          </ul>
+          <h2>Limits</h2>
+          <ul class="sources" id="caveats"></ul>
+          <p class="note" id="build-info"></p>
+        </section>
+
       </div>
-    </section>
+    </details>
+  </aside>
 
-    <section class="panel" data-panel="hotspots" hidden>
-      <p>Hot clusters found with the Getis–Ord Gi* statistic (999 permutations, false-discovery rate 5%).</p>
-      <div class="choices" role="radiogroup" aria-label="Hotspot view">
-        <label><input type="radio" name="hsview" value="year" checked> Hot in the selected year</label>
-        <label><input type="radio" name="hsview" value="persistent"> Hot in 3 or more of 5 years</label>
-        <label><input type="radio" name="hsview" value="emerging"> New by 2025</label>
-      </div>
-      <dl class="facts" id="hs-facts"></dl>
-      <p class="note" id="hs-note"></p>
-    </section>
-
-    <section class="panel" data-panel="metro" hidden>
-      <p>Did land near Yellow Line stations heat up faster than similar land away from any metro line? Each cell within 800 m of a station is matched to its 5 closest look-alikes from 2015, 2–8 km away.</p>
-      <div id="did-chart" class="chart" role="img" aria-label="Difference in warming, station areas minus matched areas"></div>
-      <p class="note">The Jan–Apr 2025 images were taken before the line opened on 10 Aug 2025, so this measures the construction years, not trains running.</p>
-      <h2>Raw warming by distance from a station</h2>
-      <div id="grad-chart" class="chart"></div>
-      <h2>Station by station, 2015 → 2025</h2>
-      <ol class="stations" id="station-list"></ol>
-    </section>
-
-    <section class="panel" data-panel="green" hidden>
-      <p>Where would new trees help most? Settled cells are ranked on heat, how often they were hotspots, missing vegetation and how many schools, clinics and bus stops they hold.</p>
-      <label class="budget">Cells to green: <output id="budget-out">100</output>
-        <input type="range" id="budget" min="10" max="400" step="10" value="100">
-      </label>
-      <dl class="facts" id="green-facts"></dl>
-      <p class="note">Cooling is an estimate from how temperature varies with vegetation across cells today. It is an association, not a promise.</p>
-    </section>
-
-    <section class="panel" data-panel="forecast" hidden>
-      <h2>Could 2020 anticipate new hotspots?</h2>
-      <p>Rank cells tested outside hotspots in both 2015 and 2020. Yellow marks the 100 highest scores.</p>
-      <label>Ranking <select id="forecast-model"></select></label>
-      <button id="forecast-reveal">Reveal 2025</button>
-      <label id="forecast-filter-label" hidden>Show <select id="forecast-filter">
-        <option value="all">All outcomes</option><option value="hit">Hits</option>
-        <option value="falseAlarm">False alarms</option><option value="miss">Misses</option></select></label>
-      <p id="forecast-status" aria-live="polite"></p>
-      <a id="change-link" href="evidence.html#change">Inspect dated satellite examples</a>
-      <p id="forecast-cell">Click a cell to inspect its rank.</p>
-      <button id="forecast-retry" hidden>Retry loading forecast</button>
-    </section>
-    <section class="panel" data-panel="areas" hidden>
-      <h2>Compare marked cells</h2>
-      <label>Mark in <select id="area-group"><option>A</option><option>B</option></select></label>
-      <label>Selection tool <select id="area-tool"><option value="cell">Individual cells</option><option value="box">Rectangle</option></select></label>
-      <p id="area-hint" aria-live="polite"></p>
-      <p id="area-count" aria-live="polite"></p>
-      <button id="area-hot">Add visible hotspot cells for the selected year</button>
-      <div class="area-actions"><button id="area-undo">Undo</button><button id="area-clear">Clear active group</button><button id="area-fit">Zoom to marks</button></div>
-      <fieldset><legend>Find a comparable neighborhood</legend>
-      <label>Baseline <select id="match-base"></select></label>
-      <label>Outcome <select id="match-end"></select></label>
-      <label>Minimum gap <select id="match-gap"><option value="300">300 m</option><option value="900">900 m</option><option value="1800">1.8 km</option></select></label>
-      <button id="match-find">Find match for A</button><output id="match-status" aria-live="polite"></output>
-      <button id="match-apply" hidden>Use preview as B and compare</button></fieldset>
-      <button id="area-results">Open comparison dashboard</button>
-      <small id="area-storage">Marks are saved in this browser.</small>
-    </section>
-    <section class="panel" data-panel="allocate" hidden>
-      <h2>Greening allocation challenge</h2>
-      <label>Cell budget <input type="number" id="plan-budget" min="1" step="1" value="50"></label>
-      <label>Objective <select id="plan-objective"><option value="heat">Maximum positive heat burden</option><option value="facilities">Most mapped facilities</option><option value="zones">Most distinct 3 km zones</option></select></label>
-      <p>Click pale green eligible cells to build your manual shortlist, or import A. Teal shows the optimized selection, pink your selection, and yellow their overlap.</p>
-      <button id="plan-from-a">Use Group A and its budget</button><button id="plan-clear">Clear manual shortlist</button>
-      <p id="plan-notice"></p><p id="plan-status"></p><table id="plan-results"></table><p id="plan-overlap"></p><button id="plan-export">Export scenario rows</button>
-      <p class="note">Each cell costs one budget unit. Heat burden is positive 2025 temperature above the corridor median multiplied by eligible area. Facilities and geographic coverage use heat as a tie-breaker, followed by cell ID.</p>
-    </section>
-    <section class="panel" data-panel="scale" hidden><h2>Spatial scale sensitivity</h2>
-      <label>Grid size <select id="scale-size"><option>300</option><option>600</option><option>900</option></select> metres</label>
-      <label>View <select id="scale-layer"><option value="hot">Annual hotspot area</option><option value="priority">Greening shortlist · fixed area</option></select></label>
-      <p id="scale-result"></p><p id="scale-unit">Click a cell to identify its analysis unit.</p><button id="scale-retry" hidden>Retry loading scale results</button>
-      <p class="note">At each resolution, thermal means use joint-valid pixel counts. Gi* uses 999 permutations and a separate 5% false-discovery correction for each year and scale. The greening comparison uses a fixed 2025 planning footprint.</p>
-    </section>
-    <section class="panel" data-panel="ask" hidden><h2>Ask about the evidence</h2>
-      <label>Question <select id="ask-question"><option value="heat">Which area was hotter?</option><option value="history">Which area was hotter across the five years?</option><option value="hot">Which area had the larger hotspot share?</option><option value="school">Which area contains more education sites?</option><option value="health">Which area contains more health sites?</option><option value="bus">Which area contains more bus stops?</option><option value="allocation">What did the allocation objective change?</option></select></label>
-      <label>Observation year <select id="ask-year"></select></label><button id="ask-run">Answer using current selection</button>
-      <p id="ask-result" aria-live="polite" style="white-space:pre-line"></p><small id="ask-sources"></small><button id="ask-export" disabled>Download answer evidence</button>
-    </section>
-    <section class="panel" data-panel="about" hidden>
-      <h2>Land-cover evidence</h2><a href="evidence.html#review">Open blind review studio</a>
-      <h2>How to read this</h2>
-      <p>Every year's composite has its own overall temperature, so maps compare each cell with the corridor median for that year. A value of +3 means 3 °C hotter than a typical cell that season.</p>
-      <h2>Sources</h2>
-      <ul class="sources">
-        <li>Landsat 5 / 8 / 9 Collection 2 Level 2 (USGS), Jan 1 – May 1 composites, thermal release v2.</li>
-        <li>Stations, schools, clinics, bus stops and lakes: © OpenStreetMap contributors, ODbL.</li>
-        <li>Imagery basemap: Esri World Imagery.</li>
-      </ul>
-      <h2>Limits</h2>
-      <ul class="sources" id="caveats"></ul>
-      <p class="note" id="build-info"></p>
-    </section>
-
+  <main class="stage">
+    <div id="map" class="map" aria-label="Map of the corridor"></div>
+    <div id="map-right" class="map map-right" hidden aria-label="Comparison map"></div>
+    <div id="swipe" class="swipe" hidden role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to compare years"></div>
     <section class="inspector" id="inspector" hidden aria-live="polite">
       <div class="inspector-head">
         <h2 id="insp-title">Cell</h2>
@@ -150,17 +175,49 @@
       <div id="insp-chart" class="chart small"></div>
       <dl class="facts" id="insp-facts"></dl>
     </section>
-  </aside>
-
-  <main class="stage">
-    <div id="map" class="map" aria-label="Map of the corridor"></div>
-    <div id="map-right" class="map map-right" hidden aria-label="Comparison map"></div>
-    <div id="swipe" class="swipe" hidden role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to compare years"></div>
-    <div class="stage-tools">
-      <label class="toggle on-map"><input type="checkbox" id="imagery" checked> Satellite</label>
+    <div id="compare-labels" hidden></div>
+    <div class="map-hud">
+      <details class="stage-tools" id="tools-drawer">
+        <summary><svg class="icon" aria-hidden="true"><use href="#icon-sliders"></use></svg>Map tools</summary>
+        <div class="tools-body">
+          <form id="search">
+            <label for="query">Station name or cell ID</label>
+            <div class="search-row"><input id="query" list="places" required><datalist id="places"></datalist><button>Find</button></div>
+            <output id="search-status"></output>
+          </form>
+          <label class="opacity-control">
+            <span>Layer opacity</span><output id="opacity-out" for="opacity" aria-hidden="true">80%</output>
+            <input id="opacity" type="range" min="0" max="100" value="80">
+          </label>
+          <button id="reset-map">Reset to study area</button>
+          <button id="share" type="button" title="Copy a link with the current map view"><svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>Copy view link</button>
+        </div>
+      </details>
+      <div class="satellite-card">
+        <label class="toggle on-map"><input type="checkbox" role="switch" id="imagery" checked> Satellite</label>
+      </div>
+      <details class="map-key" id="legend-drawer" open>
+        <summary><svg class="icon" aria-hidden="true"><use href="#icon-legend"></use></svg>Legend</summary>
+        <div class="legend-body">
+          <div id="map-legend" aria-live="polite"></div>
+          <ul class="map-symbols">
+            <li><i class="symbol yellow"></i>Yellow Line</li><li><i class="symbol station"></i>Other station</li>
+            <li><i class="symbol lake"></i>Lake</li><li><i class="symbol cell"></i>Selected cell</li>
+          </ul>
+        </div>
+      </details>
     </div>
-    <div class="years" role="radiogroup" aria-label="Year" id="years"></div>
-    <div class="loading" id="loading">Loading 12,211 cells…</div>
+    <div class="timeline" id="timeline">
+      <button id="year-play" type="button" aria-label="Play timeline" title="Play timeline" disabled>
+        <svg class="icon play-icon" aria-hidden="true"><use href="#icon-play"></use></svg><svg class="icon pause-icon" aria-hidden="true"><use href="#icon-pause"></use></svg>
+      </button>
+      <div class="years" role="radiogroup" aria-label="Observation year" id="years"></div>
+    </div>
+    <div class="loading is-loading" id="loading" role="status">
+      <div class="radar" aria-hidden="true"></div>
+      <span id="loading-status">Fetching Landsat &amp; LULC layers…</span>
+    </div>
+    <div id="share-toast" class="toast" role="status"></div>
   </main>
 </div>
 <script src="vendor/maplibre/maplibre-gl.js"></script>
