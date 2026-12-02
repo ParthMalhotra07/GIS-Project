@@ -16,7 +16,7 @@
 
   let cells, summary, stations, maps = [], ranges = {};
 
-  let areaTools, forecast;
+  let areaTools, forecast, planner, scaleView;
   function ramp(field, stops) {
     const expr = ["interpolate", ["linear"], ["get", field]];
     stops.forEach(([v, c]) => expr.push(v, c));
@@ -35,6 +35,8 @@
 
   // --- Paint for the current state -------------------------------------------------------
   function fillFor(year) {
+    if (state.tab === "allocate") return planner.paint();
+    if (state.tab === "scale") return scaleView.paint();
     if (state.tab === "forecast") return forecast.paint();
     if (state.tab === "hotspots") {
       const f = state.hsview === "year" ? `hot_${year}` : state.hsview === "persistent" ? "persistent" : "emerging_2025";
@@ -136,7 +138,9 @@
     m.on("load", () => { addLayers(m); areaTools.addLayers(m); repaint(); });
     m.on("click", "cells", e => {
       const id = e.features[0].id;
-      if (state.tab === "forecast") forecast.inspect(cells.features[id].properties);
+      if (state.tab === "scale") scaleView.inspect(cells.features[id].properties.cell_id);
+      else if (state.tab === "allocate") planner.pick(cells.features[id].properties);
+      else if (state.tab === "forecast") forecast.inspect(cells.features[id].properties);
       else if (state.tab === "areas") areaTools.pick(cells.features[id].properties);
       else select(id);
     });
@@ -252,13 +256,15 @@
   // --- Controls -------------------------------------------------------------------------------
   function setTab(tab) {
     if (tab !== "heat" && state.compare) { $("compare").checked=false; setCompare(false); }
-    if (tab === "areas" || tab === "forecast") select(null);
+    if (["areas","forecast","allocate","scale","ask"].includes(tab)) select(null);
     if (tab === "forecast") forecast.load();
     areaTools.cancelCorner();
     state.tab = tab;
+    if(tab==="scale") scaleView.load();
+    if(tab==="allocate") planner.render();
     document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
     document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.dataset.panel !== tab; });
-    $("years").hidden = state.compare || tab === "metro" || tab === "green" || tab === "forecast";
+    $("years").hidden = state.compare || tab === "metro" || tab === "green" || ["forecast","allocate","ask"].includes(tab);
     repaint();
   }
 
@@ -333,7 +339,11 @@
     }
     $("caveats").innerHTML = summary.caveats.map((c) => `<li>${c}</li>`).join("");
     $("build-info").textContent = `Built ${summary.generated_utc.slice(0, 10)} from commit ${summary.code_commit || "uncommitted"}; thermal release ${summary.inputs.thermal_release}.`;
-    areaTools = createAreaTools(new Map(cells.features.map(f=>[f.properties.cell_id,f])), maps, YEARS, state);
+    const byCell=new Map(cells.features.map(f=>[f.properties.cell_id,f]));
+    areaTools = createAreaTools(byCell, maps, YEARS, state);
+    planner = createPlanner(byCell,()=>areaTools.snapshot().A,repaint);
+    scaleView = createScaleView(state,repaint,byCell);
+    setupEvidence(()=>areaTools.snapshot(),byCell,YEARS,state,summary.inputs.thermal_release+"@"+summary.code_commit,()=>planner.snapshot());
     forecast = createForecast(repaint);
     initControls();
     didChart();

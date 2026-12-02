@@ -23,6 +23,9 @@
       <button role="tab" aria-selected="false" data-tab="green">Greening</button>
       <button role="tab" aria-selected="false" data-tab="forecast">Forecast</button>
       <button role="tab" aria-selected="false" data-tab="areas">Compare areas</button>
+      <button role="tab" aria-selected="false" data-tab="allocate">Allocation</button>
+      <button role="tab" aria-selected="false" data-tab="scale">Scale</button>
+      <button role="tab" aria-selected="false" data-tab="ask">Ask</button>
       <button role="tab" aria-selected="false" data-tab="about">About</button>
     </nav>
 
@@ -104,6 +107,26 @@
       <button id="area-results">Open comparison dashboard</button>
       <small id="area-storage">Marks are saved in this browser.</small>
     </section>
+    <section class="panel" data-panel="allocate" hidden>
+      <h2>Greening allocation challenge</h2>
+      <label>Cell budget <input type="number" id="plan-budget" min="1" step="1" value="50"></label>
+      <label>Objective <select id="plan-objective"><option value="heat">Maximum positive heat burden</option><option value="facilities">Most mapped facilities</option><option value="zones">Most distinct 3 km zones</option></select></label>
+      <p>Click pale green eligible cells to build your manual shortlist, or import A. Teal shows the optimized selection, pink your selection, and yellow their overlap.</p>
+      <button id="plan-from-a">Use Group A and its budget</button><button id="plan-clear">Clear manual shortlist</button>
+      <p id="plan-notice"></p><p id="plan-status"></p><table id="plan-results"></table><p id="plan-overlap"></p><button id="plan-export">Export scenario rows</button>
+      <p class="note">Each cell costs one budget unit. Heat burden is positive 2025 temperature above the corridor median multiplied by eligible area. Facilities and geographic coverage use heat as a tie-breaker, followed by cell ID.</p>
+    </section>
+    <section class="panel" data-panel="scale" hidden><h2>Spatial scale sensitivity</h2>
+      <label>Grid size <select id="scale-size"><option>300</option><option>600</option><option>900</option></select> metres</label>
+      <label>View <select id="scale-layer"><option value="hot">Annual hotspot area</option><option value="priority">Greening shortlist · fixed area</option></select></label>
+      <p id="scale-result"></p><p id="scale-unit">Click a cell to identify its analysis unit.</p><button id="scale-retry" hidden>Retry loading scale results</button>
+      <p class="note">At each resolution, thermal means use joint-valid pixel counts. Gi* uses 999 permutations and a separate 5% false-discovery correction for each year and scale. The greening comparison uses a fixed 2025 planning footprint.</p>
+    </section>
+    <section class="panel" data-panel="ask" hidden><h2>Ask about the evidence</h2>
+      <label>Question <select id="ask-question"><option value="heat">Which area was hotter?</option><option value="history">Which area was hotter across the five years?</option><option value="hot">Which area had the larger hotspot share?</option><option value="school">Which area contains more education sites?</option><option value="health">Which area contains more health sites?</option><option value="bus">Which area contains more bus stops?</option><option value="allocation">What did the allocation objective change?</option></select></label>
+      <label>Observation year <select id="ask-year"></select></label><button id="ask-run">Answer using current selection</button>
+      <p id="ask-result" aria-live="polite" style="white-space:pre-line"></p><small id="ask-sources"></small><button id="ask-export" disabled>Download answer evidence</button>
+    </section>
     <section class="panel" data-panel="about" hidden>
       <h2>Land-cover evidence</h2><a href="evidence.html#review">Open blind review studio</a>
       <h2>How to read this</h2>
@@ -145,6 +168,8 @@
 <h2 id="report-title">Area comparison</h2><label>Observation year <select id="report-year"></select></label>
 <div id="report-body"></div><button id="report-export">Export marked cells CSV</button></dialog>
 <script src="forecast.js"></script>
+<script src="planning.js"></script>
+<script src="area-evidence.js"></script>
 <script src="areas.js"></script>
 <script src="app.js"></script>
 </body>

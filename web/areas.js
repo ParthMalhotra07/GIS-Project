@@ -89,15 +89,7 @@ function createAreaTools(byCell, maps, years, state) {
     ["Hotspot cells (%)", "hot"], ["Education sites", "n_school"], ["Health sites", "n_health"], ["Bus stops", "n_bus_stop"]
   ];
   function value(key, field, year) {
-    const total = field.startsWith("n_");
-    let sum = 0, n = 0;
-    for (const id of groups[key]) {
-      const p = byCell.get(id).properties;
-      const v = p[total ? field : field+"_"+year];
-      if (Number.isFinite(v)) { sum += v; n++; }
-    }
-    if (!n) return null;
-    return total ? sum : sum / n * (field === "hot" ? 100 : 1);
+    return areaMeasure(Array.from(groups[key],id=>byCell.get(id).properties),field,year).value;
   }
   function row(label, field, year) {
     const a = value("A",field,year), b = value("B",field,year);
@@ -126,7 +118,7 @@ function createAreaTools(byCell, maps, years, state) {
     const rows = [["group","cell_id","year",...fields]];
     for (const [key,ids] of Object.entries(groups)) for (const id of ids) {
       const p = byCell.get(id).properties;
-      for (const year of years) rows.push([key,id,year,...fields.map(f=>p[f.startsWith("n_")?f:f+"_"+year])]);
+      for (const year of years) rows.push([key,id,year,...fields.map(f=>observation(p,f,year))]);
     }
     const url = URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));
     const a = Object.assign(document.createElement("a"),{href:url,download:"corridor-marked-cells.csv"});
@@ -226,5 +218,5 @@ function createAreaTools(byCell, maps, years, state) {
   };
   el("area-tool").onchange = el("area-group").onchange = cancelCorner;
   update();
-  return {addLayers,refreshMaps,cancelCorner,pick,mark:p=>edit(()=>assign(p.cell_id))};
+  return {snapshot,addLayers,refreshMaps,cancelCorner,pick,mark:p=>edit(()=>assign(p.cell_id))};
 }

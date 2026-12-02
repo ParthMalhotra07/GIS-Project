@@ -97,3 +97,9 @@ This path requires one matching dated image per scene and ≥0.60 top-class
 probability on each date. It intersects confidence coverage with the common
 Sentinel clear mask and reports vegetation loss and built-up gain separately.
 The committed examples use the public Sentinel scene-classification method.
+
+### Allocation, Scale and Ask
+
+- **Allocation** compares a manual selection with a computed shortlist at the same cell budget. Click eligible cells or import Group A. Heat maximizes positive 2025 relative LST times eligible area. Facilities maximizes mapped sites inside selected cells. Zones maximizes distinct origin-aligned 3 km blocks, then heat. The lists remain independent, so full overlap is possible. Export includes the objective, budget and individual cell measurements.
+- **Scale** compares the original 300 m lattice with 600 m and 900 m parents. Rebuild with `python -m heatrisk.scale_sensitivity`. Use thermal v2 joint-valid pixel weights. A parent with unobserved positive support is withheld. The generator reruns Queen Gi*, 999 permutations and BH adjustment annually, checks the 300 m release, reranks eligible planning units and selects the ranked prefix closest to the original top-100 footprint area. Area overlap is intersection divided by union on common support. Geographic blocks and parent units follow the existing projected grid.
+- **Ask** answers supported questions using the actual A/B selection and allocation scenarios. Results include units, contributing-cell counts for group metrics and a downloadable snapshot. The assistant works offline after local assets load. Facility counts refer to the OSM inventory across all observation years.
