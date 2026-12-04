@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-01T11:23:34+00:00",
-  "code_commit": "3e4fe78",
+  "generated_utc": "2026-12-01T17:09:07+00:00",
+  "code_commit": "5c6485f",
   "inputs": {
     "thermal_release": "navya_thermal_stats_v2_shared_contract_v2_lulc_v8",
     "thermal_release_commit": "5b7141b9d6578b5b7ee052e1bed5c76039d0c3d6",
     "lattice": "analysis/change/cells.gpkg",
     "stations": "data/heatrisk/metro_stations.csv",
     "facilities": "data/heatrisk/osm_facilities.csv",
-    "context": "not_available"
+    "context": "data/heatrisk/context_per_cell.csv"
   },
   "cells": 12211,
   "hotspots": {
@@ -265,15 +265,15 @@
   },
   "settlement_heat_contrast": {
     "definition": "settled = >=1 OSM facility or top-quartile NDBI 2025 (or >=500 residents if population available)",
-    "settled_cells": 4271,
+    "settled_cells": 4749,
     "mean_rel_lst_settled_minus_other_c": {
-      "2005": 1.0547057056646167,
-      "2010": 1.0565546229063552,
-      "2015": 0.6528978740737883,
-      "2020": 1.298745336010553,
-      "2025": 1.4992413592761515
+      "2005": 1.0862477043908285,
+      "2010": 0.9855437591655425,
+      "2015": 0.5842506386698436,
+      "2020": 1.1342269943880359,
+      "2025": 1.4752083621285377
     },
-    "share_of_persistent_hotspots_in_settled_cells": 0.6913978494623656
+    "share_of_persistent_hotspots_in_settled_cells": 0.6967741935483871
   },
   "exposure": {
     "persistent_hotspot": {
@@ -284,7 +284,9 @@
       "health_count": 0,
       "health_share_of_corridor": 0.0,
       "bus_stop_count": 4,
-      "bus_stop_share_of_corridor": 0.004282655246252677
+      "bus_stop_share_of_corridor": 0.004282655246252677,
+      "population_2020": 34671.39120847261,
+      "population_share": 0.01998404019877445
     },
     "emerging_2025_hotspot": {
       "cells": 725,
@@ -294,7 +296,9 @@
       "health_count": 5,
       "health_share_of_corridor": 0.006510416666666667,
       "bus_stop_count": 5,
-      "bus_stop_share_of_corridor": 0.0053533190578158455
+      "bus_stop_share_of_corridor": 0.0053533190578158455,
+      "population_2020": 62394.53502766549,
+      "population_share": 0.035963220762598225
     },
     "hot_2025": {
       "cells": 1320,
@@ -304,10 +308,43 @@
       "health_count": 5,
       "health_share_of_corridor": 0.006510416666666667,
       "bus_stop_count": 6,
-      "bus_stop_share_of_corridor": 0.006423982869379015
+      "bus_stop_share_of_corridor": 0.006423982869379015,
+      "population_2020": 79659.71326910972,
+      "population_share": 0.045914595772081936
     }
   },
-  "exposure_population": "not_run_needs_gee_export",
+  "exposure_population": "ghs_pop_2020_per_cell",
+  "exposure_population_source": {
+    "is_fixture": false,
+    "source_id": "GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0",
+    "version": "R2023A V1.0",
+    "tile": "R8_C26",
+    "observation_year": 2020,
+    "download_date": "2026-11-28",
+    "units": "people_per_pixel",
+    "attribution": "European Commission, Joint Research Centre (JRC), GHS-POP R2023A",
+    "archive_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R8_C26.zip",
+    "archive_sha256": "04e4b4832a9874c8a357b6ec9840c3712de2ea28f95aed3977d39acf5a1a3787",
+    "path": "ghs_pop_2020_native_aoi.tif",
+    "sha256": "0391171fa87c5d0b9d9dc326f4735ebb9b04c5eda0012e6b05032c825d1ff4b6",
+    "input_qa_sha256": "c2a9eef9d9546f8b5230ecc57843722ff340bfb45343ea8b1bbf43eb0ab03414",
+    "manifest_sha256": "c1d21db88b17573b209a0bf0b707599c016af848229adb7e7385440e8b232ae6",
+    "minimum_cell_population_coverage": 0.999999999997864,
+    "direct_footprint_population": 1734954.0365015233,
+    "allocated_population": 1734954.036501532,
+    "residual_people": 8.614733815193176e-09,
+    "relative_tolerance": 1e-09,
+    "absolute_tolerance_people": 1e-06,
+    "valid_population_area_m2": 1087527970.8734446,
+    "footprint_area_m2": 1087527970.8734405
+  },
+  "annual_hotspot_population_2020": {
+    "2005": 149934.97533131612,
+    "2010": 96493.98284859894,
+    "2015": 92223.90169270319,
+    "2020": 58884.71910573843,
+    "2025": 79659.71326910972
+  },
   "priority": {
     "weights": {
       "heat": 0.35,
@@ -316,49 +353,64 @@
       "exposure": 0.2
     },
     "target_ndvi": 0.45,
-    "exposure_basis": "osm_facility_count",
-    "eligible_cells": 4051,
-    "ndvi_slope_c_per_unit": -0.5343596588593141,
-    "model_r2": 0.591222160769833,
+    "exposure_basis": "population_2020",
+    "eligible_cells": 4526,
+    "ndvi_slope_c_per_unit": -0.5343596588593161,
+    "model_r2": 0.5912221607698329,
     "budgets": [
       {
         "cells": 25,
         "area_km2": 2.25,
-        "mean_indicative_cooling_c": 0.08993485742522266,
-        "mean_ndvi_gain": 0.16830398016422993
+        "mean_indicative_cooling_c": 0.08693205419675071,
+        "mean_ndvi_gain": 0.1626845379427076
       },
       {
         "cells": 50,
         "area_km2": 4.499999999999999,
-        "mean_indicative_cooling_c": 0.09038080588506275,
-        "mean_ndvi_gain": 0.16913852755650882
+        "mean_indicative_cooling_c": 0.08834960846896608,
+        "mean_ndvi_gain": 0.16533734724204993
       },
       {
         "cells": 100,
-        "area_km2": 8.846999999999998,
-        "mean_indicative_cooling_c": 0.09066014317786246,
-        "mean_ndvi_gain": 0.16966127901831643
+        "area_km2": 8.892,
+        "mean_indicative_cooling_c": 0.0901139894897821,
+        "mean_ndvi_gain": 0.16863920768672191
       },
       {
         "cells": 200,
-        "area_km2": 17.5509,
-        "mean_indicative_cooling_c": 0.08631208372942294,
-        "mean_ndvi_gain": 0.16152432598237568
+        "area_km2": 17.6454,
+        "mean_indicative_cooling_c": 0.09057393841476032,
+        "mean_ndvi_gain": 0.1694999555320216
       },
       {
         "cells": 400,
-        "area_km2": 35.1918,
-        "mean_indicative_cooling_c": 0.08122516321185476,
-        "mean_ndvi_gain": 0.1520046692619805
+        "area_km2": 35.5419,
+        "mean_indicative_cooling_c": 0.08756921874424219,
+        "mean_ndvi_gain": 0.1638769268832418
       }
     ]
   },
-  "vertical": "not_run_needs_open_buildings_export",
+  "vertical": "run",
   "caveats": [
     "LST compared across years as relative LST (cell minus corridor median) because composites differ.",
     "Jan\u2013Apr 2025 imagery precedes the Yellow Line opening (10 Aug 2025): metro estimates describe construction-period change.",
     "OSM facility counts are lower bounds; OSM data \u00a9 OpenStreetMap contributors (ODbL).",
     "Indicative cooling is a cross-sectional association, not a causal effect.",
     "Land cover (LULC v8) is not used: its class marginals are implausible (see docs/acceptance)."
-  ]
+  ],
+  "metro_post_opening": {
+    "status": "exploratory",
+    "eligible_cells": 12211,
+    "matched_treated_cells": 300,
+    "stations": 16,
+    "contrast_c": -0.10560292207671801,
+    "ci95_station_bootstrap_c": [
+      -0.41233199706035295,
+      0.18549554707773344
+    ]
+  },
+  "building_association": {
+    "cells": 7378,
+    "r2_gain": 0.03109093525608042
+  }
 }

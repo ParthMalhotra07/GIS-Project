@@ -30,6 +30,7 @@ DATA = ROOT / "data/heatrisk"
 OUT = ROOT / "results/heatrisk/v1"
 GPKG = ROOT / "qgis/heatrisk.gpkg"
 WEB = ROOT / "web/data"
+POPULATION_MANIFEST = ROOT / "GIS_DATA_DIR/upgrade/ghsl-2020-r2023a/population_manifest.json"
 
 
 def _r(v, n=3):
@@ -112,8 +113,12 @@ def write_spatial(rows, stations, lake_path: Path, fac_path: Path) -> None:
         part["end"] = pd.Timestamp(f"{end}-01-01")
         long.append(part)
     by_year = gpd.GeoDataFrame(pd.concat(long, ignore_index=True), crs=g.crs)
-    for name, df in (("cells", g), ("cells_by_year", by_year), ("metro_stations", st), ("station_catchments_800m", catch),
-                     ("facilities", fac), ("lakes", lakes)):
+    layers = [("cells", g), ("cells_by_year", by_year), ("metro_stations", st),
+              ("station_catchments_800m", catch), ("facilities", fac), ("lakes", lakes)]
+    pedestrian = WEB / "walking_catchments.geojson"
+    if pedestrian.is_file():
+        layers.append(("station_walk_800m", gpd.read_file(pedestrian).to_crs(32643)))
+    for name, df in layers:
         df.to_file(GPKG, layer=name, driver="GPKG")
     # Web (EPSG:4326): stations, catchments, lakes as GeoJSON; cells in a compact columnar file
     WEB.mkdir(parents=True, exist_ok=True)
@@ -125,8 +130,33 @@ def write_spatial(rows, stations, lake_path: Path, fac_path: Path) -> None:
 
 WEB_FIELDS = (["area_km2", "cell_id", "row", "col", "hot_years", "persistent", "emerging_2025", "rel_lst_change_2015_2025",
                "n_school", "n_health", "n_bus_stop", "population_2020", "dist_yellow_m", "nearest_yellow",
-               "metro_treated", "priority_score", "priority_rank", "indicative_cooling_c", "ndvi_gain_needed"]
+               "metro_treated", "priority_score", "priority_rank", "indicative_cooling_c", "ndvi_gain_needed",
+               "bldg_presence_2023", "bldg_height_m_2023"]
               + [f"{v}_{y}" for y in YEARS for v in ("lst_c", "rel_lst", "ndvi", "ndbi", "ndwi", "gi_z", "hot")])
+
+
+def write_dashboard_analysis(cells, facilities, cool, pr):
+    """Export point locations on the analysis grid and weighted shortlist scores."""
+    from pyproj import Transformer
+    from .data import CELL_M, ORIGIN_X, ORIGIN_Y
+
+    transform = Transformer.from_crs(4326, 32643, always_xy=True)
+    grid = dict(zip(zip(cells.row, cells.col), cells.cell_id))
+    points = []
+    with facilities.open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            lon, lat = float(row["lon"]), float(row["lat"])
+            x, y = transform.transform(lon, lat)
+            cell = grid.get((int((ORIGIN_Y-y)//CELL_M), int((x-ORIGIN_X)//CELL_M)))
+            if cell is not None and row["group"] in exposure.GROUPS:
+                points.append([lon, lat, row["group"], str(cell)])
+    contributions = {
+        str(cells.cell_id[i]): {k: _r(np.nan_to_num(pr["terms"][k][i]) * w, 5)
+                                for k, w in pr["weights"].items()}
+        for i in np.flatnonzero(pr["eligible"])
+    }
+    payload = {"facilities": points, "cooling": cool["years"], "scores": contributions}
+    (WEB / "analysis.json").write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
 
 
 def write_web_cells(rows: list[dict]) -> None:
@@ -154,7 +184,9 @@ def main(argv=None) -> None:
     ap.add_argument("--facilities", type=Path, default=DATA / "osm_facilities.csv")
     ap.add_argument("--lakes", type=Path, default=DATA / "osm_water.geojson")
     ap.add_argument("--context", type=Path, default=DATA / "context_per_cell.csv",
-                    help="optional GEE export with population_2020 and bldg_* columns")
+                    help="optional per-cell building metrics or legacy population CSV")
+    ap.add_argument("--population-manifest", type=Path,
+                    help="native GHS-POP manifest (defaults to the prepared crop when present)")
     ap.add_argument("--no-spatial", action="store_true", help="skip GeoPackage / web export")
     a = ap.parse_args(argv)
 
@@ -164,12 +196,29 @@ def main(argv=None) -> None:
     stations = metro.load_stations(a.stations)
     metro_out, assign = metro.run(cells, rel, stations)
     fac = exposure.facility_counts(cells, a.facilities)
-    pop = exposure.load_population(cells, a.context)
+    population_manifest = a.population_manifest
+    if population_manifest is None and POPULATION_MANIFEST.is_file():
+        population_manifest = POPULATION_MANIFEST
+    population_source = None
+    if population_manifest is None:
+        pop = exposure.load_population(cells, a.context)
+    else:
+        pop, population_source = exposure.native_population(cells, population_manifest)
     ctx = vertical.load(cells, a.context)
     pr = priority.run(rel, hs, fac, pop)
     cool = cooling.run(cells, rel)
     expo = exposure.run(cells, hs, fac, pop)
+    if population_source is not None:
+        expo["population_source"] = population_source
     vert = vertical.run(rel, ctx)
+    context_metadata = a.context.with_suffix(".json")
+    if ctx and context_metadata.is_file():
+        from analysis.change.grid import fingerprint
+
+        source = json.loads(context_metadata.read_text(encoding="utf-8"))
+        if source.get("context_sha256") != fingerprint(a.context):
+            raise ValueError("Building context checksum mismatch")
+        vert["source"] = source
     back = hotspots.backtest(rel, hs)
     budgets = priority.budget_table(pr, cells.area_km2)
 
@@ -204,6 +253,8 @@ def main(argv=None) -> None:
             "mean_rel_lst_settled_minus_other_c": {str(y): float(np.nanmean(rel[f"rel_lst_{y}"][sett]) - np.nanmean(rel[f"rel_lst_{y}"][~sett])) for y in YEARS},
             "share_of_persistent_hotspots_in_settled_cells": float(sett[hs["persistent"]].mean()) if hs["persistent"].any() else None},
         "exposure": expo["zones"], "exposure_population": expo["population"],
+        "exposure_population_source": population_source,
+        "annual_hotspot_population_2020": expo.get("annual_hotspot_population_2020"),
         "priority": {"weights": pr["weights"], "target_ndvi": pr["target_ndvi"], "exposure_basis": pr["exposure_basis"],
                      "eligible_cells": pr["eligible_cells"], "ndvi_slope_c_per_unit": pr["model"]["coef"]["ndvi"], "model_r2": pr["model"]["r2"],
                      "budgets": budgets},
@@ -216,9 +267,18 @@ def main(argv=None) -> None:
             "Land cover (LULC v8) is not used: its class marginals are implausible (see docs/acceptance).",
         ],
     }
+    post_opening = OUT / "metro_post_opening.json"
+    if post_opening.is_file():
+        post = json.loads(post_opening.read_text(encoding="utf-8"))
+        summary["metro_post_opening"] = {"status": post["status"], **post["coverage_sensitivity"]["0.8"]}
+    height_model = vert.get("rel_lst_2025", {})
+    if "model_B" in height_model:
+        summary["building_association"] = {"cells": height_model["model_B"]["n"],
+                                           "r2_gain": height_model["r2_gain"]}
     jdump(OUT / "summary.json", summary)
     if not a.no_spatial:
         write_spatial(rows, stations, a.lakes, a.facilities)
+        write_dashboard_analysis(cells, a.facilities, cool, pr)
         jdump(WEB / "summary.json", summary)
     print(json.dumps(summary["hotspots"], indent=1))
 

@@ -84,10 +84,16 @@ def build():
                 thermal[f"{band}_{year}"] = agg.loc[ids,band].to_numpy()
         rel = relative(thermal)
         hs = hotspots.run(ParentGrid(ids), rel, feats=feats)
-        counts = {g:base["n_"+g].groupby(parents).sum().loc[ids].to_numpy() for g in ("school","health","bus_stop")}
-        pop = base.population_2020.groupby(parents).sum(min_count=1).loc[ids].to_numpy()
-        pr = priority.run(rel,hs,counts,pop if np.isfinite(pop).any() else None)
-        rank = pr["rank"]
+        if factor == 1:
+            # The release ranks use full-precision population. The CSV rounds it to one decimal.
+            rank = base.priority_rank.loc[ids].to_numpy()
+        else:
+            counts = {
+                group: base[f"n_{group}"].groupby(parents).sum().loc[ids].to_numpy()
+                for group in ("school", "health", "bus_stop")
+            }
+            pop = base.population_2020.groupby(parents).sum(min_count=1).loc[ids].to_numpy()
+            rank = priority.run(rel, hs, counts, pop if np.isfinite(pop).any() else None)["rank"]
         top = shortlist(rank,areas,target)
         ranks_on_base = rank[cross]
         common_ranks = (ranks_on_base>0)&(base_rank>0)

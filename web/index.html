@@ -38,6 +38,8 @@
           <button id="tab-hotspots" role="tab" aria-controls="panel-hotspots" aria-selected="false" data-tab="hotspots" tabindex="-1">Hotspots</button>
           <button id="tab-metro" role="tab" aria-controls="panel-metro" aria-selected="false" data-tab="metro" tabindex="-1">Metro</button>
           <button id="tab-green" role="tab" aria-controls="panel-green" aria-selected="false" data-tab="green" tabindex="-1">Greening</button>
+          <button id="tab-exposure" role="tab" aria-controls="panel-exposure" aria-selected="false" data-tab="exposure" tabindex="-1">Exposure</button>
+          <button id="tab-cooling" role="tab" aria-controls="panel-cooling" aria-selected="false" data-tab="cooling" tabindex="-1">Cooling</button>
           <button id="tab-forecast" role="tab" aria-controls="panel-forecast" aria-selected="false" data-tab="forecast" tabindex="-1">Forecast</button>
           <button id="tab-areas" role="tab" aria-controls="panel-areas" aria-selected="false" data-tab="areas" tabindex="-1">Compare areas</button>
           <button id="tab-allocate" role="tab" aria-controls="panel-allocate" aria-selected="false" data-tab="allocate" tabindex="-1">Allocation</button>
@@ -52,6 +54,7 @@
             <label><input type="radio" name="metric" value="rel_lst" checked><svg class="icon" aria-hidden="true"><use href="#icon-thermometer"></use></svg> Temperature vs corridor median</label>
             <label><input type="radio" name="metric" value="lst_c"><svg class="icon" aria-hidden="true"><use href="#icon-thermometer"></use></svg> Surface temperature (°C)</label>
             <label><input type="radio" name="metric" value="ndvi"><svg class="icon" aria-hidden="true"><use href="#icon-sprout"></use></svg> Vegetation (NDVI)</label>
+          <label><input type="radio" name="metric" value="ndwi"> Water index (NDWI)</label>
             <label><input type="radio" name="metric" value="ndbi"><svg class="icon" aria-hidden="true"><use href="#icon-building"></use></svg> Built-up index (NDBI)</label>
             <label><input type="radio" name="metric" value="change"><svg class="icon" aria-hidden="true"><use href="#icon-trending"></use></svg> Warming 2015 → 2025</label>
           </fieldset>
@@ -72,13 +75,21 @@
             <label><input type="radio" name="hsview" value="emerging"> New by 2025</label>
           </div>
           <dl class="facts" id="hs-facts"></dl>
+          <h2>Hot cells by year</h2><div id="annual-chart"></div><h2>Backtest AUC</h2><div id="auc-chart"></div>
           <p class="note" id="hs-note"></p>
         </section>
 
         <section class="panel" id="panel-metro" role="tabpanel" aria-labelledby="tab-metro" data-panel="metro" hidden>
           <p>Did land near Yellow Line stations heat up faster than similar land away from any metro line? Each cell within 800 m of a station is matched to its 5 closest look-alikes from 2015, 2–8 km away.</p>
+          <label id="walking-control" hidden><input type="checkbox" id="walking" checked> Show 800 m walking catchments</label>
+          <p class="note" id="walking-note" hidden>Teal outlines follow the OpenStreetMap pedestrian network from mapped station points. Amber marks a catchment that needs entrance verification. Dashed yellow outlines show the straight-line buffers used in the temperature comparison.</p>
           <div id="did-chart" class="chart" role="img" aria-label="Difference in warming, station areas minus matched areas"></div>
           <p class="note">The Jan–Apr 2025 images were taken before the line opened on 10 Aug 2025, so this measures the construction years, not trains running.</p>
+          <section id="post-opening" hidden>
+            <h2>First dry season after opening</h2>
+            <p id="post-opening-value"></p>
+            <p class="note">Exploratory comparison of January–April 2025 and 2026. Other changes around stations may contribute to the difference.</p>
+          </section>
           <h2>Raw warming by distance from a station</h2>
           <div id="grad-chart" class="chart"></div>
           <h2>Station by station, 2015 → 2025</h2>
@@ -86,12 +97,28 @@
         </section>
 
         <section class="panel" id="panel-green" role="tabpanel" aria-labelledby="tab-green" data-panel="green" hidden>
-          <p>Where would new trees help most? Settled cells are ranked on heat, how often they were hotspots, missing vegetation and how many schools, clinics and bus stops they hold.</p>
+          <p>Where would new trees help most? Settled cells are ranked on heat, how often they were hotspots, missing vegetation and residential or facility exposure.</p>
           <label class="budget">Cells to green: <output id="budget-out">100</output>
             <input type="range" id="budget" min="10" max="400" step="10" value="100">
           </label>
           <dl class="facts" id="green-facts"></dl>
+          <h2>Ranked shortlist</h2><button id="csv">Download shortlist CSV</button>
+          <div class="table-scroll"><table><thead><tr><th>Rank</th><th>Cell</th><th>Score</th><th>Facilities</th></tr></thead><tbody id="shortlist"></tbody></table></div>
+          <p class="note">Select a cell for its weighted score contributions and facility counts.</p>
           <p class="note">Cooling is an estimate from how temperature varies with vegetation across cells today. It is an association, not a promise.</p>
+        </section>
+
+        <section class="panel" id="panel-exposure" role="tabpanel" aria-labelledby="tab-exposure" data-panel="exposure" hidden>
+          <h2>Exposure inside hotspots</h2>
+          <label>Hotspot zone <select id="zone"><option value="year">Selected year</option><option value="persistent">Hot in 3+ years</option><option value="emerging_2025">New by 2025</option></select></label>
+          <fieldset id="groups"><legend>Mapped facilities in this zone</legend></fieldset>
+          <p id="population" aria-live="polite" hidden></p>
+          <p class="note">OSM facilities recorded in December 2026, overlaid on historical hotspots. Counts reflect mapped sites and can understate local coverage.</p>
+        </section>
+        <section class="panel" id="panel-cooling" role="tabpanel" aria-labelledby="tab-cooling" data-panel="cooling" hidden>
+          <h2>Cooling by distance</h2>
+          <label>Source cells <select id="cool-source"><option value="water">Water</option><option value="green">Dense vegetation</option></select></label>
+          <div id="profile"></div><p class="note">Bands measure distance between 300 m cell centres. Water is identified from spectral indices and dense vegetation from the annual top NDVI decile. These temperature differences describe an association.</p>
         </section>
 
         <section class="panel" id="panel-forecast" role="tabpanel" aria-labelledby="tab-forecast" data-panel="forecast" hidden>
@@ -152,10 +179,17 @@
           <ul class="sources">
             <li>Landsat 5 / 8 / 9 Collection 2 Level 2 (USGS), Jan 1 – May 1 composites, thermal release v2.</li>
             <li>Stations, schools, clinics, bus stops and lakes: © OpenStreetMap contributors, ODbL.</li>
+            <li>Estimated 2020 residents: European Commission Joint Research Centre, GHS-POP R2023A.</li>
             <li>Imagery basemap: Esri World Imagery.</li>
           </ul>
           <h2>Limits</h2>
           <ul class="sources" id="caveats"></ul>
+          <section id="building-association" hidden>
+            <h2>Building height and surface heat</h2>
+            <p id="building-result"></p>
+            <p class="note">Google Open Buildings estimates height and building confidence. The 2023 building estimates are compared with 2025 daytime surface temperature.</p>
+          </section>
+          <p class="note">Land-cover change linked to heat is pending the spatial rerun and independent land-cover validation. <a href="https://github.com/ParthMalhotra07/GIS-Project/issues/9">Integration issue #9</a></p>
           <p class="note" id="build-info"></p>
         </section>
 
@@ -172,6 +206,7 @@
         <h2 id="insp-title">Cell</h2>
         <button class="close" id="insp-close" aria-label="Close cell details">×</button>
       </div>
+      <button id="mark-inspected">Mark for comparison</button>
       <div id="insp-chart" class="chart small"></div>
       <dl class="facts" id="insp-facts"></dl>
     </section>

@@ -34,6 +34,8 @@ def test_published_scale_crosswalks_and_baseline_match_the_cell_release():
         factor = width // 300
         assert list(parents) == [f"r{r:03}_c{c:03}" for r,c in zip(base.row//factor,base.col//factor)]
         assert abs(scale["selected_area"] - payload["reference_area_km2"]) <= (width/1000)**2
+        if width == 300:
+            np.testing.assert_array_equal(np.array(scale["priority_rank"])[scale["crosswalk"]], base.priority_rank)
         for year in YEARS:
             annual = scale["years"][str(year)]
             assert len(annual["flags"]) == len(scale["parent_ids"])

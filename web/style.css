@@ -525,3 +525,5 @@ input[type="range"]::-moz-range-thumb {
 }
 
 #match-status { white-space: pre-line; }
+
+#mark-inspected { font: inherit; color: var(--mist); background: var(--slate-2); border: 1px solid var(--line); border-radius: .3rem; padding: .4rem .7rem; }
